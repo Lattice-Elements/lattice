@@ -1,0 +1,29 @@
+{
+  "name": "lattice",
+  "version": "1.0.0",
+  "description": "A component library built for performance and extensibility.",
+  "license": "MIT",
+  "author": "mator",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "node tasks/build.js",
+    "build:docs": "node tasks/build-docs.js",
+    "test": "node tasks/test.js",
+    "test:unit": "node tasks/test.js",
+    "test:coverage": "node tasks/test.js --coverage",
+    "test:docs": "node tasks/test-docs.js",
+    "bench": "node tasks/bench.js",
+    "test:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
+    "istanbul-lib-report": "^3.0.1",
+    "istanbul-reports": "^3.2.0",
+    "jasmine-core": "^7.0.2",
+    "playwright": "^1.63.0",
+    "prismjs": "^1.30.0"
+  }
+}

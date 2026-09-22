@@ -1,0 +1,24 @@
+ltc-button-group {
+    ltc-button {
+        border-radius: 0;
+        margin-inline-start: -1px;
+
+        &:hover,
+        &:focus-visible {
+            z-index: 1;
+        }
+    }
+
+    > :first-child:is(ltc-button),
+    > :first-child ltc-button {
+        border-start-start-radius: inherit;
+        border-end-start-radius: inherit;
+        margin-inline-start: 0;
+    }
+
+    > :last-child:is(ltc-button),
+    > :last-child ltc-button {
+        border-start-end-radius: inherit;
+        border-end-end-radius: inherit;
+    }
+}

@@ -1,0 +1,34 @@
+:root {
+    --ltc-font-mono: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    --ltc-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol";
+    --ltc-font-serif: Georgia, "Times New Roman", serif;
+
+    --ltc-font-size-2x-small: 0.625rem;
+    --ltc-font-size-x-small: 0.75rem;
+    --ltc-font-size-small: 0.875rem;
+    --ltc-font-size-medium: 1rem;
+    --ltc-font-size-large: 1.25rem;
+    --ltc-font-size-x-large: 1.5rem;
+    --ltc-font-size-2x-large: 2.25rem;
+    --ltc-font-size-3x-large: 3rem;
+    --ltc-font-size-4x-large: 4.5rem;
+
+    --ltc-font-weight-light: 300;
+    --ltc-font-weight-normal: 400;
+    --ltc-font-weight-semibold: 500;
+    --ltc-font-weight-bold: 700;
+
+    --ltc-letter-spacing-denser: -0.03em;
+    --ltc-letter-spacing-dense: -0.015em;
+    --ltc-letter-spacing-normal: normal;
+    --ltc-letter-spacing-loose: 0.075em;
+    --ltc-letter-spacing-looser: 0.15em;
+
+    --ltc-line-height-denser: 1;
+    --ltc-line-height-dense: 1.4;
+    --ltc-line-height-normal: 1.8;
+    --ltc-line-height-loose: 2.2;
+    --ltc-line-height-looser: 2.6;
+}

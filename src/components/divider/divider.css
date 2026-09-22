@@ -1,0 +1,14 @@
+ltc-divider {
+    &[vertical] {
+        display: inline-block;
+        height: 100%;
+        border-left: solid var(--ltc-divider-width) var(--ltc-divider-color);
+        margin: 0 var(--ltc-divider-spacing);
+    }
+
+    &:not([vertical]) {
+        display: block;
+        border-top: solid var(--ltc-divider-width) var(--ltc-divider-color);
+        margin: var(--ltc-divider-spacing) 0;
+    }
+}

@@ -1,0 +1,20 @@
+:root {
+    --ltc-border-radius-small: 0.1875rem;
+    --ltc-border-radius-medium: 0.25rem;
+    --ltc-border-radius-large: 0.5rem;
+    --ltc-border-radius-x-large: 1rem;
+
+    --ltc-border-radius-circle: 50%;
+    --ltc-border-radius-pill: 9999px;
+
+    --ltc-spacing-3x-small: 0.125rem;
+    --ltc-spacing-2x-small: 0.25rem;
+    --ltc-spacing-x-small: 0.5rem;
+    --ltc-spacing-small: 0.75rem;
+    --ltc-spacing-medium: 1rem;
+    --ltc-spacing-large: 1.25rem;
+    --ltc-spacing-x-large: 1.75rem;
+    --ltc-spacing-2x-large: 2.25rem;
+    --ltc-spacing-3x-large: 3rem;
+    --ltc-spacing-4x-large: 4.5rem;
+}

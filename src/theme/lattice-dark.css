@@ -1,0 +1,194 @@
+/*!
+SOURCE: @shoelace-style dark theme.
+Copyright (c) 2020 A Beautiful Site, LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+*/
+@import './colors.css';
+@import './geometry.css';
+@import './transitions.css';
+@import './typography.css';
+
+.ltc-theme-dark {
+    color-scheme: dark;
+
+    --ltc-color-primary-50: var(--ltc-color-sky-50);
+    --ltc-color-primary-100: var(--ltc-color-sky-100);
+    --ltc-color-primary-200: var(--ltc-color-sky-200);
+    --ltc-color-primary-300: var(--ltc-color-sky-300);
+    --ltc-color-primary-400: var(--ltc-color-sky-400);
+    --ltc-color-primary-500: var(--ltc-color-sky-500);
+    --ltc-color-primary-600: var(--ltc-color-sky-600);
+    --ltc-color-primary-700: var(--ltc-color-sky-700);
+    --ltc-color-primary-800: var(--ltc-color-sky-800);
+    --ltc-color-primary-900: var(--ltc-color-sky-900);
+    --ltc-color-primary-950: var(--ltc-color-sky-950);
+
+    --ltc-color-success-50: var(--ltc-color-green-50);
+    --ltc-color-success-100: var(--ltc-color-green-100);
+    --ltc-color-success-200: var(--ltc-color-green-200);
+    --ltc-color-success-300: var(--ltc-color-green-300);
+    --ltc-color-success-400: var(--ltc-color-green-400);
+    --ltc-color-success-500: var(--ltc-color-green-500);
+    --ltc-color-success-600: var(--ltc-color-green-600);
+    --ltc-color-success-700: var(--ltc-color-green-700);
+    --ltc-color-success-800: var(--ltc-color-green-800);
+    --ltc-color-success-900: var(--ltc-color-green-900);
+    --ltc-color-success-950: var(--ltc-color-green-950);
+
+    --ltc-color-warning-50: var(--ltc-color-amber-50);
+    --ltc-color-warning-100: var(--ltc-color-amber-100);
+    --ltc-color-warning-200: var(--ltc-color-amber-200);
+    --ltc-color-warning-300: var(--ltc-color-amber-300);
+    --ltc-color-warning-400: var(--ltc-color-amber-400);
+    --ltc-color-warning-500: var(--ltc-color-amber-500);
+    --ltc-color-warning-600: var(--ltc-color-amber-600);
+    --ltc-color-warning-700: var(--ltc-color-amber-700);
+    --ltc-color-warning-800: var(--ltc-color-amber-800);
+    --ltc-color-warning-900: var(--ltc-color-amber-900);
+    --ltc-color-warning-950: var(--ltc-color-amber-950);
+
+    --ltc-color-danger-50: var(--ltc-color-red-50);
+    --ltc-color-danger-100: var(--ltc-color-red-100);
+    --ltc-color-danger-200: var(--ltc-color-red-200);
+    --ltc-color-danger-300: var(--ltc-color-red-300);
+    --ltc-color-danger-400: var(--ltc-color-red-400);
+    --ltc-color-danger-500: var(--ltc-color-red-500);
+    --ltc-color-danger-600: var(--ltc-color-red-600);
+    --ltc-color-danger-700: var(--ltc-color-red-700);
+    --ltc-color-danger-800: var(--ltc-color-red-800);
+    --ltc-color-danger-900: var(--ltc-color-red-900);
+    --ltc-color-danger-950: var(--ltc-color-red-950);
+
+    --ltc-color-neutral-50: var(--ltc-color-gray-50);
+    --ltc-color-neutral-100: var(--ltc-color-gray-100);
+    --ltc-color-neutral-200: var(--ltc-color-gray-200);
+    --ltc-color-neutral-300: var(--ltc-color-gray-300);
+    --ltc-color-neutral-400: var(--ltc-color-gray-400);
+    --ltc-color-neutral-500: var(--ltc-color-gray-500);
+    --ltc-color-neutral-600: var(--ltc-color-gray-600);
+    --ltc-color-neutral-700: var(--ltc-color-gray-700);
+    --ltc-color-neutral-800: var(--ltc-color-gray-800);
+    --ltc-color-neutral-900: var(--ltc-color-gray-900);
+    --ltc-color-neutral-950: var(--ltc-color-gray-950);
+
+    --ltc-color-neutral-0: hsl(240, 5.9%, 11%);
+    --ltc-color-neutral-1000: hsl(0, 0%, 100%);
+
+    --ltc-shadow-x-small: 0 1px 2px rgb(0 0 0 / 18%);
+    --ltc-shadow-small: 0 1px 2px rgb(0 0 0 / 24%);
+    --ltc-shadow-medium: 0 2px 4px rgb(0 0 0 / 24%);
+    --ltc-shadow-large: 0 2px 8px rgb(0 0 0 / 24%);
+    --ltc-shadow-x-large: 0 4px 16px rgb(0 0 0 / 24%);
+
+    --ltc-focus-ring-color: var(--ltc-color-primary-700);
+    --ltc-focus-ring-style: solid;
+    --ltc-focus-ring-width: 3px;
+    --ltc-focus-ring: var(--ltc-focus-ring-style) var(--ltc-focus-ring-width)
+    var(--ltc-focus-ring-color);
+    --ltc-focus-ring-offset: 1px;
+
+    --ltc-button-font-size-small: var(--ltc-font-size-x-small);
+    --ltc-button-font-size-medium: var(--ltc-font-size-small);
+    --ltc-button-font-size-large: var(--ltc-font-size-medium);
+
+    --ltc-input-height-small: 1.875rem;
+    --ltc-input-height-medium: 2.5rem;
+    --ltc-input-height-large: 3.125rem;
+
+    --ltc-input-background-color: var(--ltc-color-neutral-0);
+    --ltc-input-background-color-hover: var(--ltc-input-background-color);
+    --ltc-input-background-color-focus: var(--ltc-input-background-color);
+    --ltc-input-background-color-disabled: var(--ltc-color-neutral-100);
+    --ltc-input-border-color: var(--ltc-color-neutral-400);
+    --ltc-input-border-color-hover: var(--ltc-color-neutral-500);
+    --ltc-input-border-color-focus: var(--ltc-color-primary-600);
+    --ltc-input-border-color-disabled: var(--ltc-color-neutral-400);
+    --ltc-input-border-width: 1px;
+    --ltc-input-required-content: "*";
+    --ltc-input-required-content-offset: -2px;
+    --ltc-input-required-content-color: var(--ltc-input-label-color);
+
+    --ltc-input-border-radius-small: var(--ltc-border-radius-medium);
+    --ltc-input-border-radius-medium: var(--ltc-border-radius-medium);
+    --ltc-input-border-radius-large: var(--ltc-border-radius-medium);
+
+    --ltc-input-font-family: var(--ltc-font-sans);
+    --ltc-input-font-weight: var(--ltc-font-weight-normal);
+    --ltc-input-font-size-small: var(--ltc-font-size-small);
+    --ltc-input-font-size-medium: var(--ltc-font-size-medium);
+    --ltc-input-font-size-large: var(--ltc-font-size-large);
+    --ltc-input-letter-spacing: var(--ltc-letter-spacing-normal);
+
+    --ltc-input-color: var(--ltc-color-neutral-700);
+    --ltc-input-color-hover: var(--ltc-color-neutral-700);
+    --ltc-input-color-focus: var(--ltc-color-neutral-700);
+    --ltc-input-color-disabled: var(--ltc-color-neutral-900);
+    --ltc-input-icon-color: var(--ltc-color-neutral-500);
+    --ltc-input-icon-color-hover: var(--ltc-color-neutral-600);
+    --ltc-input-icon-color-focus: var(--ltc-color-neutral-600);
+    --ltc-input-placeholder-color: var(--ltc-color-neutral-500);
+    --ltc-input-placeholder-color-disabled: var(--ltc-color-neutral-600);
+    --ltc-input-spacing-small: var(--ltc-spacing-small);
+    --ltc-input-spacing-medium: var(--ltc-spacing-medium);
+    --ltc-input-spacing-large: var(--ltc-spacing-large);
+
+    --ltc-input-focus-ring-color: hsl(198.6 88.7% 48.4% / 40%);
+    --ltc-input-focus-ring-offset: 0;
+
+    --ltc-input-filled-background-color: var(--ltc-color-neutral-100);
+    --ltc-input-filled-background-color-hover: var(--ltc-color-neutral-100);
+    --ltc-input-filled-background-color-focus: var(--ltc-color-neutral-100);
+    --ltc-input-filled-background-color-disabled: var(--ltc-color-neutral-100);
+    --ltc-input-filled-color: var(--ltc-color-neutral-800);
+    --ltc-input-filled-color-hover: var(--ltc-color-neutral-800);
+    --ltc-input-filled-color-focus: var(--ltc-color-neutral-700);
+    --ltc-input-filled-color-disabled: var(--ltc-color-neutral-800);
+
+    --ltc-input-label-font-size-small: var(--ltc-font-size-small);
+    --ltc-input-label-font-size-medium: var(--ltc-font-size-medium);
+    --ltc-input-label-font-size-large: var(--ltc-font-size-large);
+    --ltc-input-label-color: inherit;
+
+    --ltc-input-help-text-font-size-small: var(--ltc-font-size-x-small);
+    --ltc-input-help-text-font-size-medium: var(--ltc-font-size-small);
+    --ltc-input-help-text-font-size-large: var(--ltc-font-size-medium);
+    --ltc-input-help-text-color: var(--ltc-color-neutral-600);
+
+    --ltc-toggle-size-small: 0.875rem;
+    --ltc-toggle-size-medium: 1.125rem;
+    --ltc-toggle-size-large: 1.375rem;
+
+    --ltc-overlay-background-color: hsl(0 0% 0% / 43%);
+
+    --ltc-panel-background-color: var(--ltc-color-neutral-50);
+    --ltc-panel-border-color: var(--ltc-color-neutral-200);
+    --ltc-panel-border-width: 1px;
+
+    --ltc-tooltip-border-radius: var(--ltc-border-radius-medium);
+    --ltc-tooltip-background-color: var(--ltc-color-neutral-800);
+    --ltc-tooltip-color: var(--ltc-color-neutral-0);
+    --ltc-tooltip-font-family: var(--ltc-font-sans);
+    --ltc-tooltip-font-weight: var(--ltc-font-weight-normal);
+    --ltc-tooltip-font-size: var(--ltc-font-size-small);
+    --ltc-tooltip-line-height: var(--ltc-line-height-dense);
+    --ltc-tooltip-padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-x-small);
+    --ltc-tooltip-arrow-size: 6px;
+
+    --ltc-z-index-dropdown: 900;
+    --ltc-z-index-tooltip: 1000;
+}

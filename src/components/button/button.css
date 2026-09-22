@@ -1,0 +1,191 @@
+ltc-button {
+    display: inline-block;
+    position: relative;
+    width: auto;
+    cursor: pointer;
+
+    /* SIZE */
+    &.ltc-size-small {
+        --ltc-button-height: var(--ltc-button-height-small, 1.875rem);
+        --ltc-button-font-size: var(--ltc-button-font-size-small, 0.875rem);
+        --ltc-button-spacing: var(--ltc-button-spacing-small, 0.5rem);
+        --ltc-button-radius: var(--ltc-button-border-radius-small, 0.25rem);
+    }
+
+    &.ltc-size-medium {
+        --ltc-button-height: var(--ltc-button-height-medium, 2.5rem);
+        --ltc-button-font-size: var(--ltc-button-font-size-medium, 1rem);
+        --ltc-button-spacing: var(--ltc-button-spacing-medium, 0.75rem);
+        --ltc-button-radius: var(--ltc-button-border-radius-medium, 0.25rem);
+    }
+
+    &.ltc-size-large {
+        --ltc-button-height: var(--ltc-button-height-large, 3.125rem);
+        --ltc-button-font-size: var(--ltc-button-font-size-large, 1.25rem);
+        --ltc-button-spacing: var(--ltc-button-spacing-large, 1rem);
+        --ltc-button-radius: var(--ltc-button-border-radius-large, 0.25rem);
+    }
+
+    /* COLOR */
+    &.ltc-color-default {
+        --ltc-button-border-color: var(--ltc-color-neutral-300);
+        --ltc-button-background-color: var(--ltc-color-neutral-0);
+        --ltc-button-font-color: var(--ltc-color-neutral-700);
+        --ltc-button-hover-color: var(--ltc-color-primary-50);
+
+        > button:hover:not(:disabled) {
+            --ltc-button-border-hover-color: var(--ltc-color-primary-300);
+            --ltc-button-font-color: var(--ltc-color-primary-700);
+        }
+
+        > button:active:not(:disabled) {
+            --ltc-button-background-color: var(--ltc-color-primary-100);
+            --ltc-button-border-color: var(--ltc-color-primary-400);
+        }
+    }
+
+    &.ltc-color-primary {
+        --ltc-button-border-color: var(--ltc-color-primary-600);
+        --ltc-button-background-color: var(--ltc-color-primary-600);
+        --ltc-button-hover-color: var(--ltc-color-primary-500);
+        --ltc-button-font-color: var(--ltc-color-neutral-0);
+    }
+
+    &.ltc-color-success {
+        --ltc-button-border-color: var(--ltc-color-success-600, green);
+        --ltc-button-background-color: var(--ltc-color-success-600, green);
+        --ltc-button-hover-color: var(--ltc-color-success-500);
+        --ltc-button-font-color: var(--ltc-color-neutral-0);
+    }
+
+    &.ltc-color.neutral {
+        --ltc-button-border-color: var(--ltc-color-neutral-600, gray);
+        --ltc-button-background-color: var(--ltc-color-neutral-600, gray);
+        --ltc-button-font-color: var(--ltc-color-neutral-0);
+    }
+
+    &.ltc-color-warning {
+        --ltc-button-border-color: var(--ltc-color-warning-600, gold);
+        --ltc-button-background-color: var(--ltc-color-warning-600, gold);
+        --ltc-button-font-color: var(--ltc-color-neutral-0);
+    }
+
+    &.ltc-color-danger {
+        --ltc-button-border-color: var(--ltc-color-danger-600, red);
+        --ltc-button-background-color: var(--ltc-color-danger-600, red);
+        --ltc-button-font-color: var(--ltc-color-neutral-0);
+    }
+
+    /* VARIANT */
+    &.ltc-variant-solid > button {
+        background-color: var(--ltc-button-background-color);
+        color: var(--ltc-button-font-color);
+        border: var(--ltc-button-border-width, 1px) solid;
+        border-color: var(--ltc-button-border-color);
+
+        &:hover:not(:disabled) {
+            background-color: var(--ltc-button-hover-color);
+            border-color: var(--ltc-button-border-hover-color, var(--ltc-button-hover-color));
+        }
+
+        &:active:not(:disabled) {
+            background-color: var(--ltc-button-background-color);
+            border-color: var(--ltc-button-border-color);
+        }
+    }
+
+    &.ltc-variant-outline > button {
+        background-color: transparent;
+        border: var(--ltc-button-border-width, 1px) solid;
+        border-color: var(--ltc-button-background-color);
+        color: var(--ltc-button-background-color);
+
+        &:hover:not(:disabled) {
+            color: var(--ltc-button-font-color);
+            background-color: var(--ltc-button-background-color);
+        }
+
+        &:active:not(:disabled) {
+            background-color: var(--ltc-button-background-color);
+            border-color: var(--ltc-button-border-color);
+        }
+    }
+
+    &.ltc-variant-text > button {
+        background-color: transparent;
+        border-color: transparent;
+        color: var(--ltc-button-background-color);
+
+        &:hover:not(:disabled) {
+            color: var(--ltc-button-hover-color);
+        }
+
+        &:active:not(:disabled) {
+            filter: brightness(1.5);
+        }
+    }
+
+    /* LOADING */
+    &.ltc-loading {
+        cursor: wait;
+
+        > button > .content {
+            visibility: hidden;
+        }
+    }
+
+    /* CONTROL */
+    > button {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--ltc-spacing-2x-small, 0.375rem);
+        min-width: 0;
+        max-width: 100%;
+        min-height: var(--ltc-button-height);
+        margin: 0;
+        padding: 0 var(--ltc-button-spacing);
+        border-radius: var(--ltc-button-radius);
+        font-family: var(--ltc-button-font-family, inherit);
+        font-size: var(--ltc-button-font-size);
+        font-weight: var(--ltc-button-font-weight, 400);
+        line-height: var(--ltc-line-height-normal, 1.5);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        user-select: none;
+        -webkit-user-select: none;
+
+        &:focus-visible {
+            outline: var(--ltc-focus-ring-width, 2px) solid;
+            outline-color: var(--ltc-focus-ring-color, Highlight);
+            outline-offset: var(--ltc-focus-ring-offset, 1px);
+        }
+
+        &:disabled {
+            opacity: var(--ltc-disabled-opacity, 0.5);
+            cursor: not-allowed;
+        }
+
+        > .content {
+            display: contents;
+        }
+
+        > .ltc-caret {
+            flex: none;
+            font-size: 0.75em;
+            line-height: 1;
+        }
+
+        > .ltc-spinner {
+            flex: none;
+            position: absolute;
+            height: 1em;
+            width: 1em;
+            font-size: 1em;
+            top: calc(50% - 0.5em);
+            left: calc(50% - 0.5em);
+        }
+    }
+}

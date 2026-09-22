@@ -1,0 +1,4 @@
+<svg part="base" class="spinner" role="progressbar" aria-label="Loading">
+    <circle class="spinner-track"></circle>
+    <circle class="spinner-indicator"></circle>
+</svg>

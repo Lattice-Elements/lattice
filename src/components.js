@@ -1,0 +1,15 @@
+import LatticeButton from './components/button/LatticeButton.js';
+import LatticeDivider from './components/divider/LatticeDivider.js';
+import LatticeIcon from './components/icon/LatticeIcon.js';
+import LatticeMenu from './components/menu/LatticeMenu.js';
+import LatticeMenuItem from './components/menuItem/LatticeMenuItem.js';
+
+customElements.define('ltc-button', LatticeButton);
+customElements.define('ltc-divider', LatticeDivider);
+customElements.define('ltc-icon', LatticeIcon);
+customElements.define('ltc-menu', LatticeMenu);
+customElements.define('ltc-menu-item', LatticeMenuItem);
+
+export default [
+    LatticeButton, LatticeDivider, LatticeMenu, LatticeMenuItem, LatticeIcon
+];
