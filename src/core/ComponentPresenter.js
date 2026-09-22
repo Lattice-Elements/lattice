@@ -83,6 +83,14 @@ export default class ComponentPresenter {
         this.root.dispatchEvent(event);
     }
 
+    syncAttributeState(key) {
+        if (!this.state.built) return;
+        const stateValue = this.state[key];
+        const attrValue = this.root.getAttribute(key);
+        if (attrValue !== stateValue)
+            this.root.setAttribute(key, stateValue);
+    }
+
     sync(mixinId) {
         const mixins = this.constructor.mixins || [];
         const targetMixin = mixins.find(mixin => mixin.id === mixinId);

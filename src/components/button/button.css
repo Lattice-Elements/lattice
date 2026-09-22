@@ -5,21 +5,21 @@ ltc-button {
     cursor: pointer;
 
     /* SIZE */
-    &.ltc-size-small {
+    &[size="small"] {
         --ltc-button-height: var(--ltc-button-height-small, 1.875rem);
         --ltc-button-font-size: var(--ltc-button-font-size-small, 0.875rem);
         --ltc-button-spacing: var(--ltc-button-spacing-small, 0.5rem);
         --ltc-button-radius: var(--ltc-button-border-radius-small, 0.25rem);
     }
 
-    &.ltc-size-medium {
+    &[size="medium"], &:not([size]) {
         --ltc-button-height: var(--ltc-button-height-medium, 2.5rem);
         --ltc-button-font-size: var(--ltc-button-font-size-medium, 1rem);
         --ltc-button-spacing: var(--ltc-button-spacing-medium, 0.75rem);
         --ltc-button-radius: var(--ltc-button-border-radius-medium, 0.25rem);
     }
 
-    &.ltc-size-large {
+    &[size="large"] {
         --ltc-button-height: var(--ltc-button-height-large, 3.125rem);
         --ltc-button-font-size: var(--ltc-button-font-size-large, 1.25rem);
         --ltc-button-spacing: var(--ltc-button-spacing-large, 1rem);
@@ -27,7 +27,7 @@ ltc-button {
     }
 
     /* COLOR */
-    &.ltc-color-default {
+    &[color="default"], &:not([color]) {
         --ltc-button-border-color: var(--ltc-color-neutral-300);
         --ltc-button-background-color: var(--ltc-color-neutral-0);
         --ltc-button-font-color: var(--ltc-color-neutral-700);
@@ -44,40 +44,41 @@ ltc-button {
         }
     }
 
-    &.ltc-color-primary {
+    &[color="primary"] {
         --ltc-button-border-color: var(--ltc-color-primary-600);
         --ltc-button-background-color: var(--ltc-color-primary-600);
         --ltc-button-hover-color: var(--ltc-color-primary-500);
         --ltc-button-font-color: var(--ltc-color-neutral-0);
     }
 
-    &.ltc-color-success {
+    &[color="success"] {
         --ltc-button-border-color: var(--ltc-color-success-600, green);
         --ltc-button-background-color: var(--ltc-color-success-600, green);
         --ltc-button-hover-color: var(--ltc-color-success-500);
         --ltc-button-font-color: var(--ltc-color-neutral-0);
     }
 
-    &.ltc-color.neutral {
+    &[color="neutral"] {
         --ltc-button-border-color: var(--ltc-color-neutral-600, gray);
         --ltc-button-background-color: var(--ltc-color-neutral-600, gray);
         --ltc-button-font-color: var(--ltc-color-neutral-0);
     }
 
-    &.ltc-color-warning {
+    &[color="warning"] {
         --ltc-button-border-color: var(--ltc-color-warning-600, gold);
         --ltc-button-background-color: var(--ltc-color-warning-600, gold);
         --ltc-button-font-color: var(--ltc-color-neutral-0);
     }
 
-    &.ltc-color-danger {
+    &[color="danger"] {
         --ltc-button-border-color: var(--ltc-color-danger-600, red);
         --ltc-button-background-color: var(--ltc-color-danger-600, red);
         --ltc-button-font-color: var(--ltc-color-neutral-0);
     }
 
     /* VARIANT */
-    &.ltc-variant-solid > button {
+    &[variant="solid"] > button,
+    &:not([variant]) > button {
         background-color: var(--ltc-button-background-color);
         color: var(--ltc-button-font-color);
         border: var(--ltc-button-border-width, 1px) solid;
@@ -94,7 +95,7 @@ ltc-button {
         }
     }
 
-    &.ltc-variant-outline > button {
+    &[variant="outline"] > button {
         background-color: transparent;
         border: var(--ltc-button-border-width, 1px) solid;
         border-color: var(--ltc-button-background-color);
@@ -111,7 +112,7 @@ ltc-button {
         }
     }
 
-    &.ltc-variant-text > button {
+    &[variant="text"] > button {
         background-color: transparent;
         border-color: transparent;
         color: var(--ltc-button-background-color);
@@ -126,10 +127,10 @@ ltc-button {
     }
 
     /* LOADING */
-    &.ltc-loading {
+    &[loading] {
         cursor: wait;
 
-        > button > .content {
+        > button > [data-ltc-body] {
             visibility: hidden;
         }
     }
@@ -168,7 +169,7 @@ ltc-button {
             cursor: not-allowed;
         }
 
-        > .content {
+        > [data-ltc-body] {
             display: contents;
         }
 
