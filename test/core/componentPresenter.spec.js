@@ -1,0 +1,105 @@
+import ComponentPresenter from '../../src/core/ComponentPresenter.js';
+
+class SectionPresenter extends ComponentPresenter.with() {
+    get slots() {
+        return ['prefix', 'body', 'suffix'];
+    }
+}
+
+function sectionedRoot() {
+    const root = document.createElement('div');
+    // Deliberately out of order: suffix, body text, prefix.
+    root.innerHTML =
+        '<span data-ltc-suffix>suffix</span>' +
+        'body text' +
+        '<span data-ltc-prefix>prefix</span>';
+    return root;
+}
+
+function slotOrder(root, presenter) {
+    return [...root.children].map(node =>
+        node === presenter.body ? 'body' : presenter.getSlotKey(node));
+}
+
+describe('ComponentPresenter slot construction', () => {
+    let root;
+    let presenter;
+
+    beforeEach(() => {
+        root = sectionedRoot();
+        presenter = new SectionPresenter(root);
+        document.body.append(root);
+    });
+
+    afterEach(() => root.remove());
+
+    it('normalizes out-of-order sections into slot order on build', () => {
+        presenter.build();
+        expect(slotOrder(root, presenter)).toEqual(['prefix', 'body', 'suffix']);
+    });
+
+    it('wraps unkeyed content in a body span exposed as presenter.body', () => {
+        presenter.build();
+        expect(presenter.body).not.toBeUndefined();
+        expect(presenter.body.tagName).toBe('SPAN');
+        expect(presenter.body.hasAttribute('data-ltc-body')).toBeTrue();
+        expect(presenter.body.textContent).toContain('body text');
+    });
+
+    it('treats unknown data-ltc-* keys as body content', () => {
+        root.insertAdjacentHTML('beforeend', '<span data-ltc-foter>typo</span>');
+        presenter.build();
+        const typo = root.querySelector('[data-ltc-foter]');
+        expect(presenter.body.contains(typo)).toBeTrue();
+    });
+
+    it('attaches an empty body wrapper so card.body stays a valid append target', () => {
+        root.innerHTML = '<span data-ltc-prefix>prefix</span>';
+        presenter.build();
+        expect(presenter.body.isConnected).toBeTrue();
+        expect(presenter.body.childNodes.length).toBe(0);
+    });
+
+    it('does nothing when a component declares no slots', () => {
+        const plain = new (ComponentPresenter.with())(document.createElement('div'));
+        plain.build();
+        expect(plain.body).toBeUndefined();
+    });
+
+    it('routes non-body sections through attach() so buttons can redirect them', () => {
+        const attached = [];
+        class RedirectPresenter extends ComponentPresenter.with() {
+            get slots() {
+                return ['body'];
+            }
+
+            attach(...nodes) {
+                attached.push(...nodes);
+            }
+        }
+        const redirect = new RedirectPresenter(sectionedRoot());
+        redirect.build();
+        // Everything is body here, so the single body wrapper goes through attach().
+        expect(attached).toEqual([redirect.body]);
+        expect(redirect.body.textContent).toContain('body text');
+    });
+
+    describe('re-entrant buildSlots()', () => {
+        beforeEach(() => presenter.build());
+
+        it('absorbs late-appended nodes without crashing or duplicating', () => {
+            const late = document.createElement('span');
+            late.textContent = 'late body';
+            root.append(late);
+            expect(() => presenter.buildSlots()).not.toThrow();
+            expect(presenter.body.contains(late)).toBeTrue();
+        });
+
+        it('keeps exactly one body wrapper with no nesting', () => {
+            root.append(document.createElement('em'));
+            presenter.buildSlots();
+            expect(root.querySelectorAll('[data-ltc-body]').length).toBe(1);
+            expect(presenter.body.querySelector('[data-ltc-body]')).toBeNull();
+        });
+    });
+});
