@@ -97,9 +97,46 @@ export default class ComponentPresenter {
         if (targetMixin) targetMixin.sync.call(this);
     }
 
+    get slots() {
+        return [];
+    }
+
+    getSlotKey(node) {
+        if (node.nodeType !== Node.ELEMENT_NODE) return 'body';
+        for (const key of this.slots) {
+            if (node.hasAttribute(`data-ltc-${key}`))
+                return key;
+        }
+        return 'body';
+    }
+
+    attach(...nodes) {
+        this.root.append(...nodes);
+    }
+
+    buildSlots() {
+        if (!this.slots.length) return;
+        this.body ||= this.root.ownerDocument.createElement('span');
+        this.body.setAttribute('data-ltc-body', '');
+        const groupedChildNodes = Map.groupBy(
+            [...this.root.childNodes].filter(node => node !== this.body),
+            node => this.getSlotKey(node)
+        );
+        for (const key of this.slots) {
+            const nodes = groupedChildNodes.get(key) || [];
+            if (key === 'body') {
+                this.body.append(...nodes);
+                this.attach(this.body);
+            } else {
+                this.attach(...nodes);
+            }
+        }
+    }
+
     build() {
         if (this.state.built) return;
         this.state.built = true;
+        this.buildSlots();
         for (const mixin of this.constructor.mixins || [])
             mixin.sync?.call(this);
     }

@@ -36,32 +36,13 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
         })
     }
 
-    get slotKeys() {
-        return ['prefix', 'content', 'suffix', 'submenu'];
-    }
-
-    getSlotKey(node) {
-        if (node.nodeType !== Node.ELEMENT_NODE) return 'content';
-        if (node.hasAttribute('data-ltc-prefix')) return 'prefix';
-        if (node.hasAttribute('data-ltc-suffix')) return 'suffix';
-        if (node.hasAttribute('data-ltc-submenu')) return 'submenu';
-        return 'content';
+    get slots() {
+        return ['prefix', 'body', 'suffix', 'submenu'];
     }
 
     build() {
         if (this.state.built) return;
         this.root.setAttribute('tabindex', '-1');
-        this.content = this.root.ownerDocument.createElement('span');
-        this.content.setAttribute('data-ltc-content', '');
-        const slots = Map.groupBy(this.root.childNodes, node => this.getSlotKey(node));
-        for (const key of this.slotKeys) {
-            if (!slots.has(key)) continue;
-            if (key === 'content') {
-                this.content.append(...slots.get(key));
-                this.root.append(this.content);
-            } else {
-                this.root.append(...slots.get(key));
-            }
-        }
+        super.build();
     }
 }

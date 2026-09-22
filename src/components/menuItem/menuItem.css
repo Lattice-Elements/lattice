@@ -31,7 +31,7 @@ ltc-menu-item {
         height: 1em;
     }
 
-    > [data-ltc-content],
+    > [data-ltc-body],
     > [data-ltc-suffix]{
         flex: 1 1 auto;
         display: inline-block;

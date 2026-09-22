@@ -38,13 +38,17 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         this.control.click();
     }
 
+    get slots() {
+        return ['body'];
+    }
+
+    attach(...nodes) {
+        this.control.append(...nodes);
+    }
+
     build() {
         if (this.state.built) return;
-        this.content = this.root.ownerDocument.createElement('span');
-        this.content.setAttribute('data-ltc-content', '');
-        this.content.append(...this.root.childNodes);
-        this.control.append(this.content);
-        this.root.append(this.control);
         super.build();
+        this.root.append(this.control);
     }
 };
