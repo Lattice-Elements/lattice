@@ -51,13 +51,3 @@ export function createFacade(
     for (const name of methods) facade[name] = methodDescriptor(name);
     return facade;
 }
-
-export function Lattice(Presenter, root, options) {
-    root.presenter = new Presenter(root);
-    for (const name of Presenter.properties) {
-        if (!Object.hasOwn(options, name)) continue;
-        root.presenter[name] = options[name];
-    }
-    root.presenter.build();
-    return root;
-}
