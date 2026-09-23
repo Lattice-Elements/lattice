@@ -10,14 +10,14 @@ ltc-card {
     color: var(--ltc-card-font-color);
 
     /* children */
-    > [data-ltc-media] {
+    > [data-slot="media"] {
         display: flex;
         overflow: hidden;
         /*border-start-start-radius: var(--ltc-card-inner-border-radius);*/
         /*border-start-end-radius: var(--ltc-card-inner-border-radius);*/
     }
 
-    > [data-ltc-header] {
+    > [data-slot="header"] {
         display: block;
         border-block-end-style: inherit;
         border-block-end-color: var(--ltc-card-border-color);
@@ -25,12 +25,12 @@ ltc-card {
         padding: calc(var(--ltc-card-padding) / 2) var(--ltc-card-padding);
     }
 
-    > [data-ltc-body] {
+    > [data-slot="body"] {
         display: block;
         padding: var(--ltc-card-padding);
     }
 
-    > [data-ltc-footer] {
+    > [data-slot="footer"] {
         display: block;
         padding: var(--ltc-card-padding);
         border-block-start-style: inherit;

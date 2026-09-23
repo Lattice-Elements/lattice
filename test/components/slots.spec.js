@@ -2,11 +2,7 @@ import CardPresenter from '../../src/components/card/CardPresenter.js';
 import '../../src/components.js';
 
 function slotKey(presenter, node) {
-    if (node === presenter.body) return 'body';
-    for (const key of presenter.slots) {
-        if (node.hasAttribute(`data-ltc-${key}`)) return key;
-    }
-    return 'body';
+    return node.dataset?.slot || 'body';
 }
 
 describe('component slot structure', () => {
@@ -33,7 +29,7 @@ describe('component slot structure', () => {
         const el = mount('ltc-button', 'Click <strong>me</strong>');
         const control = el.querySelector('button');
         expect(control).not.toBeNull();
-        expect(el.presenter.body.hasAttribute('data-ltc-body')).toBeTrue();
+        expect(el.presenter.body.dataset?.slot).toBe('body');
         expect(el.presenter.body.textContent).toBe('Click me');
         expect(control.contains(el.presenter.body)).toBeTrue();
         expect(el.contains(control)).toBeTrue();
@@ -41,9 +37,9 @@ describe('component slot structure', () => {
 
     it('menu-item normalizes sections into prefix/body/suffix order', () => {
         const el = mount('ltc-menu-item',
-            '<span data-ltc-suffix>suffix</span>' +
+            '<span data-slot="suffix">suffix</span>' +
             'body text' +
-            '<span data-ltc-prefix>prefix</span>');
+            '<span data-slot="prefix">prefix</span>');
         expect([...el.children].map(node => slotKey(el.presenter, node)))
             .toEqual(['prefix', 'body', 'suffix']);
         expect(el.getAttribute('tabindex')).toBe('-1');
@@ -53,10 +49,10 @@ describe('component slot structure', () => {
     it('card normalizes sections into media/header/body/footer order', () => {
         const root = document.createElement('div');
         root.innerHTML =
-            '<div data-ltc-footer>footer</div>' +
-            '<div data-ltc-media>media</div>' +
+            '<div data-slot="footer">footer</div>' +
+            '<div data-slot="media">media</div>' +
             '<p>body text</p>' +
-            '<h2 data-ltc-header>header</h2>';
+            '<h2 data-slot="header">header</h2>';
         const presenter = new CardPresenter(root);
         presenter.build();
         expect([...root.children].map(node => slotKey(presenter, node)))

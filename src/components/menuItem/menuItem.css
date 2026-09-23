@@ -23,7 +23,7 @@ ltc-menu-item {
     }
 
     > [data-ltc-state],
-    > [data-ltc-prefix] {
+    > [data-slot="prefix"] {
         flex: none;
         position: absolute;
         left: 0.25em;
@@ -31,8 +31,8 @@ ltc-menu-item {
         height: 1em;
     }
 
-    > [data-ltc-body],
-    > [data-ltc-suffix]{
+    > [data-slot="body"],
+    > [data-slot="suffix"]{
         flex: 1 1 auto;
         display: inline-block;
         min-width: 0;

@@ -130,7 +130,7 @@ ltc-button {
     &[loading] {
         cursor: wait;
 
-        > button > [data-ltc-body] {
+        > button > [data-slot="body"] {
             visibility: hidden;
         }
     }
@@ -169,7 +169,7 @@ ltc-button {
             cursor: not-allowed;
         }
 
-        > [data-ltc-body] {
+        > [data-slot="body"] {
             display: contents;
         }
 

@@ -10,9 +10,9 @@ function sectionedRoot() {
     const root = document.createElement('div');
     // Deliberately out of order: suffix, body text, prefix.
     root.innerHTML =
-        '<span data-ltc-suffix>suffix</span>' +
+        '<span data-slot="suffix">suffix</span>' +
         'body text' +
-        '<span data-ltc-prefix>prefix</span>';
+        '<span data-slot="prefix">prefix</span>';
     return root;
 }
 
@@ -42,19 +42,19 @@ describe('ComponentPresenter slot construction', () => {
         presenter.build();
         expect(presenter.body).not.toBeUndefined();
         expect(presenter.body.tagName).toBe('SPAN');
-        expect(presenter.body.hasAttribute('data-ltc-body')).toBeTrue();
+        expect(presenter.body.dataset?.slot).toBe('body');
         expect(presenter.body.textContent).toContain('body text');
     });
 
     it('treats unknown data-ltc-* keys as body content', () => {
-        root.insertAdjacentHTML('beforeend', '<span data-ltc-foter>typo</span>');
+        root.insertAdjacentHTML('beforeend', '<span data-slot="foter">typo</span>');
         presenter.build();
-        const typo = root.querySelector('[data-ltc-foter]');
+        const typo = root.querySelector('[data-slot="foter"]');
         expect(presenter.body.contains(typo)).toBeTrue();
     });
 
     it('attaches an empty body wrapper so card.body stays a valid append target', () => {
-        root.innerHTML = '<span data-ltc-prefix>prefix</span>';
+        root.innerHTML = '<span data-slot="prefix">prefix</span>';
         presenter.build();
         expect(presenter.body.isConnected).toBeTrue();
         expect(presenter.body.childNodes.length).toBe(0);
@@ -98,8 +98,8 @@ describe('ComponentPresenter slot construction', () => {
         it('keeps exactly one body wrapper with no nesting', () => {
             root.append(document.createElement('em'));
             presenter.buildSlots();
-            expect(root.querySelectorAll('[data-ltc-body]').length).toBe(1);
-            expect(presenter.body.querySelector('[data-ltc-body]')).toBeNull();
+            expect(root.querySelectorAll('[data-slot="body"]').length).toBe(1);
+            expect(presenter.body.querySelector('[data-slot="body"]')).toBeNull();
         });
     });
 });

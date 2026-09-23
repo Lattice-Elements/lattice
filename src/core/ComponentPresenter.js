@@ -103,11 +103,8 @@ export default class ComponentPresenter {
 
     getSlotKey(node) {
         if (node.nodeType !== Node.ELEMENT_NODE) return 'body';
-        for (const key of this.slots) {
-            if (node.hasAttribute(`data-ltc-${key}`))
-                return key;
-        }
-        return 'body';
+        const slot = node.dataset?.slot;
+        return this.slots.includes(slot) ? slot : 'body';
     }
 
     attach(...nodes) {
@@ -117,7 +114,7 @@ export default class ComponentPresenter {
     buildSlots() {
         if (!this.slots.length) return;
         this.body ||= this.root.ownerDocument.createElement('span');
-        this.body.setAttribute('data-ltc-body', '');
+        this.body.setAttribute('data-slot', 'body');
         const groupedChildNodes = Map.groupBy(
             [...this.root.childNodes].filter(node => node !== this.body),
             node => this.getSlotKey(node)
