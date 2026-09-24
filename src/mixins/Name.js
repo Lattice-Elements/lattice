@@ -13,8 +13,11 @@ const Name = {
 
     sync() {
         if (!this.state.built || !this.control) return;
-        if (this.state.name == null) this.control.removeAttribute('name');
-        else this.control.setAttribute('name', this.state.name);
+        if (this.state.name == null) {
+            this.control.removeAttribute('name');
+        } else {
+            this.control.setAttribute('name', this.state.name);
+        }
     },
 };
 
