@@ -2,10 +2,13 @@ const Library = {
     id: 'Library',
     props: ['library'],
 
-    get type() { return this.state.library; },
+    init() {
+        return { library: 'default' };
+    },
 
-    set type(value) {
-        if (!this.state.built) return;
+    get library() { return this.state.library; },
+
+    set library(value) {
         if (value === this.state.library) return;
         this.state.library = value;
         this.changed('library');
