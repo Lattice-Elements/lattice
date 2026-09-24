@@ -1,5 +1,14 @@
 import { getStylesheetUrl } from '../../core/config.js';
 
+/*
+ * @name Shadow
+ * @tag ltc-shadow
+ * @description Shadow hosts project a template child into an isolated shadow root with the Lattice stylesheet applied.
+ *
+ * @prop {string} stylesheet-url - The stylesheet to apply inside the shadow root. Defaults to the configured stylesheet URL.
+ * @prop {boolean} no-stylesheet - Applies no stylesheet inside the shadow root.
+ */
+
 export default class LatticeShadow extends HTMLElement {
     constructor() {
         super();
