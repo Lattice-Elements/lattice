@@ -2,7 +2,11 @@ import ComponentPresenter from '../../src/core/ComponentPresenter.js';
 
 class SectionPresenter extends ComponentPresenter.with() {
     get slots() {
-        return ['prefix', 'body', 'suffix'];
+        return {
+            prefix: null,
+            body: () => this.createBodySlot('div'),
+            suffix: null,
+        };
     }
 }
 
@@ -38,10 +42,10 @@ describe('ComponentPresenter slot construction', () => {
         expect(slotOrder(root, presenter)).toEqual(['prefix', 'body', 'suffix']);
     });
 
-    it('wraps unkeyed content in a body span exposed as presenter.body', () => {
+    it('wraps unkeyed content in a body div exposed as presenter.body', () => {
         presenter.build();
         expect(presenter.body).not.toBeUndefined();
-        expect(presenter.body.tagName).toBe('SPAN');
+        expect(presenter.body.tagName).toBe('DIV');
         expect(presenter.body.dataset?.slot).toBe('body');
         expect(presenter.body.textContent).toContain('body text');
     });
@@ -70,7 +74,7 @@ describe('ComponentPresenter slot construction', () => {
         const attached = [];
         class RedirectPresenter extends ComponentPresenter.with() {
             get slots() {
-                return ['body'];
+                return { body: () => this.createBodySlot() };
             }
 
             attach(...nodes) {

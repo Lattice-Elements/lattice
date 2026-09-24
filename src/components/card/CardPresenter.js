@@ -7,6 +7,11 @@ export default class CardPresenter extends ComponentPresenter.with(
     Variant,
 ) {
     get slots() {
-        return ['media', 'header', 'body', 'footer'];
+        return {
+            media: null,
+            header: null,
+            body: () => this.createBodySlot(),
+            footer: null,
+        };
     }
 };

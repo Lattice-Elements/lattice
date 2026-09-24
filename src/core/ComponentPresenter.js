@@ -98,35 +98,44 @@ export default class ComponentPresenter {
     }
 
     get slots() {
-        return [];
+        return {};
     }
 
     getSlotKey(node) {
         if (node.nodeType !== Node.ELEMENT_NODE) return 'body';
         const slot = node.dataset?.slot;
-        return this.slots.includes(slot) ? slot : 'body';
+        return Object.hasOwn(this.slots, slot) ? slot : 'body';
     }
 
     attach(...nodes) {
+        if (!nodes.length) return;
         this.root.append(...nodes);
     }
 
-    buildSlots() {
-        if (!this.slots.length) return;
-        this.body ||= this.root.ownerDocument.createElement('span');
+    createBodySlot(tagName = 'div') {
+        this.body ||= this.root.ownerDocument.createElement(tagName);
         this.body.setAttribute('data-slot', 'body');
+        return this.body;
+    }
+
+    createSlot(key, create, nodes) {
+        if (!create) return this.attach(...nodes);
+        const groupNode = create.call(this);
+        groupNode.append(...nodes);
+        this.attach(groupNode);
+    }
+
+    buildSlots() {
+        const slotKeys = Object.keys(this.slots);
+        if (!slotKeys.length) return;
         const groupedChildNodes = Map.groupBy(
             [...this.root.childNodes].filter(node => node !== this.body),
             node => this.getSlotKey(node)
         );
-        for (const key of this.slots) {
+
+        for (const [key, create] of Object.entries(this.slots)) {
             const nodes = groupedChildNodes.get(key) || [];
-            if (key === 'body') {
-                this.body.append(...nodes);
-                this.attach(this.body);
-            } else {
-                this.attach(...nodes);
-            }
+            this.createSlot(key, create, nodes);
         }
     }
 

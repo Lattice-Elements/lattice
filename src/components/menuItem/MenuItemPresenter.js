@@ -37,7 +37,12 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
     }
 
     get slots() {
-        return ['prefix', 'body', 'suffix', 'submenu'];
+        return {
+            prefix: null,
+            body: () => this.createBodySlot('span'),
+            suffix: null,
+            submenu: null,
+        };
     }
 
     build() {

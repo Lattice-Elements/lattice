@@ -39,7 +39,7 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     }
 
     get slots() {
-        return ['body'];
+        return { body: () => this.createBodySlot('span') };
     }
 
     attach(...nodes) {
