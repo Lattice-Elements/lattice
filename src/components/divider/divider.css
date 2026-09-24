@@ -2,13 +2,15 @@ ltc-divider {
     &[vertical] {
         display: inline-block;
         height: 100%;
-        border-left: solid var(--ltc-divider-width) var(--ltc-divider-color);
-        margin: 0 var(--ltc-divider-spacing);
+        border-left: solid var(--ltc-divider-width, 1px)
+            var(--ltc-divider-color, var(--ltc-color-neutral-400));
+        margin: 0 var(--ltc-divider-spacing, var(--ltc-spacing-medium));
     }
 
     &:not([vertical]) {
         display: block;
-        border-top: solid var(--ltc-divider-width) var(--ltc-divider-color);
-        margin: var(--ltc-divider-spacing) 0;
+        border-top: solid var(--ltc-divider-width, 1px)
+            var(--ltc-divider-color, var(--ltc-color-neutral-400));
+        margin: var(--ltc-divider-spacing, var(--ltc-spacing-medium)) 0;
     }
 }
