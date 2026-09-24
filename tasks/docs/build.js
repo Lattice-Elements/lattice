@@ -20,24 +20,24 @@ import esbuild from 'esbuild';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-bash.js';
 
-import { build } from './build.js';
-import { loadComponentPages } from './buildDocs/buildComponentPages.js';
-import { escapeHtml } from './buildDocs/templates/html.js';
-import { renderCodePanel } from './buildDocs/templates/codePanel.js';
-import { renderLiveExampleInner } from './buildDocs/templates/liveExample.js';
+import { build } from '../build.js';
+import { loadComponentPages } from './buildComponentPages.js';
+import { escapeHtml } from './templates/html.js';
+import { renderCodePanel } from './templates/codePanel.js';
+import { renderLiveExampleInner } from './templates/liveExample.js';
 import {
     renderNavigation,
     renderNavigationGroup,
     renderNavigationLink,
-} from './buildDocs/templates/navigation.js';
+} from './templates/navigation.js';
 import {
     renderPagination,
     renderPaginationLink,
     renderPaginationPlaceholder,
-} from './buildDocs/templates/pagination.js';
+} from './templates/pagination.js';
 import {
     renderTableOfContents,
-} from './buildDocs/templates/tableOfContents.js';
+} from './templates/tableOfContents.js';
 
 const PAGES_INDEX_PATH = 'docs/_pages/pages.json';
 const LAYOUT_PATH = 'docs/_layout.html';

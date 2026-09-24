@@ -8,14 +8,14 @@
   "main": "src/index.js",
   "scripts": {
     "build": "node tasks/build.js",
-    "build:docs": "node tasks/buildDocs.js",
+    "build:docs": "node tasks/docs/build.js",
     "test": "node tasks/test.js",
     "test:unit": "node tasks/test.js",
     "test:coverage": "node tasks/test.js --coverage",
-    "test:docs": "node tasks/buildDocs/test.js",
+    "test:docs": "node tasks/docs/test.js",
     "bench": "node tasks/bench.js",
     "sandbox": "node tasks/sandbox.js",
-    "docs": "node tasks/buildDocs/serveDocs.js",
+    "docs": "node tasks/docs/serveDocs.js",
     "test:install": "playwright install chromium"
   },
   "devDependencies": {

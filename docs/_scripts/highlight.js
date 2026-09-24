@@ -6,7 +6,7 @@
 // hidden. With JavaScript each `[data-playground]` example gets an
 // editable textarea plus a sandboxed iframe preview that renders the
 // markup against the component snapshot in ./assets/components
-// (see tasks/buildDocs/buildDocs.js).
+// (see tasks/docs/docs.js).
 
 import Prism from 'prismjs';
 
