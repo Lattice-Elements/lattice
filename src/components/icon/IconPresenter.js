@@ -8,10 +8,13 @@ export default class IconPresenter extends ComponentPresenter.with(
     Name,
 ) {
     async loadIcon() {
-        if (!this.name) return;
-        const library = resolveLibrary(this.library || 'default');
+        if (!this.state.name) return;
         try {
-            this.root.innerHTML = await library.resolveIconSVG(this.name);
+            const library = resolveLibrary(this.state.library || 'core');
+            const svg = await library.resolveIconSVG(this.name);
+            if (svg == null)
+                throw new Error(`Icon ${this.name} does not exist`);
+            this.root.innerHTML = svg;
             this.emit('ltc-load');
         } catch (error) {
             this.emit('ltc-error', { error });
