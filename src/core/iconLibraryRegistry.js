@@ -3,11 +3,12 @@ import IconLibrary from './IconLibrary.js';
 const libraries = new Map();
 
 export function registerIconLibrary(libraryId, library, overwrite = false) {
-    if (typeof library?.prototype?.resolveIconSVG !== 'function')
+    const instance = typeof library === 'function' ? new library() : library;
+    if (!(instance instanceof IconLibrary) || typeof instance.resolveIconSVG !== 'function')
         throw new Error('Library must be an instance of IconLibrary.');
     if (libraries.has(libraryId) && !overwrite)
         throw new Error(`Library ${libraryId} already exists`);
-    libraries.set(libraryId, library);
+    libraries.set(libraryId, instance);
 }
 
 export function resolveLibrary(libraryId) {
