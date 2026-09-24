@@ -22,7 +22,7 @@ export async function withBrowser({ source, plugins = [] }, run) {
         format: 'iife',
         banner: { js: '"use strict";' },
         target: 'es2020',
-        loader: { '.html': 'text', '.css': 'text' },
+        loader: { '.html': 'text', '.css': 'text', '.svg': 'text' },
         plugins
     });
     const server = createServer((request, response) => {
