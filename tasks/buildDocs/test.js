@@ -4,8 +4,8 @@ import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 
-const root = resolve('docs');
-const pages = JSON.parse(await readFile(resolve(root, '_pages/pages.json'), 'utf8'));
+const root = resolve('build/docs');
+const pages = JSON.parse(await readFile(resolve('docs', '_pages/pages.json'), 'utf8'));
 assert.ok(pages.length > 0);
 assert.equal(new Set(pages.map(page => page.slug)).size, pages.length);
 const server = createServer(async (request, response) => {
