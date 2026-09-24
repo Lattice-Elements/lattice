@@ -14,6 +14,7 @@
     "test:coverage": "node tasks/test.js --coverage",
     "test:docs": "node tasks/test-docs.js",
     "bench": "node tasks/bench.js",
+    "sandbox": "node tasks/sandbox.js",
     "test:install": "playwright install chromium"
   },
   "devDependencies": {

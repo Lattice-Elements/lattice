@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lattice sandbox</title>
+    <link rel="stylesheet" href="/lattice.css">
+    <link rel="stylesheet" href="/lattice-dark.css">
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 2rem;
+        display: grid;
+        gap: 1rem;
+        max-width: 1100px;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+
+      }
+      .panels {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      @media (max-width: 800px) {
+        .panels {
+          grid-template-columns: 1fr;
+        }
+      }
+      textarea {
+        width: 100%;
+        min-height: 320px;
+        font: 0.85rem/1.5 ui-monospace, monospace;
+      }
+
+      #preview {
+        border: 1px solid CanvasText;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        min-height: 320px;
+        background: Canvas;
+        color: CanvasText;
+      }
+
+      #preview.ltc-theme-dark {
+        background: #111;
+        color: #eee;
+      }
+
+      #errors {
+        white-space: pre-wrap;
+        color: crimson;
+        min-height: 1.5em;
+        margin: 0;
+      }
+    </style>
+</head>
+<body>
+    <h1>Lattice sandbox</h1>
+    <div class="toolbar">
+        <label>Component
+            <select id="component"></select>
+        </label>
+        <button id="render" type="button">Render</button>
+        <label><input id="auto" type="checkbox" checked> Live</label>
+        <label><input id="dark" type="checkbox"> Dark</label>
+    </div>
+    <div class="panels">
+        <textarea id="source" spellcheck="false"></textarea>
+        <div id="preview" aria-live="polite"></div>
+    </div>
+    <pre id="errors" aria-live="assertive"></pre>
+
+    <script src="/lattice.js"></script>
+    <script>
+        const samples = {
+          'ltc-button': `<ltc-button color="primary">Click me</ltc-button>\n<ltc-button size="small">Small</ltc-button>\n<ltc-button size="large" variant="outline">Large outline</ltc-button>`,
+          'ltc-card': `<ltc-card>\n  <div data-slot="media">media</div>\n  <h2 data-slot="header">Card title</h2>\n  <p>Body text. Append post-upgrade content to <code>[data-ltc-body]</code>, not the root.</p>\n  <div data-slot="footer">footer</div>\n</ltc-card>`,
+          'ltc-menu': `<ltc-menu>\n  <ltc-menu-item>First</ltc-menu-item>\n  <ltc-menu-item><span data-slot="prefix">P</span>Second<span data-slot="suffix">S</span></ltc-menu-item>\n  <ltc-menu-item disabled>Disabled</ltc-menu-item>\n</ltc-menu>`,
+          'ltc-menu-item': `<ltc-menu-item><span data-slot="prefix">P</span>Body text<span data-slot="suffix">S</span></ltc-menu-item>`,
+          'ltc-divider': `<p>Above</p>\n<ltc-divider></ltc-divider>\n<p>Below</p>`,
+          'ltc-icon': `<ltc-icon library="core" name="check"></ltc-icon>\n<ltc-icon library="core" name="circle"></ltc-icon>\n<ltc-icon library="core" name="spinner"></ltc-icon>`,
+          'ltc-shadow': `<ltc-shadow stylesheet-url="/lattice.css"><template><p>Shadow content</p></template></ltc-shadow>`,
+        };
+
+        const select = document.getElementById('component');
+        const source = document.getElementById('source');
+        const preview = document.getElementById('preview');
+        const errors = document.getElementById('errors');
+        const auto = document.getElementById('auto');
+
+        for (const tag of Object.keys(samples)) {
+          const option = document.createElement('option');
+          option.value = tag;
+          option.textContent = tag;
+          select.append(option);
+        }
+
+        function render() {
+          errors.textContent = '';
+          // Clear first so disconnected callbacks settle, then parse fresh HTML:
+          // setting innerHTML re-triggers connectedCallback -> presenter replay/build.
+          preview.innerHTML = '';
+          preview.innerHTML = source.value;
+        }
+
+        select.addEventListener('change', () => {
+          source.value = samples[select.value]; render();
+        });
+
+        document.getElementById('render').addEventListener('click', render);
+        let timer;
+
+        source.addEventListener('input', () => {
+          if (!auto.checked) return;
+          clearTimeout(timer);
+          timer = setTimeout(render, 250);
+        });
+
+        document.getElementById('dark').addEventListener('change', (event) => {
+          preview.classList.toggle('ltc-theme-dark', event.target.checked);
+        });
+
+        window.addEventListener('error', (event) => {
+          errors.textContent += event.message + '\n';
+        });
+
+        window.addEventListener('unhandledrejection', (event) => {
+          errors.textContent += event.reason?.message ?? String(event.reason);
+          errors.textContent += '\n';
+        });
+
+        select.value = 'ltc-button';
+        source.value = samples[select.value];
+        render();
+    </script>
+</body>
+</html>
