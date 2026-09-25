@@ -1,12 +1,3 @@
-/**
- * Templates for derived component pages.
- *
- * Each component page has a header with the component's name, a
- * sub-header with its HTML tag and class name, the description in
- * large type, a blank examples section to be populated later, and
- * reference sections for slots, properties, and methods.
- */
-
 import { escapeHtml } from './html.js';
 
 const MISSING_VALUE = '&mdash;';
@@ -26,10 +17,20 @@ function renderHeader({ name, tag, className, description }) {
     );
 }
 
-function renderExamples() {
+function renderExample({ id, component, name, description, source }) {
+    return (
+        `<h3 id="${id}-heading">${escapeHtml(name)}</h3>
+        <p>${escapeHtml(description)}</p>
+        <ltc-playground class="example" data-playground="${component}" id="${id}">
+            <pre><code class="language-html">${escapeHtml(source)}</code></pre>
+        </ltc-playground>`
+    );
+}
+
+function renderExamples(examples) {
     return (
         `<h2 id="examples">Examples</h2>\n` +
-        `<!-- Examples will be added alongside component examples. -->`
+        examples.map(renderExample).join('\n')
     );
 }
 
@@ -45,19 +46,17 @@ function renderSlotsTable(slots) {
     });
 
     return (
-        `<table>\n` +
+        `<div class="table-scroll">\n<table>\n` +
         `<thead><tr><th>Name</th><th>Default</th><th>Description</th></tr></thead>\n` +
         `<tbody>\n${rows.join('\n')}\n</tbody>\n` +
-        `</table>`
+        `</table>\n</div>`
     );
 }
 
 function renderSlots(slots) {
-    const body = slots.length
-        ? renderSlotsTable(slots)
-        : `<p>This component defines no slots.</p>`;
+    if (!slots.length) return '';
 
-    return `<h2 id="slots">Slots</h2>\n${body}`;
+    return `<h2 id="slots">Slots</h2>\n${renderSlotsTable(slots)}`;
 }
 
 function renderPropertiesTable(properties) {
@@ -70,20 +69,18 @@ function renderPropertiesTable(properties) {
     ));
 
     return (
-        `<table>\n` +
+        `<div class="table-scroll">\n<table>\n` +
         `<thead><tr><th>Name</th><th>Type</th><th>Default</th>` +
         `<th>Values</th><th>Description</th></tr></thead>\n` +
         `<tbody>\n${rows.join('\n')}\n</tbody>\n` +
-        `</table>`
+        `</table>\n</div>`
     );
 }
 
 function renderProperties(properties) {
-    const body = properties.length
-        ? renderPropertiesTable(properties)
-        : `<p>This component defines no properties.</p>`;
+    if (!properties.length) return '';
 
-    return `<h2 id="properties">Properties</h2>\n${body}`;
+    return `<h2 id="properties">Properties</h2>\n${renderPropertiesTable(properties)}`;
 }
 
 function renderMethodsTable(methods) {
@@ -93,27 +90,24 @@ function renderMethodsTable(methods) {
     ));
 
     return (
-        `<table>\n` +
+        `<div class="table-scroll">\n<table>\n` +
         `<thead><tr><th>Signature</th><th>Description</th></tr></thead>\n` +
         `<tbody>\n${rows.join('\n')}\n</tbody>\n` +
-        `</table>`
+        `</table>\n</div>`
     );
 }
 
 function renderMethods(methods) {
-    const body = methods.length
-        ? renderMethodsTable(methods)
-        : `<p>This component defines no methods.</p>`;
-
-    return `<h2 id="methods">Methods</h2>\n${body}`;
+    if (!methods.length) return '';
+    return `<h2 id="methods">Methods</h2>\n${renderMethodsTable(methods)}`;
 }
 
 export function renderComponentPage(component) {
     return [
         renderHeader(component),
-        renderExamples(),
+        renderExamples(component.examples ?? []),
         renderSlots(component.slots),
         renderProperties(component.properties),
         renderMethods(component.methods),
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 }

@@ -39,11 +39,15 @@ describe('ltc-icon', () => {
         expect(el.innerHTML).toContain('<svg');
     });
 
-    it('defaults to the core library when no library is given', async () => {
-        const el = mount('ltc-icon', { name: 'check' });
-        await flush();
-        expect(el.presenter.state.library).toBe('core');
-        expect(el.innerHTML).toContain('<svg');
+    it('defaults to the default library placeholder when no library is given', async () => {
+        const el = document.createElement('ltc-icon');
+        const failed = new Promise(resolve => el.addEventListener('ltc-error', resolve, { once: true }));
+        el.setAttribute('name', 'check');
+        document.body.append(el);
+        hosts.push(el);
+        await failed;
+        expect(el.presenter.state.library).toBe('default');
+        expect(el.innerHTML).not.toContain('<svg');
     });
 
     it('replays pre-upgrade property sets through the setter', async () => {

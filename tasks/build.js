@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'url';
 import esbuild from 'esbuild';
+import { textAssetLoaders } from './esbuild.js';
 
 async function buildJs({ minify, outdir }) {
     await esbuild.build({
@@ -11,11 +12,7 @@ async function buildJs({ minify, outdir }) {
         sourcesContent: true,
         minify,
         target: ['es2020'],
-        loader: {
-            '.html': 'text',
-            '.css': 'text',
-            '.svg': 'text',
-        }
+        loader: textAssetLoaders
     });
 }
 

@@ -1,32 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="ltc-theme-dark" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{description}}">
     <title>{{title}} | Lattice</title>
+    <link rel="stylesheet" href="./assets/components/css/theme/lattice-dark.css">
+    <link rel="stylesheet" href="./assets/components/css/index.css">
+    <link rel="stylesheet" href="./assets/highlightjs-github-dark.css">
+    <link rel="stylesheet" href="./assets/docs.css">
 </head>
 <body>
-    <header>
-        <p><strong>Lattice docs</strong> (skeleton placeholder)</p>
-    </header>
+    <button id="menu-toggle"
+            type="button"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+    >Menu</button>
 
-    <nav id="navigation" aria-label="Docs">
-        {{navigation}}
-    </nav>
+    <div id="sidebar">
+        <nav id="navigation" aria-label="Docs">
+            <header>Lattice</header>
+            <input id="nav-search"
+                   type="search"
+                   placeholder="Filter components"
+                   aria-label="Filter navigation">
 
-    <nav class="toc" aria-label="On this page">
-        {{toc}}
-    </nav>
+            {{navigation}}
+        </nav>
+        <button id="theme-toggle" type="button">Toggle theme</button>
+    </div>
 
     <main>
-        {{content}}
+        <article>
+            <nav class="toc" aria-label="On this page">
+                {{toc}}
+            </nav>
+            <div class="content-container">
+                {{content}}
+            </div>
+        </article>
     </main>
 
-    <nav aria-label="Pagination">
-        {{pagination}}
-    </nav>
-
+    <script src="./assets/components/index.js" defer></script>
     <script src="./assets/highlight.js" defer></script>
+    <script src="./assets/docs.js" defer></script>
 </body>
 </html>

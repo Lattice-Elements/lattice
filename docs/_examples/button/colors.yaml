@@ -1,0 +1,9 @@
+name: Colors
+description: Use the `color` attribute to set the button’s color.
+source: |-
+  <ltc-button color="default">Default</ltc-button>
+  <ltc-button color="primary">Primary</ltc-button>
+  <ltc-button color="success">Success</ltc-button>
+  <ltc-button color="neutral">Neutral</ltc-button>
+  <ltc-button color="warning">Warning</ltc-button>
+  <ltc-button color="danger">Danger</ltc-button>

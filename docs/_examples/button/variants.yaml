@@ -1,0 +1,6 @@
+name: Variants
+description: Use the `variant` attribute to set the button’s variant.
+source: |-
+  <ltc-button variant="outline" color="primary">Outline</ltc-button>
+  <ltc-button variant="solid" color="primary">Solid</ltc-button>
+  <ltc-button variant="text" color="primary">Text</ltc-button>

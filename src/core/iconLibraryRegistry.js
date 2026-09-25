@@ -1,4 +1,5 @@
 import IconLibrary from './IconLibrary.js';
+import CoreIconLibrary from './CoreIconLibrary.js';
 
 const libraries = new Map();
 
@@ -16,3 +17,5 @@ export function resolveLibrary(libraryId) {
         throw new Error(`Library ${libraryId} does not exist`);
     return libraries.get(libraryId);
 }
+
+registerIconLibrary('core', CoreIconLibrary);

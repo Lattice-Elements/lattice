@@ -1,8 +1,9 @@
-import { readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createServer } from 'node:http';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
+import { textAssetLoaders } from './esbuild.js';
 
 export async function discover(directory, suffix) {
     const files = [];
@@ -14,7 +15,7 @@ export async function discover(directory, suffix) {
     return files.sort();
 }
 
-export async function withBrowser({ source, plugins = [] }, run) {
+export async function withBrowser({ source, plugins = [], staticFiles = {} }, run) {
     const bundle = await build({
         stdin: { contents: source, resolveDir: process.cwd(), sourcefile: 'runner.js' },
         bundle: true,
@@ -22,11 +23,19 @@ export async function withBrowser({ source, plugins = [] }, run) {
         format: 'iife',
         banner: { js: '"use strict";' },
         target: 'es2020',
-        loader: { '.html': 'text', '.css': 'text', '.svg': 'text' },
+        loader: textAssetLoaders,
         plugins
     });
+    // Extra URL -> file mappings served alongside the runner.
+    const staticContents = new Map();
+    for (const [url, file] of Object.entries(staticFiles)) {
+        staticContents.set(url, await readFile(resolve(file), 'utf8'));
+    }
     const server = createServer((request, response) => {
-        if (request.url === '/runner.js') {
+        if (staticContents.has(request.url)) {
+            response.setHeader('Content-Type', 'text/javascript');
+            response.end(staticContents.get(request.url));
+        } else if (request.url === '/runner.js') {
             response.setHeader('Content-Type', 'text/javascript');
             response.end(bundle.outputFiles[0].text);
         } else if (request.url === '/') {

@@ -1,10 +1,12 @@
 /**
  * Template for live playground examples.
  *
- * Each `<div class="example" data-playground="..." id="...">`
- * gets a visible label plus a sandboxed iframe shell. The iframe
- * starts hidden; client-side JS fills it in lazily.
+ * Each `<ltc-playground class="example" data-playground="..." id="...">`
+ * gets a visible label plus an in-document preview div. The preview
+ * renders in the same document (no iframe), so client-side JS just
+ * fills it from the editor source.
  */
+import { renderPreviewShell } from './html.js';
 
 export function renderLiveExampleInner({ component, exampleId }) {
     const labelRow =
@@ -12,11 +14,5 @@ export function renderLiveExampleInner({ component, exampleId }) {
         `LIVE PREVIEW ` +
         `<span>Current source / dark theme</span>` +
         `</div>`;
-
-    const previewFrame =
-        `<div class="component-preview">` +
-        `<iframe sandbox="allow-scripts" hidden title="Live ${component} example: ${exampleId}"></iframe>` +
-        `</div>`;
-
-    return `${labelRow}${previewFrame}`;
+    return `${labelRow}${renderPreviewShell({ component, exampleId })}`;
 }

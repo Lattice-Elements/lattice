@@ -1,4 +1,5 @@
 import LatticeButton from './components/button/LatticeButton.js';
+import LatticeButtonGroup from './components/buttonGroup/LatticeButtonGroup.js';
 import LatticeCard from './components/card/LatticeCard.js';
 import LatticeDetails from './components/details/LatticeDetails.js';
 import LatticeDivider from './components/divider/LatticeDivider.js';
@@ -8,6 +9,7 @@ import LatticeMenuItem from './components/menuItem/LatticeMenuItem.js';
 import LatticeShadow from './components/shadow/LatticeShadow.js';
 
 customElements.define('ltc-button', LatticeButton);
+customElements.define('ltc-button-group', LatticeButtonGroup);
 customElements.define('ltc-card', LatticeCard);
 customElements.define('ltc-details', LatticeDetails);
 customElements.define('ltc-divider', LatticeDivider);

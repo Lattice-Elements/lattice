@@ -10,7 +10,7 @@ export default class IconPresenter extends ComponentPresenter.with(
     async loadIcon() {
         if (!this.state.name) return;
         try {
-            const library = resolveLibrary(this.state.library || 'core');
+            const library = resolveLibrary(this.state.library || 'default');
             const svg = await library.resolveIconSVG(this.name);
             if (svg == null)
                 throw new Error(`Icon ${this.name} does not exist`);

@@ -6,13 +6,18 @@
  */
 
 export function renderTocEntry({ id, title, isSubsection }) {
-    const subsectionClass = isSubsection ? ' class="toc-subsection"' : '';
-
-    return `<a href="#${id}"${subsectionClass}>${title}</a>`;
+    const level = isSubsection ? 1 : 0;
+    return (
+        `<li>
+            <a href="#${id}" class="level-${level}">${title}</a>
+        </li>`
+    );
 }
 
 export function renderTableOfContents(entries) {
-    return entries
-        .map(renderTocEntry)
-        .join('\n');
+    return (
+        `<ul>
+            ${entries.map(entry => renderTocEntry(entry)).join('\n')}
+        </ul>`
+    )
 }

@@ -15,17 +15,19 @@
     "test:docs": "node tasks/docs/test.js",
     "bench": "node tasks/bench.js",
     "sandbox": "node tasks/sandbox.js",
-    "docs": "node tasks/docs/serveDocs.js",
+    "docs": "node tasks/docs/serve.js",
     "test:install": "playwright install chromium"
   },
   "devDependencies": {
+    "codejar": "^4.3.0",
     "esbuild": "^0.28.2",
+    "highlight.js": "^11.12.0",
     "istanbul-lib-coverage": "^3.2.2",
     "istanbul-lib-instrument": "^6.0.3",
     "istanbul-lib-report": "^3.0.1",
     "istanbul-reports": "^3.2.0",
     "jasmine-core": "^7.0.2",
-    "playwright": "^1.63.0",
-    "prismjs": "^1.30.0"
+    "js-yaml": "^5.4.2",
+    "playwright": "^1.63.0"
   }
 }

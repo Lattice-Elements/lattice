@@ -1,0 +1,10 @@
+name: Disabled
+description: |-
+  Use the `disabled` attribute to disable a button.
+source: |-
+  <ltc-button color="default" disabled>Default</ltc-button>
+  <ltc-button color="primary" disabled>Primary</ltc-button>
+  <ltc-button color="success" disabled>Success</ltc-button>
+  <ltc-button color="neutral" disabled>Neutral</ltc-button>
+  <ltc-button color="warning" disabled>Warning</ltc-button>
+  <ltc-button color="danger" disabled>Danger</ltc-button>

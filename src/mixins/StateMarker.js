@@ -17,6 +17,7 @@ const StateMarker = {
 
     createStateMarker() {
         const stateMarker = this.root.ownerDocument.createElement('ltc-icon');
+        stateMarker.setAttribute('library', 'core');
         stateMarker.setAttribute('data-ltc-state', '');
         return stateMarker;
     },

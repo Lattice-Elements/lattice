@@ -54,7 +54,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     build() {
         if (this.state.built) return;
         super.build();
-        this.body.prepend(box);
-        this.body.prepend(input);
+        this.body.prepend(this.box);
+        this.body.prepend(this.control);
     }
 }

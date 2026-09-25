@@ -2,10 +2,11 @@ import { createServer } from 'node:http';
 import { readFile, watch } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import esbuild from 'esbuild';
+import { textAssetLoaders } from './esbuild.js';
 
 // Serves sandbox/index.html plus in-memory bundles of current src/.
-// Reuses the loader config from tasks/build.js and tasks/browser.js:
-// .html/.css/.svg imports are bundled as text, so no new dependencies.
+// Component sources import .html/.css/.svg as text (see textAssetLoaders),
+// so no new dependencies.
 const { values } = parseArgs({
     options: { port: { type: 'string', default: '8080' } },
 });
@@ -34,7 +35,7 @@ async function rebuild() {
             write: false,
             format: 'iife',
             target: ['es2020'],
-            loader: { '.html': 'text', '.css': 'text', '.svg': 'text' },
+            loader: textAssetLoaders,
         }),
         esbuild.build({
             stdin: {

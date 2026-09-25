@@ -58,7 +58,10 @@ async function main() {
                 coverage: globalThis.__coverage__ || {} };
         };
     `;
-    const result = await withBrowser({ source, plugins }, page => page.evaluate(() => window.runTests()));
+    const result = await withBrowser({
+        source,
+        plugins,
+    }, page => page.evaluate(() => window.runTests()));
     for (const spec of result.specs) {
         console.log(`${spec.status}: ${spec.name}`);
         for (const failure of spec.failures) console.error(failure);

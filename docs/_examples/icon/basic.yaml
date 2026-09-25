@@ -1,0 +1,4 @@
+name: Basic
+description: An icon from the core library.
+source: |-
+  <ltc-icon name="check" library="core"></ltc-icon>

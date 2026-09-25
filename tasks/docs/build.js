@@ -6,22 +6,26 @@
  *   1. Loads the page fragment (docs/_pages/<slug>.html) or renders it
  *      from the component's JSDoc.
  *   2. Derives a table of contents from its <h2>/<h3> headings.
- *   3. Syntax-highlights its code blocks with Prism (at build time).
+ *   3. Syntax-highlights its code blocks with highlight.js (at build time).
  *   4. Upgrades playground placeholders with a live-preview shell.
- *   5. Wraps the result in docs/_layout.html with nav + pagination.
+ *   5. Wraps the result in docs/_layout.html with navigation.
  *
- * Afterwards it bundles the client-side highlighter and keeps a
+ * Afterwards it bundles the client-side highlighter and docs chrome
+ * script, copies the highlight.js theme and license, and keeps a
  * deployable copy of the component library inside build/docs/assets,
  * since GitHub Pages cannot serve the sibling dist/ directory.
  */
 
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import esbuild from 'esbuild';
-import Prism from 'prismjs';
-import 'prismjs/components/prism-bash.js';
+import hljs from 'highlight.js/lib/core';
+import xml from 'highlight.js/lib/languages/xml';
+import bash from 'highlight.js/lib/languages/bash';
+import javascript from 'highlight.js/lib/languages/javascript';
+import css from 'highlight.js/lib/languages/css';
 
 import { build } from '../build.js';
-import { loadComponentPages } from './buildComponentPages.js';
+import { loadComponentPages } from './components.js';
 import { escapeHtml } from './templates/html.js';
 import { renderCodePanel } from './templates/codePanel.js';
 import { renderLiveExampleInner } from './templates/liveExample.js';
@@ -30,11 +34,6 @@ import {
     renderNavigationGroup,
     renderNavigationLink,
 } from './templates/navigation.js';
-import {
-    renderPagination,
-    renderPaginationLink,
-    renderPaginationPlaceholder,
-} from './templates/pagination.js';
 import {
     renderTableOfContents,
 } from './templates/tableOfContents.js';
@@ -50,15 +49,21 @@ const NOJEKYLL_DEST = 'build/docs/.nojekyll';
 
 const HIGHLIGHT_ENTRYPOINT = 'docs/_scripts/highlight.js';
 const HIGHLIGHT_OUTFILE = 'build/docs/assets/highlight.js';
-const PRISM_LICENSE_SOURCE = 'node_modules/prismjs/LICENSE';
-const PRISM_LICENSE_DEST = 'build/docs/assets/prism-LICENSE.txt';
+const DOCS_SCRIPT_ENTRYPOINT = 'docs/_scripts/docs.js';
+const DOCS_SCRIPT_OUTFILE = 'build/docs/assets/docs.js';
+const HIGHLIGHT_LICENSE_SOURCE = 'node_modules/highlight.js/LICENSE';
+const HIGHLIGHT_LICENSE_DEST = 'build/docs/assets/highlightjs-LICENSE.txt';
+const HIGHLIGHT_THEME_SOURCE = 'node_modules/highlight.js/styles/github-dark.css';
+const HIGHLIGHT_THEME_DEST = 'build/docs/assets/highlightjs-github-dark.css';
+const DOCS_STYLESHEET_SOURCE = 'docs/_styles/docs.css';
+const DOCS_STYLESHEET_DEST = 'build/docs/assets/docs.css';
 const COMPONENT_SNAPSHOT_OUTDIR = 'build/docs/assets/components';
 
 const HEADING_PATTERN = /<h([23])\s+id="([^"]+)">([^<]+)<\/h[23]>/g;
 const CODE_BLOCK_PATTERN =
     /<pre>\s*<code class="language-([a-z]+)">([\s\S]*?)<\/code>\s*<\/pre>/g;
 const LIVE_EXAMPLE_OPEN_TAG_PATTERN =
-    /<div\s+class="example"\s+data-playground="([a-z-]+)"\s+id="([^"]+)"\s*>/g;
+    /<ltc-playground\s+class="example"\s+data-playground="([a-z-]+)"\s+id="([^"]+)"\s*>/g;
 const LAYOUT_PLACEHOLDER_PATTERN = /\{\{(\w+)}}/g;
 
 const HTML_ENTITIES = {
@@ -78,6 +83,19 @@ const CODE_LANGUAGE_LABELS = {
     css: 'CSS',
     bash: 'Terminal',
 };
+
+// highlight.js registers HTML under its XML grammar.
+const HIGHLIGHT_LANGUAGE_NAMES = {
+    html: 'xml',
+    javascript: 'javascript',
+    css: 'css',
+    bash: 'bash',
+};
+
+hljs.registerLanguage('xml', xml);
+hljs.registerLanguage('bash', bash);
+hljs.registerLanguage('javascript', javascript);
+hljs.registerLanguage('css', css);
 
 const TOC_SUBSECTION_LEVEL = '3';
 
@@ -105,12 +123,12 @@ function buildTableOfContents(htmlContent) {
 }
 
 function highlightOneCodeBlock(language, escapedCode) {
-    const prismLanguage = Prism.languages[language];
-    if (!prismLanguage)
+    const highlightLanguage = HIGHLIGHT_LANGUAGE_NAMES[language];
+    if (!highlightLanguage)
         throw new Error(`Unknown code language: ${language}`);
 
     const rawCode = decodeHtmlEntities(escapedCode);
-    const highlightedCode = Prism.highlight(rawCode, prismLanguage, language);
+    const highlightedCode = hljs.highlight(rawCode, { language: highlightLanguage }).value;
     const label = CODE_LANGUAGE_LABELS[language];
 
     return renderCodePanel({ language, label, highlightedCode });
@@ -156,29 +174,6 @@ function buildNavigation(pages, currentSlug) {
     return renderNavigation(groupsHtml);
 }
 
-function buildPagination(pages, currentIndex) {
-    const previousPage = pages[currentIndex - 1];
-    const nextPage = pages[currentIndex + 1];
-
-    const previousHtml = previousPage
-        ? renderPaginationLink({
-            slug: previousPage.slug,
-            title: escapeHtml(previousPage.title),
-            direction: 'previous',
-        })
-        : renderPaginationPlaceholder();
-
-    const nextHtml = nextPage
-        ? renderPaginationLink({
-            slug: nextPage.slug,
-            title: escapeHtml(nextPage.title),
-            direction: 'next',
-        })
-        : renderPaginationPlaceholder();
-
-    return renderPagination([previousHtml, nextHtml]);
-}
-
 function renderLayout(layoutHtml, values) {
     return layoutHtml.replace(LAYOUT_PLACEHOLDER_PATTERN, (_, key) => {
         if (!(key in values))
@@ -187,7 +182,7 @@ function renderLayout(layoutHtml, values) {
     });
 }
 
-async function buildPage(page, pageIndex, allPages, layoutHtml) {
+async function buildPage(page, allPages, layoutHtml) {
     const rawContent = page.content ??
         await readFile(PAGE_FRAGMENT_PATH(page.slug), 'utf8');
 
@@ -195,7 +190,6 @@ async function buildPage(page, pageIndex, allPages, layoutHtml) {
     const withHighlightedCode = highlightCodeBlocks(rawContent);
     const withLiveExamples = enhanceLiveExamples(withHighlightedCode);
     const navigation = buildNavigation(allPages, page.slug);
-    const pagination = buildPagination(allPages, pageIndex);
 
     const layoutValues = {
         title: escapeHtml(page.title),
@@ -203,7 +197,6 @@ async function buildPage(page, pageIndex, allPages, layoutHtml) {
         navigation,
         content: withLiveExamples,
         toc: tableOfContents,
-        pagination,
     };
 
     const finalHtml = renderLayout(layoutHtml, layoutValues);
@@ -217,8 +210,8 @@ async function buildAllPages() {
     const componentPages = await loadComponentPages();
     const pages = [...staticPages, ...componentPages];
     const layoutHtml = await readFile(LAYOUT_PATH, 'utf8');
-    for (const [pageIndex, page] of pages.entries())
-        await buildPage(page, pageIndex, pages, layoutHtml);
+    for (const page of pages)
+        await buildPage(page, pages, layoutHtml);
 
     return pages.length;
 }
@@ -234,8 +227,27 @@ async function bundleHighlightScript() {
     });
 }
 
-async function copyPrismLicense() {
-    await copyFile(PRISM_LICENSE_SOURCE, PRISM_LICENSE_DEST);
+async function bundleDocsScript() {
+    await esbuild.build({
+        entryPoints: [DOCS_SCRIPT_ENTRYPOINT],
+        outfile: DOCS_SCRIPT_OUTFILE,
+        bundle: true,
+        format: 'iife',
+        minify: true,
+        target: ['es2020'],
+    });
+}
+
+async function copyHighlightLicense() {
+    await copyFile(HIGHLIGHT_LICENSE_SOURCE, HIGHLIGHT_LICENSE_DEST);
+}
+
+async function copyHighlightTheme() {
+    await copyFile(HIGHLIGHT_THEME_SOURCE, HIGHLIGHT_THEME_DEST);
+}
+
+async function copyDocsStylesheet() {
+    await copyFile(DOCS_STYLESHEET_SOURCE, DOCS_STYLESHEET_DEST);
 }
 
 async function copyNoJekyll() {
@@ -249,7 +261,10 @@ async function snapshotComponentsForPages() {
 const pageCount = await buildAllPages();
 
 await bundleHighlightScript();
-await copyPrismLicense();
+await bundleDocsScript();
+await copyHighlightLicense();
+await copyHighlightTheme();
+await copyDocsStylesheet();
 await copyNoJekyll();
 await snapshotComponentsForPages();
 

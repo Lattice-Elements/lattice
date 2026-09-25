@@ -6,16 +6,18 @@
  * language label plus a copy button, and the highlighted code.
  */
 
+import { renderCopyButton } from './html.js';
+
 export function renderCodePanel({ language, label, highlightedCode }) {
     const headingRow =
         `<div class="code-heading">` +
         `<span>${label}</span>` +
-        `<button class="copy" type="button">Copy</button>` +
+        renderCopyButton() +
         `</div>`;
 
     const codeBlock =
         `<pre>` +
-        `<code class="language-${language}">${highlightedCode}</code>` +
+        `<code class="hljs language-${language}">${highlightedCode}</code>` +
         `</pre>`;
 
     return `<div class="code-panel">${headingRow}${codeBlock}</div>`;

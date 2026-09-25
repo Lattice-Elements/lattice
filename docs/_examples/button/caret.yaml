@@ -1,0 +1,8 @@
+name: Caret
+description: |-
+  Use the `caret` attribute to add a dropdown indicator when a button will 
+  trigger a dropdown, menu, or popover.
+source: |-
+  <ltc-button size="small" caret>Small</ltc-button>
+  <ltc-button size="medium" caret>Medium</ltc-button>
+  <ltc-button size="large" caret>Large</ltc-button>

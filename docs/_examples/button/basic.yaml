@@ -1,0 +1,4 @@
+name: Basic
+description: A button with a text label.
+source: |-
+  <ltc-button>Button</ltc-button>

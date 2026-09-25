@@ -24,6 +24,7 @@
 
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { loadExamplesBySlug } from './examples.js';
 import { getJsdocTagStrategy } from './jsDocStrategies.js';
 import { renderComponentPage } from './templates/componentPage.js';
 
@@ -101,15 +102,19 @@ function parseComponentDoc(source, className, fallbackTag) {
     return { ...doc, className };
 }
 
-function toPageEntry(doc) {
+function toPageEntry(doc, examples) {
     return {
         slug: doc.tag.replace(TAG_PREFIX_PATTERN, ''),
         title: doc.name,
         description: doc.description,
         group: COMPONENTS_GROUP,
         tag: doc.tag,
-        content: renderComponentPage(doc),
+        content: renderComponentPage({ ...doc, examples }),
     };
+}
+
+function slugOf(doc) {
+    return doc.tag.replace(TAG_PREFIX_PATTERN, '');
 }
 
 export async function loadComponentPages() {
@@ -117,15 +122,17 @@ export async function loadComponentPages() {
     const indexSource = await readFile(indexPath, 'utf8');
     const { filesByClass, tagsByClass, classNames } = parseComponentIndex(indexSource);
 
-    const pages = [];
+    const docs = [];
     for (const className of classNames) {
         const specifier = filesByClass.get(className);
         if (!specifier)
             throw new Error(`Could not resolve the source file for ${className}`);
         const source = await readFile(resolve(dirname(indexPath), specifier), 'utf8');
         const tag = tagsByClass.get(className);
-        pages.push(toPageEntry(parseComponentDoc(source, className, tag)));
+        docs.push(parseComponentDoc(source, className, tag));
     }
 
-    return pages;
+    const examplesBySlug = await loadExamplesBySlug(docs.map(slugOf));
+
+    return docs.map((doc) => toPageEntry(doc, examplesBySlug.get(slugOf(doc)) ?? []));
 }
