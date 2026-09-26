@@ -6,10 +6,6 @@ export default class ComponentPresenter {
             static get mixins() {
                 return mixins;
             }
-
-            constructor(...args) {
-                super(...args);
-            }
         }
 
         const owner = new Map();
@@ -26,6 +22,26 @@ export default class ComponentPresenter {
         }
 
         return Mixed;
+    }
+
+    static proxy(...methods) {
+        class Proxied extends this {
+            static get methods() {
+                return methods;
+            }
+        }
+
+        for (const method of methods) {
+            Object.defineProperty(Proxied.prototype, method, {
+                writable: true,
+                configurable: true,
+                value: function() {
+                    return this.control[method](...arguments);
+                }
+            });
+        }
+
+        return Proxied;
     }
 
     static get properties() {
@@ -107,7 +123,7 @@ export default class ComponentPresenter {
         return Object.hasOwn(this.slots, slot) ? slot : 'body';
     }
 
-    attach(...nodes) {
+    attach(key, ...nodes) {
         if (!nodes.length) return;
         this.root.append(...nodes);
     }
@@ -119,10 +135,10 @@ export default class ComponentPresenter {
     }
 
     createSlot(key, create, nodes) {
-        if (!create) return this.attach(...nodes);
+        if (!create) return this.attach(key, ...nodes);
         const groupNode = create.call(this);
         groupNode.append(...nodes);
-        this.attach(groupNode);
+        this.attach(key, groupNode);
     }
 
     buildSlots() {

@@ -18,14 +18,6 @@ import MenuItemPresenter from './MenuItemPresenter.js';
  * @values type: checkbox, radio
  * @prop {string} value - The value associated with the item.
  */
+class LatticeMenuItem extends LatticeComponent.present(MenuItemPresenter) {}
 
-export default class LatticeMenuItem extends LatticeComponent.present({
-    accessors: [...MenuItemPresenter.properties],
-}) {
-    static get observedAttributes() { return MenuItemPresenter.properties; }
-
-    constructor() {
-        super();
-        this.presenter = new MenuItemPresenter(this);
-    }
-}
+export default LatticeMenuItem;

@@ -17,6 +17,8 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Spinner,
     Type,
     Variant,
+).proxy(
+    'focus', 'blur', 'click'
 ) {
     constructor(root) {
         super(root, { type: 'button' });
@@ -24,18 +26,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         this.watch(['loading', 'disabled'], () => {
             this.control.disabled = this.state.loading || this.state.disabled;
         });
-    }
-
-    focus(options) {
-        this.control.focus(options);
-    }
-
-    blur() {
-        this.control.blur();
-    }
-
-    click() {
-        this.control.click();
     }
 
     get slots() {
@@ -46,7 +36,7 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         };
     }
 
-    attach(...nodes) {
+    attach(key, ...nodes) {
         this.control.append(...nodes);
     }
 

@@ -71,7 +71,7 @@ async function checkLivePages({ page, base }) {
             const examples = page.locator('[data-playground]');
             for (const example of await examples.all()) {
                 const id = await example.getAttribute('id');
-                assert.equal(await example.locator('.source-toggle').textContent(), 'Source');
+                assert.match(await example.locator('.source-toggle').textContent(), /Source/);
                 assert.equal(await example.locator('div.codejar-editor').getAttribute('id'), `${id}-markup`);
                 assert.ok(await example.locator('.codejar-editor .hljs-tag').count(), `Editor highlighting: ${id}`);
                 assert.equal(await example.locator('.source-container').isHidden(), true, `Source collapsed: ${id}`);

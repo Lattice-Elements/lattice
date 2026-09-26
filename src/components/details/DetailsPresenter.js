@@ -46,7 +46,7 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         };
     }
 
-    attach(...nodes) {
+    attach(key, ...nodes) {
         if (!nodes.length) return;
         this.control.append(...nodes);
     }

@@ -43,12 +43,13 @@ export function methodDescriptor(name) {
     };
 }
 
-export function createFacade(
-    { accessors = [], getters = [], methods = [], custom = {} } = {}
-) {
+export function createFacade(Presenter, custom = {}) {
     const facade = { ...custom };
-    for (const name of accessors) facade[name] = accessorDescriptor(name);
-    for (const name of getters) facade[name] = getterDescriptor(name);
-    for (const name of methods) facade[name] = methodDescriptor(name);
+    for (const name of Presenter.properties || [])
+        facade[name] = accessorDescriptor(name);
+    for (const name of Presenter.getters || [])
+        facade[name] = getterDescriptor(name);
+    for (const name of Presenter.methods || [])
+        facade[name] = methodDescriptor(name);
     return facade;
 }

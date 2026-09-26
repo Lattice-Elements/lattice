@@ -1,11 +1,6 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
 import ButtonGroupPresenter from './ButtonGroupPresenter.js';
 
-export default class LatticeButtonGroup extends LatticeComponent {
-    static get observedAttributes() { return ButtonGroupPresenter.properties; }
+class LatticeButtonGroup extends LatticeComponent.present(ButtonGroupPresenter) {}
 
-    constructor() {
-        super();
-        this.presenter = new ButtonGroupPresenter(this);
-    }
-}
+export default LatticeButtonGroup;

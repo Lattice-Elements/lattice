@@ -16,14 +16,6 @@ import CardPresenter from './CardPresenter.js';
  * @prop {string} [variant=solid] - The card's style variant.
  * @values variant: solid, accent, filled, outline, plain, text
  */
+class LatticeCard extends LatticeComponent.present(CardPresenter) {}
 
-export default class LatticeCard extends LatticeComponent.present({
-    accessors: [...CardPresenter.properties]
-}) {
-    static get observedAttributes() { return CardPresenter.properties; }
-
-    constructor() {
-        super();
-        this.presenter = new CardPresenter(this);
-    }
-}
+export default LatticeCard;

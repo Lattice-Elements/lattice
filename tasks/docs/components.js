@@ -58,7 +58,10 @@ function parseComponentIndex(source) {
 }
 
 function extractCommentLines(source, className) {
-    const classIndex = source.indexOf(`export default class ${className}`);
+    const classPattern = new RegExp(
+        `(?:export\\s+default\\s+)?class\\s+${className}\\b`
+    );
+    const classIndex = source.search(classPattern);
     if (classIndex === -1)
         throw new Error(`Could not find class ${className} in its source file`);
     const commentStart = source.lastIndexOf('/*', classIndex);

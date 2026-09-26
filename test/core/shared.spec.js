@@ -4,15 +4,19 @@ describe('createFacade', () => {
     let root;
 
     beforeEach(() => {
+        class Presenter {
+            static properties = ['label'];
+            static getters = ['length'];
+            static methods = ['rename'];
+        }
+
         root = document.createElement('div');
         root.presenter = {
             label: 'initial',
             get length() { return this.label.length; },
             rename(label) { this.label = label; return this; }
         };
-        Object.defineProperties(root, createFacade({
-            accessors: ['label'], getters: ['length'], methods: ['rename']
-        }));
+        Object.defineProperties(root, createFacade(Presenter));
         document.body.append(root);
     });
 

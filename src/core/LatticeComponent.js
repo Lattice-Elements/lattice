@@ -1,10 +1,20 @@
 import { createFacade } from './shared.js';
 
 export default class LatticeComponent extends HTMLElement {
-    static present(facade) {
-        class C extends LatticeComponent {}
-        Object.defineProperties(C.prototype, createFacade(facade))
-        return C;
+    static present(Presenter) {
+        class Component extends this {
+            static get observedAttributes() {
+                return Presenter.properties;
+            }
+
+            constructor() {
+                super();
+                this.presenter = new Presenter(this);
+            }
+        }
+
+        Object.defineProperties(Component.prototype, createFacade(Presenter));
+        return Component;
     }
 
     connectedCallback() {

@@ -9,14 +9,6 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} [library=default] - The icon library to resolve the icon from.
  * @prop {string} name - The name of the icon within the library.
  */
+class LatticeIcon extends LatticeComponent.present(IconPresenter) {}
 
-export default class LatticeIcon extends LatticeComponent.present({
-    accessors: [...IconPresenter.properties],
-}) {
-    static get observedAttributes() { return IconPresenter.properties; }
-
-    constructor() {
-        super();
-        this.presenter = new IconPresenter(this);
-    }
-}
+export default LatticeIcon;

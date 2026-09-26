@@ -24,14 +24,6 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @method focus(options) - Sets focus on the button.
  * @method blur() - Removes focus from the button.
  */
-export default class LatticeButton extends LatticeComponent.present({
-    accessors: [...ButtonPresenter.properties],
-    methods: ['focus', 'blur', 'click'],
-}) {
-    static get observedAttributes() { return ButtonPresenter.properties; }
+class LatticeButton extends LatticeComponent.present(ButtonPresenter) {}
 
-    constructor() {
-        super();
-        this.presenter = new ButtonPresenter(this);
-    }
-}
+export default LatticeButton;

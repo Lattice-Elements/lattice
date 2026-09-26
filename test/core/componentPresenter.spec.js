@@ -77,7 +77,7 @@ describe('ComponentPresenter slot construction', () => {
                 return { body: () => this.createBodySlot() };
             }
 
-            attach(...nodes) {
+            attach(key, ...nodes) {
                 attached.push(...nodes);
             }
         }

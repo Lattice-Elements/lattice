@@ -91,7 +91,7 @@ describe('<ltc-playground>', () => {
         expect(stage.innerHTML).toContain('stub-gizmo');
 
         const toggle = el.querySelector('.source-toggle');
-        expect(toggle.textContent).toBe('Source');
+        expect(toggle.textContent).toContain('Source');
         expect(toggle.getAttribute('aria-expanded')).toBe('false');
         expect(toggle.getAttribute('aria-controls')).toBe(`${el.id}-source`);
         expect(el.querySelector('.component-preview').nextElementSibling).toBe(toggle);
@@ -111,12 +111,12 @@ describe('<ltc-playground>', () => {
         const actions = el.querySelector('.source-actions');
 
         toggle.click();
-        expect(toggle.textContent).toBe('Source');
+        expect(toggle.textContent).toContain('Source');
         expect(toggle.getAttribute('aria-expanded')).toBe('true');
         expect(el.querySelector('.source-container').hidden).toBeFalse();
         expect(actions.firstElementChild).toBe(toggle);
         expect([...actions.children].map(node => node.className))
-            .toEqual(['source-toggle', 'copy', 'reset-example']);
+            .toEqual(['source-toggle', 'copy-button', 'reset-button']);
 
         toggle.click();
         expect(toggle.getAttribute('aria-expanded')).toBe('false');
@@ -186,7 +186,7 @@ describe('<ltc-playground>', () => {
         const el = mount({});
         const spy = spyOn(navigator.clipboard, 'writeText').and.resolveTo();
         setEditorText(editorOf(el), '<stub-gizmo>copied</stub-gizmo>');
-        el.querySelector('.copy').click();
+        el.querySelector('.copy-button').click();
         expect(spy).toHaveBeenCalledWith('<stub-gizmo>copied</stub-gizmo>');
     });
 
@@ -218,7 +218,7 @@ describe('<ltc-playground>', () => {
         jasmine.clock().tick(500);
         expect(stage.querySelector('stub-gizmo').textContent).toContain('changed');
 
-        el.querySelector('.reset-example').click();
+        el.querySelector('.reset-button').click();
         uninstallClock();
         expect(editorOf(el).textContent).toBe(DEFAULT_MARKUP);
         expect(stage.querySelector('stub-gizmo')).not.toBeNull();

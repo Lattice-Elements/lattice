@@ -17,15 +17,6 @@ import DetailsPresenter from './DetailsPresenter.js';
  * @method focus(options) - Sets focus on the details.
  * @method blur() - Removes focus from the details.
  */
+class LatticeDetails extends LatticeComponent.present(DetailsPresenter) {}
 
-export default class LatticeDetails extends LatticeComponent.present({
-    accessors: [...DetailsPresenter.properties],
-    methods: ['focus', 'blur', 'click'],
-}) {
-    static get observedAttributes() { return DetailsPresenter.properties; }
-
-    constructor() {
-        super();
-        this.presenter = new DetailsPresenter(this);
-    }
-}
+export default LatticeDetails;

@@ -66,18 +66,9 @@ describe('attribute reflection (Size/Variant/Color)', () => {
         const el = document.createElement(tag);
         el.size = 'large';
         expect(Object.hasOwn(el, 'size')).toBeTrue();
-        customElements.define(tag, class extends LatticeComponent.present({
-            accessors: ['size']
-        }) {
-            static get observedAttributes() {
-                return ['size'];
-            }
-
-            constructor() {
-                super();
-                this.presenter = new (ComponentPresenter.with(Size))(this);
-            }
-        });
+        const Presenter = ComponentPresenter.with(Size);
+        const Component = class extends LatticeComponent.present(Presenter) {};
+        customElements.define(tag, Component);
         document.body.append(el);
         try {
             expect(el.presenter.state.size).toBe('large');
