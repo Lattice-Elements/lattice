@@ -1,0 +1,4 @@
+name: Variants
+description: Use the variant attribute to set the input’s variant.
+source: |-
+  <ltc-input variant="filled" placeholder="Type something"></ltc-input>

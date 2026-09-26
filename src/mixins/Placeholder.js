@@ -12,7 +12,7 @@ const Placeholder = {
     },
 
     sync() {
-        if (!this.state.built || !this.control) return;
+        if (!this.control) return;
         if (this.state.placeholder == null) {
             this.control.removeAttribute('placeholder');
         } else {

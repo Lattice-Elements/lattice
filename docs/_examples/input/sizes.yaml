@@ -1,0 +1,6 @@
+name: Sizes
+description: Use the `size` attribute to change an input’s size.
+source: |-
+  <ltc-input size="small" placeholder="Small"></ltc-input><br>
+  <ltc-input size="medium" placeholder="Medium"></ltc-input><br>
+  <ltc-input size="large" placeholder="Large"></ltc-input>

@@ -9,7 +9,7 @@ export default class DetailsPresenter extends ComponentPresenter.with(
     Disabled,
     Name,
     Open
-) {
+).proxy('focus', 'blur', 'click') {
     constructor(root) {
         super(root);
         this.control = root.ownerDocument.createElement('details');
@@ -17,18 +17,6 @@ export default class DetailsPresenter extends ComponentPresenter.with(
             this.root.toggleAttribute('disabled', this.state.disabled);
             this.root.setAttribute('aria-disabled', String(this.state.disabled));
         });
-    }
-
-    focus(options) {
-        this.control.focus(options);
-    }
-
-    blur() {
-        this.control.blur();
-    }
-
-    click() {
-        this.control.click();
     }
 
     attachChevron() {

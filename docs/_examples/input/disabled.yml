@@ -1,0 +1,4 @@
+name: Disabled
+description: Use the `disabled` attribute to disable an input.
+source: |-
+  <ltc-input disabled placeholder="Disabled"></ltc-input>

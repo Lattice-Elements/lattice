@@ -2,5 +2,5 @@ name: Sizes
 description: Buttons in small, medium, and large sizes.
 source: |-
   <ltc-button size="small">Small</ltc-button>
-  <ltc-button>Medium</ltc-button>
+  <ltc-button size="medium">Medium</ltc-button>
   <ltc-button size="large">Large</ltc-button>

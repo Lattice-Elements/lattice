@@ -1,0 +1,6 @@
+name: Input Types
+description: The `type` attribute controls the type of input the browser renders.
+source: |-
+  <ltc-input type="email" placeholder="Email"></ltc-input><br>
+  <ltc-input type="number" placeholder="Number"></ltc-input><br>
+  <ltc-input type="date"></ltc-input>

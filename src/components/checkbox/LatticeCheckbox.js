@@ -1,6 +1,23 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
 import CheckboxPresenter from './CheckboxPresenter.js';
 
+/*
+ * @name Checkbox
+ * @tag ltc-checkbox
+ * @description Checkboxes let users toggle an option between checked and unchecked states.
+ *
+ * @default-slot body - The checkbox's label.
+ * @slot help-text - Supplementary help text displayed with the checkbox.
+ *
+ * @prop {boolean} [checked=false] - Sets whether the checkbox is checked.
+ * @prop {boolean} [disabled=false] - Disables the checkbox.
+ * @prop {boolean} [indeterminate=false] - Draws the checkbox in an indeterminate state.
+ * @prop {string} name - The name of the checkbox used for form submission.
+ * @prop {boolean} [required=false] - Marks the checkbox as required.
+ * @prop {string} [size=medium] - The checkbox's size.
+ * @values size: small, medium, large
+ * @prop {string} [value=on] - The value submitted when the checkbox is checked.
+ */
 class LatticeCheckbox extends LatticeComponent.present(CheckboxPresenter) {}
 
 export default LatticeCheckbox;

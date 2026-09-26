@@ -31,7 +31,6 @@ const Caret = {
     },
 
     sync() {
-        if (!this.state.built) return;
         const caretOn = this.state.caretOn;
         if (caretOn && !this.state.caret?.isConnected)
             this.attachCaret();

@@ -17,7 +17,7 @@ const Open = {
     },
 
     sync() {
-        if (!this.state.built || !this.control) return;
+        if (!this.control) return;
         this.control.open = this.state.open;
     },
 };

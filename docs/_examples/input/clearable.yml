@@ -1,0 +1,4 @@
+name: Clearable
+description: Add the `clearable` attribute to add a clear button when the input has content.
+source: |-
+  <ltc-input clearable placeholder="Clearable"></ltc-input>

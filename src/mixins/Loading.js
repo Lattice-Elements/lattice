@@ -17,7 +17,6 @@ const Loading = {
     },
 
     sync() {
-        if (!this.state.built) return;
         const loading = this.state.loading;
         this.root.toggleAttribute('loading', loading);
         if (loading) this.root.setAttribute('aria-busy', 'true');

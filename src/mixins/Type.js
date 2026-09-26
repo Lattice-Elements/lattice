@@ -5,7 +5,6 @@ const Type = {
     get type() { return this.state.type; },
 
     set type(value) {
-        if (!this.state.built) return;
         if (value === this.state.type) return;
         this.state.type = value;
         this.changed('type');
@@ -13,7 +12,7 @@ const Type = {
     },
 
     sync() {
-        if (!this.state.built || !this.control) return;
+        if (!this.control) return;
         this.control.type = this.state.type;
     },
 };

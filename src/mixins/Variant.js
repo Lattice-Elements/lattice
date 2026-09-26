@@ -2,10 +2,6 @@ const Variant = {
     id: 'Variant',
     props: ['variant'],
 
-    init() {
-        return { variant: 'solid' };
-    },
-
     get variant() { return this.state.variant; },
 
     set variant(value) {

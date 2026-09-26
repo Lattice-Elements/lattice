@@ -1,0 +1,118 @@
+ltc-input {
+    display: block;
+
+    /* SIZE */
+    &[size="small"] {
+        --ltc-input-height: var(--ltc-input-height-small);
+        --ltc-input-spacing: var(--ltc-input-spacing-small);
+        --ltc-input-border-radius: var(--ltc-input-border-radius-small);
+        --ltc-input-font-size: var(--ltc-input-font-size-small);
+        --ltc-input-help-text-font-size: var(--ltc-input-help-text-font-size-small);
+        --ltc-input-label-font-size: var(--ltc-input-label-font-size-small);
+    }
+
+    &[size="medium"],
+    &:not([size]) {
+        --ltc-input-height: var(--ltc-input-height-medium);
+        --ltc-input-spacing: var(--ltc-input-spacing-medium);
+        --ltc-input-border-radius: var(--ltc-input-border-radius-medium);
+        --ltc-input-font-size: var(--ltc-input-font-size-medium);
+        --ltc-input-help-text-font-size: var(--ltc-input-help-text-font-size-medium);
+        --ltc-input-label-font-size: var(--ltc-input-label-font-size-medium);
+    }
+
+    &[size="large"] {
+        --ltc-input-height: var(--ltc-input-height-large);
+        --ltc-input-spacing: var(--ltc-input-spacing-large);
+        --ltc-input-border-radius: var(--ltc-input-border-radius-large);
+        --ltc-input-font-size: var(--ltc-input-font-size-large);
+        --ltc-input-help-text-font-size: var(--ltc-input-help-text-font-size-large);
+        --ltc-input-label-font-size: var(--ltc-input-label-font-size-large);
+    }
+
+    /* VARIANT */
+    &[variant="standard"],
+    &:not([variant]) {
+        > label > .ltc-input-box {
+            background-color: var(--ltc-input-background-color);
+            border: solid var(--ltc-input-border-width) var(--ltc-input-border-color);
+        }
+    }
+
+    &[variant="filled"] {
+        > label > .ltc-input-box {
+            background-color: var(--ltc-input-filled-background-color);
+            border: none;
+        }
+    }
+
+    /* DISABLED */
+    &[disabled] {
+        > label > .ltc-input-box {
+            background-color: var(--ltc-input-background-color-disabled);
+            border-color: var(--ltc-input-border-color-disabled);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    /* children */
+    > label {
+        display: flex;
+        flex-direction: column;
+        gap: var(--ltc-spacing-3x-small);
+        color: var(--ltc-input-label-color);
+        font-size: var(--ltc-input-label-font-size);
+
+        > .ltc-input-box {
+            flex: 1 1 auto;
+            display: inline-flex;
+            align-items: stretch;
+            justify-content: start;
+            position: relative;
+            width: 100%;
+            font-family: var(--ltc-input-font-family);
+            font-weight: var(--ltc-input-font-weight);
+            letter-spacing: var(--ltc-input-letter-spacing);
+            vertical-align: middle;
+            overflow: hidden;
+            cursor: text;
+            transition:
+                    var(--ltc-transition-fast) color,
+                    var(--ltc-transition-fast) border,
+                    var(--ltc-transition-fast) box-shadow,
+                    var(--ltc-transition-fast) background-color;
+
+            border-radius: var(--ltc-input-border-radius);
+            font-size: var(--ltc-input-font-size);
+            height: var(--ltc-input-height);
+
+            > input {
+                flex: 1 1 auto;
+                font-family: inherit;
+                font-size: inherit;
+                font-weight: inherit;
+                min-width: 0;
+                height: calc(var(--ltc-input-height) - var(--ltc-input-border-width) * 2);
+                color: var(--ltc-input-color);
+                border-width: medium;
+                border-style: none;
+                border-color: currentcolor;
+                border-image: initial;
+                background: inherit;
+                box-shadow: none;
+                padding: 0 var(--ltc-input-spacing);
+                margin: 0;
+                cursor: inherit;
+                appearance: none;
+            }
+        }
+    }
+
+    > [data-slot="help-text"] {
+        display: block;
+        color: var(--ltc-input-help-text-color);
+        font-size: var(--ltc-input-help-text-font-size);
+        margin-top: var(--ltc-spacing-3x-small);
+    }
+}
