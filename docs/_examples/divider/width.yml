@@ -1,0 +1,5 @@
+name: Width
+description: |-
+  Use the `--ltc-divider-width` custom property to change the width of the divider.
+source: |-
+  <ltc-divider style="--ltc-divider-width: 4px;"></ltc-divider>

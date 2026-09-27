@@ -1,0 +1,5 @@
+name: Color
+description: |-
+  Use the `--ltc-divider-color` custom property to change the color of the divider.
+source: |-
+  <ltc-divider style="--ltc-divider-color: var(--ltc-color-primary-600);"></ltc-divider>

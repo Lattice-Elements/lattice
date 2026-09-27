@@ -1,0 +1,13 @@
+name: Vertical
+description: |-
+  Add the `vertical` attribute to draw the divider in a vertical orientation. The divider 
+  will span the full height of its container. Vertical dividers work especially well 
+  inside of a flex container.
+source: |-
+  <div style="display: flex; align-items: center; height: 2rem;">
+    First
+    <ltc-divider vertical></ltc-divider>
+    Middle
+    <ltc-divider vertical></ltc-divider>
+    Last
+  </div>
