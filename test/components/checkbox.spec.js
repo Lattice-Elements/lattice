@@ -1,10 +1,20 @@
 import LatticeComponent from '../../src/core/LatticeComponent.js';
+import LatticeCheckbox from '../../src/components/checkbox/LatticeCheckbox.js';
 import CheckboxPresenter from '../../src/components/checkbox/CheckboxPresenter.js';
+import checkboxStyles from '../../src/components/checkbox/checkbox.css';
+import geometryStyles from '../../src/theme/geometry.css';
+import typographyStyles from '../../src/theme/typography.css';
 
 const tag = 'ltc-test-checkbox';
 if (!customElements.get(tag)) {
     class TestCheckbox extends LatticeComponent.present(CheckboxPresenter) {}
     customElements.define(tag, TestCheckbox);
+}
+
+const layoutTag = 'ltc-test-checkbox-layout';
+if (!customElements.get(layoutTag)) {
+    class LayoutCheckbox extends LatticeCheckbox {}
+    customElements.define(layoutTag, LayoutCheckbox);
 }
 
 describe('CheckboxPresenter', () => {
@@ -61,16 +71,19 @@ describe('CheckboxPresenter', () => {
         expect(el.presenter.checkIcon.isConnected).toBeFalse();
     });
 
-    it('normalizes initial checked, indeterminate and required attributes', () => {
+    it('makes an initial indeterminate state take precedence over checked', () => {
         const el = mount({ checked: '', indeterminate: '', required: '' });
         const control = controlOf(el);
 
-        expect(el.checked).toBeTrue();
+        expect(el.checked).toBeFalse();
         expect(el.indeterminate).toBeTrue();
-        expect(control.checked).toBeTrue();
+        expect(control.checked).toBeFalse();
         expect(control.defaultChecked).toBeFalse();
         expect(control.indeterminate).toBeTrue();
         expect(control.required).toBeTrue();
+        expect(el.hasAttribute('checked')).toBeFalse();
+        expect(el.hasAttribute('indeterminate')).toBeTrue();
+        expect(el.presenter.checkIcon.isConnected).toBeTrue();
         expect(el.presenter.checkIcon.getAttribute('name')).toBe('indeterminate');
 
         el.removeAttribute('required');
@@ -94,15 +107,41 @@ describe('CheckboxPresenter', () => {
         expect(el.hasAttribute('checked')).toBeFalse();
     });
 
-    it('clears indeterminate state after native activation', () => {
+    it('checks and clears indeterminate state after native activation', () => {
         const el = mount({ indeterminate: '' });
         const control = controlOf(el);
 
+        expect(el.checked).toBeFalse();
+        expect(el.presenter.checkIcon.isConnected).toBeTrue();
+        expect(el.presenter.checkIcon.getAttribute('name')).toBe('indeterminate');
+
         control.click();
 
+        expect(control.checked).toBeTrue();
+        expect(el.checked).toBeTrue();
         expect(control.indeterminate).toBeFalse();
         expect(el.indeterminate).toBeFalse();
+        expect(el.hasAttribute('checked')).toBeTrue();
+        expect(el.hasAttribute('indeterminate')).toBeFalse();
+        expect(el.presenter.checkIcon.isConnected).toBeTrue();
         expect(el.presenter.checkIcon.getAttribute('name')).toBe('check');
+    });
+
+    it('keeps checked and indeterminate mutually exclusive', () => {
+        const el = mount();
+
+        el.checked = true;
+        el.indeterminate = true;
+        expect(el.checked).toBeFalse();
+        expect(el.indeterminate).toBeTrue();
+        expect(el.hasAttribute('checked')).toBeFalse();
+        expect(el.hasAttribute('indeterminate')).toBeTrue();
+
+        el.checked = true;
+        expect(el.checked).toBeTrue();
+        expect(el.indeterminate).toBeFalse();
+        expect(el.hasAttribute('checked')).toBeTrue();
+        expect(el.hasAttribute('indeterminate')).toBeFalse();
     });
 
     it('updates derived presentation after a form reset', async () => {
@@ -166,5 +205,75 @@ describe('CheckboxPresenter', () => {
         expect(el.checked).toBeTrue();
         expect(el.hasAttribute('checked')).toBeTrue();
         expect(el.presenter.checkIcon.isConnected).toBeTrue();
+    });
+});
+
+describe('Checkbox layout', () => {
+    let hosts;
+    let style;
+
+    beforeAll(() => {
+        style = document.createElement('style');
+        style.textContent = [
+            geometryStyles,
+            typographyStyles,
+            checkboxStyles.replaceAll('ltc-checkbox', layoutTag),
+        ].join('\n');
+        document.head.append(style);
+    });
+
+    afterAll(() => style.remove());
+
+    beforeEach(() => {
+        hosts = [];
+    });
+
+    afterEach(() => {
+        for (const host of hosts) host.remove();
+    });
+
+    function mount({ helpText = false, lineHeight } = {}) {
+        const row = document.createElement('div');
+        if (lineHeight) row.style.lineHeight = lineHeight;
+        const el = document.createElement(layoutTag);
+        el.append('Accept');
+        if (helpText) {
+            const help = document.createElement('div');
+            help.dataset.slot = 'help-text';
+            help.textContent = 'Additional information';
+            el.append(help);
+        }
+        row.append(el);
+        document.body.append(row);
+        hosts.push(row);
+        return el;
+    }
+
+    it('uses only the declared margin between the label and help text', () => {
+        const el = mount({ helpText: true });
+        const label = el.querySelector('label');
+        const help = el.querySelector('[data-slot="help-text"]');
+        const declaredGap = parseFloat(getComputedStyle(help).marginTop);
+        const renderedGap = () => (
+            help.getBoundingClientRect().top - label.getBoundingClientRect().bottom
+        );
+
+        expect(renderedGap()).toBeCloseTo(declaredGap, 5);
+        el.checked = true;
+        expect(renderedGap()).toBeCloseTo(declaredGap, 5);
+    });
+
+    it('does not shift vertically when checked without help text', () => {
+        const el = mount({ lineHeight: '40px' });
+        const label = el.querySelector('label');
+        const box = el.querySelector('.ltc-checkbox-box');
+        const positions = () => [el, label, box].map(node => (
+            node.getBoundingClientRect().top
+        ));
+        const uncheckedPositions = positions();
+
+        el.checked = true;
+
+        expect(positions()).toEqual(uncheckedPositions);
     });
 });
