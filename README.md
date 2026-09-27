@@ -6,13 +6,15 @@ A browser component library.
 
 The static documentation site lives in [`docs/`](docs/README.md), with component
 references, development guides, and GitHub Pages / Codeberg Pages publishing
-instructions. Preview it without building the library:
+instructions. Build and serve it locally, rebuilding when documentation or
+library source changes:
 
 ```sh
-python3 -m http.server 8000 --directory docs
+npm run docs:dev
 ```
 
-Then open http://localhost:8000.
+Then open http://127.0.0.1:8081. Use `npm run docs:dev -- --port 8000` to
+choose a different port.
 
 The docs include generated pages, syntax-highlighted editable examples, and a
 bundled snapshot of the current components. Edit page content in `docs/_pages/`

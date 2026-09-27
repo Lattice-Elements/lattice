@@ -143,12 +143,15 @@ export default class ComponentPresenter {
         this.attach(key, groupNode);
     }
 
+    groupChildNodes(nodes) {
+        return Map.groupBy(nodes, node => this.getSlotKey(node));
+    }
+
     buildSlots() {
         const slotKeys = Object.keys(this.slots);
         if (!slotKeys.length) return;
-        const groupedChildNodes = Map.groupBy(
-            [...this.root.childNodes].filter(node => node !== this.body),
-            node => this.getSlotKey(node)
+        const groupedChildNodes = this.groupChildNodes(
+            [...this.root.childNodes].filter(node => node !== this.body)
         );
 
         for (const [key, create] of Object.entries(this.slots)) {

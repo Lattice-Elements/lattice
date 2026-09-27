@@ -16,6 +16,7 @@
     "bench": "node tasks/bench.js",
     "sandbox": "node tasks/sandbox.js",
     "docs": "node tasks/docs/serve.js",
+    "dev:docs": "node tasks/docs/dev.js",
     "test:install": "playwright install chromium"
   },
   "devDependencies": {

@@ -17,6 +17,7 @@
  */
 
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import hljs from 'highlight.js/lib/core';
 import xml from 'highlight.js/lib/languages/xml';
@@ -258,14 +259,24 @@ async function snapshotComponentsForPages() {
     await build({ outdir: COMPONENT_SNAPSHOT_OUTDIR });
 }
 
-const pageCount = await buildAllPages();
+export async function buildDocs() {
+    const pageCount = await buildAllPages();
 
-await bundleHighlightScript();
-await bundleDocsScript();
-await copyHighlightLicense();
-await copyHighlightTheme();
-await copyDocsStylesheet();
-await copyNoJekyll();
-await snapshotComponentsForPages();
+    await bundleHighlightScript();
+    await bundleDocsScript();
+    await copyHighlightLicense();
+    await copyHighlightTheme();
+    await copyDocsStylesheet();
+    await copyNoJekyll();
+    await snapshotComponentsForPages();
 
-console.log(`[docs] generated ${pageCount} pages and local syntax highlighting`);
+    console.log(`[docs] generated ${pageCount} pages and local syntax highlighting`);
+}
+
+const isMain = process.argv[1] === fileURLToPath(import.meta.url);
+if (isMain) {
+    buildDocs().catch(error => {
+        console.error(error);
+        process.exit(1);
+    });
+}

@@ -43,6 +43,11 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         this.control.append(...nodes);
     }
 
+    attachSpinner() {
+        this.state.spinner ||= this.createSpinner();
+        this.control.prepend(this.state.spinner);
+    }
+
     build() {
         if (this.state.built) return;
         super.build();

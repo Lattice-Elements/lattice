@@ -109,6 +109,21 @@ export class Playground extends HTMLElement {
 
     renderPreview() {
         this.previewStage.innerHTML = this.jar.toString();
+        // Scripts parsed through innerHTML are inert. Reinsert trusted inline
+        // classic scripts; external and module scripts remain unsupported.
+        for (const inertScript of this.previewStage.querySelectorAll('script')) {
+            const type = inertScript.getAttribute('type')?.trim().toLowerCase();
+            const isClassic = !type
+                || type === 'text/javascript'
+                || type === 'application/javascript';
+            if (inertScript.hasAttribute('src') || !isClassic) continue;
+
+            const script = document.createElement('script');
+            for (const { name, value } of inertScript.attributes)
+                script.setAttribute(name, value);
+            script.textContent = inertScript.textContent;
+            inertScript.replaceWith(script);
+        }
         this.resolveReady?.();
         this.resolveReady = null;
     }

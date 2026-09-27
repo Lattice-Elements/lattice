@@ -24,8 +24,7 @@ const StateMarker = {
 
     attachStateMarker() {
         this.state.marker ||= this.createStateMarker();
-        if (!this.state.marker.isConnected)
-            this.root.append(this.state.marker);
+        this.root.prepend(this.state.marker);
     },
 
     updateStateMarker() {

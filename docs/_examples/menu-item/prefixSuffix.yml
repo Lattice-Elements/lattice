@@ -1,0 +1,22 @@
+name: Prefix and Suffix
+description: Add content to the start and end of menu items using the `prefix` and `suffix` slots.
+source: |-
+  <ltc-menu style="max-width: 250px;">
+    <ltc-menu-item>
+      <ltc-icon slot="prefix" name="house"></ltc-icon>
+      Home
+    </ltc-menu-item>
+  
+    <ltc-menu-item>
+      <ltc-icon data-slot="prefix" name="envelope"></ltc-icon>
+      Messages
+      <kbd data-slot="suffix">Ctrl+M</kbd>
+    </ltc-menu-item>
+  
+    <ltc-divider></ltc-divider>
+  
+    <ltc-menu-item>
+      <ltc-icon data-slot="prefix" name="gear"></ltc-icon>
+      Settings
+    </ltc-menu-item>
+  </ltc-menu>

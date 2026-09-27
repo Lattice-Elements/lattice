@@ -1,6 +1,20 @@
 name: Basic
-description: A menu item inside a menu.
+description: A variety of menu items inside a menu.
 source: |-
-  <ltc-menu>
-    <ltc-menu-item value="cut">Cut</ltc-menu-item>
+  <ltc-menu style="max-width: 250px;">
+    <ltc-menu-item>Option 1</ltc-menu-item>
+    <ltc-menu-item>Option 2</ltc-menu-item>
+    <ltc-menu-item>Option 3</ltc-menu-item>
+    <ltc-divider></ltc-divider>
+    <ltc-menu-item type="checkbox" checked>Checkbox</ltc-menu-item>
+    <ltc-menu-item disabled>Disabled</ltc-menu-item>
+    <ltc-divider></ltc-divider>
+    <ltc-menu-item>
+      Prefix Icon
+      <ltc-icon data-slot="prefix" name="gift"></ltc-icon>
+    </ltc-menu-item>
+    <ltc-menu-item>
+      Suffix Hotkey
+      <kbd data-slot="suffix">Ctrl+H</ltc-icon>
+    </ltc-menu-item>
   </ltc-menu>

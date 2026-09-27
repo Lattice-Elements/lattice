@@ -22,8 +22,7 @@ const Spinner = {
 
     attachSpinner() {
         this.state.spinner ||= this.createSpinner();
-        if (!this.state.spinner.isConnected)
-            this.control.append(this.state.spinner);
+        this.root.prepend(this.state.spinner);
     },
 };
 

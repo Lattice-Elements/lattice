@@ -133,6 +133,29 @@ describe('<ltc-playground>', () => {
         expect(el.querySelector('iframe')).toBeNull();
     });
 
+    it('executes inline classic scripts on render and reset', async () => {
+        const markup = `<span class="script-result"></span>
+            <script>
+                (() => {
+                    const result = document.currentScript.previousElementSibling;
+                    result.textContent = 'executed';
+                })();
+            <\/script>`;
+        const el = mount({ markup });
+        await el.previewReady;
+
+        expect(stageOf(el).querySelector('.script-result').textContent).toBe('executed');
+
+        installClock();
+        setEditorText(editorOf(el), '<span class="script-result">changed</span>');
+        jasmine.clock().tick(500);
+        expect(stageOf(el).querySelector('.script-result').textContent).toBe('changed');
+
+        el.querySelector('.reset-button').click();
+        uninstallClock();
+        expect(stageOf(el).querySelector('.script-result').textContent).toBe('executed');
+    });
+
     it('debounces edits instead of rendering every keystroke', async () => {
         const el = mount({});
         await el.previewReady;

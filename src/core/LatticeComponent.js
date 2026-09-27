@@ -46,3 +46,4 @@ export default class LatticeComponent extends HTMLElement {
         this.presenter.attributeChanged(prop, newValue);
     }
 }
+

@@ -1,0 +1,36 @@
+name: Value and Selection
+description: |-
+  The `value` attribute can be used to assign a hidden value, such as a unique identifier, 
+  to a menu item. When an item is selected, the `ltc-select` event will be emitted and a 
+  reference to the item will be available at `event.detail.item`. You can use this 
+  reference to access the selected item’s value, its checked state, and more.
+source: |-
+  <ltc-menu id="menu-value" style="max-width: 200px;">
+    <ltc-menu-item value="opt-1">Option 1</ltc-menu-item>
+    <ltc-menu-item value="opt-2">Option 2</ltc-menu-item>
+    <ltc-menu-item value="opt-3">Option 3</ltc-menu-item>
+    <ltc-divider></ltc-divider>
+    <ltc-menu-item type="checkbox" value="opt-4">Checkbox 4</ltc-menu-item>
+    <ltc-menu-item type="checkbox" value="opt-5">Checkbox 5</ltc-menu-item>
+    <ltc-menu-item type="checkbox" value="opt-6">Checkbox 6</ltc-menu-item>
+  </ltc-menu>
+  
+  <div id="menu-reporter" style="position: absolute; top: 40%; left: 40%;"></div>
+    
+  <script>
+    (() => {
+      const menu = document.getElementById('menu-value');
+      const reporter = document.getElementById('menu-reporter');
+      
+      menu.addEventListener('ltc-select', event => {
+        const item = event.detail.item;
+        
+        // Log value
+        if (item.type === 'checkbox') {
+          reporter.textContent = `Selected value: ${item.value} (${item.checked ? 'checked' : 'unchecked'})`;
+        } else {
+          reporter.textContent = `Selected value: ${item.value}`;
+        }
+      });
+    })();
+  </script>

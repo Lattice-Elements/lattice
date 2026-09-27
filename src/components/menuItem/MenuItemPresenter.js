@@ -15,13 +15,13 @@ const ROLES_BY_TYPE = {
 };
 
 export default class MenuItemPresenter extends ComponentPresenter.with(
-    MenuItemChecked,
     Chevron,
     Disabled,
     Loading,
-    StateMarker,
+    MenuItemChecked,
     MenuItemType,
     MenuItemValue,
+    StateMarker,
 ) {
     constructor(root) {
         super(root);
@@ -31,15 +31,23 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
                 String(this.loading || this.disabled),
             );
         });
+
         this.watch('type', () => {
             const role = ROLES_BY_TYPE[this.type] || 'menuitem';
             this.root.setAttribute('role', role);
         });
+
         this.watch(['checked', 'type'], () => {
             if (Object.hasOwn(ROLES_BY_TYPE, this.type))
                 this.root.setAttribute('aria-checked', String(this.checked));
             else
                 this.root.removeAttribute('aria-checked');
+        });
+
+        root.addEventListener('click', () => {
+            if (this.type === 'checkbox')
+                this.checked = !this.checked;
+            this.emit('ltc-select', { item: root });
         });
     }
 
@@ -50,6 +58,13 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
             suffix: null,
             submenu: null,
         };
+    }
+
+    groupChildNodes(nodes) {
+        return super.groupChildNodes(nodes.filter(node => {
+            return node !== this.state.spinner
+                && node !== this.state.marker;
+        }));
     }
 
     build() {
