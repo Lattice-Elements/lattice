@@ -65,6 +65,49 @@ describe('ltc-input', () => {
         expect(control.hasAttribute('placeholder')).toBeFalse();
     });
 
+    it('matches native input attribute behavior', () => {
+        const attributes = [
+            ['autocapitalize', 'words', 'autocapitalize'],
+            ['autocomplete', 'email', 'autocomplete'],
+            ['autocorrect', 'off', 'autocorrect'],
+            ['autofocus', 'false', 'autofocus'],
+            ['enterkeyhint', 'go', 'enterKeyHint'],
+            ['inputmode', 'email', 'inputMode'],
+            ['max', '10', 'max'],
+            ['maxlength', '12', 'maxLength'],
+            ['min', '1', 'min'],
+            ['minlength', '2', 'minLength'],
+            ['name', 'account', 'name'],
+            ['pattern', '[a-z]+', 'pattern'],
+            ['placeholder', 'Email', 'placeholder'],
+            ['readonly', 'false', 'readOnly'],
+            ['required', 'false', 'required'],
+            ['step', '0.5', 'step'],
+        ];
+        const el = mount();
+        const control = controlOf(el);
+        const native = document.createElement('input');
+
+        for (const [attribute, value, property] of attributes) {
+            el.setAttribute(attribute, value);
+            native.setAttribute(attribute, value);
+
+            expect(el.getAttribute(attribute))
+                .withContext(`host ${attribute}`)
+                .toBe(native.getAttribute(attribute));
+            expect(control[property])
+                .withContext(`set ${attribute}`)
+                .toBe(native[property]);
+
+            el.removeAttribute(attribute);
+            native.removeAttribute(attribute);
+
+            expect(control[property])
+                .withContext(`remove ${attribute}`)
+                .toBe(native[property]);
+        }
+    });
+
     it('updates type and exposes the native live value', () => {
         const el = mount({ type: 'email' });
         const control = controlOf(el);

@@ -8,28 +8,28 @@ import {
 } from '../../mixins/properties.js';
 
 export default class InputPresenter extends ComponentPresenter.with(
-    Autocomplete,
     Autocapitalize,
+    Autocomplete,
     Autocorrect,
     Autofocus,
     Clearable,
     ControlDisabled,
     Enterkeyhint,
     Inputmode,
+    InputVariant,
     Max,
     Maxlength,
     Min,
     Minlength,
     Name,
+    Pattern,
     Placeholder,
     Readonly,
     Required,
-    Pattern,
-    Step,
     Size,
+    Step,
     Type,
     Value,
-    InputVariant,
 ).proxy(
     'focus', 'blur', 'select'
 ) {

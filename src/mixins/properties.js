@@ -8,6 +8,9 @@ import {
     replaceNullish,
 } from '../core/propertyValues.js';
 
+// ControlAttribute preserves native content-attribute semantics when host
+// attributes are set or removed. The corresponding IDL properties may use
+// different names or coerce and normalize values instead of removing them.
 export const Autocapitalize = ControlAttribute('autocapitalize');
 export const Autocomplete = ControlAttribute('autocomplete');
 export const Autocorrect = ControlAttribute('autocorrect');
