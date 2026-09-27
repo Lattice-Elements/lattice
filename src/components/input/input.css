@@ -62,12 +62,6 @@ ltc-input {
         }
     }
 
-    &:focus-visible {
-        outline: var(--ltc-focus-ring-width, 2px) solid;
-        outline-color: var(--ltc-focus-ring-color, Highlight);
-        outline-offset: var(--ltc-focus-ring-offset, 1px);
-    }
-
     &[label-position="start"] {
         grid-template-columns:
             var(--ltc-input-label-width, max-content) minmax(0, 1fr);
@@ -113,6 +107,11 @@ ltc-input {
         font-size: var(--ltc-input-font-size);
         height: var(--ltc-input-height);
 
+        &:focus-within {
+            border-color: var(--ltc-color-primary-600);
+            box-shadow: 0 0 0 var(--ltc-focus-ring-width) hsl(198.6 88.7% 48.4% / 40%);
+        }
+
         > input {
             flex: 1 1 auto;
             font-family: inherit;
@@ -131,6 +130,10 @@ ltc-input {
             margin: 0;
             cursor: inherit;
             appearance: none;
+
+            &:focus-visible, &:active, &:focus {
+                outline: none;
+            }
         }
     }
 
