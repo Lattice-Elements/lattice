@@ -18,9 +18,12 @@ function renderHeader({ name, tag, className, description }) {
 }
 
 function renderExample({ id, component, name, description, source }) {
+    const descriptionHtml = escapeHtml(description).replaceAll(
+        /`([^`]+)`/g,
+        (value, g1) => `<code>${escapeHtml(g1)}</code>`);
     return (
         `<h3 id="${id}-heading">${escapeHtml(name)}</h3>
-        <p>${escapeHtml(description)}</p>
+        <p>${descriptionHtml}</p>
         <ltc-playground class="example" data-playground="${component}" id="${id}">
             <pre><code class="language-html">${escapeHtml(source)}</code></pre>
         </ltc-playground>`
