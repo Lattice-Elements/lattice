@@ -1,5 +1,5 @@
 export function buildState(instance, root, initial) {
-    const state = { built: false, disabledReasons: new Set() };
+    const state = { built: false };
     const mixins = instance.constructor.mixins || [];
     for (const mixin of mixins) {
         if (typeof mixin.init === 'function')

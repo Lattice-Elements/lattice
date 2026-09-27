@@ -1,27 +1,15 @@
-const Loading = {
-    id: 'Loading',
-    props: ['loading'],
+import Attribute from './factories/Attribute.js';
+import { attributePresence } from '../core/propertyValues.js';
 
-    init() {
-        return { loading: false };
-    },
+const Loading = Attribute('loading', attributePresence);
 
-    get loading() { return this.state.loading; },
+Loading.init = function() {
+    this.watch('loading', () => Loading.sync.call(this));
+};
 
-    set loading(value) {
-        value = Boolean(value) || value === '';
-        if (value === this.state.loading) return;
-        this.state.loading = value;
-        this.changed('loading');
-        this.sync('Loading');
-    },
-
-    sync() {
-        const loading = this.state.loading;
-        this.root.toggleAttribute('loading', loading);
-        if (loading) this.root.setAttribute('aria-busy', 'true');
-        if (!loading) this.root.removeAttribute('aria-busy');
-    },
+Loading.sync = function() {
+    if (this.loading) this.root.setAttribute('aria-busy', 'true');
+    if (!this.loading) this.root.removeAttribute('aria-busy');
 };
 
 export default Loading;

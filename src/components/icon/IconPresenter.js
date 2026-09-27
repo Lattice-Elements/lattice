@@ -1,16 +1,15 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { resolveLibrary } from '../../core/iconLibraryRegistry.js';
-import Library from '../../mixins/Library.js';
-import Name from '../../mixins/Name.js';
+import { IconName, Library } from '../../mixins/properties.js';
 
 export default class IconPresenter extends ComponentPresenter.with(
     Library,
-    Name,
+    IconName,
 ) {
     async loadIcon() {
-        if (!this.state.name) return;
+        if (!this.name) return;
         try {
-            const library = resolveLibrary(this.state.library || 'default');
+            const library = resolveLibrary(this.library);
             const svg = await library.resolveIconSVG(this.name);
             if (svg == null)
                 throw new Error(`Icon ${this.name} does not exist`);

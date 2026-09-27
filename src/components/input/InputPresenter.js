@@ -1,48 +1,53 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Clearable from '../../mixins/Clearable.js';
-import Disabled from '../../mixins/Disabled.js';
-import Size from '../../mixins/Size.js';
-import Type from '../../mixins/Type.js';
-import Variant from '../../mixins/Variant.js';
-import Value from '../../mixins/Value.js';
-import ControlAttribute from '../../mixins/ControlAttribute.js';
-import ControlBooleanAttribute from '../../mixins/ControlBooleanAttribute.js';
+import {
+    Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
+    Enterkeyhint, Inputmode, Max, Maxlength, Min, Minlength, Name,
+    Pattern, Placeholder, Readonly, Required, Size, Step, Type,
+    Value, InputVariant,
+} from '../../mixins/properties.js';
 
 export default class InputPresenter extends ComponentPresenter.with(
+    Autocomplete,
+    Autocapitalize,
+    Autocorrect,
+    Autofocus,
     Clearable,
-    Disabled,
-    ControlAttribute('name'),
-    ControlAttribute('placeholder'),
-    ControlBooleanAttribute('readonly'),
-    ControlBooleanAttribute('required'),
-    ControlAttribute('pattern'),
-    ControlAttribute('minlength'),
-    ControlAttribute('maxlength'),
-    ControlAttribute('min'),
-    ControlAttribute('max'),
-    ControlAttribute('step'),
-    ControlAttribute('autocomplete'),
-    ControlAttribute('autocapitalize'),
-    ControlAttribute('autocorrect'),
-    ControlBooleanAttribute('autofocus'),
-    ControlAttribute('enterkeyhint'),
-    ControlAttribute('inputmode'),
+    ControlDisabled,
+    Enterkeyhint,
+    Inputmode,
+    Max,
+    Maxlength,
+    Min,
+    Minlength,
+    Name,
+    Placeholder,
+    Readonly,
+    Required,
+    Pattern,
+    Step,
     Size,
     Type,
     Value,
-    Variant,
+    InputVariant,
 ).proxy(
     'focus', 'blur', 'select'
 ) {
     constructor(root) {
-        super(root, { type: 'text', variant: 'standard' });
+        super(root);
         this.control = root.ownerDocument.createElement('input');
         this.box = this.root.ownerDocument.createElement('div');
         this.box.className = 'ltc-input-box';
+    }
 
-        this.watch('disabled', () => {
-            this.control.disabled = this.state.disabled;
-        });
+    attributeChanged(prop, value) {
+        if (prop !== 'type' && prop !== 'value')
+            return super.attributeChanged(prop, value);
+
+        const oldValue = this[prop];
+        if (value == null) this.control.removeAttribute(prop);
+        else this.control.setAttribute(prop, value);
+        if (oldValue !== this[prop]) this.changed(prop);
     }
 
     get slots() {

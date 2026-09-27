@@ -1,15 +1,19 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import Checked from '../../mixins/Checked.js';
-import Disabled from '../../mixins/Disabled.js';
-import Indeterminate from '../../mixins/Indeterminate.js';
-import Name from '../../mixins/Name.js';
-import Required from '../../mixins/Required.js';
-import Size from '../../mixins/Size.js';
-import Value from '../../mixins/Value.js';
+import {
+    Checked,
+    ControlDisabled,
+    DefaultChecked,
+    Indeterminate,
+    Name,
+    Required,
+    Size,
+    Value,
+} from '../../mixins/properties.js';
 
 export default class CheckboxPresenter extends ComponentPresenter.with(
     Checked,
-    Disabled,
+    ControlDisabled,
+    DefaultChecked,
     Indeterminate,
     Name,
     Required,
@@ -26,22 +30,36 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         this.box = this.root.ownerDocument.createElement('span');
         this.box.className = 'ltc-checkbox-box';
 
-        this.watch('disabled', () => {
-            this.control.disabled = this.state.disabled;
-        });
-
         this.watch('checked', () => {
-            if (this.state.checked) {
+            this.root.toggleAttribute('checked', this.checked);
+            if (this.checked) {
                 this.box.append(this.checkIcon);
             } else if (this.checkIcon.isConnected) {
                 this.checkIcon.remove();
             }
         });
 
+        this.watch('defaultChecked', () => {
+            this.root.toggleAttribute('default-checked', this.defaultChecked);
+            this.changed('checked');
+        });
+
         this.watch('indeterminate', () => {
-            const iconName = this.state.indeterminate ? 'indeterminate' : 'check';
+            const iconName = this.indeterminate ? 'indeterminate' : 'check';
             this.checkIcon.setAttribute('name', iconName);
         });
+
+        this.control.addEventListener('change', () => {
+            this.changed('indeterminate');
+            this.changed('checked');
+        });
+
+        this.handleReset = () => {
+            queueMicrotask(() => {
+                this.changed('indeterminate');
+                this.changed('checked');
+            });
+        };
     }
 
     get slots() {
@@ -55,5 +73,18 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         if (this.state.built) return;
         super.build();
         this.body.prepend(this.box, this.control);
+    }
+
+    connected() {
+        const form = this.control.form;
+        if (form === this.form) return;
+        this.form?.removeEventListener('reset', this.handleReset);
+        this.form = form;
+        this.form?.addEventListener('reset', this.handleReset);
+    }
+
+    disconnected() {
+        this.form?.removeEventListener('reset', this.handleReset);
+        this.form = null;
     }
 }

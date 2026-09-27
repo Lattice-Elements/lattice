@@ -1,42 +1,30 @@
-const Caret = {
-    id: 'Caret',
-    props: ['caret'],
+import Attribute from './factories/Attribute.js';
+import { attributePresence } from '../core/propertyValues.js';
 
-    init() {
-        return { caretOn: false };
-    },
+const Caret = Attribute('caret', attributePresence);
 
-    get caret() {
-        return this.state.caretOn;
-    },
+Caret.init = function() {
+    this.watch('caret', () => Caret.sync.call(this));
+};
 
-    set caret(value) {
-        value = Boolean(value) || value === '';
-        if (this.state.caretOn === value) return;
-        this.state.caretOn = value;
-        this.sync('Caret');
-    },
+Caret.createCaret = function() {
+    const caret = this.root.ownerDocument.createElement('span');
+    caret.className = 'ltc-caret';
+    caret.textContent = '▾';
+    caret.setAttribute('aria-hidden', 'true');
+    return caret;
+};
 
-    createCaret() {
-        const caret = this.root.ownerDocument.createElement('span');
-        caret.className = 'ltc-caret';
-        caret.textContent = '▾';
-        caret.setAttribute('aria-hidden', 'true');
-        return caret;
-    },
+Caret.attachCaret = function() {
+    this.state.caret ||= this.createCaret();
+    this.control.append(this.state.caret);
+};
 
-    attachCaret() {
-        this.state.caret ||= this.createCaret();
-        this.control.append(this.state.caret);
-    },
-
-    sync() {
-        const caretOn = this.state.caretOn;
-        if (caretOn && !this.state.caret?.isConnected)
-            this.attachCaret();
-        if (!caretOn && this.state.caret?.isConnected)
-            this.state.caret.remove();
-    }
+Caret.sync = function() {
+    if (this.caret && !this.state.caret?.isConnected)
+        this.attachCaret();
+    if (!this.caret && this.state.caret?.isConnected)
+        this.state.caret.remove();
 };
 
 export default Caret;

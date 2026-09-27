@@ -1,8 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Chevron from '../../mixins/Chevron.js';
-import Disabled from '../../mixins/Disabled.js';
-import Open from '../../mixins/Open.js';
-import Name from '../../mixins/Name.js';
+import { Disabled, Name, Open } from '../../mixins/properties.js';
 
 export default class DetailsPresenter extends ComponentPresenter.with(
     Chevron,
@@ -13,9 +11,15 @@ export default class DetailsPresenter extends ComponentPresenter.with(
     constructor(root) {
         super(root);
         this.control = root.ownerDocument.createElement('details');
+        this.control.addEventListener('toggle', () => {
+            if (this.root.hasAttribute('open') === this.open) return;
+            this.changed('open');
+        });
+        this.watch('open', () => {
+            this.root.toggleAttribute('open', this.open);
+        });
         this.watch('disabled', () => {
-            this.root.toggleAttribute('disabled', this.state.disabled);
-            this.root.setAttribute('aria-disabled', String(this.state.disabled));
+            this.root.setAttribute('aria-disabled', String(this.disabled));
         });
     }
 

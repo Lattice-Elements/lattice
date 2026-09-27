@@ -1,5 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import Label from '../../mixins/Label.js';
+import { Label } from '../../mixins/properties.js';
 
 export default class ButtonGroupPresenter extends ComponentPresenter.with(
     Label,
@@ -7,7 +7,10 @@ export default class ButtonGroupPresenter extends ComponentPresenter.with(
     constructor(root) {
         super(root);
         this.watch('label', () => {
-            this.root.setAttribute('aria-label', this.state.label);
+            if (this.label == null)
+                this.root.removeAttribute('aria-label');
+            else
+                this.root.setAttribute('aria-label', this.label);
         });
     }
 };

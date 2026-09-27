@@ -10,6 +10,7 @@ import CheckboxPresenter from './CheckboxPresenter.js';
  * @slot help-text - Supplementary help text displayed with the checkbox.
  *
  * @prop {boolean} [checked=false] - Sets whether the checkbox is checked.
+ * @prop {boolean} [defaultChecked=false] - Sets the state restored by form resets.
  * @prop {boolean} [disabled=false] - Disables the checkbox.
  * @prop {boolean} [indeterminate=false] - Draws the checkbox in an indeterminate state.
  * @prop {string} name - The name of the checkbox used for form submission.

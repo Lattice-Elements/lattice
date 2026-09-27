@@ -56,23 +56,53 @@ describe('ltc-details', () => {
 
     it('defaults open to false with a closed control', () => {
         const el = mount('ltc-details', 'hello');
-        expect(el.presenter.state.open).toBeFalse();
+        expect(el.open).toBeFalse();
+        expect(el.presenter.state.open).toBeUndefined();
         expect(controlOf(el).open).toBeFalse();
     });
 
     it('syncs the open property to the control', () => {
         const el = mount('ltc-details', 'hello');
         el.open = true;
-        expect(el.presenter.state.open).toBeTrue();
+        expect(el.open).toBeTrue();
         expect(controlOf(el).open).toBeTrue();
+        expect(el.hasAttribute('open')).toBeTrue();
         el.open = false;
         expect(controlOf(el).open).toBeFalse();
+        expect(el.hasAttribute('open')).toBeFalse();
+    });
+
+    it('synchronizes native toggle state back to the host property', () => {
+        const el = mount('ltc-details', 'hello');
+        const control = controlOf(el);
+
+        control.open = true;
+        control.dispatchEvent(new Event('toggle'));
+        expect(el.open).toBeTrue();
+        expect(el.hasAttribute('open')).toBeTrue();
+        control.open = false;
+        control.dispatchEvent(new Event('toggle'));
+        expect(el.open).toBeFalse();
+        expect(el.hasAttribute('open')).toBeFalse();
     });
 
     it('picks up an initial open attribute', () => {
         const el = mount('ltc-details', 'hello', { open: '' });
-        expect(el.presenter.state.open).toBeTrue();
+        expect(el.open).toBeTrue();
         expect(controlOf(el).open).toBeTrue();
+    });
+
+    it('reflects disabled state and its accessible value on the host', () => {
+        const el = mount('ltc-details', 'hello');
+        expect(el.disabled).toBeFalse();
+
+        el.disabled = '';
+        expect(el.disabled).toBeTrue();
+        expect(el.hasAttribute('disabled')).toBeTrue();
+        expect(el.getAttribute('aria-disabled')).toBe('true');
+        el.disabled = false;
+        expect(el.hasAttribute('disabled')).toBeFalse();
+        expect(el.getAttribute('aria-disabled')).toBe('false');
     });
 
     it('leaves the control without a name when none is given', () => {
@@ -85,14 +115,14 @@ describe('ltc-details', () => {
     it('syncs a property set after connect to the control', () => {
         const el = mount('ltc-details', 'hello');
         el.name = 'group-a';
-        expect(el.presenter.state.name).toBe('group-a');
+        expect(el.name).toBe('group-a');
         expect(controlOf(el).getAttribute('name')).toBe('group-a');
     });
 
-    it('syncs an attribute set after connect to state and the control', () => {
+    it('syncs an attribute set after connect to the control', () => {
         const el = mount('ltc-details', 'hello');
         el.setAttribute('name', 'group-b');
-        expect(el.presenter.state.name).toBe('group-b');
+        expect(el.name).toBe('group-b');
         expect(controlOf(el).getAttribute('name')).toBe('group-b');
     });
 
@@ -102,7 +132,7 @@ describe('ltc-details', () => {
         el.innerHTML = 'hello';
         document.body.append(el);
         hosts.push(el);
-        expect(el.presenter.state.name).toBe('group-c');
+        expect(el.name).toBe('group-c');
         expect(controlOf(el).getAttribute('name')).toBe('group-c');
     });
 
@@ -116,7 +146,7 @@ describe('ltc-details', () => {
         el.innerHTML = 'hello';
         document.body.append(el);
         hosts.push(el);
-        expect(el.presenter.state.name).toBe('group-d');
+        expect(el.name).toBe('group-d');
         expect(controlOf(el).getAttribute('name')).toBe('group-d');
     });
 

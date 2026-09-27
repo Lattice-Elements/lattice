@@ -107,3 +107,26 @@ describe('ComponentPresenter slot construction', () => {
         });
     });
 });
+
+describe('ComponentPresenter mixin lifecycle', () => {
+    it('merges defaults, applies initial values and syncs once on build', () => {
+        let syncCount = 0;
+        const mixin = {
+            id: 'Lifecycle',
+            init() { return { status: 'default' }; },
+            sync() { syncCount++; },
+        };
+        class Presenter extends ComponentPresenter.with(mixin) {
+            constructor(root) {
+                super(root, { status: 'initial' });
+            }
+        }
+        const presenter = new Presenter(document.createElement('div'));
+
+        expect(presenter.state.status).toBe('initial');
+        expect(syncCount).toBe(0);
+        presenter.build();
+        presenter.build();
+        expect(syncCount).toBe(1);
+    });
+});

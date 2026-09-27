@@ -26,11 +26,13 @@ describe('ltc-icon', () => {
         return el;
     }
 
-    it('populates state.library from the library attribute on upgrade', async () => {
+    it('reads library and name from root attributes', async () => {
         const el = mount('ltc-icon', { library: 'core', name: 'check' });
         await flush();
-        expect(el.presenter.state.library).toBe('core');
-        expect(el.presenter.state.name).toBe('check');
+        expect(el.library).toBe('core');
+        expect(el.name).toBe('check');
+        expect(el.presenter.state.library).toBeUndefined();
+        expect(el.presenter.state.name).toBeUndefined();
     });
 
     it('renders the resolved SVG into the host', async () => {
@@ -46,7 +48,7 @@ describe('ltc-icon', () => {
         document.body.append(el);
         hosts.push(el);
         await failed;
-        expect(el.presenter.state.library).toBe('default');
+        expect(el.library).toBe('default');
         expect(el.innerHTML).not.toContain('<svg');
     });
 
@@ -57,8 +59,8 @@ describe('ltc-icon', () => {
         document.body.append(el);
         hosts.push(el);
         await flush();
-        expect(el.presenter.state.library).toBe('core');
-        expect(el.presenter.state.name).toBe('check');
+        expect(el.library).toBe('core');
+        expect(el.name).toBe('check');
         expect(el.innerHTML).toContain('<svg');
     });
 
@@ -69,7 +71,7 @@ describe('ltc-icon', () => {
         document.body.append(el);
         hosts.push(el);
         await flush();
-        expect(el.presenter.state.library).toBe('core');
+        expect(el.library).toBe('core');
         expect(el.innerHTML).toContain('<svg');
     });
 
@@ -79,7 +81,7 @@ describe('ltc-icon', () => {
         const first = el.innerHTML;
         el.setAttribute('name', 'circle');
         await flush();
-        expect(el.presenter.state.name).toBe('circle');
+        expect(el.name).toBe('circle');
         expect(el.innerHTML).toContain('<svg');
         expect(el.innerHTML).not.toBe(first);
     });
@@ -94,7 +96,7 @@ describe('ltc-icon', () => {
         expect(el.innerHTML).toContain('bi-check2');
         el.setAttribute('library', 'test-star');
         await flush();
-        expect(el.presenter.state.library).toBe('test-star');
+        expect(el.library).toBe('test-star');
         expect(el.innerHTML).toContain('data-test="star"');
     });
 

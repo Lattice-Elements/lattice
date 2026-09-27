@@ -1,5 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import Vertical from '../../mixins/Vertical.js';
+import { Vertical } from '../../mixins/properties.js';
 
 export default class DividerPresenter extends ComponentPresenter.with(
     Vertical,
@@ -7,7 +7,7 @@ export default class DividerPresenter extends ComponentPresenter.with(
     constructor(root) {
         super(root);
         this.watch('vertical', () => {
-            const orientation = this.state.vertical ? 'vertical' : 'horizontal';
+            const orientation = this.vertical ? 'vertical' : 'horizontal';
             this.root.setAttribute('aria-orientation', orientation);
         });
     }

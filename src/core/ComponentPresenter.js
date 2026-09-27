@@ -14,6 +14,8 @@ export default class ComponentPresenter {
             const descriptors = Object.getOwnPropertyDescriptors(mixin);
             delete descriptors.id;
             delete descriptors.props;
+            delete descriptors.reflectedProps;
+            delete descriptors.attributeChanged;
             delete descriptors.init;
             delete descriptors.sync;
             for (const key in descriptors)
@@ -49,6 +51,11 @@ export default class ComponentPresenter {
         return mixins.flatMap(mixin => mixin.props || []);
     }
 
+    static get reflectedProperties() {
+        const mixins = this.mixins || [];
+        return mixins.flatMap(mixin => mixin.reflectedProps || []);
+    }
+
     #watchers = {};
 
     constructor(root, initial = {}) {
@@ -80,6 +87,15 @@ export default class ComponentPresenter {
         for (const watcher of watchers) watcher();
     }
 
+    attributeChanged(prop, value) {
+        const mixin = (this.constructor.mixins || []).find(candidate =>
+            candidate.props?.includes(prop)
+        );
+        if (mixin?.attributeChanged)
+            return mixin.attributeChanged.call(this, value);
+        this[prop] = value;
+    }
+
     replay(propertyKeys) {
         for (const prop of propertyKeys) {
             if (!Object.hasOwn(this.root, prop)) continue;
@@ -97,20 +113,6 @@ export default class ComponentPresenter {
             detail
         });
         this.root.dispatchEvent(event);
-    }
-
-    syncAttributeState(key) {
-        if (!this.state.built) return;
-        const stateValue = this.state[key];
-        const attrValue = this.root.getAttribute(key);
-        if (attrValue !== stateValue)
-            this.root.setAttribute(key, stateValue);
-    }
-
-    sync(mixinId) {
-        const mixins = this.constructor.mixins || [];
-        const targetMixin = mixins.find(mixin => mixin.id === mixinId);
-        if (targetMixin) targetMixin.sync.call(this);
     }
 
     get slots() {

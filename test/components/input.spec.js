@@ -1,0 +1,186 @@
+import LatticeComponent from '../../src/core/LatticeComponent.js';
+import InputPresenter from '../../src/components/input/InputPresenter.js';
+import '../../src/components.js';
+
+describe('ltc-input', () => {
+    let hosts;
+
+    beforeEach(() => {
+        hosts = [];
+    });
+
+    afterEach(() => {
+        for (const host of hosts) host.remove();
+    });
+
+    function mount(attrs = {}) {
+        const el = document.createElement('ltc-input');
+        for (const [key, value] of Object.entries(attrs))
+            el.setAttribute(key, value);
+        document.body.append(el);
+        hosts.push(el);
+        return el;
+    }
+
+    function controlOf(el) {
+        return el.querySelector('input');
+    }
+
+    it('applies presenter defaults and input-specific defaults', () => {
+        const el = mount();
+        const control = controlOf(el);
+
+        expect(el.disabled).toBeFalse();
+        expect(control.disabled).toBeFalse();
+        expect(el.size).toBe('medium');
+        expect(el.type).toBe('text');
+        expect(control.type).toBe('text');
+        expect(el.variant).toBe('standard');
+        expect(el.presenter.state).toEqual({ built: true });
+        el.size = 'large';
+        expect(el.getAttribute('size')).toBe('large');
+        expect(control.hasAttribute('size')).toBeFalse();
+    });
+
+    it('synchronizes disabled state to the native input', () => {
+        const el = mount();
+        const control = controlOf(el);
+
+        el.disabled = '';
+        expect(el.disabled).toBeTrue();
+        expect(control.disabled).toBeTrue();
+        el.disabled = false;
+        expect(control.disabled).toBeFalse();
+    });
+
+    it('adds and removes native string attributes', () => {
+        const el = mount({ name: 'account', placeholder: 'Email' });
+        const control = controlOf(el);
+
+        expect(control.getAttribute('name')).toBe('account');
+        expect(control.getAttribute('placeholder')).toBe('Email');
+        el.removeAttribute('name');
+        el.placeholder = null;
+        expect(control.hasAttribute('name')).toBeFalse();
+        expect(control.hasAttribute('placeholder')).toBeFalse();
+    });
+
+    it('updates type and exposes the native live value', () => {
+        const el = mount({ type: 'email' });
+        const control = controlOf(el);
+
+        expect(control.type).toBe('email');
+        el.type = 'number';
+        expect(control.type).toBe('number');
+        el.type = 'text';
+        el.value = 'presenter';
+        expect(control.value).toBe('presenter');
+        control.value = 'native';
+        expect(el.value).toBe('native');
+        expect(control.isConnected).toBeTrue();
+    });
+
+    it('removes the native type attribute when the host attribute is removed', () => {
+        const el = mount({ type: 'email' });
+        const control = controlOf(el);
+
+        el.removeAttribute('type');
+
+        expect(el.type).toBe('text');
+        expect(control.type).toBe('text');
+        expect(control.hasAttribute('type')).toBeFalse();
+    });
+
+    it('reads native changes without a mirrored presenter value', () => {
+        const el = mount({ name: 'account', required: '' });
+        const control = controlOf(el);
+
+        control.setAttribute('name', 'native-name');
+        control.required = false;
+        control.disabled = true;
+        control.value = 'autofilled';
+
+        expect(el.name).toBe('native-name');
+        expect(el.required).toBeFalse();
+        expect(el.disabled).toBeTrue();
+        expect(el.value).toBe('autofilled');
+        expect(el.presenter.state.name).toBeUndefined();
+        expect(el.presenter.state.required).toBeUndefined();
+        expect(el.presenter.state.disabled).toBeUndefined();
+        expect(el.presenter.state.value).toBeUndefined();
+    });
+
+    it('reads the native value after a form reset', () => {
+        const form = document.createElement('form');
+        const el = document.createElement('ltc-input');
+        form.append(el);
+        document.body.append(form);
+        hosts.push(form);
+        const control = controlOf(el);
+        control.defaultValue = 'default';
+        el.value = 'changed';
+
+        form.reset();
+
+        expect(el.value).toBe('default');
+        expect(control.value).toBe('default');
+    });
+
+    it('uses a declarative value as the native form-reset default', () => {
+        const form = document.createElement('form');
+        const el = document.createElement('ltc-input');
+        el.setAttribute('value', 'initial');
+        form.append(el);
+        document.body.append(form);
+        hosts.push(form);
+        const control = controlOf(el);
+
+        expect(control.defaultValue).toBe('initial');
+        el.value = 'changed';
+        form.reset();
+
+        expect(el.value).toBe('initial');
+        expect(control.value).toBe('initial');
+    });
+
+    it('updates the reset default without replacing a dirty live value', () => {
+        const el = mount({ value: 'initial' });
+        const control = controlOf(el);
+        el.value = 'live';
+
+        el.setAttribute('value', 'next');
+
+        expect(control.defaultValue).toBe('next');
+        expect(el.value).toBe('live');
+        el.removeAttribute('value');
+        expect(control.defaultValue).toBe('');
+        expect(el.value).toBe('live');
+    });
+
+    it('replays properties assigned before custom-element upgrade', () => {
+        const tag = 'ltc-test-input-replay';
+        const el = document.createElement(tag);
+        el.name = 'account';
+        el.placeholder = 'Email';
+        el.type = 'email';
+        el.value = 'before-upgrade';
+        el.disabled = '';
+        el.readonly = '';
+        el.required = '';
+        const Component = class extends LatticeComponent.present(
+            InputPresenter
+        ) {};
+        customElements.define(tag, Component);
+        document.body.append(el);
+        hosts.push(el);
+        const control = controlOf(el);
+
+        expect(control.getAttribute('name')).toBe('account');
+        expect(control.getAttribute('placeholder')).toBe('Email');
+        expect(control.type).toBe('email');
+        expect(control.value).toBe('before-upgrade');
+        expect(control.disabled).toBeTrue();
+        expect(control.hasAttribute('readonly')).toBeTrue();
+        expect(control.hasAttribute('required')).toBeTrue();
+    });
+});

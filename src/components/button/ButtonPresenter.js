@@ -1,12 +1,14 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Caret from '../../mixins/Caret.js';
-import Color from '../../mixins/Color.js';
-import Disabled from '../../mixins/Disabled.js';
 import Loading from '../../mixins/Loading.js';
 import Spinner from '../../mixins/Spinner.js';
-import Size from '../../mixins/Size.js';
-import Type from '../../mixins/Type.js';
-import Variant from '../../mixins/Variant.js';
+import {
+    Color,
+    Disabled,
+    ButtonType,
+    Size,
+    Variant,
+} from '../../mixins/properties.js';
 
 export default class ButtonPresenter extends ComponentPresenter.with(
     Caret,
@@ -15,16 +17,17 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Loading,
     Size,
     Spinner,
-    Type,
+    ButtonType,
     Variant,
 ).proxy(
     'focus', 'blur', 'click'
 ) {
     constructor(root) {
-        super(root, { type: 'button' });
+        super(root);
         this.control = root.ownerDocument.createElement('button');
+        this.control.type = 'button';
         this.watch(['loading', 'disabled'], () => {
-            this.control.disabled = this.state.loading || this.state.disabled;
+            this.control.disabled = this.loading || this.disabled;
         });
     }
 

@@ -1,6 +1,6 @@
 import ComponentPresenter from '../../src/core/ComponentPresenter.js';
 import LatticeComponent from '../../src/core/LatticeComponent.js';
-import Size from '../../src/mixins/Size.js';
+import { Size } from '../../src/mixins/properties.js';
 import '../../src/components.js';
 
 function sizedPresenter(root = document.createElement('div')) {
@@ -8,11 +8,11 @@ function sizedPresenter(root = document.createElement('div')) {
 }
 
 describe('attribute reflection (Size/Variant/Color)', () => {
-    it('writes nothing to the DOM before build', () => {
+    it('uses the root attribute before build', () => {
         const root = document.createElement('div');
         const presenter = sizedPresenter(root);
         presenter.size = 'large';
-        expect(root.hasAttribute('size')).toBeFalse();
+        expect(root.getAttribute('size')).toBe('large');
     });
 
     it('reflects property sets to attributes after build', () => {
@@ -21,17 +21,17 @@ describe('attribute reflection (Size/Variant/Color)', () => {
         presenter.build();
         presenter.size = 'large';
         expect(root.getAttribute('size')).toBe('large');
-        expect(presenter.state.size).toBe('large');
+        expect(presenter.state.size).toBeUndefined();
     });
 
-    it('skips the DOM write when attribute already matches state', () => {
+    it('skips the DOM write when the attribute already matches', () => {
         const root = document.createElement('div');
         const presenter = sizedPresenter(root);
         presenter.build();
         const spy = spyOn(root, 'setAttribute').and.callThrough();
         presenter.size = 'large';
         expect(spy).toHaveBeenCalledTimes(1);
-        presenter.syncAttributeState('size');
+        presenter.size = 'large';
         expect(spy).toHaveBeenCalledTimes(1);
     });
 
@@ -40,22 +40,23 @@ describe('attribute reflection (Size/Variant/Color)', () => {
         el.setAttribute('size', 'large');
         document.body.append(el);
         try {
-            expect(el.presenter.state.size).toBe('large');
+            expect(el.size).toBe('large');
+            expect(el.presenter.state.size).toBeUndefined();
             expect(el.getAttribute('size')).toBe('large');
         } finally {
             el.remove();
         }
     });
 
-    it('round-trips attribute -> state -> attribute without looping', () => {
+    it('round-trips attribute and property access without looping', () => {
         const el = document.createElement('ltc-button');
         document.body.append(el);
         try {
             el.setAttribute('size', 'large');
-            expect(el.presenter.state.size).toBe('large');
+            expect(el.size).toBe('large');
             el.size = 'small';
             expect(el.getAttribute('size')).toBe('small');
-            expect(el.presenter.state.size).toBe('small');
+            expect(el.presenter.state.size).toBeUndefined();
         } finally {
             el.remove();
         }
@@ -71,7 +72,9 @@ describe('attribute reflection (Size/Variant/Color)', () => {
         customElements.define(tag, Component);
         document.body.append(el);
         try {
-            expect(el.presenter.state.size).toBe('large');
+            expect(el.size).toBe('large');
+            expect(el.getAttribute('size')).toBe('large');
+            expect(el.presenter.state.size).toBeUndefined();
         } finally {
             el.remove();
         }

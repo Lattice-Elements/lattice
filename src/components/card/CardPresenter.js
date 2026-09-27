@@ -1,6 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import Size from '../../mixins/Size.js';
-import Variant from '../../mixins/Variant.js';
+import { Size, Variant } from '../../mixins/properties.js';
 
 export default class CardPresenter extends ComponentPresenter.with(
     Size,

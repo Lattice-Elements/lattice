@@ -1,0 +1,46 @@
+import Attribute from './factories/Attribute.js';
+import ControlAttribute from './factories/ControlAttribute.js';
+import ControlProperty from './factories/ControlProperty.js';
+import {
+    attributePresence,
+    booleanValue,
+    fallback,
+    replaceNullish,
+} from '../core/propertyValues.js';
+
+export const Autocapitalize = ControlAttribute('autocapitalize');
+export const Autocomplete = ControlAttribute('autocomplete');
+export const Autocorrect = ControlAttribute('autocorrect');
+export const Autofocus = ControlAttribute('autofocus', attributePresence);
+export const Checked = ControlProperty('checked', booleanValue);
+export const ButtonType = ControlProperty('type', replaceNullish('button'));
+export const ControlDisabled = ControlProperty('disabled', booleanValue);
+export const Color = Attribute('color', fallback('default'));
+export const Disabled = Attribute('disabled', attributePresence);
+export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
+export const Enterkeyhint = ControlAttribute('enterkeyhint');
+export const Indeterminate = ControlProperty('indeterminate', booleanValue);
+export const Inputmode = ControlAttribute('inputmode');
+export const InputVariant = Attribute('variant', fallback('standard'));
+export const IconName = Attribute('name');
+export const Label = Attribute('label');
+export const Library = Attribute('library', fallback('default'));
+export const Max = ControlAttribute('max');
+export const Maxlength = ControlAttribute('maxlength');
+export const MenuItemType = Attribute('type');
+export const MenuItemValue = Attribute('value');
+export const MenuItemChecked = Attribute('checked', attributePresence);
+export const Min = ControlAttribute('min');
+export const Minlength = ControlAttribute('minlength');
+export const Name = ControlAttribute('name');
+export const Open = ControlProperty('open', booleanValue);
+export const Pattern = ControlAttribute('pattern');
+export const Placeholder = ControlAttribute('placeholder');
+export const Readonly = ControlAttribute('readonly', attributePresence);
+export const Required = ControlAttribute('required', attributePresence);
+export const Size = Attribute('size', fallback('medium'));
+export const Step = ControlAttribute('step');
+export const Type = ControlProperty('type');
+export const Value = ControlProperty('value');
+export const Variant = Attribute('variant');
+export const Vertical = Attribute('vertical', attributePresence);

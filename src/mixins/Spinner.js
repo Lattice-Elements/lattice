@@ -3,10 +3,10 @@ const Spinner = {
 
     init() {
         this.watch('loading', () => {
-            const { loading, spinner } = this.state;
-            if (loading && !spinner?.isConnected)
+            const { spinner } = this.state;
+            if (this.loading && !spinner?.isConnected)
                 this.attachSpinner();
-            if (!loading && spinner?.isConnected)
+            if (!this.loading && spinner?.isConnected)
                 spinner.remove();
         });
         return {};
