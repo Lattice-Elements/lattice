@@ -47,7 +47,8 @@ describe('ltc-input', () => {
         const box = el.querySelector(':scope > .ltc-input-box');
         const control = controlOf(el);
 
-        expect([...el.children]).toEqual([label, box, help]);
+        expect([...el.childNodes]).toEqual([label, box, help]);
+        expect(label.textContent).toBe('Email address');
         expect([...box.children]).toEqual([prefix, control, suffix]);
         expect(control.id).toBe('account-email-control');
         expect(label.htmlFor).toBe(control.id);

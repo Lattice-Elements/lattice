@@ -58,7 +58,12 @@ export default class InputPresenter extends ComponentPresenter.with(
     }
 
     get managedChildNodes() {
-        return [this.label];
+        return [this.label, this.box];
+    }
+
+    getSlotKey(node) {
+        const key = super.getSlotKey(node);
+        return key === 'body' ? 'label' : key;
     }
 
     attach(key, ...nodes) {
