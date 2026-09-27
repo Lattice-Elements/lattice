@@ -42,7 +42,7 @@ ltc-checkbox {
     > label {
         position: relative;
         display: flex;
-        align-items: center;
+        align-items: end;
         line-height: 1.0;
         font-family: var(--ltc-font-sans);
         font-weight: var(--ltc-font-weight-normal);
