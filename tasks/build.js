@@ -8,7 +8,7 @@ async function buildJs({ minify, outdir }) {
         bundle: true,
         outfile: `${outdir}/index.js`,
         format: 'iife',
-        sourcemap: 'inline',
+        sourcemap: true,
         sourcesContent: true,
         minify,
         target: ['es2020'],
@@ -33,7 +33,7 @@ export async function build({ minify = false, outdir = 'dist' } = {}) {
 
 const isMain = process.argv[1] === fileURLToPath(import.meta.url);
 if (isMain) {
-    build({ minify: false }).catch(err => {
+    build({ minify: true }).catch(err => {
         console.error(err);
         process.exit(1);
     });

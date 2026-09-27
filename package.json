@@ -5,7 +5,7 @@
   "license": "MIT",
   "author": "mator",
   "type": "module",
-  "main": "src/index.js",
+  "main": "dist/index.js",
   "scripts": {
     "build": "node tasks/build.js",
     "build:docs": "node tasks/docs/build.js",
