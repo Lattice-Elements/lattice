@@ -46,6 +46,11 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @method focus(options) - Sets focus on the input.
  * @method blur() - Removes focus from the input.
  * @method select() - Selects all the text in the input.
+ * @method setSelectionRange() - Sets the start and end positions of the text selection (0-based).
+ * @method setRangeText() - Replaces a range of text with a new string.
+ * @method stepUp() - Increments the value of a numeric input type by the value of the step attribute.
+ * @method stepDown() - Decrements the value of a numeric input type by the value of the step attribute.
+ * @method showPicker() - Displays the browser picker for an input element if supported.
  */
 class LatticeInput extends LatticeComponent.present(InputPresenter) {}
 

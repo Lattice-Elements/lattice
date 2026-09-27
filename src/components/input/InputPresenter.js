@@ -33,7 +33,10 @@ export default class InputPresenter extends ComponentPresenter.with(
     Type,
     Value,
 ).proxy(
-    'focus', 'blur', 'select'
+    'focus', 'blur',
+    'select', 'setSelectionRange', 'setRangeText',
+    'stepUp', 'stepDown',
+    'showPicker',
 ) {
     constructor(root) {
         super(root);
