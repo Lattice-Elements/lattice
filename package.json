@@ -20,6 +20,7 @@
     "test:install": "playwright install chromium"
   },
   "devDependencies": {
+    "@shoelace-style/shoelace": "^2.20.1",
     "codejar": "^4.3.0",
     "esbuild": "^0.28.2",
     "highlight.js": "^11.12.0",
