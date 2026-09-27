@@ -8,20 +8,26 @@ async function main() {
         options: {
             filter: { type: 'string' },
             samples: { type: 'string', default: '20' },
-            iterations: { type: 'string', default: '10000' },
+            iterations: { type: 'string' },
             warmup: { type: 'string', default: '5' }
         },
         strict: true,
         allowPositionals: false
     });
-    const config = { filter: values.filter ?? '' };
-    for (const key of ['samples', 'iterations', 'warmup']) {
+    const config = { filter: values.filter ?? '', defaultIterations: 10000 };
+    for (const key of ['samples', 'warmup']) {
         const value = Number(values[key]);
         const minimum = key === 'warmup' ? 0 : 1;
         if (!/^\d+$/.test(values[key]) || !Number.isSafeInteger(value) || value < minimum) {
             throw new Error(`--${key} must be a safe integer >= ${minimum}`);
         }
         config[key] = value;
+    }
+    if (values.iterations !== undefined) {
+        const value = Number(values.iterations);
+        if (!/^\d+$/.test(values.iterations) || !Number.isSafeInteger(value) || value < 1)
+            throw new Error('--iterations must be a safe integer >= 1');
+        config.iterations = value;
     }
 
     const files = await discover(resolve('bench/scenarios'), '.bench.js');
@@ -40,6 +46,7 @@ async function main() {
                 if (!scenario || typeof scenario !== 'object' || Array.isArray(scenario)
                     || typeof scenario.name !== 'string' || !scenario.name.trim()
                     || typeof scenario.run !== 'function'
+                    || (scenario.iterations !== undefined && (!Number.isSafeInteger(scenario.iterations) || scenario.iterations < 1))
                     || (scenario.setup !== undefined && typeof scenario.setup !== 'function')
                     || (scenario.teardown !== undefined && typeof scenario.teardown !== 'function')) {
                     throw new Error(`Invalid benchmark scenario contract: ${file}`);
@@ -52,24 +59,25 @@ async function main() {
             for (const { scenario, file } of selected) {
                 let context;
                 const rawSamples = [];
+                const iterations = config.iterations ?? scenario.iterations ?? config.defaultIterations;
                 try {
                     context = await scenario.setup?.();
                     for (let batch = 0; batch < config.warmup; batch++) {
-                        for (let iteration = 0; iteration < config.iterations; iteration++) {
+                        for (let iteration = 0; iteration < iterations; iteration++) {
                             await scenario.run(context);
                         }
                     }
                     for (let sample = 0; sample < config.samples; sample++) {
                         const start = performance.now();
-                        for (let iteration = 0; iteration < config.iterations; iteration++) {
+                        for (let iteration = 0; iteration < iterations; iteration++) {
                             await scenario.run(context);
                         }
-                        rawSamples.push((performance.now() - start) / config.iterations);
+                        rawSamples.push((performance.now() - start) / iterations);
                     }
                 } finally {
                     await scenario.teardown?.(context);
                 }
-                results.push({ name: scenario.name, file, rawSamples });
+                results.push({ name: scenario.name, file, iterations, rawSamples });
             }
             return {
                 results,
@@ -115,10 +123,12 @@ async function main() {
     await mkdir(directory, { recursive: true });
     await writeFile(resolve(directory, 'results.json'), JSON.stringify(report, null, 4) + '\n');
 
-    console.log(`Benchmarks (ms/operation): ${config.samples} samples, ${config.iterations} iterations, ${config.warmup} warmup batches`);
+    const iterations = config.iterations === undefined ? 'scenario/default iterations' : `${config.iterations} iterations`;
+    console.log(`Benchmarks (ms/operation): ${config.samples} samples, ${iterations}, ${config.warmup} warmup batches`);
     console.table(result.results.map(entry => ({
         name: entry.name,
         samples: entry.samples,
+        iterations: entry.iterations,
         median: entry.median.toFixed(6),
         mean: entry.mean.toFixed(6),
         min: entry.min.toFixed(6),

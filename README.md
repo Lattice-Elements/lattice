@@ -72,6 +72,7 @@ scenario object with a unique descriptive name and these lifecycle functions:
 ```js
 export default {
     name: 'my operation',
+    iterations: 100,
     setup() {
         return { root: document.createElement('div') };
     },
@@ -92,14 +93,16 @@ Keep assertions in setup/teardown to avoid including them in measurements.
 See `bench/scenarios/facade.bench.js` for a working library example.
 
 Defaults are 5 warmup batches, 20 measured samples, and 10,000 operations per
-batch. `--filter` selects scenario names by case-sensitive substring; no matches
-fail the command. Sample and iteration counts must be positive integers;
-warmup may be zero. Timing uses browser `performance.now()`, excludes setup,
-teardown, warmup, and Playwright round trips, and includes invocation/await
-overhead. One operation means one call to `run`. DOM work does not implicitly
-wait for layout or paint; explicitly await frames if that is what you measure.
-Increase iterations when measuring fast operations to reduce timer-resolution
-noise. Coverage is never enabled for benchmarks.
+batch. A scenario may set `iterations` to use a more appropriate default for an
+expensive operation. The `--iterations` option overrides all scenario defaults.
+`--filter` selects scenario names by case-sensitive substring; no matches fail
+the command. Sample and iteration counts must be positive integers; warmup may
+be zero. Timing uses browser `performance.now()`, excludes setup, teardown,
+warmup, and Playwright round trips, and includes invocation/await overhead. One
+operation means one call to `run`. DOM work does not implicitly wait for layout
+or paint; explicitly await frames if that is what you measure. Increase
+iterations when measuring fast operations to reduce timer-resolution noise.
+Coverage is never enabled for benchmarks.
 
 The console reports mean, median, minimum, maximum, and nearest-rank p95 in
 milliseconds per operation. `benchmark-results/results.json` contains those
