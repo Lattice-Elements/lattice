@@ -27,9 +27,8 @@ import css from 'highlight.js/lib/languages/css';
 
 import { build } from '../build.js';
 import { loadComponentPages } from './components.js';
-import { escapeHtml } from './templates/html.js';
+import { escapeHtml, renderPreviewShell } from './templates/html.js';
 import { renderCodePanel } from './templates/codePanel.js';
-import { renderLiveExampleInner } from './templates/liveExample.js';
 import {
     renderNavigation,
     renderNavigationGroup,
@@ -78,13 +77,6 @@ const HTML_ENTITIES = {
 
 const ENTITY_PATTERN = /&(lt|gt|amp|quot|apos|#39);/g;
 
-const CODE_LANGUAGE_LABELS = {
-    html: 'HTML',
-    javascript: 'JavaScript',
-    css: 'CSS',
-    bash: 'Terminal',
-};
-
 // highlight.js registers HTML under its XML grammar.
 const HIGHLIGHT_LANGUAGE_NAMES = {
     html: 'xml',
@@ -130,9 +122,8 @@ function highlightOneCodeBlock(language, escapedCode) {
 
     const rawCode = decodeHtmlEntities(escapedCode);
     const highlightedCode = hljs.highlight(rawCode, { language: highlightLanguage }).value;
-    const label = CODE_LANGUAGE_LABELS[language];
 
-    return renderCodePanel({ language, label, highlightedCode });
+    return renderCodePanel({ language, highlightedCode });
 }
 
 function highlightCodeBlocks(htmlContent) {
@@ -146,7 +137,7 @@ function enhanceLiveExamples(htmlContent) {
     return htmlContent.replace(
         LIVE_EXAMPLE_OPEN_TAG_PATTERN,
         (openingTag, component, exampleId) => {
-            const innerHtml = renderLiveExampleInner({ component, exampleId });
+            const innerHtml = renderPreviewShell({ component, exampleId });
             return `${openingTag}${innerHtml}`;
         },
     );

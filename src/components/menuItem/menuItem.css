@@ -45,6 +45,7 @@ ltc-menu-item {
         text-align: right;
         font-size: var(--ltc-font-size-small);
         align-self: center;
+        color: var(--ltc-color-neutral-500);
     }
 
     > [data-ltc-expand] {

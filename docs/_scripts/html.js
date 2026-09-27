@@ -22,9 +22,10 @@ export function escapeHtml(value) {
 // stay identical by construction.
 export function renderPreviewShell({ component, exampleId }) {
     return (
-        `<div class="component-preview">` +
-        `<div class="preview-stage" aria-label="Live ${component} example: ${exampleId}"></div>` +
-        `</div>`
+        `<div class="component-preview">
+            <div class="preview-stage" 
+                 aria-label="Live ${component} example: ${exampleId}"></div>
+        </div>`
     );
 }
 

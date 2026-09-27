@@ -2,7 +2,7 @@ import { CodeJar } from 'codejar';
 import hljs from 'highlight.js/lib/core';
 import xml from 'highlight.js/lib/languages/xml';
 import { copyText } from './clipboard.js';
-import { escapeHtml, renderCopyButton, renderPreviewShell } from './html.js';
+import { escapeHtml, renderPreviewShell } from './html.js';
 
 hljs.registerLanguage('xml', xml);
 
