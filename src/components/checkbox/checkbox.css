@@ -1,40 +1,54 @@
 ltc-checkbox {
     display: inline-block;
+    vertical-align: middle;
 
     /* SIZES */
     &[size="small"] {
-        --toggle-size: var(--ltc-toggle-size-small);
-        font-size: var(--ltc-input-font-size-small);
+        --ltc-box-size: 0.875rem;
+        --ltc-checkbox-help-text-font-size: var(--ltc-font-size-x-small);
+        font-size: var(--ltc-font-size-small);
     }
 
-    &[size="medium"] {
-        --toggle-size: var(--ltc-toggle-size-medium);
-        font-size: var(--ltc-input-font-size-medium);
+    &[size="medium"],
+    &:not([size]) {
+        --ltc-box-size: 1.125rem;
+        --ltc-checkbox-help-text-font-size: var(--ltc-font-size-small);
+        font-size: var(--ltc-font-size-medium);
     }
 
     &[size="large"] {
-        --toggle-size: var(--ltc-toggle-size-large);
-        font-size: var(--ltc-input-font-size-large);
+        --ltc-box-size: 1.375rem;
+        --ltc-checkbox-help-text-font-size: var(--ltc-font-size-medium);
+        font-size: var(--ltc-font-size-large);
     }
 
     /* states */
-    &[checked] {
+    &[checked],
+    &[indeterminate] {
         > label > .ltc-checkbox-box {
             border-color: var(--ltc-color-primary-600);
             background-color: var(--ltc-color-primary-600);
         }
     }
 
+    &[disabled] {
+        > label {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
     /* children */
     > label {
         position: relative;
-        display: inline-flex;
-        align-items: flex-start;
-        font-family: var(--sl-input-font-family);
-        font-weight: var(--sl-input-font-weight);
-        color: var(--sl-input-label-color);
-        vertical-align: middle;
+        display: flex;
+        align-items: center;
+        line-height: 1.0;
+        font-family: var(--ltc-font-sans);
+        font-weight: var(--ltc-font-weight-normal);
+        color: inherit;
         cursor: pointer;
+        user-select: none;
 
         > input[type="checkbox"] {
             position: absolute;
@@ -50,17 +64,31 @@ ltc-checkbox {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: var(--toggle-size);
-            height: var(--toggle-size);
-            border: solid var(--ltc-input-border-width) var(--ltc-input-border-color);
+            width: var(--ltc-box-size);
+            height: var(--ltc-box-size);
+            margin-right: 0.5em;
+            border: solid 1px var(--ltc-color-neutral-400);
             border-radius: 2px;
-            background-color: var(--ltc-input-background-color);
+            background-color: var(--ltc-color-neutral-0);
             color: var(--ltc-color-neutral-0);
             transition:
                 var(--ltc-transition-fast) border-color,
                 var(--ltc-transition-fast) background-color,
                 var(--ltc-transition-fast) color,
                 var(--ltc-transition-fast) box-shadow;
+
+            > ltc-icon {
+                width: var(--ltc-box-size);
+                height: var(--ltc-box-size);
+                display: inline-flex;
+            }
         }
+    }
+
+    > [data-slot="help-text"] {
+        display: block;
+        color: var(--ltc-color-neutral-600);
+        font-size: var(--ltc-checkbox-help-text-font-size);
+        margin-top: var(--ltc-spacing-3x-small);
     }
 }

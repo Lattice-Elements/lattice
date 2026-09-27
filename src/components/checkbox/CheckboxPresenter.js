@@ -31,12 +31,10 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         this.box.className = 'ltc-checkbox-box';
 
         this.watch('checked', () => {
+            if (this.checked && this.indeterminate)
+                this.indeterminate = false;
             this.root.toggleAttribute('checked', this.checked);
-            if (this.checked) {
-                this.box.append(this.checkIcon);
-            } else if (this.checkIcon.isConnected) {
-                this.checkIcon.remove();
-            }
+            this.updateCheckIcon();
         });
 
         this.watch('defaultChecked', () => {
@@ -45,8 +43,12 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         });
 
         this.watch('indeterminate', () => {
+            if (this.indeterminate && this.checked)
+                this.checked = false;
+            this.root.toggleAttribute('indeterminate', this.indeterminate);
             const iconName = this.indeterminate ? 'indeterminate' : 'check';
             this.checkIcon.setAttribute('name', iconName);
+            this.updateCheckIcon();
         });
 
         this.control.addEventListener('change', () => {
@@ -62,10 +64,18 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         };
     }
 
+    updateCheckIcon() {
+        if (this.checked || this.indeterminate) {
+            this.box.append(this.checkIcon);
+        } else if (this.checkIcon.isConnected) {
+            this.checkIcon.remove();
+        }
+    }
+
     get slots() {
         return {
             body: () => this.createBodySlot('label'),
-            helpText: null
+            'help-text': null
         };
     }
 

@@ -1,6 +1,7 @@
 import ButtonPresenter from './components/button/ButtonPresenter.js';
 import ButtonGroupPresenter from './components/buttonGroup/ButtonGroupPresenter.js';
 import CardPresenter from './components/card/CardPresenter.js';
+import CheckboxPresenter from './components/checkbox/CheckboxPresenter.js';
 import DetailsPresenter from './components/details/DetailsPresenter.js';
 import DividerPresenter from './components/divider/DividerPresenter.js';
 import IconPresenter from './components/icon/IconPresenter.js';
@@ -12,6 +13,7 @@ export default [
     ButtonPresenter,
     ButtonGroupPresenter,
     CardPresenter,
+    CheckboxPresenter,
     DetailsPresenter,
     DividerPresenter,
     IconPresenter,
