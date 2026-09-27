@@ -339,7 +339,7 @@ ltc-playground {
         .preview-stage {
             position: relative;
             display: block;
-            padding: var(--ltc-spacing-medium);
+            padding: var(--ltc-spacing-x-large);
         }
     }
 
