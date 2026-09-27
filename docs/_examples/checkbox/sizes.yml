@@ -1,0 +1,6 @@
+name: Sizes
+description: Use the `size` attribute to change a checkbox’s size.
+source: |-
+  <ltc-checkbox size="small">Small</ltc-checkbox><br>
+  <ltc-checkbox size="medium">Medium</ltc-checkbox><br>
+  <ltc-checkbox size="large">Large</ltc-checkbox>

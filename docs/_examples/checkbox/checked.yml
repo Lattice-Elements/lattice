@@ -1,0 +1,4 @@
+name: Checked
+description: Use the `checked` attribute to activate the checkbox.
+source: |-
+  <ltc-checkbox checked>Checked</ltc-checkbox>

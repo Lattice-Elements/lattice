@@ -1,0 +1,4 @@
+name: Basic
+description: A checkbox.
+source: |-
+  <ltc-checkbox>Checkbox</ltc-checkbox>

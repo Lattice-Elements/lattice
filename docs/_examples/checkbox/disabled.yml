@@ -1,0 +1,4 @@
+name: Disabled
+description: Use the `disabled` attribute to disable the checkbox.
+source: |-
+  <ltc-checkbox disabled>Disabled</ltc-checkbox>

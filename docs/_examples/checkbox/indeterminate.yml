@@ -1,0 +1,4 @@
+name: Indeterminate
+description: Use the `indeterminate` attribute to make the checkbox indeterminate.
+source: |-
+  <ltc-checkbox indeterminate>Indeterminate</ltc-checkbox>
