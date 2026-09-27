@@ -28,8 +28,3 @@ export function renderPreviewShell({ component, exampleId }) {
         </div>`
     );
 }
-
-// The copy button used on static code panels and inside playgrounds.
-export function renderCopyButton() {
-    return `<button class="copy" type="button">Copy</button>`;
-}

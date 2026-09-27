@@ -9,6 +9,5 @@
 
 export {
     escapeHtml,
-    renderCopyButton,
     renderPreviewShell,
 } from '../../../docs/_scripts/html.js';

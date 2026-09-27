@@ -6,24 +6,24 @@ ltc-button {
 
     /* SIZE */
     &[size="small"] {
-        --ltc-button-height: var(--ltc-button-height-small, 1.875rem);
-        --ltc-button-font-size: var(--ltc-button-font-size-small, 0.875rem);
+        --ltc-button-height: 1.875rem;
+        --ltc-button-font-size: var(--ltc-font-size-small);
         --ltc-button-spacing: var(--ltc-spacing-small);
-        --ltc-button-radius: var(--ltc-button-border-radius-small, 0.25rem);
+        --ltc-button-radius: var(--ltc-border-radius-medium);
     }
 
     &[size="medium"], &:not([size]) {
-        --ltc-button-height: var(--ltc-button-height-medium, 2.5rem);
-        --ltc-button-font-size: var(--ltc-button-font-size-medium, 1rem);
+        --ltc-button-height: 2.5rem;
+        --ltc-button-font-size: var(--ltc-font-size-medium);
         --ltc-button-spacing: var(--ltc-spacing-medium);
-        --ltc-button-radius: var(--ltc-button-border-radius-medium, 0.25rem);
+        --ltc-button-radius: var(--ltc-border-radius-medium);
     }
 
     &[size="large"] {
-        --ltc-button-height: var(--ltc-button-height-large, 3.125rem);
-        --ltc-button-font-size: var(--ltc-button-font-size-large, 1.25rem);
+        --ltc-button-height: 3.125rem;
+        --ltc-button-font-size: var(--ltc-font-size-large);
         --ltc-button-spacing: var(--ltc-spacing-large);
-        --ltc-button-radius: var(--ltc-button-border-radius-large, 0.25rem);
+        --ltc-button-radius: var(--ltc-border-radius-medium);
     }
 
     /* COLOR */
@@ -84,7 +84,7 @@ ltc-button {
     &:not([variant]) > button {
         background-color: var(--ltc-button-background-color);
         color: var(--ltc-button-font-color);
-        border: var(--ltc-button-border-width, 1px) solid;
+        border: 1px solid;
         border-color: var(--ltc-button-border-color);
 
         &:hover:not(:disabled) {
@@ -100,7 +100,7 @@ ltc-button {
 
     &[variant="outline"] > button {
         background-color: transparent;
-        border: var(--ltc-button-border-width, 1px) solid;
+        border: 1px solid;
         border-color: var(--ltc-button-background-color);
         color: var(--ltc-button-background-color);
 
@@ -156,9 +156,9 @@ ltc-button {
         margin: 0;
         padding: 0 var(--ltc-button-spacing);
         border-radius: var(--ltc-button-radius);
-        font-family: var(--ltc-button-font-family, inherit);
+        font-family: inherit;
         font-size: var(--ltc-button-font-size);
-        font-weight: var(--ltc-button-font-weight, 400);
+        font-weight: 400;
         line-height: var(--ltc-line-height-normal, 1.5);
         white-space: nowrap;
         overflow: hidden;
@@ -173,7 +173,7 @@ ltc-button {
         }
 
         &:disabled {
-            opacity: var(--ltc-disabled-opacity, 0.5);
+            opacity: 0.5;
             cursor: not-allowed;
         }
 

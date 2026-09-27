@@ -3,45 +3,45 @@ ltc-input {
 
     /* SIZE */
     &[size="small"] {
-        --ltc-input-height: var(--ltc-input-height-small);
-        --ltc-input-spacing: var(--ltc-input-spacing-small);
-        --ltc-input-border-radius: var(--ltc-input-border-radius-small);
-        --ltc-input-font-size: var(--ltc-input-font-size-small);
-        --ltc-input-help-text-font-size: var(--ltc-input-help-text-font-size-small);
-        --ltc-input-label-font-size: var(--ltc-input-label-font-size-small);
+        --ltc-input-height: 1.875rem;
+        --ltc-input-spacing: var(--ltc-spacing-small);
+        --ltc-input-border-radius: var(--ltc-border-radius-small);
+        --ltc-input-font-size: var(--ltc-font-size-small);
+        --ltc-input-help-text-font-size: var(--ltc-font-size-x-small);
+        --ltc-input-label-font-size: var(--ltc-font-size-small);
     }
 
     &[size="medium"],
     &:not([size]) {
-        --ltc-input-height: var(--ltc-input-height-medium);
-        --ltc-input-spacing: var(--ltc-input-spacing-medium);
-        --ltc-input-border-radius: var(--ltc-input-border-radius-medium);
-        --ltc-input-font-size: var(--ltc-input-font-size-medium);
-        --ltc-input-help-text-font-size: var(--ltc-input-help-text-font-size-medium);
-        --ltc-input-label-font-size: var(--ltc-input-label-font-size-medium);
+        --ltc-input-height: 2.5rem;
+        --ltc-input-spacing: var(--ltc-spacing-medium);
+        --ltc-input-border-radius: var(--ltc-border-radius-medium);
+        --ltc-input-font-size: var(--ltc-font-size-medium);
+        --ltc-input-help-text-font-size: var(--ltc-font-size-small);
+        --ltc-input-label-font-size: var(--ltc-font-size-medium);
     }
 
     &[size="large"] {
-        --ltc-input-height: var(--ltc-input-height-large);
-        --ltc-input-spacing: var(--ltc-input-spacing-large);
-        --ltc-input-border-radius: var(--ltc-input-border-radius-large);
-        --ltc-input-font-size: var(--ltc-input-font-size-large);
-        --ltc-input-help-text-font-size: var(--ltc-input-help-text-font-size-large);
-        --ltc-input-label-font-size: var(--ltc-input-label-font-size-large);
+        --ltc-input-height: 3.125rem;
+        --ltc-input-spacing: var(--ltc-spacing-large);
+        --ltc-input-border-radius: var(--ltc-border-radius-large);
+        --ltc-input-font-size: var(--ltc-font-size-large);
+        --ltc-input-help-text-font-size: var(--ltc-font-size-medium);
+        --ltc-input-label-font-size: var(--ltc-font-size-large);
     }
 
     /* VARIANT */
     &[variant="standard"],
     &:not([variant]) {
         > label > .ltc-input-box {
-            background-color: var(--ltc-input-background-color);
-            border: solid var(--ltc-input-border-width) var(--ltc-input-border-color);
+            background-color: var(--ltc-color-neutral-0);
+            border: solid 1px var(--ltc-color-neutral-400);
         }
     }
 
     &[variant="filled"] {
         > label > .ltc-input-box {
-            background-color: var(--ltc-input-filled-background-color);
+            background-color: var(--ltc-color-neutral-100);
             border: none;
         }
     }
@@ -49,8 +49,8 @@ ltc-input {
     /* DISABLED */
     &[disabled] {
         > label > .ltc-input-box {
-            background-color: var(--ltc-input-background-color-disabled);
-            border-color: var(--ltc-input-border-color-disabled);
+            background-color: var(--ltc-color-neutral-100);
+            border-color: var(--ltc-color-neutral-400);
             opacity: 0.5;
             cursor: not-allowed;
         }
@@ -61,7 +61,7 @@ ltc-input {
         display: flex;
         flex-direction: column;
         gap: var(--ltc-spacing-3x-small);
-        color: var(--ltc-input-label-color);
+        color: inherit;
         font-size: var(--ltc-input-label-font-size);
 
         > .ltc-input-box {
@@ -71,9 +71,9 @@ ltc-input {
             justify-content: start;
             position: relative;
             width: 100%;
-            font-family: var(--ltc-input-font-family);
-            font-weight: var(--ltc-input-font-weight);
-            letter-spacing: var(--ltc-input-letter-spacing);
+            font-family: var(--ltc-font-sans);
+            font-weight: var(--ltc-font-weight-normal);
+            letter-spacing: var(--ltc-letter-spacing-normal);
             vertical-align: middle;
             overflow: hidden;
             cursor: text;
@@ -93,8 +93,8 @@ ltc-input {
                 font-size: inherit;
                 font-weight: inherit;
                 min-width: 0;
-                height: calc(var(--ltc-input-height) - var(--ltc-input-border-width) * 2);
-                color: var(--ltc-input-color);
+                height: calc(var(--ltc-input-height) - 2px);
+                color: var(--ltc-color-neutral-700);
                 border-width: medium;
                 border-style: none;
                 border-color: currentcolor;
@@ -111,7 +111,7 @@ ltc-input {
 
     > [data-slot="help-text"] {
         display: block;
-        color: var(--ltc-input-help-text-color);
+        color: var(--ltc-color-neutral-600);
         font-size: var(--ltc-input-help-text-font-size);
         margin-top: var(--ltc-spacing-3x-small);
     }
