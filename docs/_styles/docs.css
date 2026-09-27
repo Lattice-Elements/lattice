@@ -16,6 +16,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     background-color: var(--ltc-color-neutral-0);
@@ -243,6 +247,11 @@ main {
         display: block;
         padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
         color: inherit;
+
+        &:hover {
+            text-decoration: none;
+            color: var(--ltc-color-primary-600);
+        }
 
         &.level-1 {
             padding-left: var(--ltc-spacing-large);
