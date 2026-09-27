@@ -17,7 +17,7 @@ export default {
             }
         };
         Object.defineProperties(root, createFacade({
-            accessors: ['value'],
+            properties: ['value'],
             getters: ['doubled'],
             methods: ['add']
         }));
