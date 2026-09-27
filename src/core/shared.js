@@ -1,3 +1,12 @@
+let nextGeneratedId = 0;
+
+export function uniqueId(document, preferred) {
+    let candidate = preferred;
+    while (document.getElementById(candidate))
+        candidate = `${preferred}-${++nextGeneratedId}`;
+    return candidate;
+}
+
 export function buildState(instance, root, initial) {
     const state = { built: false };
     const mixins = instance.constructor.mixins || [];

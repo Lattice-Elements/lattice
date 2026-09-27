@@ -26,6 +26,55 @@ describe('ltc-input', () => {
         return el.querySelector('input');
     }
 
+    it('builds separate associated label, control, and help-text items', () => {
+        const el = document.createElement('ltc-input');
+        el.id = 'account-email';
+        el.append('Email address');
+        const prefix = document.createElement('span');
+        prefix.dataset.slot = 'prefix';
+        prefix.textContent = '@';
+        const suffix = document.createElement('span');
+        suffix.dataset.slot = 'suffix';
+        suffix.textContent = 'Required';
+        const help = document.createElement('span');
+        help.dataset.slot = 'help-text';
+        help.textContent = 'Used for account notices';
+        el.append(prefix, suffix, help);
+        document.body.append(el);
+        hosts.push(el);
+
+        const label = el.querySelector(':scope > label');
+        const box = el.querySelector(':scope > .ltc-input-box');
+        const control = controlOf(el);
+
+        expect([...el.children]).toEqual([label, box, help]);
+        expect([...box.children]).toEqual([prefix, control, suffix]);
+        expect(control.id).toBe('account-email-control');
+        expect(label.htmlFor).toBe(control.id);
+    });
+
+    it('generates unique control IDs when the host has no ID', () => {
+        const first = mount();
+        const second = mount();
+        const firstControl = controlOf(first);
+        const secondControl = controlOf(second);
+
+        expect(firstControl.id).toBeTruthy();
+        expect(secondControl.id).toBeTruthy();
+        expect(firstControl.id).not.toBe(secondControl.id);
+        expect(first.querySelector('label').htmlFor).toBe(firstControl.id);
+        expect(second.querySelector('label').htmlFor).toBe(secondControl.id);
+    });
+
+    it('supports start-positioned labels', () => {
+        const el = mount({ 'label-position': 'start' });
+
+        expect(el.labelPosition).toBe('start');
+        el.labelPosition = null;
+        expect(el.labelPosition).toBe('top');
+        expect(el.hasAttribute('label-position')).toBeFalse();
+    });
+
     it('applies presenter defaults and input-specific defaults', () => {
         const el = mount();
         const control = controlOf(el);

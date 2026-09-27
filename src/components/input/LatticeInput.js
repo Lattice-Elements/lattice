@@ -15,6 +15,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @values variant: standard, filled
  * @prop {string} [size=medium] - The input's size.
  * @values size: small, medium, large
+ * @prop {string} [labelPosition=top] - The label's position relative to the input.
+ * @values labelPosition: top, start
  * @prop {boolean} [disabled=false] - Disables the input.
  * @prop {boolean} [clearable=false] - Adds a clear button when the input has content.
  * @prop {string} autocapitalize - Controls automatic capitalization while editing.
@@ -31,7 +33,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} maxlength - The maximum number of characters accepted by the input.
  * @prop {string} min - The minimum value accepted by the input.
  * @prop {string} minlength - The minimum number of characters accepted by the input.
- * @prop {string} name - The name of the input used for form submission.
+ * @prop {string} name - The stable field name used for form submission and autofill.
  * @prop {string} pattern - A regular expression that the input's value must match.
  * @prop {string} placeholder - Placeholder text displayed when the input is empty.
  * @prop {boolean} [readonly=false] - Prevents the input's value from being edited.

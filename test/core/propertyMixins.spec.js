@@ -2,6 +2,8 @@ import ComponentPresenter from '../../src/core/ComponentPresenter.js';
 import Attribute from '../../src/mixins/factories/Attribute.js';
 import ControlAttribute from '../../src/mixins/factories/ControlAttribute.js';
 import ControlProperty from '../../src/mixins/factories/ControlProperty.js';
+import Type from '../../src/mixins/Type.js';
+import Value from '../../src/mixins/Value.js';
 import {
     attributePresence,
     booleanValue,
@@ -96,6 +98,28 @@ describe('property mixins', () => {
         presenter.type = null;
         expect(presenter.type).toBe('text');
         expect(presenter.state.type).toBeUndefined();
+    });
+
+    it('preserves native type and value content-attribute behavior', () => {
+        const { presenter } = createPresenter(Type, Value);
+        presenter.control = document.createElement('input');
+        presenter.control.setAttribute('value', 'initial');
+        presenter.value = 'live';
+
+        presenter.attributeChanged('type', 'email');
+        presenter.attributeChanged('value', 'next');
+
+        expect(presenter.type).toBe('email');
+        expect(presenter.control.defaultValue).toBe('next');
+        expect(presenter.value).toBe('live');
+
+        presenter.attributeChanged('type', null);
+        presenter.attributeChanged('value', null);
+
+        expect(presenter.type).toBe('text');
+        expect(presenter.control.hasAttribute('type')).toBeFalse();
+        expect(presenter.control.defaultValue).toBe('');
+        expect(presenter.value).toBe('live');
     });
 
     it('composes multiple boolean control properties', () => {

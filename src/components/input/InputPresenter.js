@@ -1,8 +1,9 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import {
     Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
-    Enterkeyhint, Inputmode, Max, Maxlength, Min, Minlength, Name,
+    Enterkeyhint, Inputmode, LabelPosition, Max, Maxlength, Min, Minlength, Name,
     Pattern, Placeholder, Readonly, Required, Size, Step, Type,
     Value, InputVariant,
 } from '../../mixins/properties.js';
@@ -17,6 +18,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     Enterkeyhint,
     Inputmode,
     InputVariant,
+    LabelPosition,
     Max,
     Maxlength,
     Min,
@@ -36,27 +38,27 @@ export default class InputPresenter extends ComponentPresenter.with(
     constructor(root) {
         super(root);
         this.control = root.ownerDocument.createElement('input');
+        this.control.setAttribute('type', 'text');
         this.box = this.root.ownerDocument.createElement('div');
         this.box.className = 'ltc-input-box';
     }
 
-    attributeChanged(prop, value) {
-        if (prop !== 'type' && prop !== 'value')
-            return super.attributeChanged(prop, value);
-
-        const oldValue = this[prop];
-        if (value == null) this.control.removeAttribute(prop);
-        else this.control.setAttribute(prop, value);
-        if (oldValue !== this[prop]) this.changed(prop);
-    }
-
     get slots() {
         return {
-            body: () => this.createBodySlot('label'),
+            label: () => {
+                this.label ||= this.root.ownerDocument.createElement('label');
+                this.label.setAttribute('data-slot', 'label');
+                this.label.htmlFor = this.control.id;
+                return this.label;
+            },
             prefix: null,
             suffix: null,
             'help-text': null,
         };
+    }
+
+    get managedChildNodes() {
+        return [this.label];
     }
 
     attach(key, ...nodes) {
@@ -67,17 +69,20 @@ export default class InputPresenter extends ComponentPresenter.with(
 
     static {
         Object.assign(this.prototype.attach, {
-            body: function (nodes) { this.root.prepend(...nodes); },
-            prefix: function (nodes) { this.body.prepend(...nodes); },
-            suffix: function (nodes) { this.body.append(...nodes); },
+            label: function (nodes) { this.root.prepend(...nodes); },
+            prefix: function (nodes) { this.box.prepend(...nodes); },
+            suffix: function (nodes) { this.box.append(...nodes); },
             'help-text': function (nodes) { this.root.append(...nodes); },
         });
     }
 
     build() {
         if (this.state.built) return;
-        super.build();
+        const idBase = `${this.root.id || 'ltc-input'}-control`;
+        this.control.id = uniqueId(this.root.ownerDocument, idBase);
+
         this.box.append(this.control);
-        this.body.append(this.box);
+        this.root.append(this.box);
+        super.build();
     }
 };

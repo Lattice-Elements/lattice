@@ -60,11 +60,8 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
         };
     }
 
-    groupChildNodes(nodes) {
-        return super.groupChildNodes(nodes.filter(node => {
-            return node !== this.state.spinner
-                && node !== this.state.marker;
-        }));
+    get managedChildNodes() {
+        return [this.body, this.state.spinner, this.state.marker];
     }
 
     build() {

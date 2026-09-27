@@ -1,5 +1,11 @@
 ltc-input {
-    display: block;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "label"
+        "control"
+        "help-text";
+    row-gap: var(--ltc-spacing-3x-small);
 
     /* SIZE */
     &[size="small"] {
@@ -33,22 +39,22 @@ ltc-input {
     /* VARIANT */
     &[variant="standard"],
     &:not([variant]) {
-        > label > .ltc-input-box {
+        > .ltc-input-box {
             background-color: var(--ltc-color-neutral-0);
             border: solid 1px var(--ltc-color-neutral-400);
         }
     }
 
     &[variant="filled"] {
-        > label > .ltc-input-box {
+        > .ltc-input-box {
             background-color: var(--ltc-color-neutral-100);
             border: none;
         }
     }
 
-    /* DISABLED */
+    /* states */
     &[disabled] {
-        > label > .ltc-input-box {
+        > .ltc-input-box {
             background-color: var(--ltc-color-neutral-100);
             border-color: var(--ltc-color-neutral-400);
             opacity: 0.5;
@@ -56,63 +62,82 @@ ltc-input {
         }
     }
 
+    &:focus-visible {
+        outline: var(--ltc-focus-ring-width, 2px) solid;
+        outline-color: var(--ltc-focus-ring-color, Highlight);
+        outline-offset: var(--ltc-focus-ring-offset, 1px);
+    }
+
+    &[label-position="start"] {
+        grid-template-columns:
+            var(--ltc-input-label-width, max-content) minmax(0, 1fr);
+        grid-template-areas:
+            "label control"
+            ". help-text";
+        column-gap: var(--ltc-spacing-medium);
+
+        > label {
+            align-self: center;
+        }
+    }
+
     /* children */
     > label {
-        display: flex;
-        flex-direction: column;
-        gap: var(--ltc-spacing-3x-small);
+        grid-area: label;
+        align-self: end;
         color: inherit;
         font-size: var(--ltc-input-label-font-size);
+    }
 
-        > .ltc-input-box {
+    > .ltc-input-box {
+        grid-area: control;
+        min-width: 0;
+        display: inline-flex;
+        align-items: stretch;
+        justify-content: start;
+        position: relative;
+        width: 100%;
+        font-family: var(--ltc-font-sans);
+        font-weight: var(--ltc-font-weight-normal);
+        letter-spacing: var(--ltc-letter-spacing-normal);
+        vertical-align: middle;
+        overflow: hidden;
+        cursor: text;
+        transition:
+                var(--ltc-transition-fast) color,
+                var(--ltc-transition-fast) border,
+                var(--ltc-transition-fast) box-shadow,
+                var(--ltc-transition-fast) background-color;
+
+        border-radius: var(--ltc-input-border-radius);
+        font-size: var(--ltc-input-font-size);
+        height: var(--ltc-input-height);
+
+        > input {
             flex: 1 1 auto;
-            display: inline-flex;
-            align-items: stretch;
-            justify-content: start;
-            position: relative;
-            width: 100%;
-            font-family: var(--ltc-font-sans);
-            font-weight: var(--ltc-font-weight-normal);
-            letter-spacing: var(--ltc-letter-spacing-normal);
-            vertical-align: middle;
-            overflow: hidden;
-            cursor: text;
-            transition:
-                    var(--ltc-transition-fast) color,
-                    var(--ltc-transition-fast) border,
-                    var(--ltc-transition-fast) box-shadow,
-                    var(--ltc-transition-fast) background-color;
-
-            border-radius: var(--ltc-input-border-radius);
-            font-size: var(--ltc-input-font-size);
-            height: var(--ltc-input-height);
-
-            > input {
-                flex: 1 1 auto;
-                font-family: inherit;
-                font-size: inherit;
-                font-weight: inherit;
-                min-width: 0;
-                height: calc(var(--ltc-input-height) - 2px);
-                color: var(--ltc-color-neutral-700);
-                border-width: medium;
-                border-style: none;
-                border-color: currentcolor;
-                border-image: initial;
-                background: inherit;
-                box-shadow: none;
-                padding: 0 var(--ltc-input-spacing);
-                margin: 0;
-                cursor: inherit;
-                appearance: none;
-            }
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            min-width: 0;
+            height: calc(var(--ltc-input-height) - 2px);
+            color: var(--ltc-color-neutral-700);
+            border-width: medium;
+            border-style: none;
+            border-color: currentcolor;
+            border-image: initial;
+            background: inherit;
+            box-shadow: none;
+            padding: 0 var(--ltc-input-spacing);
+            margin: 0;
+            cursor: inherit;
+            appearance: none;
         }
     }
 
     > [data-slot="help-text"] {
+        grid-area: help-text;
         display: block;
         color: var(--ltc-color-neutral-600);
         font-size: var(--ltc-input-help-text-font-size);
-        margin-top: var(--ltc-spacing-3x-small);
     }
 }

@@ -1,6 +1,6 @@
 import { identity } from '../../core/propertyValues.js';
 
-export default function Attribute(key, values = identity) {
+export default function Attribute(key, values = identity, attribute = key) {
     const mixin = {
         id: `Attribute:${key}`,
         props: [key],
@@ -9,18 +9,18 @@ export default function Attribute(key, values = identity) {
 
     Object.defineProperty(mixin, key, {
         get() {
-            return values.read(this.root.getAttribute(key));
+            return values.read(this.root.getAttribute(attribute));
         },
 
         set(value) {
             value = values.write(value);
             if (value == null) {
-                if (!this.root.hasAttribute(key)) return;
-                this.root.removeAttribute(key);
+                if (!this.root.hasAttribute(attribute)) return;
+                this.root.removeAttribute(attribute);
             } else {
                 value = String(value);
-                if (value === this.root.getAttribute(key)) return;
-                this.root.setAttribute(key, value);
+                if (value === this.root.getAttribute(attribute)) return;
+                this.root.setAttribute(attribute, value);
             }
 
             // Component hosts notify through attributeChangedCallback.
