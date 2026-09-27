@@ -59,7 +59,7 @@ const DOCS_STYLESHEET_SOURCE = 'docs/_styles/docs.css';
 const DOCS_STYLESHEET_DEST = 'build/docs/assets/docs.css';
 const COMPONENT_SNAPSHOT_OUTDIR = 'build/docs/assets/components';
 
-const HEADING_PATTERN = /<h([23])\s+id="([^"]+)">([^<]+)<\/h[23]>/g;
+const HEADING_PATTERN = /<h([123])\s+id="([^"]+)">([^<]+)<\/h[123]>/g;
 const CODE_BLOCK_PATTERN =
     /<pre>\s*<code class="language-([a-z]+)">([\s\S]*?)<\/code>\s*<\/pre>/g;
 const LIVE_EXAMPLE_OPEN_TAG_PATTERN =
@@ -106,7 +106,7 @@ function extractHeadings(htmlContent) {
     return matches.map(([, level, id, title]) => ({
         id,
         title,
-        isSubsection: level === TOC_SUBSECTION_LEVEL,
+        level,
     }));
 }
 

@@ -8,7 +8,7 @@ function codeOrMissing(value) {
 
 function renderHeader({ name, tag, className, description }) {
     return (
-        `<h1>${escapeHtml(name)}</h1>\n` +
+        `<h1 id="root">${escapeHtml(name)}</h1>\n` +
         `<p class="component-subheader"><code>${escapeHtml(tag)}</code> | ` +
         `<code>${escapeHtml(className)}</code></p>\n` +
         `<p class="component-description" ` +

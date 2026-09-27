@@ -5,11 +5,10 @@
  * one anchor per heading. Level-3 headings get subsection styling.
  */
 
-export function renderTocEntry({ id, title, isSubsection }) {
-    const level = isSubsection ? 1 : 0;
+export function renderTocEntry({ id, title, level }) {
     return (
         `<li>
-            <a href="#${id}" class="level-${level}">${title}</a>
+            <a href="#${id}" class="level-${level - 1}">${title}</a>
         </li>`
     );
 }

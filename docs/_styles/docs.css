@@ -253,7 +253,11 @@ main {
             color: var(--ltc-color-primary-600);
         }
 
-        &.level-1 {
+        &.level-0 {
+            color: var(--ltc-color-neutral-500);
+        }
+
+        &.level-2 {
             padding-left: var(--ltc-spacing-large);
         }
     }
