@@ -21,16 +21,13 @@ source: |-
     (() => {
       const menu = document.getElementById('menu-value');
       const reporter = document.getElementById('menu-reporter');
-      
+    
       menu.addEventListener('ltc-select', event => {
         const item = event.detail.item;
-        
-        // Log value
-        if (item.type === 'checkbox') {
-          reporter.textContent = `Selected value: ${item.value} (${item.checked ? 'checked' : 'unchecked'})`;
-        } else {
-          reporter.textContent = `Selected value: ${item.value}`;
-        }
+        let message = `Selected value: ${item.value}`;
+        if (item.type === 'checkbox')
+          message += `(${item.checked ? 'checked' : 'unchecked'})`;
+        reporter.textContent = message;
       });
     })();
   </script>
