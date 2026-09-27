@@ -101,6 +101,7 @@ DEALINGS IN THE SOFTWARE.
     --ltc-focus-ring: var(--ltc-focus-ring-style) var(--ltc-focus-ring-width)
     var(--ltc-focus-ring-color);
     --ltc-focus-ring-offset: 1px;
+    --ltc-focus-shadow: 0 0 0 var(--ltc-focus-ring-width) hsl(198.6 88.7% 48.4% / 40%);
 
     --ltc-z-index-dropdown: 900;
     --ltc-z-index-tooltip: 1000;
