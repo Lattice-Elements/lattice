@@ -13,8 +13,8 @@ ltc-card {
     > [data-slot="media"] {
         display: flex;
         overflow: hidden;
-        /*border-start-start-radius: var(--ltc-card-inner-border-radius);*/
-        /*border-start-end-radius: var(--ltc-card-inner-border-radius);*/
+        border-start-start-radius: var(--ltc-card-border-radius);
+        border-start-end-radius: var(--ltc-card-border-radius);
     }
 
     > [data-slot="header"] {
@@ -35,7 +35,7 @@ ltc-card {
         padding: var(--ltc-card-padding);
         border-block-start-style: inherit;
         border-block-start-color: var(--ltc-card-border-color);
-        border-block-start-width: var(--ltc-card-border-width);
+        border-block-start-width: var(--ltc-card-border-width, 1px);
     }
 
     /* SIZE */

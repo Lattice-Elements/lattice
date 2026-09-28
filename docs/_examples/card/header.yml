@@ -1,0 +1,11 @@
+name: Card with Header
+description: |-
+  Headers can be used to display titles and more.
+source: |-
+  <ltc-card style="max-width: 300px">
+    <div data-slot="header" style="display: flex; justify-content: space-between;">
+      Header Title
+      <ltc-icon-button name="gear" label="Settings"></ltc-icon-button>
+    </div>
+    This card has a header. You can put all sorts of things in it!
+  </ltc-card>

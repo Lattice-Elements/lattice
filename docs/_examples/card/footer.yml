@@ -1,0 +1,11 @@
+name: Card with Footer
+description: |-
+  Footers can be used to display actions, summaries, or other relevant content.
+source: |-
+  <ltc-card style="max-width: 300px">
+    This card has a footer. You can put all sorts of things in it!
+    <div data-slot="footer" style="display: flex; justify-content: space-between;">
+      <ltc-icon-button name="heart" label="favorite"></ltc-icon-button>
+      <ltc-button color="primary">Add to list</ltc-button>
+    </div>
+  </ltc-card>
