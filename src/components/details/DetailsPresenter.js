@@ -11,13 +11,16 @@ export default class DetailsPresenter extends ComponentPresenter.with(
     constructor(root) {
         super(root);
         this.control = root.ownerDocument.createElement('details');
+
         this.control.addEventListener('toggle', () => {
             if (this.root.hasAttribute('open') === this.open) return;
             this.changed('open');
         });
+
         this.watch('open', () => {
             this.root.toggleAttribute('open', this.open);
         });
+
         this.watch('disabled', () => {
             this.root.setAttribute('aria-disabled', String(this.disabled));
         });
@@ -43,10 +46,18 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         this.control.append(...nodes);
     }
 
+    handleSummaryClick(event) {
+        event.preventDefault();
+        if (this.disabled) return;
+        this.open = !this.open;
+        this.summary.focus();
+    }
+
     build() {
         if (this.state.built) return;
         super.build();
         this.attachChevron();
+        this.summary.addEventListener('click', event => this.handleSummaryClick(event));
         this.root.append(this.control);
     }
 }
