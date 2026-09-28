@@ -24,6 +24,7 @@ customElements.define('ltc-shadow', LatticeShadow);
 
 export default [
     LatticeButton,
+    LatticeButtonGroup,
     LatticeCard,
     LatticeCheckbox,
     LatticeDetails,
