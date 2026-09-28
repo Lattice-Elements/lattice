@@ -9,6 +9,12 @@ ltc-details {
         }
     }
 
+    &[open] {
+        > details > summary > ltc-icon {
+            rotate: 90deg;
+        }
+    }
+
     > details {
         border: solid 1px var(--ltc-color-neutral-200);
         border-radius: var(--ltc-border-radius-medium);
@@ -27,6 +33,14 @@ ltc-details {
             padding: var(--ltc-spacing-medium);
             user-select: none;
             cursor: pointer;
+
+            > ltc-icon {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                transition: var(--ltc-transition-medium) ease;
+
+            }
         }
 
         > [data-slot="body"] {
@@ -46,8 +60,8 @@ ltc-details {
             &::details-content {
                 block-size: 0;
                 transition:
-                        block-size var(--ltc-details-duration, 250ms) linear,
-                        content-visibility var(--ltc-details-duration, 250ms)
+                        block-size var(--ltc-transition-medium) linear,
+                        content-visibility var(--ltc-transition-medium)
                         allow-discrete;
             }
 
