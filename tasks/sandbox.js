@@ -12,7 +12,7 @@ const { values } = parseArgs({
 });
 const port = Number(values.port);
 
-// src/index.css only imports button/menu/menuItem styles, so the sandbox
+// src/index.css only imports button/menu/menu-item styles, so the sandbox
 // entry also pulls in the theme tokens plus the remaining component styles.
 const cssEntry = `
 @import "./src/theme/colors.css";

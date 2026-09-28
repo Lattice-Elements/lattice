@@ -64,7 +64,33 @@ threshold yet; the initial example covers only a small portion of the library.
 ```sh
 npm run bench
 npm run bench -- --filter facade --samples 30 --iterations 10000 --warmup 10
+npm run bench -- --filter /web-awesome
+npm run bench -- --filter /lion
+npm run bench -- --filter /ui5
+npm run bench -- --filter /spectrum
 ```
+
+The component lifecycle scenarios compare Lattice with several
+framework-agnostic custom element libraries. They clone, connect, await the
+library's update signal, perform a representative property update where one is
+available, and disconnect the element. Registration, fixture parsing, and
+theme-provider creation happen outside the timed operation.
+
+| Library | Benchmarked components | Notes |
+| --- | --- | --- |
+| Lattice | button, button group, card, checkbox, details, divider, icon, input, menu, menu item | Reference implementation |
+| Shoelace | button, button group, card, checkbox, details, divider, icon, input, menu, menu item | Existing historical comparison |
+| Web Awesome | button, button group, card, checkbox, details, divider, icon, input | Shoelace's active successor and the closest direct API comparison |
+| Lion | button, checkbox, details, input | Unstyled white-label components; `lion-collapsible` represents details |
+| UI5 Web Components | button, button group, card, checkbox, details, icon, input, menu, menu item | Non-Lit implementation; segmented button and panel represent button group and details; menu runs open against a setup-time opener |
+| Spectrum Web Components | button, card, checkbox, details, divider, icon, input, menu, menu item | Runs under the light, medium `sp-theme`; accordion and text field represent details and input |
+
+Only reasonably equivalent primitives are included; an absent scenario is
+preferable to benchmarking a component with materially different behavior.
+FAST Components was considered but is deprecated on npm, while FAST Element is
+an authoring framework rather than a prebuilt component library. Radix UI was
+also considered, but its primitives are React components rather than custom
+elements and require a separately scoped framework/runtime benchmark.
 
 The runner discovers `bench/scenarios/**/*.bench.js`. Each module exports a
 scenario object with a unique descriptive name and these lifecycle functions:

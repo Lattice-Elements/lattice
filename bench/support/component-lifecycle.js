@@ -7,14 +7,14 @@ export function componentLifecycle(component, implementation, fixture) {
 
     return {
         name: `components/${id} lifecycle`,
-        iterations: 100,
+        iterations: fixture.iterations ?? 100,
         setup() {
-            const host = document.createElement('div');
+            const host = fixture.createHost?.() ?? document.createElement('div');
             const template = document.createElement('template');
             template.innerHTML = fixture.markup.trim();
             assert(template.content.childElementCount === 1, `${id} fixture must have one root element`);
             document.body.append(host);
-            return { host, template, current: null };
+            return { host, template, initialChildren: host.childElementCount, current: null };
         },
         async run(context) {
             const element = context.template.content.firstElementChild.cloneNode(true);
@@ -34,7 +34,7 @@ export function componentLifecycle(component, implementation, fixture) {
             if (!context) return;
             try {
                 context.current?.remove();
-                assert(context.host.childElementCount === 0, `${id} leaked benchmark DOM`);
+                assert(context.host.childElementCount === context.initialChildren, `${id} leaked benchmark DOM`);
             } finally {
                 context.host.remove();
             }
