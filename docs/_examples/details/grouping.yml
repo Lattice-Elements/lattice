@@ -1,0 +1,25 @@
+name: Grouping
+description: Use the `name` attribute to group multiple details into an accordion.
+source: |-
+  <div style="display: flex; flex-direction: column; gap: var(--ltc-spacing-x-small);">
+    <ltc-details name="details-group" open>
+      <div data-slot="summary">First</div>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor 
+      incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+      exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </ltc-details>
+  
+    <ltc-details name="details-group">
+      <div data-slot="summary">Second</div>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor 
+      incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+      exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </ltc-details>
+  
+    <ltc-details name="details-group">
+      <div data-slot="summary">Third</div>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor 
+      incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+      exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </ltc-details>
+  </div>
