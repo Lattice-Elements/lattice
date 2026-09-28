@@ -1,14 +1,57 @@
+import assert from 'node:assert/strict';
 import { readFile, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import esbuild from 'esbuild';
 import { createInstrumenter } from 'istanbul-lib-instrument';
 import coverage from 'istanbul-lib-coverage';
 import report from 'istanbul-lib-report';
 import reports from 'istanbul-reports';
 import jasmineCore from 'jasmine-core';
 import { discover, withBrowser } from './browser.js';
+import { textAssetLoaders } from './esbuild.js';
+
+async function verifyModuleContracts() {
+    const selectiveBundle = await esbuild.build({
+        stdin: {
+            contents: `
+                import { register, LatticeDivider } from './src/index.js';
+                register(LatticeDivider);
+            `,
+            resolveDir: process.cwd(),
+            sourcefile: 'selective-entry.js',
+        },
+        bundle: true,
+        write: false,
+        format: 'esm',
+        metafile: true,
+        target: 'es2020',
+        loader: textAssetLoaders,
+    });
+    const output = Object.values(selectiveBundle.metafile.outputs)[0];
+    const componentInputs = Object.keys(output.inputs)
+        .filter(path => path.startsWith('src/components/'))
+        .sort();
+    assert.deepEqual(componentInputs, [
+        'src/components/divider/DividerPresenter.js',
+        'src/components/divider/LatticeDivider.js',
+    ]);
+
+    const registeredOnImport = await withBrowser({
+        source: `
+            import { LatticeDivider } from './src/index.js';
+            window.importedComponent = LatticeDivider;
+        `,
+    }, page => page.evaluate(() => ({
+        imported: window.importedComponent.name,
+        registered: Boolean(customElements.get('ltc-divider')),
+    })));
+    assert.equal(registeredOnImport.imported, 'LatticeDivider');
+    assert.equal(registeredOnImport.registered, false);
+}
 
 async function main() {
+    await verifyModuleContracts();
     const { values } = parseArgs({ options: { coverage: { type: 'boolean', default: false } } });
     const specs = await discover('test', '.spec.js');
     if (!specs.length) throw new Error('No Jasmine specs found in test/');

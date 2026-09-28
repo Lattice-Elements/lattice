@@ -1,6 +1,6 @@
 import LatticeComponent from '../../src/core/LatticeComponent.js';
 import InputPresenter from '../../src/components/input/InputPresenter.js';
-import '../../src/components.js';
+import '../../src/all.js';
 
 describe('ltc-input', () => {
     let hosts;

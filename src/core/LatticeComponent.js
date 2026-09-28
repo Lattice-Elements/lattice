@@ -20,6 +20,19 @@ export default class LatticeComponent extends HTMLElement {
         return Component;
     }
 
+    static dependencies = [];
+
+    static register(tagName) {
+        tagName ||= this.defaultTagName;
+        if (!tagName || typeof tagName !== 'string')
+            throw new Error('tagName must be a non-empty string.');
+        const ExistingComponent = customElements.get(tagName);
+        if (ExistingComponent === this) return;
+        if (ExistingComponent)
+            throw new Error(`A different ${tagName} component is already registered.`);
+        customElements.define(tagName, this);
+    }
+
     connectedCallback() {
         if (!this.presenter.built) {
             this.presenter.replay(this.presenter.constructor.properties);

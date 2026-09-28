@@ -1,23 +1,14 @@
-import ButtonPresenter from './components/button/ButtonPresenter.js';
-import ButtonGroupPresenter from './components/button-group/ButtonGroupPresenter.js';
-import CardPresenter from './components/card/CardPresenter.js';
-import CheckboxPresenter from './components/checkbox/CheckboxPresenter.js';
-import DetailsPresenter from './components/details/DetailsPresenter.js';
-import DividerPresenter from './components/divider/DividerPresenter.js';
-import IconPresenter from './components/icon/IconPresenter.js';
-import InputPresenter from './components/input/InputPresenter.js';
-import MenuPresenter from './components/menu/MenuPresenter.js';
-import MenuItemPresenter from './components/menu-item/MenuItemPresenter.js';
-
-export default [
-    ButtonPresenter,
-    ButtonGroupPresenter,
-    CardPresenter,
-    CheckboxPresenter,
-    DetailsPresenter,
-    DividerPresenter,
-    IconPresenter,
-    InputPresenter,
-    MenuPresenter,
-    MenuItemPresenter
-];
+export { default as ButtonPresenter } from './components/button/ButtonPresenter.js';
+export {
+    default as ButtonGroupPresenter
+} from './components/button-group/ButtonGroupPresenter.js';
+export { default as CardPresenter } from './components/card/CardPresenter.js';
+export { default as CheckboxPresenter } from './components/checkbox/CheckboxPresenter.js';
+export { default as DetailsPresenter } from './components/details/DetailsPresenter.js';
+export { default as DividerPresenter } from './components/divider/DividerPresenter.js';
+export { default as IconPresenter } from './components/icon/IconPresenter.js';
+export { default as InputPresenter } from './components/input/InputPresenter.js';
+export { default as MenuPresenter } from './components/menu/MenuPresenter.js';
+export {
+    default as MenuItemPresenter
+} from './components/menu-item/MenuItemPresenter.js';

@@ -1,5 +1,6 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
 import DetailsPresenter from './DetailsPresenter.js';
+import LatticeIcon from '../icon/LatticeIcon.js';
 
 /*
  * @name Details
@@ -17,6 +18,9 @@ import DetailsPresenter from './DetailsPresenter.js';
  * @method focus(options) - Sets focus on the details.
  * @method blur() - Removes focus from the details.
  */
-class LatticeDetails extends LatticeComponent.present(DetailsPresenter) {}
+class LatticeDetails extends LatticeComponent.present(DetailsPresenter) {
+    static defaultTagName = 'ltc-details';
+    static dependencies = [LatticeIcon];
+}
 
 export default LatticeDetails;

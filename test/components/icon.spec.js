@@ -1,4 +1,4 @@
-import '../../src/index.js';
+import '../../src/all.js';
 import IconLibrary from '../../src/core/IconLibrary.js';
 import { registerIconLibrary } from '../../src/core/iconLibraryRegistry.js';
 

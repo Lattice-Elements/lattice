@@ -8,6 +8,8 @@ import DividerPresenter from './DividerPresenter.js';
  *
  * @prop {boolean} [vertical=false] - Draws the divider vertically.
  */
-class LatticeDivider extends LatticeComponent.present(DividerPresenter) {}
+class LatticeDivider extends LatticeComponent.present(DividerPresenter) {
+    static defaultTagName = 'ltc-divider';
+}
 
 export default LatticeDivider;

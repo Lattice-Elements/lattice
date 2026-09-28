@@ -1,5 +1,6 @@
 import ButtonPresenter from './ButtonPresenter.js';
 import LatticeComponent from '../../core/LatticeComponent.js';
+import LatticeIcon from '../icon/LatticeIcon.js';
 
 /*
  * @name Button
@@ -24,6 +25,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @method focus(options) - Sets focus on the button.
  * @method blur() - Removes focus from the button.
  */
-class LatticeButton extends LatticeComponent.present(ButtonPresenter) {}
+class LatticeButton extends LatticeComponent.present(ButtonPresenter) {
+    static defaultTagName = 'ltc-button';
+    static dependencies = [LatticeIcon];
+}
 
 export default LatticeButton;

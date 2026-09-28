@@ -1,9 +1,8 @@
 /**
  * Derives component documentation pages from source.
  *
- * This module traverses the `components` export of src/index.js (the
- * array re-exported from src/components.js) and builds one docs page
- * per exported component. Pages are purely derived: the component's
+ * This module traverses the named re-exports in src/components.js and
+ * builds one docs page per exported component. Pages are purely derived: the component's
  * name, tag, description, slots, properties, and methods all come from
  * the JSDoc block on the component class.
  *
@@ -32,29 +31,18 @@ const COMPONENTS_INDEX_PATH = 'src/components.js';
 const COMPONENTS_GROUP = 'Components';
 const TAG_PREFIX_PATTERN = /^ltc-/;
 
-const IMPORT_PATTERN = /^import\s+(\w+)\s+from\s+'([^']+)'/gm;
-const DEFINE_PATTERN = /customElements\.define\('([^']+)',\s*(\w+)\)/g;
-const EXPORT_ORDER_PATTERN = /export default \[([\s\S]*?)]/;
+const EXPORT_PATTERN = /export\s*{\s*default\s+as\s+(\w+)\s*}\s*from\s*'([^']+)'/g;
 
 function parseComponentIndex(source) {
-    const filesByClass = new Map(
-        [...source.matchAll(IMPORT_PATTERN)].map(
-            ([, className, specifier]) => [className, specifier]
-        ),
-    );
-    const tagsByClass = new Map(
-        [...source.matchAll(DEFINE_PATTERN)].map(
-            ([, tag, className]) => [className, tag]
-        ),
-    );
-    const orderMatch = source.match(EXPORT_ORDER_PATTERN);
-    if (!orderMatch)
+    const exports = [...source.matchAll(EXPORT_PATTERN)];
+    if (!exports.length)
         throw new Error(`Could not find the components export in ${COMPONENTS_INDEX_PATH}`);
-    const classNames = orderMatch[1].split(',').map(
-        (entry) => entry.trim()
-    ).filter(Boolean);
+    const filesByClass = new Map(exports.map(
+        ([, className, specifier]) => [className, specifier]
+    ));
+    const classNames = exports.map(([, className]) => className);
 
-    return { filesByClass, tagsByClass, classNames };
+    return { filesByClass, classNames };
 }
 
 function extractCommentLines(source, className) {
@@ -123,7 +111,7 @@ function slugOf(doc) {
 export async function loadComponentPages() {
     const indexPath = resolve(COMPONENTS_INDEX_PATH);
     const indexSource = await readFile(indexPath, 'utf8');
-    const { filesByClass, tagsByClass, classNames } = parseComponentIndex(indexSource);
+    const { filesByClass, classNames } = parseComponentIndex(indexSource);
 
     const docs = [];
     for (const className of classNames) {
@@ -131,8 +119,7 @@ export async function loadComponentPages() {
         if (!specifier)
             throw new Error(`Could not resolve the source file for ${className}`);
         const source = await readFile(resolve(dirname(indexPath), specifier), 'utf8');
-        const tag = tagsByClass.get(className);
-        docs.push(parseComponentDoc(source, className, tag));
+        docs.push(parseComponentDoc(source, className));
     }
 
     const examplesBySlug = await loadExamplesBySlug(docs.map(slugOf));

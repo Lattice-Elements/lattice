@@ -6,6 +6,8 @@ import MenuPresenter from './MenuPresenter.js';
  * @tag ltc-menu
  * @description Menus contain a list of menu items.
  */
-class LatticeMenu extends LatticeComponent.present(MenuPresenter) {}
+class LatticeMenu extends LatticeComponent.present(MenuPresenter) {
+    static defaultTagName = 'ltc-menu';
+}
 
 export default LatticeMenu;

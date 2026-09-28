@@ -8,6 +8,8 @@ import ButtonGroupPresenter from './ButtonGroupPresenter.js';
  *
  * @prop {string} label - An accessible label for the button group.
  */
-class LatticeButtonGroup extends LatticeComponent.present(ButtonGroupPresenter) {}
+class LatticeButtonGroup extends LatticeComponent.present(ButtonGroupPresenter) {
+    static defaultTagName = 'ltc-button-group';
+}
 
 export default LatticeButtonGroup;

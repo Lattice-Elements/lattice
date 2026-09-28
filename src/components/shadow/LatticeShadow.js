@@ -1,4 +1,5 @@
 import { getStylesheetUrl } from '../../core/config.js';
+import LatticeComponent from '../../core/LatticeComponent.js';
 
 /*
  * @name Shadow
@@ -8,8 +9,9 @@ import { getStylesheetUrl } from '../../core/config.js';
  * @prop {string} stylesheet-url - The stylesheet to apply inside the shadow root. Defaults to the configured stylesheet URL.
  * @prop {boolean} no-stylesheet - Applies no stylesheet inside the shadow root.
  */
+export default class LatticeShadow extends LatticeComponent {
+    static defaultTagName = 'ltc-shadow';
 
-export default class LatticeShadow extends HTMLElement {
     constructor() {
         super();
         this.state = {};
@@ -19,6 +21,8 @@ export default class LatticeShadow extends HTMLElement {
     connectedCallback() {
         this.build();
     }
+
+    disconnectedCallback() {}
 
     get stylesheetUrl() {
         return this.getAttribute('stylesheet-url') || getStylesheetUrl();
@@ -42,10 +46,8 @@ export default class LatticeShadow extends HTMLElement {
     build() {
         if (this.state.built) return;
         const template = this.querySelector(':scope > template');
-        if (!template)
-            throw new Error('ltc-shadow requires a direct <template> child.');
         this.addStyles();
-        this.shadowRoot.append(template.content.cloneNode(true));
+        if (template) this.shadowRoot.append(template.content.cloneNode(true));
         this.state.built = true;
     }
 }

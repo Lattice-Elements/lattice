@@ -30,7 +30,7 @@ const cache = new Map();
 async function rebuild() {
     const [js, css, dark] = await Promise.all([
         esbuild.build({
-            entryPoints: ['src/index.js'],
+            entryPoints: ['src/all.js'],
             bundle: true,
             write: false,
             format: 'iife',

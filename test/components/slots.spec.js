@@ -1,5 +1,5 @@
 import CardPresenter from '../../src/components/card/CardPresenter.js';
-import '../../src/components.js';
+import '../../src/all.js';
 
 function slotKey(presenter, node) {
     return node.dataset?.slot || 'body';

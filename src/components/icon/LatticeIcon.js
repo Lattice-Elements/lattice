@@ -9,6 +9,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} [library=default] - The icon library to resolve the icon from.
  * @prop {string} name - The name of the icon within the library.
  */
-class LatticeIcon extends LatticeComponent.present(IconPresenter) {}
+class LatticeIcon extends LatticeComponent.present(IconPresenter) {
+    static defaultTagName = 'ltc-icon';
+}
 
 export default LatticeIcon;

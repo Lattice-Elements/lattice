@@ -1,5 +1,6 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
 import CheckboxPresenter from './CheckboxPresenter.js';
+import LatticeIcon from '../icon/LatticeIcon.js';
 
 /*
  * @name Checkbox
@@ -19,6 +20,9 @@ import CheckboxPresenter from './CheckboxPresenter.js';
  * @values size: small, medium, large
  * @prop {string} [value=on] - The value submitted when the checkbox is checked.
  */
-class LatticeCheckbox extends LatticeComponent.present(CheckboxPresenter) {}
+class LatticeCheckbox extends LatticeComponent.present(CheckboxPresenter) {
+    static defaultTagName = 'ltc-checkbox';
+    static dependencies = [LatticeIcon];
+}
 
 export default LatticeCheckbox;

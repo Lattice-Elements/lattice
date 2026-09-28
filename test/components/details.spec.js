@@ -1,4 +1,4 @@
-import '../../src/components.js';
+import '../../src/all.js';
 
 describe('ltc-details', () => {
     let hosts;

@@ -1,5 +1,6 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
 import MenuItemPresenter from './MenuItemPresenter.js';
+import LatticeIcon from '../icon/LatticeIcon.js';
 
 /*
  * @name Menu item
@@ -18,6 +19,9 @@ import MenuItemPresenter from './MenuItemPresenter.js';
  * @values type: checkbox, radio
  * @prop {string} value - The value associated with the item.
  */
-class LatticeMenuItem extends LatticeComponent.present(MenuItemPresenter) {}
+class LatticeMenuItem extends LatticeComponent.present(MenuItemPresenter) {
+    static defaultTagName = 'ltc-menu-item';
+    static dependencies = [LatticeIcon];
+}
 
 export default LatticeMenuItem;

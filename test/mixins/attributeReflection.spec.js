@@ -1,7 +1,7 @@
 import ComponentPresenter from '../../src/core/ComponentPresenter.js';
 import LatticeComponent from '../../src/core/LatticeComponent.js';
 import { Size } from '../../src/mixins/properties.js';
-import '../../src/components.js';
+import '../../src/all.js';
 
 function sizedPresenter(root = document.createElement('div')) {
     return new (ComponentPresenter.with(Size))(root);
