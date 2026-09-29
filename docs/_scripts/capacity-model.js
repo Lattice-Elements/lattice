@@ -1,5 +1,14 @@
 export const NUMBER = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 
+const IMPLEMENTATION_ORDER = [
+    'lattice',
+    'shoelace',
+    'web-awesome',
+    'spectrum',
+    'ui5',
+    'lion',
+];
+
 export function label(value) {
     return value.replaceAll('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
@@ -21,7 +30,14 @@ export function createCapacityModel(report) {
 
     const results = report.results;
     const components = [...new Set(results.map((result) => result.component))].sort();
-    const implementations = [...new Set(results.map((result) => result.implementation))].sort();
+    const implementations = [...new Set(results.map((result) => result.implementation))]
+        .sort((a, b) => {
+            const aIndex = IMPLEMENTATION_ORDER.indexOf(a);
+            const bIndex = IMPLEMENTATION_ORDER.indexOf(b);
+            if (aIndex === -1) return bIndex === -1 ? a.localeCompare(b) : 1;
+            if (bIndex === -1) return -1;
+            return aIndex - bIndex;
+        });
     const byTarget = new Map(results.map((result) => [
         `${result.component}/${result.implementation}`,
         result,

@@ -56,6 +56,15 @@ function shoelaceUpdate(property, value) {
 }
 
 export const fixtures = {
+    alert: {
+        lattice: {
+            markup: `<ltc-alert open variant="primary">
+                <strong>Changes saved</strong>
+                Your project is up to date.
+            </ltc-alert>`,
+            update: element => { element.color = 'success'; }
+        }
+    },
     badge: {
         lattice: {
             markup: `<ltc-badge>Badge</ltc-badge>`,

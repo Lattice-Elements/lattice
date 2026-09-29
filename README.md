@@ -170,6 +170,7 @@ npm run bench:capacity
 npm run bench:capacity -- --filter components/button/lattice
 npm run bench:capacity -- --filter components/button/lattice --update
 npm run bench:capacity -- --threshold 1000 --samples 20 --max-count 50000
+npm run bench:capacity:summary
 ```
 
 Capacity is a separate warm-runtime initial-presentation metric. It reports a
@@ -208,9 +209,11 @@ fallback history. Saved bounds are never assumed to remain valid; the search
 projects outward if current measurements moved. Use `--ignore-history` to start
 from `--start` instead (this also disables skipping).
 
-Only after every selected target finishes, a compact report without curves or
-raw samples is written to `benchmark-results/capacity-results-summary.json`.
-Other controls are `--search-samples`, `--samples`, `--tolerance`,
+Run `npm run bench:capacity:summary` to generate a compact report without curves
+or raw samples at `benchmark-results/capacity-results-summary.json`. The summary
+includes every individual benchmark file currently available under
+`benchmark-results/capacity/`, so it can be regenerated after partial or complete
+runs. Other controls are `--search-samples`, `--samples`, `--tolerance`,
 `--max-count`, and the per-target `--timeout` in milliseconds. Filters are
 case-sensitive substrings of names such as `components/button/lattice`. A full
 default run can still take tens of minutes because endpoint validation itself
