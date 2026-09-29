@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { startDocsServer } from './server.js';
@@ -8,6 +8,7 @@ const root = resolve('build/docs');
 const pages = JSON.parse(await readFile(resolve('docs', '_pages/pages.json'), 'utf8'));
 assert.ok(pages.length > 0);
 assert.equal(new Set(pages.map(page => page.slug)).size, pages.length);
+assert.ok((await stat(resolve(root, 'assets/capacity.js'))).size < 30_000, 'Capacity bundle exceeds 30 KB');
 
 // Previews render in the same document inside `.preview-stage` divs,
 // so assertions run directly against the page DOM.
@@ -136,6 +137,40 @@ async function checkSeedExamples({ page, base }) {
     }
 }
 
+async function checkCapacityCharts({ page, base }) {
+    await page.goto(`${base}/lattice/capacity.html`);
+    await page.locator('.capacity-heatmap').waitFor();
+    assert.ok(await page.locator('.capacity-heatmap-cell').count());
+    assert.ok(await page.locator('#capacity-race .capacity-bar-row').count());
+    assert.ok(await page.locator('#capacity-cost .capacity-phase-row').count());
+
+    const checkboxCell = page.locator('tr[data-component="checkbox"] .capacity-heatmap-cell').first();
+    await checkboxCell.click();
+    assert.equal(await page.locator('#capacity-race-component').textContent(), 'Checkbox');
+    assert.equal(await checkboxCell.getAttribute('aria-pressed'), 'true');
+    await checkboxCell.focus();
+    await checkboxCell.press('ArrowRight');
+    assert.equal(await page.locator('.capacity-tooltip').isVisible(), true);
+    const tooltipBackground = await page.locator('.capacity-tooltip').evaluate((element) =>
+        getComputedStyle(element).backgroundColor);
+    assert.doesNotMatch(tooltipBackground, /rgba\([^)]*,\s*0\)/);
+
+    await page.locator('input[name="capacity-unit"][value="dom"]').check();
+    assert.match(await page.locator('#capacity-race .capacity-bar-row').first().getAttribute('aria-label'), /DOM elements/);
+
+    await page.goto(`${base}/lattice/button.html`);
+    await page.locator('.component-capacity-chart .capacity-bars').waitFor();
+    assert.ok(await page.locator('.component-capacity-chart .capacity-bar-row').count());
+    assert.equal(await page.locator('script[src="./assets/capacity.js"]').count(), 1);
+
+    await page.goto(`${base}/lattice/shadow.html`);
+    await page.locator('.capacity-unavailable').waitFor();
+    assert.match(await page.locator('.capacity-unavailable').textContent(), /has not been benchmarked yet/);
+
+    await page.goto(`${base}/lattice/index.html`);
+    assert.equal(await page.locator('script[src="./assets/capacity.js"]').count(), 0);
+}
+
 // Static copy, navigation search, theme persistence, responsive widths,
 // and the mobile sidebar.
 async function checkChrome({ page, base, failures }) {
@@ -187,6 +222,7 @@ try {
     await checkComponentPreviews(ctx);
     await checkLocalLinks(ctx);
     await checkSeedExamples(ctx);
+    await checkCapacityCharts(ctx);
     await checkChrome(ctx);
     console.log(`Docs passed: ${pages.length} pages at root and /lattice/, local links and hashes, unique IDs, active navigation, page-specific TOCs, responsive layout, static/editor highlighting, YAML-driven examples, lazy live components, and no-JavaScript fallback.`);
 } finally {

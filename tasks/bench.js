@@ -35,8 +35,9 @@ async function main() {
     const source = files.map((file, index) =>
         `import * as scenario${index} from ${JSON.stringify(file)};`
     ).join('\n') + '\nglobalThis.benchmarkScenarios = [' + files.map((file, index) =>
-        `{ scenario: scenario${index}.default, file: ${JSON.stringify(relative(process.cwd(), file))} }`
-    ).join(',') + '];';
+        `{ exported: scenario${index}.default, file: ${JSON.stringify(relative(process.cwd(), file))} }`
+    ).join(',') + '].flatMap(({ exported, file }) => (Array.isArray(exported) ? exported : [exported])'
+        + '.map(scenario => ({ scenario, file })));';
 
     const startedAt = new Date().toISOString();
     const result = await withBrowser({ source }, async page => {
@@ -47,6 +48,9 @@ async function main() {
                     || typeof scenario.name !== 'string' || !scenario.name.trim()
                     || typeof scenario.run !== 'function'
                     || (scenario.iterations !== undefined && (!Number.isSafeInteger(scenario.iterations) || scenario.iterations < 1))
+                    || (scenario.operationsPerRun !== undefined && (!Number.isSafeInteger(scenario.operationsPerRun) || scenario.operationsPerRun < 1))
+                    || (scenario.batchSize !== undefined && (!Number.isSafeInteger(scenario.batchSize) || scenario.batchSize < 1))
+                    || (scenario.metric !== undefined && (typeof scenario.metric !== 'string' || !scenario.metric.trim()))
                     || (scenario.setup !== undefined && typeof scenario.setup !== 'function')
                     || (scenario.teardown !== undefined && typeof scenario.teardown !== 'function')) {
                     throw new Error(`Invalid benchmark scenario contract: ${file}`);
@@ -60,6 +64,7 @@ async function main() {
                 let context;
                 const rawSamples = [];
                 const iterations = config.iterations ?? scenario.iterations ?? config.defaultIterations;
+                const operationsPerRun = scenario.operationsPerRun ?? 1;
                 try {
                     context = await scenario.setup?.();
                     for (let batch = 0; batch < config.warmup; batch++) {
@@ -72,12 +77,23 @@ async function main() {
                         for (let iteration = 0; iteration < iterations; iteration++) {
                             await scenario.run(context);
                         }
-                        rawSamples.push((performance.now() - start) / iterations);
+                        rawSamples.push((performance.now() - start) / (iterations * operationsPerRun));
                     }
                 } finally {
                     await scenario.teardown?.(context);
                 }
-                results.push({ name: scenario.name, file, iterations, rawSamples });
+                results.push({
+                    name: scenario.name,
+                    file,
+                    metric: scenario.metric ?? 'operation',
+                    batchSize: scenario.batchSize,
+                    iterations,
+                    operationsPerRun,
+                    operations: iterations * operationsPerRun,
+                    iterationsOverridden: config.iterations !== undefined && scenario.iterations !== undefined
+                        && config.iterations !== scenario.iterations,
+                    rawSamples
+                });
             }
             return {
                 results,
@@ -124,16 +140,26 @@ async function main() {
     await writeFile(resolve(directory, 'results.json'), JSON.stringify(report, null, 4) + '\n');
 
     const iterations = config.iterations === undefined ? 'scenario/default iterations' : `${config.iterations} iterations`;
-    console.log(`Benchmarks (ms/operation): ${config.samples} samples, ${iterations}, ${config.warmup} warmup batches`);
-    console.table(result.results.map(entry => ({
+    const overridden = result.results.filter(entry => entry.iterationsOverridden);
+    if (overridden.length) {
+        console.warn(`Warning: --iterations overrides scenario defaults for ${overridden.length} selected scenario(s).`);
+    }
+    console.log(`Benchmarks (normalized ms/operation): ${config.samples} samples, ${iterations}, ${config.warmup} warmup batches`);
+    console.table(result.results.sort((a, b) => {
+        if (a.name > b.name) return 1;
+        if (a.name < b.name) return -1;
+        return 0;
+    }).map(entry => ({
         name: entry.name,
+        batchSize: entry.batchSize ?? 1,
         samples: entry.samples,
         iterations: entry.iterations,
-        median: entry.median.toFixed(6),
-        mean: entry.mean.toFixed(6),
-        min: entry.min.toFixed(6),
-        max: entry.max.toFixed(6),
-        p95: entry.p95.toFixed(6)
+        operations: entry.operations,
+        median: entry.median.toFixed(4),
+        mean: entry.mean.toFixed(4),
+        min: entry.min.toFixed(4),
+        max: entry.max.toFixed(4),
+        p95: entry.p95.toFixed(4)
     })));
     console.log('Results written to benchmark-results/results.json');
 }

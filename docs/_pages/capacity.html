@@ -1,0 +1,73 @@
+<div class="capacity-dashboard" id="capacity-dashboard">
+    <header class="capacity-hero">
+        <p class="capacity-eyebrow">Component capacity benchmark</p>
+        <h1>How many components fit in a second?</h1>
+        <p class="capacity-lede">
+            Compare how many components each library can render in under one second. Start with
+            the overview, then choose a component to see exact results.
+        </p>
+        <div class="capacity-summary" id="capacity-summary" aria-live="polite"></div>
+    </header>
+
+    <div class="capacity-controls" aria-label="Chart controls">
+        <label>
+            Component
+            <select id="capacity-component"></select>
+        </label>
+        <fieldset>
+            <legend>Show results as</legend>
+            <label><input type="radio" name="capacity-unit" value="fixtures" checked> Components</label>
+            <label><input type="radio" name="capacity-unit" value="dom"> DOM elements</label>
+        </fieldset>
+    </div>
+
+    <section class="capacity-panel capacity-panel-featured" aria-labelledby="capacity-map-heading">
+        <div class="capacity-panel-copy">
+            <span class="capacity-option">Overview</span>
+            <h2 id="capacity-map-heading">Compare libraries</h2>
+            <p>
+                Each row compares libraries for one component. The highest result in each row is 100%;
+                the others show how close they came. Select a result to learn more.
+            </p>
+        </div>
+        <div class="capacity-chart-scroll" tabindex="0" aria-label="Scrollable chart area">
+            <div class="capacity-chart capacity-chart-map" id="capacity-map">
+                <p>Loading library comparison…</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="capacity-detail-grid">
+        <section class="capacity-panel" aria-labelledby="capacity-race-heading">
+            <div class="capacity-panel-copy">
+                <span class="capacity-option">Exact results</span>
+                <h2 id="capacity-race-heading">How many fit?</h2>
+                <p><strong id="capacity-race-component">Selected component</strong>. The number each library rendered in under one second. An arrow means the test reached its 50,000-component limit, so the true result may be higher.</p>
+            </div>
+            <div class="capacity-chart capacity-chart-detail" id="capacity-race">
+                <p>Loading exact results…</p>
+            </div>
+        </section>
+
+        <section class="capacity-panel" aria-labelledby="capacity-cost-heading">
+            <div class="capacity-panel-copy">
+                <span class="capacity-option">Timing details</span>
+                <h2 id="capacity-cost-heading">Where the time goes</h2>
+                <p>See how each library spent its time while rendering the result shown above.</p>
+            </div>
+            <div class="capacity-chart capacity-chart-detail" id="capacity-cost">
+                <p>Loading timing details…</p>
+            </div>
+        </section>
+    </div>
+
+    <aside class="capacity-notes">
+        <strong>About these results.</strong>
+        This is a practical comparison, not a hard product limit. Results reflect one browser, computer,
+        and set of examples. An arrow means the test rendered 50,000 components in under one second and
+        stopped, so the true result may be higher. N/A means a library could not be tested fairly for that
+        component. The DOM elements view counts elements in the page, but not elements inside shadow DOM.
+    </aside>
+
+    <p class="capacity-error" id="capacity-error" hidden></p>
+</div>

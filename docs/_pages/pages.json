@@ -4,5 +4,13 @@
     "title": "Introduction",
     "description": "Placeholder overview page for the Lattice docs skeleton.",
     "group": "Guide"
+  },
+  {
+    "slug": "capacity",
+    "title": "Capacity benchmark",
+    "description": "Interactive comparisons of component capacity across web component libraries.",
+    "group": "Benchmarks",
+    "tag": "Data",
+    "scripts": ["capacity"]
   }
 ]

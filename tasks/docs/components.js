@@ -100,6 +100,7 @@ function toPageEntry(doc, examples) {
         description: doc.description,
         group: COMPONENTS_GROUP,
         tag: doc.tag,
+        scripts: ['capacity'],
         content: renderComponentPage({ ...doc, examples }),
     };
 }

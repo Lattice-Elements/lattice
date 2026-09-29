@@ -51,6 +51,10 @@ const HIGHLIGHT_ENTRYPOINT = 'docs/_scripts/highlight.js';
 const HIGHLIGHT_OUTFILE = 'build/docs/assets/highlight.js';
 const DOCS_SCRIPT_ENTRYPOINT = 'docs/_scripts/docs.js';
 const DOCS_SCRIPT_OUTFILE = 'build/docs/assets/docs.js';
+const CAPACITY_SCRIPT_ENTRYPOINT = 'docs/_scripts/capacity.js';
+const CAPACITY_SCRIPT_OUTFILE = 'build/docs/assets/capacity.js';
+const CAPACITY_RESULTS_SOURCE = 'benchmark-results/capacity-results-summary.json';
+const CAPACITY_RESULTS_DEST = 'build/docs/assets/capacity-results.json';
 const HIGHLIGHT_LICENSE_SOURCE = 'node_modules/highlight.js/LICENSE';
 const HIGHLIGHT_LICENSE_DEST = 'build/docs/assets/highlightjs-LICENSE.txt';
 const HIGHLIGHT_THEME_SOURCE = 'node_modules/highlight.js/styles/github-dark.css';
@@ -65,6 +69,9 @@ const CODE_BLOCK_PATTERN =
 const LIVE_EXAMPLE_OPEN_TAG_PATTERN =
     /<ltc-playground\s+class="example"\s+data-playground="([a-z-]+)"\s+id="([^"]+)"\s*>/g;
 const LAYOUT_PLACEHOLDER_PATTERN = /\{\{(\w+)}}/g;
+const PAGE_SCRIPTS = {
+    capacity: './assets/capacity.js',
+};
 
 const HTML_ENTITIES = {
     lt: '<',
@@ -174,6 +181,14 @@ function renderLayout(layoutHtml, values) {
     });
 }
 
+function renderPageScripts(scripts = []) {
+    return scripts.map((name) => {
+        const source = PAGE_SCRIPTS[name];
+        if (!source) throw new Error(`Unknown page script: ${name}`);
+        return `<script src="${source}" defer></script>`;
+    }).join('\n    ');
+}
+
 async function buildPage(page, allPages, layoutHtml) {
     const rawContent = page.content ??
         await readFile(PAGE_FRAGMENT_PATH(page.slug), 'utf8');
@@ -189,6 +204,7 @@ async function buildPage(page, allPages, layoutHtml) {
         navigation,
         content: withLiveExamples,
         toc: tableOfContents,
+        pageScripts: renderPageScripts(page.scripts),
     };
 
     const finalHtml = renderLayout(layoutHtml, layoutValues);
@@ -230,6 +246,21 @@ async function bundleDocsScript() {
     });
 }
 
+async function bundleCapacityScript() {
+    await esbuild.build({
+        entryPoints: [CAPACITY_SCRIPT_ENTRYPOINT],
+        outfile: CAPACITY_SCRIPT_OUTFILE,
+        bundle: true,
+        format: 'iife',
+        minify: true,
+        target: ['es2020'],
+    });
+}
+
+async function copyCapacityResults() {
+    await copyFile(CAPACITY_RESULTS_SOURCE, CAPACITY_RESULTS_DEST);
+}
+
 async function copyHighlightLicense() {
     await copyFile(HIGHLIGHT_LICENSE_SOURCE, HIGHLIGHT_LICENSE_DEST);
 }
@@ -255,6 +286,8 @@ export async function buildDocs() {
 
     await bundleHighlightScript();
     await bundleDocsScript();
+    await bundleCapacityScript();
+    await copyCapacityResults();
     await copyHighlightLicense();
     await copyHighlightTheme();
     await copyDocsStylesheet();

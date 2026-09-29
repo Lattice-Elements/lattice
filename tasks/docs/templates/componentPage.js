@@ -105,10 +105,25 @@ function renderMethods(methods) {
     return `<h2 id="methods">Methods</h2>\n${renderMethodsTable(methods)}`;
 }
 
+function renderPerformance({ tag, name }) {
+    const component = tag.replace(/^ltc-/, '');
+    return (
+        `<section class="component-performance" data-capacity-embed ` +
+        `data-capacity-component="${escapeHtml(component)}">\n` +
+        `<h2 id="performance">Performance</h2>\n` +
+        `<p>See how many ${escapeHtml(name)} components each library can render in under one second. ` +
+        `<a href="./capacity.html">Explore the full benchmark</a>.</p>\n` +
+        `<div class="component-capacity-chart" data-capacity-chart>` +
+        `<p>Loading ${escapeHtml(name)} benchmark results…</p></div>\n` +
+        `</section>`
+    );
+}
+
 export function renderComponentPage(component) {
     return [
         renderHeader(component),
         renderExamples(component.examples ?? []),
+        renderPerformance(component),
         renderSlots(component.slots),
         renderProperties(component.properties),
         renderMethods(component.methods),

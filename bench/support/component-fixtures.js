@@ -1,5 +1,5 @@
 import './register-components.js';
-import { renderDeferred } from '@ui5/webcomponents-base/dist/Render.js';
+import { renderFinished } from '@ui5/webcomponents-base/dist/Render.js';
 
 function nextEvent(element, type) {
     return new Promise(resolve => element.addEventListener(type, resolve, { once: true }));
@@ -16,22 +16,20 @@ async function litReady(element) {
 }
 
 function litUpdate(property, value) {
-    return async element => {
-        element[property] = value;
-        await element.updateComplete;
+    return {
+        update: element => { element[property] = value; },
+        updateReady: element => element.updateComplete
     };
 }
 
 function ui5Update(property, value) {
-    return async element => {
-        element[property] = value;
-        await renderDeferred(element);
+    return {
+        update: element => { element[property] = value; },
+        updateAllReady: renderFinished
     };
 }
 
-function ui5Ready(element) {
-    return renderDeferred(element);
-}
+const ui5Ready = renderFinished;
 
 function spectrumHost() {
     const host = document.createElement('sp-theme');
@@ -51,13 +49,24 @@ function ui5MenuHost() {
 }
 
 function shoelaceUpdate(property, value) {
-    return async element => {
-        element[property] = value;
-        await element.updateComplete;
+    return {
+        update: element => { element[property] = value; },
+        updateReady: element => element.updateComplete
     };
 }
 
 export const fixtures = {
+    badge: {
+        lattice: {
+            markup: `<ltc-badge>Badge</ltc-badge>`,
+            update: element => { element.pill = true; }
+        },
+        shoelace: {
+            markup: `<sl-badge>Badge</sl-badge>`,
+            ready: shoelaceReady,
+            ...shoelaceUpdate('pill', true)
+        },
+    },
     button: {
         lattice: {
             markup: `<ltc-button color="primary" variant="solid">
@@ -74,7 +83,7 @@ export const fixtures = {
                 <span slot="suffix">Ctrl+S</span>
             </sl-button>`,
             ready: shoelaceReady,
-            update: shoelaceUpdate('disabled', true)
+            ...shoelaceUpdate('disabled', true)
         },
         'web-awesome': {
             markup: `<wa-button variant="brand" appearance="filled">
@@ -83,24 +92,25 @@ export const fixtures = {
                 <span slot="end">Ctrl+S</span>
             </wa-button>`,
             ready: litReady,
-            update: litUpdate('disabled', true)
+            ...litUpdate('disabled', true)
         },
         lion: {
             markup: '<lion-button>Save</lion-button>',
             ready: litReady,
-            update: litUpdate('disabled', true)
+            ...litUpdate('disabled', true)
         },
         ui5: {
             iterations: 1,
             markup: '<ui5-button design="Emphasized">Save</ui5-button>',
-            ready: ui5Ready,
-            update: ui5Update('disabled', true)
+            readyAll: ui5Ready,
+            ...ui5Update('disabled', true)
         },
         spectrum: {
             markup: '<sp-button variant="accent">Save</sp-button>',
             createHost: spectrumHost,
             ready: litReady,
-            update: litUpdate('disabled', true)
+            hostReady: host => host.updateComplete,
+            ...litUpdate('disabled', true)
         }
     },
     'button-group': {
@@ -119,7 +129,7 @@ export const fixtures = {
                 <sl-button>Right</sl-button>
             </sl-button-group>`,
             ready: shoelaceReady,
-            update: shoelaceUpdate('label', 'Paragraph alignment')
+            ...shoelaceUpdate('label', 'Paragraph alignment')
         },
         'web-awesome': {
             markup: `<wa-button-group label="Text alignment">
@@ -128,7 +138,7 @@ export const fixtures = {
                 <wa-button>Right</wa-button>
             </wa-button-group>`,
             ready: litReady,
-            update: litUpdate('label', 'Paragraph alignment')
+            ...litUpdate('label', 'Paragraph alignment')
         },
         ui5: {
             iterations: 1,
@@ -137,8 +147,8 @@ export const fixtures = {
                 <ui5-segmented-button-item>Center</ui5-segmented-button-item>
                 <ui5-segmented-button-item>Right</ui5-segmented-button-item>
             </ui5-segmented-button>`,
-            ready: ui5Ready,
-            update: ui5Update('accessibleName', 'Paragraph alignment')
+            readyAll: ui5Ready,
+            ...ui5Update('accessibleName', 'Paragraph alignment')
         }
     },
     card: {
@@ -174,7 +184,7 @@ export const fixtures = {
                 <ui5-card-header slot="header" title-text="Project" subtitle-text="Project summary and status."></ui5-card-header>
                 <p>Project summary and status.</p>
             </ui5-card>`,
-            ready: ui5Ready
+            readyAll: ui5Ready
         },
         spectrum: {
             markup: `<sp-card heading="Project" subheading="Project summary and status.">
@@ -182,6 +192,7 @@ export const fixtures = {
                 <small slot="footer">Updated today</small>
             </sp-card>`,
             createHost: spectrumHost,
+            hostReady: host => host.updateComplete,
             ready: litReady
         }
     },
@@ -199,7 +210,7 @@ export const fixtures = {
                 <span slot="help-text">You can change this later</span>
             </sl-checkbox>`,
             ready: shoelaceReady,
-            update: shoelaceUpdate('checked', true)
+            ...shoelaceUpdate('checked', true)
         },
         'web-awesome': {
             markup: `<wa-checkbox name="notifications" value="enabled" required>
@@ -207,24 +218,25 @@ export const fixtures = {
                 <span slot="hint">You can change this later</span>
             </wa-checkbox>`,
             ready: litReady,
-            update: litUpdate('checked', true)
+            ...litUpdate('checked', true)
         },
         lion: {
             markup: '<lion-checkbox name="notifications" value="enabled">Enable notifications</lion-checkbox>',
             ready: litReady,
-            update: litUpdate('checked', true)
+            ...litUpdate('checked', true)
         },
         ui5: {
             iterations: 1,
             markup: '<ui5-checkbox name="notifications" text="Enable notifications" required></ui5-checkbox>',
-            ready: ui5Ready,
-            update: ui5Update('checked', true)
+            readyAll: ui5Ready,
+            ...ui5Update('checked', true)
         },
         spectrum: {
             markup: '<sp-checkbox name="notifications" value="enabled" required>Enable notifications</sp-checkbox>',
             createHost: spectrumHost,
             ready: litReady,
-            update: litUpdate('checked', true)
+            hostReady: host => host.updateComplete,
+            ...litUpdate('checked', true)
         }
     },
     details: {
@@ -241,7 +253,7 @@ export const fixtures = {
                 <p>Supplementary content.</p>
             </sl-details>`,
             ready: shoelaceReady,
-            update: shoelaceUpdate('disabled', true)
+            ...shoelaceUpdate('disabled', true)
         },
         'web-awesome': {
             markup: `<wa-details open>
@@ -249,7 +261,7 @@ export const fixtures = {
                 <p>Supplementary content.</p>
             </wa-details>`,
             ready: litReady,
-            update: litUpdate('disabled', true)
+            ...litUpdate('disabled', true)
         },
         lion: {
             markup: `<lion-collapsible opened>
@@ -257,25 +269,23 @@ export const fixtures = {
                 <p slot="content">Supplementary content.</p>
             </lion-collapsible>`,
             ready: litReady,
-            update: litUpdate('opened', false)
+            ...litUpdate('opened', false)
         },
         ui5: {
             iterations: 1,
             markup: '<ui5-panel header-text="More information"><p>Supplementary content.</p></ui5-panel>',
-            ready: ui5Ready,
-            update: ui5Update('collapsed', true)
+            readyAll: ui5Ready,
+            ...ui5Update('collapsed', true)
         },
         spectrum: {
             markup: `<sp-accordion>
                 <sp-accordion-item open label="More information"><p>Supplementary content.</p></sp-accordion-item>
             </sp-accordion>`,
             createHost: spectrumHost,
+            hostReady: host => host.updateComplete,
             ready: litReady,
-            async update(element) {
-                const item = element.querySelector('sp-accordion-item');
-                item.disabled = true;
-                await item.updateComplete;
-            }
+            update: element => { element.querySelector('sp-accordion-item').disabled = true; },
+            updateReady: element => element.querySelector('sp-accordion-item').updateComplete
         }
     },
     divider: {
@@ -286,18 +296,19 @@ export const fixtures = {
         shoelace: {
             markup: '<sl-divider></sl-divider>',
             ready: shoelaceReady,
-            update: shoelaceUpdate('vertical', true)
+            ...shoelaceUpdate('vertical', true)
         },
         'web-awesome': {
             markup: '<wa-divider></wa-divider>',
             ready: litReady,
-            update: litUpdate('orientation', 'vertical')
+            ...litUpdate('orientation', 'vertical')
         },
         spectrum: {
             markup: '<sp-divider></sp-divider>',
             createHost: spectrumHost,
             ready: litReady,
-            update: litUpdate('vertical', true)
+            hostReady: host => host.updateComplete,
+            ...litUpdate('vertical', true)
         }
     },
     icon: {
@@ -333,14 +344,15 @@ export const fixtures = {
         ui5: {
             iterations: 1,
             markup: '<ui5-icon name="accept"></ui5-icon>',
-            ready: ui5Ready,
-            update: ui5Update('name', 'circle-task')
+            readyAll: ui5Ready,
+            ...ui5Update('name', 'circle-task')
         },
         spectrum: {
             markup: `<sp-icon label="Check"><svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor"></path></svg></sp-icon>`,
             createHost: spectrumHost,
             ready: litReady,
-            update: litUpdate('label', 'Circle')
+            hostReady: host => host.updateComplete,
+            ...litUpdate('label', 'Circle')
         }
     },
     input: {
@@ -361,7 +373,7 @@ export const fixtures = {
                 <span slot="help-text">Used for account notices</span>
             </sl-input>`,
             ready: shoelaceReady,
-            update: shoelaceUpdate('value', 'next@example.com')
+            ...shoelaceUpdate('value', 'next@example.com')
         },
         'web-awesome': {
             markup: `<wa-input type="email" name="email" placeholder="name@example.com" value="first@example.com" required>
@@ -371,24 +383,25 @@ export const fixtures = {
                 <span slot="hint">Used for account notices</span>
             </wa-input>`,
             ready: litReady,
-            update: litUpdate('value', 'next@example.com')
+            ...litUpdate('value', 'next@example.com')
         },
         lion: {
             markup: '<lion-input name="email"><label slot="label">Email address</label></lion-input>',
             ready: litReady,
-            update: litUpdate('modelValue', 'next@example.com')
+            ...litUpdate('modelValue', 'next@example.com')
         },
         ui5: {
             iterations: 1,
             markup: '<ui5-input type="Email" name="email" placeholder="name@example.com" value="first@example.com" required></ui5-input>',
-            ready: ui5Ready,
-            update: ui5Update('value', 'next@example.com')
+            readyAll: ui5Ready,
+            ...ui5Update('value', 'next@example.com')
         },
         spectrum: {
             markup: '<sp-textfield type="email" name="email" placeholder="name@example.com" value="first@example.com" required></sp-textfield>',
             createHost: spectrumHost,
             ready: litReady,
-            update: litUpdate('value', 'next@example.com')
+            hostReady: host => host.updateComplete,
+            ...litUpdate('value', 'next@example.com')
         }
     },
     menu: {
@@ -407,8 +420,20 @@ export const fixtures = {
             </sl-menu>`,
             ready: shoelaceReady
         },
+        'web-awesome': {
+            markup: `<wa-dropdown>
+                <button slot="trigger">Editing actions</button>
+                <wa-dropdown-item value="cut">Cut</wa-dropdown-item>
+                <wa-dropdown-item value="copy">Copy</wa-dropdown-item>
+                <wa-dropdown-item type="checkbox" value="wrap" checked>Wrap text</wa-dropdown-item>
+            </wa-dropdown>`,
+            ready: litReady
+        },
         ui5: {
-            iterations: 1,
+            variant: 'popup-open',
+            throughput: false,
+            capacity: false,
+            capacityReason: 'simultaneously open anchored popup menus are not comparable with inline menu capacity',
             markup: `<ui5-menu opener="benchmark-ui5-menu-opener" open>
                 <ui5-menu-item-group check-mode="Multiple">
                     <ui5-menu-item text="Cut"></ui5-menu-item>
@@ -417,16 +442,17 @@ export const fixtures = {
                 </ui5-menu-item-group>
             </ui5-menu>`,
             createHost: ui5MenuHost,
-            ready: ui5Ready
+            beforeConnect: element => nextEvent(element, 'open'),
+            readyAll: ui5Ready
         },
         spectrum: {
-            iterations: 1,
-            markup: `<sp-menu label="Editing actions">
+            markup: `<sp-menu label="Editing actions" selects="multiple">
                 <sp-menu-item value="cut">Cut</sp-menu-item>
                 <sp-menu-item value="copy">Copy</sp-menu-item>
                 <sp-menu-item value="wrap" selected>Wrap text</sp-menu-item>
             </sp-menu>`,
             createHost: spectrumHost,
+            hostReady: host => host.updateComplete,
             ready: litReady
         }
     },
@@ -446,19 +472,62 @@ export const fixtures = {
                 <span slot="suffix">On</span>
             </sl-menu-item>`,
             ready: shoelaceReady,
-            update: shoelaceUpdate('checked', true)
+            ...shoelaceUpdate('checked', true)
+        },
+        'web-awesome': {
+            markup: `<wa-dropdown-item type="checkbox" value="notifications">
+                <span slot="icon">N</span>
+                Notifications
+                <span slot="details">On</span>
+            </wa-dropdown-item>`,
+            ready: litReady,
+            ...litUpdate('checked', true)
         },
         ui5: {
             iterations: 1,
             markup: '<ui5-menu-item text="Notifications" additional-text="On"></ui5-menu-item>',
-            ready: ui5Ready,
-            update: ui5Update('disabled', true)
+            readyAll: ui5Ready,
+            ...ui5Update('disabled', true)
         },
         spectrum: {
             markup: '<sp-menu-item value="notifications">Notifications</sp-menu-item>',
             createHost: spectrumHost,
             ready: litReady,
-            update: litUpdate('selected', true)
+            hostReady: host => host.updateComplete,
+            ...litUpdate('selected', true)
+        }
+    },
+    dropdown: {
+        // Add the Lattice fixture and scenario when ltc-dropdown is available.
+        lattice: null,
+        'web-awesome': {
+            variant: 'customized',
+            markup: `<wa-dropdown size="small" placement="bottom-end" distance="8" skidding="4">
+                <wa-button slot="trigger" variant="brand" appearance="filled" with-caret>Edit</wa-button>
+                <wa-dropdown-item value="cut">
+                    <wa-icon slot="icon" library="benchmark" name="check"></wa-icon>
+                    Cut
+                    <span slot="details">Ctrl+X</span>
+                </wa-dropdown-item>
+                <wa-dropdown-item type="checkbox" value="autosave" checked>Autosave</wa-dropdown-item>
+                <wa-dropdown-item disabled value="paste">Paste</wa-dropdown-item>
+                <wa-divider></wa-divider>
+                <wa-dropdown-item value="export">
+                    Export
+                    <wa-dropdown-item slot="submenu" value="pdf">PDF</wa-dropdown-item>
+                    <wa-dropdown-item slot="submenu" value="image">Image</wa-dropdown-item>
+                </wa-dropdown-item>
+                <wa-dropdown-item variant="danger" value="delete">Delete</wa-dropdown-item>
+            </wa-dropdown>`,
+            ready: litReady,
+            update: element => {
+                element.size = 'large';
+                element.querySelector('[value="autosave"]').checked = false;
+            },
+            async updateReady(element) {
+                await element.updateComplete;
+                await litReady(element);
+            }
         }
     }
 };
