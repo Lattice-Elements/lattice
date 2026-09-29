@@ -1,13 +1,11 @@
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { compactCapacityResult } from '../bench/support/capacity-report.js';
 import { findCapacity } from '../bench/support/capacity-search.js';
 import { discover, withBrowser } from './browser.js';
 
 const legacyOutputFile = resolve('benchmark-results/capacity-results.json');
 const outputDirectory = resolve('benchmark-results/capacity');
-const summaryOutputFile = resolve('benchmark-results/capacity-results-summary.json');
 
 function positiveInteger(value, option, minimum = 1) {
     const number = Number(value);
@@ -97,7 +95,8 @@ async function main() {
     const targets = scenarioFiles.map(file => {
         const implementation = basename(dirname(file));
         const component = basename(file, '.lifecycle.bench.js');
-        return { component, implementation, id: `components/${component}/${implementation}` };
+        const scenarioModule = `./${relative(process.cwd(), file).replaceAll('\\', '/')}`;
+        return { component, implementation, scenarioModule, id: `components/${component}/${implementation}` };
     }).filter(target => target.id.includes(config.filter));
     if (!targets.length) throw new Error(`No capacity targets match ${JSON.stringify(config.filter)}`);
 
@@ -121,7 +120,6 @@ async function main() {
     let hadErrors = false;
     let skippedCount = 0;
     const skippedIds = new Set();
-    await rm(summaryOutputFile, { force: true });
 
     for (const [index, target] of targets.entries()) {
         console.log(`[${index + 1}/${targets.length}] ${target.id}`);
@@ -148,8 +146,10 @@ async function main() {
         }
         const prior = await previousResult(config, target, legacyReport, targetReport);
         const source = `
+            import lifecycleScenarios from ${JSON.stringify(target.scenarioModule)};
             import { componentCapacity } from './bench/support/component-capacity.js';
             import { fixtures } from './bench/support/component-fixtures.js';
+            if (!lifecycleScenarios) throw new Error('Capacity adapter did not export lifecycle scenarios');
             globalThis.capacityTarget = componentCapacity(
                 ${JSON.stringify(target.component)},
                 ${JSON.stringify(target.implementation)},
@@ -208,15 +208,6 @@ async function main() {
         });
     }
 
-    metadata.completedAt = new Date().toISOString();
-    await writeJson(summaryOutputFile, {
-        metadata,
-        results: results.map(entry => ({
-            ...compactCapacityResult(entry),
-            resultFile: relative(process.cwd(), targetOutputFile(entry))
-        }))
-    });
-
     console.table(results.map(entry => ({
         target: entry.id,
         status: entry.status,
@@ -227,7 +218,6 @@ async function main() {
         history: entry.historyUsed ? 'yes' : 'no',
         skipped: skippedIds.has(entry.id) ? 'yes' : 'no'
     })));
-    console.log(`Capacity summary written to ${relative(process.cwd(), summaryOutputFile)}`);
     if (skippedCount > 0 && !config.update) {
         console.log(`Skipped ${skippedCount}/${results.length} target(s) with existing results; pass --update to re-run.`);
     }

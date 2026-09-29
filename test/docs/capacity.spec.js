@@ -36,6 +36,17 @@ describe('capacity model', () => {
         expect(model.relative(lattice, 'dom')).toBe(50);
     });
 
+    it('orders implementations for the comparison table', () => {
+        const implementations = ['lion', 'ui5', 'spectrum', 'web-awesome', 'shoelace', 'lattice'];
+        const results = implementations.map((implementation) => ({
+            component: 'button', implementation, status: 'bounded', passing,
+        }));
+
+        expect(createCapacityModel(report(results)).implementations).toEqual([
+            'lattice', 'shoelace', 'web-awesome', 'spectrum', 'ui5', 'lion',
+        ]);
+    });
+
     it('formats capped, unsupported, and DOM-element values distinctly', () => {
         const capped = { component: 'divider', implementation: 'lattice', status: 'capped', passing };
         const unsupported = { component: 'menu', implementation: 'ui5', status: 'unsupported', passing: null };

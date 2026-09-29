@@ -42,6 +42,7 @@
     "test:docs": "node tasks/docs/test.js",
     "bench": "node tasks/bench.js",
     "bench:capacity": "node tasks/capacity.js",
+    "bench:capacity:summary": "node tasks/capacity-summary.js",
     "sandbox": "node tasks/sandbox.js",
     "docs": "node tasks/docs/serve.js",
     "dev:docs": "node tasks/docs/dev.js",

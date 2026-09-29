@@ -22,6 +22,7 @@ import '@spectrum-web-components/theme/scale-medium.js';
 import '@spectrum-web-components/theme/theme-light.js';
 import '@spectrum-web-components/toast/sp-toast.js';
 import '@spectrum-web-components/tooltip/sp-tooltip.js';
+import { fixtures as centralFixtures } from './component-fixtures.js';
 
 async function litReady(element) {
     // A parent update can schedule work in its slotted Lit children, so settle both waves.
@@ -182,3 +183,12 @@ export const spectrumFixtures = {
         'bottom'
     )
 };
+
+export function installSpectrumFixtures() {
+    for (const [component, fixtureObject] of Object.entries(spectrumFixtures)) {
+        centralFixtures[component] ??= {};
+        centralFixtures[component].spectrum = fixtureObject;
+    }
+}
+
+installSpectrumFixtures();

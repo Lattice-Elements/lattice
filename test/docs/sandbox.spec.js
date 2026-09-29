@@ -136,10 +136,8 @@ describe('<ltc-playground>', () => {
     it('executes inline classic scripts on render and reset', async () => {
         const markup = `<span class="script-result"></span>
             <script>
-                (() => {
-                    const result = document.currentScript.previousElementSibling;
-                    result.textContent = 'executed';
-                })();
+                const result = document.currentScript.previousElementSibling;
+                result.textContent = 'executed';
             <\/script>`;
         const el = mount({ markup });
         await el.previewReady;
@@ -154,6 +152,20 @@ describe('<ltc-playground>', () => {
         el.querySelector('.reset-button').click();
         uninstallClock();
         expect(stageOf(el).querySelector('.script-result').textContent).toBe('executed');
+    });
+
+    it('isolates declarations between previews', async () => {
+        const markup = `<span class="script-result"></span>
+            <script>
+                const result = document.currentScript.previousElementSibling;
+                result.textContent = 'executed';
+            <\/script>`;
+        const first = mount({ markup });
+        const second = mount({ markup });
+        await Promise.all([first.previewReady, second.previewReady]);
+
+        expect(stageOf(first).querySelector('.script-result').textContent).toBe('executed');
+        expect(stageOf(second).querySelector('.script-result').textContent).toBe('executed');
     });
 
     it('debounces edits instead of rendering every keystroke', async () => {
