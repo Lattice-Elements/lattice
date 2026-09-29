@@ -87,15 +87,17 @@ must not be interpreted as single-component latency.
 
 | Library | Benchmarked components | Notes |
 | --- | --- | --- |
-| Lattice | button, button group, card, checkbox, details, divider, icon, input, menu, menu item | Reference implementation |
-| Shoelace | button, button group, card, checkbox, details, divider, icon, input, menu, menu item | Existing historical comparison |
-| Web Awesome | button, button group, card, checkbox, details, divider, dropdown, icon, input, menu, menu item | Shoelace's active successor; `wa-dropdown` and `wa-dropdown-item` represent menu and menu item |
-| Lion | button, checkbox, details, input | Unstyled white-label components; `lion-collapsible` represents details |
-| UI5 Web Components | button, button group, card, checkbox, details, icon, input, menu, menu item | Non-Lit implementation; segmented button and panel represent button group and details; menu is a separately named popup-open latency scenario |
-| Spectrum Web Components | button, card, checkbox, details, divider, icon, input, menu, menu item | Runs under the light, medium `sp-theme`; accordion and text field represent details and input |
+| Lattice | badge, button, button group, card, checkbox, details, divider, icon, input, menu, menu item | Reference implementations that currently have lifecycle scenarios |
+| Shoelace | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item, visually hidden | All planned component names except `shadow` |
+| Web Awesome | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item | All planned component names except `shadow` and `visually-hidden`; `wa-dropdown` and `wa-dropdown-item` also represent menu and menu item |
+| Lion | button, checkbox, details, dialog, drawer, icon, input, multi-select, option, radio, radio group, range, select, switch, tab group, textarea, tooltip | Unstyled white-label components; only public visual primitives with reasonably matching behavior are included |
+| UI5 Web Components | alert, badge, button, button group, card, checkbox, details, dialog, divider, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, range, select, switch, tab, tab group, tag, textarea, tree, tree item | Non-Lit implementation; popup-open fixtures disable bulk throughput where simultaneous open components are not meaningful |
+| Spectrum Web Components | alert, badge, button, button group, card, checkbox, details, dialog, divider, dropdown, icon, input, menu, menu item, option, popup, progress, radio, radio group, range, select, switch, tab, tab group, tab panel, tag, textarea, tooltip | Runs under the light, medium `sp-theme`; compositional equivalents are used where Spectrum has no single wrapper element |
 
-Only reasonably equivalent primitives are included; an absent scenario is
-preferable to benchmarking a component with materially different behavior.
+Coverage is based on every folder currently present under `src/components`,
+including folders reserved for planned Lattice components. Only reasonably
+equivalent primitives are included; an absent scenario is preferable to
+benchmarking a component with materially different behavior.
 The additional customized Web Awesome dropdown scenario exercises its trigger,
 positioning, item variants, slots, and submenu support. Its Lattice counterpart
 will be added when `ltc-dropdown` is available.
