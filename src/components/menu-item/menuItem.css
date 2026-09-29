@@ -41,7 +41,7 @@ ltc-menu-item {
         white-space: nowrap;
     }
 
-    > [data-slot="suffix"] {
+    > kbd[data-slot="suffix"] {
         text-align: right;
         font-size: var(--ltc-font-size-small);
         align-self: center;

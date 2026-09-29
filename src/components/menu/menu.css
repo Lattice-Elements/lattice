@@ -1,8 +1,8 @@
 ltc-menu {
     display: block;
     position: relative;
-    background: var(--ltc-panel-background-color);
-    border: solid var(--ltc-panel-border-width) var(--ltc-panel-border-color);
+    background: var(--ltc-color-neutral-50);
+    border: solid 1px var(--ltc-color-neutral-200);
     border-radius: var(--ltc-border-radius-medium);
     padding: var(--ltc-spacing-x-small) 0;
     overflow: auto;
