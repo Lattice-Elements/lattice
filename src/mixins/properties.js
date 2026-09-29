@@ -43,6 +43,7 @@ export const Minlength = ControlAttribute('minlength');
 export const Name = ControlAttribute('name');
 export const Open = ControlProperty('open', booleanValue);
 export const Pattern = ControlAttribute('pattern');
+export const Pill = Attribute('pill');
 export const Placeholder = ControlAttribute('placeholder');
 export const Readonly = ControlAttribute('readonly', attributePresence);
 export const Required = ControlAttribute('required', attributePresence);

@@ -1,0 +1,13 @@
+name: With Menu Items
+description: |-
+  Badges can be used with menu items in the `suffix` slot.
+source: |-
+  <ltc-menu style="max-width: 240px;">
+    <ltc-menu-item>Comments
+      <ltc-badge data-slot="suffix" color="neutral" pill>4</ltc-badge>
+    </ltc-menu-item>
+    <ltc-menu-item>Replies 
+      <ltc-badge data-slot="suffix" color="neutral" pill>12</ltc-badge>
+    </ltc-menu-item>
+  </ltc-menu>
+

@@ -1,0 +1,19 @@
+name: With Buttons
+description: |-
+  Badges are automatically positioned at the top-right when their direct ancestor is an 
+  ltc-button.
+source: |-
+  <ltc-button>
+    Requests
+    <ltc-badge pill>30</ltc-badge>
+  </ltc-button>
+  
+  <ltc-button style="margin-inline-start: 1rem;">
+    Warnings
+    <ltc-badge color="warning" pill>8</ltc-badge>
+  </ltc-button>
+  
+  <ltc-button style="margin-inline-start: 1rem;">
+    Errors
+    <ltc-badge color="danger" pill>6</ltc-badge>
+  </ltc-button>

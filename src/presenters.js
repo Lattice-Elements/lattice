@@ -1,3 +1,4 @@
+export { default as BadgePresenter } from './components/badge/BadgePresenter.js';
 export { default as ButtonPresenter } from './components/button/ButtonPresenter.js';
 export {
     default as ButtonGroupPresenter

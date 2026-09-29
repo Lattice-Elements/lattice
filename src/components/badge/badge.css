@@ -1,0 +1,56 @@
+ltc-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--ltc-badge-background-color, transparent);
+    color: var(--ltc-color-neutral-0);
+    font-size: max(12px, 0.75em);
+    font-weight: var(--ltc-font-weight-semibold);
+    letter-spacing: var(--ltc-letter-spacing-normal);
+    line-height: 1;
+    border-radius: var(--ltc-border-radius-small);
+    border: solid 1px var(--ltc-color-neutral-0);
+    white-space: nowrap;
+    padding: 0.35em 0.6em;
+    user-select: none;
+    cursor: inherit;
+
+    /* COLOR */
+    &[color="primary"], &:not([color]) {
+        --ltc-badge-background-color: var(--ltc-color-primary-600);
+    }
+
+    &[color="success"] {
+        --ltc-badge-background-color: var(--ltc-color-success-600, green);
+    }
+
+    &[color="neutral"] {
+        --ltc-badge-background-color: var(--ltc-color-neutral-600, gray);
+    }
+
+    &[color="warning"] {
+        --ltc-badge-background-color: var(--ltc-color-warning-600, gold);
+    }
+
+    &[color="danger"] {
+        --ltc-badge-background-color: var(--ltc-color-danger-600, red);
+    }
+
+    /* pill */
+    &[pill] {
+        border-radius: var(--ltc-border-radius-pill);
+    }
+}
+
+ltc-button > button > [data-slot="body"] > ltc-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    translate: 50% -50%;
+    pointer-events: none;
+}
+
+ltc-menu-item > ltc-badge[data-slot="suffix"] {
+    flex: 0 1 auto;
+    align-self: center;
+}

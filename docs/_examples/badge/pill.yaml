@@ -1,0 +1,8 @@
+name: Pill Badges
+description: Use the `pill` attribute to give badges rounded edges.
+source: |-
+  <ltc-badge color="primary" pill>Primary</ltc-badge>
+  <ltc-badge color="success" pill>Success</ltc-badge>
+  <ltc-badge color="neutral" pill>Neutral</ltc-badge>
+  <ltc-badge color="warning" pill>Warning</ltc-badge>
+  <ltc-badge color="danger" pill>Danger</ltc-badge>

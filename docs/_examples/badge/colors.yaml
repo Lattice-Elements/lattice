@@ -1,0 +1,8 @@
+name: Colors
+description: Use the `color` attribute to set the badge’s color.
+source: |-
+  <ltc-badge color="primary">Primary</ltc-badge>
+  <ltc-badge color="success">Success</ltc-badge>
+  <ltc-badge color="neutral">Neutral</ltc-badge>
+  <ltc-badge color="warning">Warning</ltc-badge>
+  <ltc-badge color="danger">Danger</ltc-badge>
