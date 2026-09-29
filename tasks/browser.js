@@ -15,7 +15,7 @@ export async function discover(directory, suffix) {
     return files.sort();
 }
 
-export async function withBrowser({ source, plugins = [], staticFiles = {} }, run) {
+export async function withBrowser({ source, plugins = [], staticFiles = {}, timeout = 120_000 }, run) {
     const bundle = await build({
         stdin: { contents: source, resolveDir: process.cwd(), sourcefile: 'runner.js' },
         bundle: true,
@@ -58,7 +58,7 @@ export async function withBrowser({ source, plugins = [], staticFiles = {} }, ru
             new Promise((_, reject) => {
                 page.on('pageerror', reject);
                 page.on('crash', () => reject(new Error('Browser page crashed')));
-                timer = setTimeout(() => reject(new Error('Browser runner timed out after 120 seconds')), 120_000);
+                timer = setTimeout(() => reject(new Error(`Browser runner timed out after ${timeout} ms`)), timeout);
             }),
             (async () => {
                 await page.goto(`http://127.0.0.1:${server.address().port}`);
