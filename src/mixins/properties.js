@@ -1,8 +1,6 @@
 import Attribute from './factories/Attribute.js';
 import ControlAttribute from './factories/ControlAttribute.js';
 import ControlProperty from './factories/ControlProperty.js';
-import Type from './Type.js';
-import Value from './Value.js';
 import {
     attributePresence,
     booleanValue,
@@ -49,6 +47,5 @@ export const Readonly = ControlAttribute('readonly', attributePresence);
 export const Required = ControlAttribute('required', attributePresence);
 export const Size = Attribute('size', fallback('medium'));
 export const Step = ControlAttribute('step');
-export { Type, Value };
 export const Variant = Attribute('variant');
 export const Vertical = Attribute('vertical', attributePresence);
