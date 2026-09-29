@@ -110,7 +110,8 @@ export class Playground extends HTMLElement {
     renderPreview() {
         this.previewStage.innerHTML = this.jar.toString();
         // Scripts parsed through innerHTML are inert. Reinsert trusted inline
-        // classic scripts; external and module scripts remain unsupported.
+        // classic scripts in an isolated scope so rerenders and neighboring
+        // previews cannot redeclare each other's top-level bindings.
         for (const inertScript of this.previewStage.querySelectorAll('script')) {
             const type = inertScript.getAttribute('type')?.trim().toLowerCase();
             const isClassic = !type
@@ -121,7 +122,7 @@ export class Playground extends HTMLElement {
             const script = document.createElement('script');
             for (const { name, value } of inertScript.attributes)
                 script.setAttribute(name, value);
-            script.textContent = inertScript.textContent;
+            script.textContent = `(() => {\n${inertScript.textContent}\n})();`;
             inertScript.replaceWith(script);
         }
         this.resolveReady?.();
