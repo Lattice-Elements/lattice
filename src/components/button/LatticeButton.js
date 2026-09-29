@@ -10,7 +10,7 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @default-slot body - The button's label.
  *
  * @prop {string} [variant=solid] - The button's style variant.
- * @values variant: solid, accent, filled, outline, plain, text
+ * @values variant: solid, accent, filled, outline, plain, text, icon
  * @prop {string} [size=medium] - The button's size.
  * @values size: small, medium, large
  * @prop {string} [color=default] - The button's color.
