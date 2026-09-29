@@ -1,3 +1,4 @@
+export { default as LatticeAlert } from './components/alert/LatticeAlert.js';
 export { default as LatticeBadge } from './components/badge/LatticeBadge.js';
 export { default as LatticeButton } from './components/button/LatticeButton.js';
 export {

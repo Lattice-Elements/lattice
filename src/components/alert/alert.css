@@ -1,0 +1,89 @@
+ltc-alert {
+    position: relative;
+    opacity: 1;
+    scale: 1;
+    display: flex;
+    align-items: stretch;
+    background-color: var(--ltc-color-neutral-50);
+    border-top: 3px solid var(--ltc-alert-color);
+    font-family: var(--ltc-font-sans);
+    font-size: var(--ltc-font-size-small);
+    font-weight: var(--ltc-font-weight-normal);
+    line-height: 1.6;
+    color: var(--ltc-color-neutral-700);
+    border-radius: var(--ltc-border-radius-medium);
+    margin: inherit;
+    overflow: hidden;
+    transition:
+        opacity var(--ltc-transition-medium) ease,
+        scale var(--ltc-transition-medium) ease,
+        display var(--ltc-transition-medium) allow-discrete;
+
+    /* COLORS */
+    &[color="primary"],
+    &:not([color]) {
+        --ltc-alert-color: var(--ltc-color-primary-600);
+    }
+
+    &[color="success"] {
+        --ltc-alert-color: var(--ltc-color-success-600);
+    }
+
+    &[color="neutral"] {
+        --ltc-alert-color: var(--ltc-color-neutral-600);
+    }
+
+    &[color="warning"] {
+        --ltc-alert-color: var(--ltc-color-warning-600);
+    }
+
+    &[color="danger"] {
+        --ltc-alert-color: var(--ltc-color-danger-600);
+    }
+
+    /* states */
+    &:not([active]) {
+        display: none;
+        opacity: 0;
+        scale: 0.8;
+    }
+
+    /* children */
+    > [data-slot="icon"] {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        color: var(--ltc-alert-color);
+        font-size: var(--ltc-font-size-large);
+        padding-inline-start: var(--ltc-spacing-large);
+    }
+
+    > [data-slot="body"] {
+        flex: 1 1 auto;
+        display: block;
+        padding: var(--ltc-spacing-large);
+        overflow: hidden;
+    }
+
+    > [data-slot="close"] {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        font-size: var(--ltc-font-size-medium);
+        margin-inline-end: var(--ltc-spacing-medium);
+        align-self: center;
+    }
+}
+
+@starting-style {
+    ltc-alert[active] {
+        opacity: 0;
+        scale: 0.8;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ltc-alert {
+        transition-duration: 0ms;
+    }
+}

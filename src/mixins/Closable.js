@@ -1,0 +1,33 @@
+import Attribute from './factories/Attribute.js';
+import { attributePresence } from '../core/propertyValues.js';
+
+const Closable = Attribute('closable', attributePresence);
+
+Closable.init = function() {
+    this.watch('closable', () => Closable.sync.call(this));
+};
+
+Closable.createCloseButton = function() {
+    const button = this.root.ownerDocument.createElement('ltc-button');
+    button.setAttribute('variant', 'icon');
+    button.dataset.slot = 'close';
+    const icon = this.root.ownerDocument.createElement('ltc-icon');
+    icon.setAttribute('library', 'core');
+    icon.setAttribute('name', 'close');
+    button.append(icon);
+    return button;
+};
+
+Closable.attachCloseButton = function() {
+    this.state.closeButton ||= this.createCloseButton();
+    this.root.append(this.state.closeButton);
+};
+
+Closable.sync = function() {
+    if (this.closable && !this.state.closeButton?.isConnected)
+        this.attachCloseButton();
+    if (!this.closable && this.state.closeButton?.isConnected)
+        this.state.closeButton.remove();
+};
+
+export default Closable;

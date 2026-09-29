@@ -1,0 +1,5 @@
+name: Without Icons
+description: Icons are optional. Simply omit the `icon` slot if you don’t want them.
+source: |-
+  <ltc-alert color="primary" active>Nothing fancy here, just a simple alert.</ltc-alert>
+

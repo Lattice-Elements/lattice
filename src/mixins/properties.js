@@ -4,13 +4,14 @@ import ControlProperty from './factories/ControlProperty.js';
 import {
     attributePresence,
     booleanValue,
-    fallback,
+    fallback, numberValue,
     replaceNullish,
 } from '../core/propertyValues.js';
 
 // ControlAttribute preserves native content-attribute semantics when host
 // attributes are set or removed. The corresponding IDL properties may use
 // different names or coerce and normalize values instead of removing them.
+export const Active = Attribute('active', attributePresence);
 export const Autocapitalize = ControlAttribute('autocapitalize');
 export const Autocomplete = ControlAttribute('autocomplete');
 export const Autocorrect = ControlAttribute('autocorrect');
@@ -19,7 +20,9 @@ export const Checked = ControlProperty('checked', booleanValue);
 export const ButtonType = ControlProperty('type', replaceNullish('button'));
 export const ControlDisabled = ControlProperty('disabled', booleanValue);
 export const Color = Attribute('color', fallback('default'));
+export const Countdown = Attribute('countdown');
 export const Disabled = Attribute('disabled', attributePresence);
+export const Duration = Attribute('duration', numberValue(Infinity));
 export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
 export const Enterkeyhint = ControlAttribute('enterkeyhint');
 export const Indeterminate = ControlProperty('indeterminate', booleanValue);

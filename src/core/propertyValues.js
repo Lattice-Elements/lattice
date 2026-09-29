@@ -28,6 +28,18 @@ export const booleanValue = {
     },
 };
 
+export function numberValue(defaultValue = Infinity){
+    return {
+        read(value) {
+            return Number(value || defaultValue);
+        },
+
+        write(value) {
+            return Number(value);
+        }
+    }
+}
+
 export function fallback(defaultValue) {
     return {
         read(value) {

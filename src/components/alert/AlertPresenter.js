@@ -1,0 +1,111 @@
+import ComponentPresenter from '../../core/ComponentPresenter.js';
+import Closable from '../../mixins/Closable.js';
+import {
+    Active,
+    Color,
+    Countdown,
+    Duration,
+} from '../../mixins/properties.js';
+
+export default class AlertPresenter extends ComponentPresenter.with(
+    Active,
+    Closable,
+    Color,
+    Countdown,
+    Duration,
+) {
+    static get methods() {
+        return ['show', 'hide', 'toast'];
+    }
+
+    constructor(root) {
+        super(root);
+
+        this.watch('active', () => {
+            return this.active
+                ? this.onShow()
+                : this.onHide();
+        });
+
+        root.addEventListener('mouseenter', () => this.stopAutoHide());
+        root.addEventListener('mouseleave', () => this.resumeAutoHide());
+    }
+
+    get slots() {
+        return {
+            icon: null,
+            body: () => this.createBodySlot('div')
+        };
+    }
+
+    get managedChildNodes() {
+        return [this.body, this.state.closeButton];
+    }
+
+    createCloseButton() {
+        const button = super.createCloseButton();
+        button.addEventListener('click', () => this.hide());
+        return button;
+    }
+
+    stopAutoHide() {
+        clearTimeout(this.state.autoHideTimeout);
+        clearInterval(this.state.remainingTimeInterval);
+    }
+
+    startAutoHide() {
+        this.state.autoHideTimeout = window.setTimeout(() => {
+            this.hide();
+        }, this.state.remainingTime);
+        this.state.remainingTimeInterval = window.setInterval(() => {
+            this.state.remainingTime -= 100;
+        }, 100);
+    }
+
+    restartAutoHide() {
+        this.stopAutoHide();
+        if (!this.active || this.duration === Infinity) return;
+        this.state.remainingTime = this.duration;
+        this.startAutoHide();
+    }
+
+    resumeAutoHide() {
+        if (this.duration === Infinity) return;
+        this.startAutoHide();
+    }
+
+    build() {
+        if (this.state.built) return;
+        super.build();
+        if (this.state.closeButton)
+            this.body.after(this.state.closeButton);
+    }
+
+    async animationsFinished() {
+        await Promise.allSettled(
+            this.root.getAnimations().map(animation => animation.finished)
+        );
+    }
+
+    async onHide() {
+        this.emit('ltc-hide');
+        this.stopAutoHide();
+        await this.animationsFinished();
+        this.emit('ltc-after-hide');
+    }
+
+    async onShow() {
+        this.emit('ltc-show');
+        this.restartAutoHide();
+        await this.animationsFinished();
+        this.emit('ltc-after-show');
+    }
+
+    async show() {
+        if (!this.active) this.active = true;
+    }
+
+    async hide() {
+        if (this.active) this.active = false;
+    }
+};
