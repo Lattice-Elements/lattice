@@ -1,4 +1,4 @@
-ltc-menu-item {
+.ltc-menu-item {
     /* layout */
     display: flex;
     align-items: start;
@@ -97,7 +97,7 @@ ltc-menu-item {
         opacity: 1;
     }
 
-    > ltc-icon[name="spinner"] {
+    > .ltc-icon[name="spinner"] {
         font-size: 0.8em;
         position: absolute;
         left: 0.4em;

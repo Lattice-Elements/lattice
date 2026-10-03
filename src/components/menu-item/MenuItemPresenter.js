@@ -8,6 +8,7 @@ import {
     MenuItemType,
     MenuItemValue,
 } from '../../mixins/properties.js';
+import styles from './menuItem.css';
 
 const ROLES_BY_TYPE = {
     checkbox: 'menuitemcheckbox',
@@ -23,6 +24,8 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
     MenuItemValue,
     StateMarker,
 ) {
+    static styles = styles;
+
     constructor(root) {
         super(root);
         this.watch(['loading', 'disabled'], () => {

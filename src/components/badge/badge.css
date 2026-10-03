@@ -1,4 +1,4 @@
-ltc-badge {
+.ltc-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -42,7 +42,7 @@ ltc-badge {
     }
 }
 
-ltc-button > button > [data-slot="body"] > ltc-badge {
+.ltc-button > button > [data-slot="body"] > .ltc-badge {
     position: absolute;
     top: 0;
     right: 0;
@@ -50,7 +50,7 @@ ltc-button > button > [data-slot="body"] > ltc-badge {
     pointer-events: none;
 }
 
-ltc-menu-item > ltc-badge[data-slot="suffix"] {
+.ltc-menu-item > .ltc-badge[data-slot="suffix"] {
     flex: 0 1 auto;
     align-self: center;
 }

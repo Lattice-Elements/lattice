@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Chevron from '../../mixins/Chevron.js';
 import { Disabled, Name, Open } from '../../mixins/properties.js';
+import styles from './details.css';
 
 export default class DetailsPresenter extends ComponentPresenter.with(
     Chevron,
@@ -8,6 +9,8 @@ export default class DetailsPresenter extends ComponentPresenter.with(
     Name,
     Open
 ).proxy('focus', 'blur', 'click') {
+    static styles = styles;
+
     constructor(root) {
         super(root);
         this.control = root.ownerDocument.createElement('details');

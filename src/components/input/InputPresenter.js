@@ -8,6 +8,7 @@ import {
     Enterkeyhint, Inputmode, LabelPosition, Max, Maxlength, Min, Minlength, Name,
     Pattern, Placeholder, Readonly, Required, Size, Step, InputVariant,
 } from '../../mixins/properties.js';
+import styles from './input.css';
 
 export default class InputPresenter extends ComponentPresenter.with(
     Autocapitalize,
@@ -39,6 +40,8 @@ export default class InputPresenter extends ComponentPresenter.with(
     'stepUp', 'stepDown',
     'showPicker',
 ) {
+    static styles = styles;
+
     constructor(root) {
         super(root);
         this.control = root.ownerDocument.createElement('input');

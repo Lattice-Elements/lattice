@@ -135,6 +135,9 @@ function handleHeatmapKeys(event, buttons) {
     buttons.forEach((button) => button.tabIndex = -1);
     next.tabIndex = 0;
     next.focus();
+    setTimeout(() => {
+        if (document.activeElement === next) showTooltip(next);
+    });
 }
 
 function renderHeatmap(root, model, unit, selectedComponent, onSelect) {

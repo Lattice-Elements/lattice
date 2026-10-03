@@ -1,0 +1,14 @@
+name: Basic
+description: |-
+  You can use menu items, menu labels, and dividers to compose a menu. Menus support 
+  keyboard interactions, including type-to-select an option.
+source: |-
+  <ltc-menu style="max-width: 200px;">
+    <ltc-menu-item value="undo">Undo</ltc-menu-item>
+    <ltc-menu-item value="redo">Redo</ltc-menu-item>
+    <ltc-divider></ltc-divider>
+    <ltc-menu-item value="cut">Cut</ltc-menu-item>
+    <ltc-menu-item value="copy">Copy</ltc-menu-item>
+    <ltc-menu-item value="paste">Paste</ltc-menu-item>
+    <ltc-menu-item value="delete">Delete</ltc-menu-item>
+  </ltc-menu>

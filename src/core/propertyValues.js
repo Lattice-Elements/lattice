@@ -28,7 +28,7 @@ export const booleanValue = {
     },
 };
 
-export function numberValue(defaultValue = Infinity){
+export function numberValue(defaultValue = 0){
     return {
         read(value) {
             return Number(value || defaultValue);

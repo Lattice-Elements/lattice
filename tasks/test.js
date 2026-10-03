@@ -35,6 +35,7 @@ async function verifyModuleContracts() {
     assert.deepEqual(componentInputs, [
         'src/components/divider/DividerPresenter.js',
         'src/components/divider/LatticeDivider.js',
+        'src/components/divider/divider.css',
     ]);
 
     const registeredOnImport = await withBrowser({

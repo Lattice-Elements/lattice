@@ -1,0 +1,30 @@
+name: Basic
+description: |-
+  Dropdowns consist of a trigger and a panel. By default, activating the trigger will 
+  expose the panel and interacting outside of the panel will close it.
+
+  Dropdowns are designed to work well with menus to provide a list of options the user 
+  can select from. However, dropdowns can also be used in lower-level applications 
+  (e.g. color picker). The API gives you complete control over showing, hiding, and 
+  positioning the panel.
+source: |-
+  <ltc-dropdown>
+    <ltc-button data-slot="trigger" caret>Dropdown</ltc-button>
+    <ltc-menu>
+      <ltc-menu-item>Dropdown Item 1</ltc-menu-item>
+      <ltc-menu-item>Dropdown Item 2</ltc-menu-item>
+      <ltc-menu-item>Dropdown Item 3</ltc-menu-item>
+      <ltc-divider></ltc-divider>
+      <ltc-menu-item type="checkbox" checked>Checkbox</ltc-menu-item>
+      <ltc-menu-item disabled>Disabled</ltc-menu-item>
+      <ltc-divider></ltc-divider>
+      <ltc-menu-item>
+        Prefix
+        <ltc-icon slot="prefix" name="gift"></ltc-icon>
+      </ltc-menu-item>
+      <ltc-menu-item>
+        Suffix Icon
+        <ltc-icon slot="suffix" name="heart"></ltc-icon>
+      </ltc-menu-item>
+    </ltc-menu>
+  </ltc-dropdown>

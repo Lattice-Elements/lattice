@@ -1,0 +1,11 @@
+name: In Dropdowns
+description: Menus work really well when used inside dropdowns.
+source: |-
+  <ltc-dropdown>
+    <ltc-button data-slot="trigger" caret>Edit</ltc-button>
+    <ltc-menu>
+      <ltc-menu-item value="cut">Cut</ltc-menu-item>
+      <ltc-menu-item value="copy">Copy</ltc-menu-item>
+      <ltc-menu-item value="paste">Paste</ltc-menu-item>
+    </ltc-menu>
+  </ltc-dropdown>

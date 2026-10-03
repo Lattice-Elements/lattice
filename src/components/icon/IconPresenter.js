@@ -1,11 +1,14 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { resolveLibrary } from '../../core/iconLibraryRegistry.js';
 import { IconName, Library } from '../../mixins/properties.js';
+import styles from './icon.css';
 
 export default class IconPresenter extends ComponentPresenter.with(
     Library,
     IconName,
 ) {
+    static styles = styles;
+
     async loadIcon() {
         if (!this.name) return;
         try {

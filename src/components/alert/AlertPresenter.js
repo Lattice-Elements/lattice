@@ -6,6 +6,7 @@ import {
     Countdown,
     Duration,
 } from '../../mixins/properties.js';
+import styles from './alert.css';
 
 export default class AlertPresenter extends ComponentPresenter.with(
     Active,
@@ -14,6 +15,8 @@ export default class AlertPresenter extends ComponentPresenter.with(
     Countdown,
     Duration,
 ) {
+    static styles = styles;
+
     static get methods() {
         return ['show', 'hide', 'toast'];
     }

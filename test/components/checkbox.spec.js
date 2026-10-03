@@ -1,7 +1,6 @@
 import LatticeComponent from '../../src/core/LatticeComponent.js';
 import LatticeCheckbox from '../../src/components/checkbox/LatticeCheckbox.js';
 import CheckboxPresenter from '../../src/components/checkbox/CheckboxPresenter.js';
-import checkboxStyles from '../../src/components/checkbox/checkbox.css';
 import geometryStyles from '../../src/theme/geometry.css';
 import typographyStyles from '../../src/theme/typography.css';
 
@@ -217,7 +216,6 @@ describe('Checkbox layout', () => {
         style.textContent = [
             geometryStyles,
             typographyStyles,
-            checkboxStyles.replaceAll('ltc-checkbox', layoutTag),
         ].join('\n');
         document.head.append(style);
     });

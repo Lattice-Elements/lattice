@@ -1,0 +1,28 @@
+name: Submenus
+description: To create a submenu, nest an `<ltc-menu slot="submenu">` in any menu item.
+source: |-
+  <ltc-menu style="max-width: 200px;">
+    <ltc-menu-item value="undo">Undo</ltc-menu-item>
+    <ltc-menu-item value="redo">Redo</ltc-menu-item>
+    <ltc-divider></ltc-divider>
+    <ltc-menu-item value="cut">Cut</ltc-menu-item>
+    <ltc-menu-item value="copy">Copy</ltc-menu-item>
+    <ltc-menu-item value="paste">Paste</ltc-menu-item>
+    <ltc-divider></ltc-divider>
+    <ltc-menu-item>
+      Find
+      <ltc-menu slot="submenu">
+        <ltc-menu-item value="find">Find…</ltc-menu-item>
+        <ltc-menu-item value="find-previous">Find Next</ltc-menu-item>
+        <ltc-menu-item value="find-next">Find Previous</ltc-menu-item>
+      </ltc-menu>
+    </ltc-menu-item>
+    <ltc-menu-item>
+      Transformations
+      <ltc-menu slot="submenu">
+        <ltc-menu-item value="uppercase">Make uppercase</ltc-menu-item>
+        <ltc-menu-item value="lowercase">Make lowercase</ltc-menu-item>
+        <ltc-menu-item value="capitalize">Capitalize</ltc-menu-item>
+      </ltc-menu>
+    </ltc-menu-item>
+  </ltc-menu>

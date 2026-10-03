@@ -3,11 +3,14 @@ import {
     Color,
     Pill,
 } from '../../mixins/properties.js';
+import styles from './badge.css';
 
 export default class BadgePresenter extends ComponentPresenter.with(
     Color,
     Pill,
 ) {
+    static styles = styles;
+
     get slots() {
         return {
             body: () => this.createBodySlot('span')

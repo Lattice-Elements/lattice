@@ -6,28 +6,28 @@
   "author": "mator",
   "type": "module",
   "exports": {
-    ".": "./src/index.js",
-    "./all": "./src/all.js",
-    "./components": "./src/components.js",
-    "./components/*": "./src/components/*",
-    "./core/*": "./src/core/*",
-    "./presenters": "./src/presenters.js",
-    "./index.css": "./src/index.css",
-    "./theme/*": "./src/theme/*",
+    ".": "./dist/esm/index.js",
+    "./all": "./dist/esm/all.js",
+    "./components": "./dist/esm/components.js",
+    "./components/*.js": "./dist/esm/components/*.js",
+    "./core/*.js": "./dist/esm/core/*.js",
+    "./presenters": "./dist/esm/presenters.js",
+    "./theme/colors.css": "./dist/css/theme/colors.css",
+    "./theme/geometry.css": "./dist/css/theme/geometry.css",
+    "./theme/lattice-dark.css": "./dist/css/theme/lattice-dark.css",
+    "./theme/transitions.css": "./dist/css/theme/transitions.css",
+    "./theme/typography.css": "./dist/css/theme/typography.css",
     "./lattice.js": "./dist/lattice.js",
-    "./lattice.min.js": "./dist/lattice.min.js"
+    "./lattice.min.js": "./dist/lattice.min.js",
+    "./package.json": "./package.json"
   },
   "files": [
-    "src",
-    "dist/lattice.js",
-    "dist/lattice.js.map",
-    "dist/lattice.min.js",
-    "dist/lattice.min.js.map",
-    "dist/css"
+    "dist"
   ],
   "sideEffects": [
     "./src/all.js",
-    "./src/core/iconLibraryRegistry.js",
+    "./dist/esm/all.js",
+    "./dist/esm/core/iconLibraryRegistry.js",
     "./dist/lattice.js",
     "./dist/lattice.min.js",
     "./docs/_scripts/playground.js",
@@ -39,14 +39,16 @@
     "test": "node tasks/test.js",
     "test:unit": "node tasks/test.js",
     "test:coverage": "node tasks/test.js --coverage",
+    "test:package": "node tasks/test-package.js",
+    "validate:package": "node tasks/validate-package.js",
     "test:docs": "node tasks/docs/test.js",
     "bench": "node tasks/bench.js",
     "bench:capacity": "node tasks/capacity.js",
     "bench:capacity:summary": "node tasks/capacity-summary.js",
-    "sandbox": "node tasks/sandbox.js",
     "docs": "node tasks/docs/serve.js",
     "dev:docs": "node tasks/docs/dev.js",
-    "test:install": "playwright install chromium"
+    "test:install": "playwright install chromium",
+    "prepack": "npm run build && npm run validate:package"
   },
   "devDependencies": {
     "@awesome.me/webawesome": "^3.14.0",

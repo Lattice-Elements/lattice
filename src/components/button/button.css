@@ -1,4 +1,4 @@
-ltc-button {
+.ltc-button {
     display: inline-flex;
     position: relative;
     width: auto;
@@ -142,7 +142,7 @@ ltc-button {
         transition: var(--ltc-transition-x-fast) color;
         cursor: pointer;
 
-        > [data-slot="body"] > ltc-icon {
+        > [data-slot="body"] > .ltc-icon {
             display: inline-flex;
             pointer-events: none;
         }
@@ -214,7 +214,7 @@ ltc-button {
             line-height: 1;
         }
 
-        > ltc-icon.ltc-loading-spinner {
+        > .ltc-icon.ltc-loading-spinner {
             flex: none;
             position: absolute;
             height: 1em;

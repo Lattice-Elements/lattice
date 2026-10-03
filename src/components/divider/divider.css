@@ -1,4 +1,4 @@
-ltc-divider {
+.ltc-divider {
     &[vertical] {
         display: inline-block;
         height: 100%;

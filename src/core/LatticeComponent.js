@@ -1,10 +1,13 @@
 import { createFacade } from './shared.js';
+import { registerStyles } from './componentStyleManager.js';
 
 export default class LatticeComponent extends HTMLElement {
     static present(Presenter) {
         class Component extends this {
+            static Presenter = Presenter;
+
             static get observedAttributes() {
-                return Presenter.properties.map(prop => prop.replace(
+                return this.Presenter.properties.map(prop => prop.replace(
                     /[A-Z]/g,
                     letter => `-${letter.toLowerCase()}`
                 ));
@@ -12,7 +15,7 @@ export default class LatticeComponent extends HTMLElement {
 
             constructor() {
                 super();
-                this.presenter = new Presenter(this);
+                this.presenter = new this.constructor.Presenter(this);
             }
         }
 
@@ -34,6 +37,8 @@ export default class LatticeComponent extends HTMLElement {
     }
 
     connectedCallback() {
+        registerStyles(this);
+        this.classList.add(this.constructor.defaultTagName);
         if (!this.presenter.built) {
             this.presenter.replay(this.presenter.constructor.properties);
             this.presenter.build();

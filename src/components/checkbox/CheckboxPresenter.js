@@ -9,6 +9,7 @@ import {
     Required,
     Size,
 } from '../../mixins/properties.js';
+import styles from './checkbox.css';
 
 export default class CheckboxPresenter extends ComponentPresenter.with(
     Checked,
@@ -20,6 +21,8 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     Size,
     Value,
 ) {
+    static styles = styles;
+
     constructor(root) {
         super(root);
         this.control = this.root.ownerDocument.createElement('input');

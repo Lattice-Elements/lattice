@@ -9,6 +9,7 @@ import {
     Size,
     Variant,
 } from '../../mixins/properties.js';
+import styles from './button.css';
 
 export default class ButtonPresenter extends ComponentPresenter.with(
     Caret,
@@ -22,6 +23,8 @@ export default class ButtonPresenter extends ComponentPresenter.with(
 ).proxy(
     'focus', 'blur', 'click'
 ) {
+    static styles = styles;
+
     constructor(root) {
         super(root);
         this.control = root.ownerDocument.createElement('button');

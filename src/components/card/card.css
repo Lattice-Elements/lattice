@@ -1,4 +1,4 @@
-ltc-card {
+.ltc-card {
     display: flex;
     flex-direction: column;
     background-color: var(--ltc-card-background);
@@ -10,6 +10,11 @@ ltc-card {
     color: var(--ltc-card-font-color);
 
     /* children */
+    > :first-child {
+        border-start-start-radius: inherit;
+        border-start-end-radius: inherit;
+    }
+
     > [data-slot="media"] {
         display: flex;
         overflow: hidden;
@@ -36,6 +41,13 @@ ltc-card {
         border-block-start-style: inherit;
         border-block-start-color: var(--ltc-card-border-color);
         border-block-start-width: var(--ltc-card-border-width, 1px);
+        border-end-start-radius: inherit;
+        border-end-end-radius: inherit;
+    }
+
+    > :last-child {
+        border-end-start-radius: inherit;
+        border-end-end-radius: inherit;
     }
 
     /* SIZE */

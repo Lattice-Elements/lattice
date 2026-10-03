@@ -116,7 +116,11 @@ describe('<ltc-playground>', () => {
         expect(el.querySelector('.source-container').hidden).toBeFalse();
         expect(actions.firstElementChild).toBe(toggle);
         expect([...actions.children].map(node => node.className))
-            .toEqual(['source-toggle', 'copy-button', 'reset-button']);
+            .toEqual([
+                'source-toggle ltc-button',
+                'copy-button ltc-button',
+                'reset-button ltc-button',
+            ]);
 
         toggle.click();
         expect(toggle.getAttribute('aria-expanded')).toBe('false');

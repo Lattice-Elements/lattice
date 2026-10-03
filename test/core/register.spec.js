@@ -12,16 +12,21 @@ import register from '../../src/core/register.js';
 describe('component registration', () => {
     it('registers every component through the all entry point', () => {
         for (const tagName of [
+            'ltc-alert',
+            'ltc-badge',
             'ltc-button',
             'ltc-button-group',
             'ltc-card',
             'ltc-checkbox',
             'ltc-details',
             'ltc-divider',
+            'ltc-dropdown',
             'ltc-icon',
             'ltc-input',
             'ltc-menu',
             'ltc-menu-item',
+            'ltc-option',
+            'ltc-popup',
             'ltc-shadow',
         ]) expect(customElements.get(tagName)).toBeDefined();
     });

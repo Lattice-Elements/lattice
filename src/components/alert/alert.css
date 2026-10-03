@@ -1,4 +1,4 @@
-ltc-alert {
+.ltc-alert {
     position: relative;
     opacity: 1;
     scale: 1;
@@ -76,14 +76,14 @@ ltc-alert {
 }
 
 @starting-style {
-    ltc-alert[active] {
+    .ltc-alert[active] {
         opacity: 0;
         scale: 0.8;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    ltc-alert {
+    .ltc-alert {
         transition-duration: 0ms;
     }
 }

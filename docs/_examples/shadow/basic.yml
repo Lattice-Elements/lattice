@@ -1,0 +1,43 @@
+name: Basic
+description: Used to isolate a portion of the document from global style rules.
+source: |-
+  <div class="example-container">
+    <ltc-shadow class="ltc-theme-dark">
+      <template>
+        <ltc-card variant="filled" style="max-width: 250px;">
+          <div data-slot="header">
+            This card is protected from global styles by ltc-shadow.
+          </div>
+          <ltc-button>Button</ltc-button>
+          <ltc-input placeholder="value">An Input</ltc-input>
+        </ltc-card>
+      </template>
+    </ltc-shadow>
+  
+    <ltc-card variant="filled" style="max-width: 250px;">
+      <div data-slot="header">
+        This card is not protected from global styles.
+      </div>
+      <ltc-button>Button</ltc-button>
+      <ltc-input placeholder="value">An Input</ltc-input>
+    </ltc-card>
+  </div>
+  
+  <style>
+    .example-container {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: 1em;
+  
+      div {
+        background: white;
+        color:black;
+      }
+  
+      button, input {
+        color: red !important;
+        background-color: blue !important;
+      }
+    }
+  </style>

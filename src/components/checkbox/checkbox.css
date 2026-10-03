@@ -1,4 +1,4 @@
-ltc-checkbox {
+.ltc-checkbox {
     display: inline-block;
     vertical-align: middle;
 
@@ -77,7 +77,7 @@ ltc-checkbox {
                 var(--ltc-transition-fast) color,
                 var(--ltc-transition-fast) box-shadow;
 
-            > ltc-icon {
+            > .ltc-icon {
                 width: var(--ltc-box-size);
                 height: var(--ltc-box-size);
                 display: inline-flex;

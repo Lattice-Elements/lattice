@@ -150,7 +150,7 @@ async function checkCapacityCharts({ page, base }) {
     assert.equal(await checkboxCell.getAttribute('aria-pressed'), 'true');
     await checkboxCell.focus();
     await checkboxCell.press('ArrowRight');
-    assert.equal(await page.locator('.capacity-tooltip').isVisible(), true);
+    await page.locator('.capacity-tooltip').waitFor({ state: 'visible' });
     const tooltipBackground = await page.locator('.capacity-tooltip').evaluate((element) =>
         getComputedStyle(element).backgroundColor);
     assert.doesNotMatch(tooltipBackground, /rgba\([^)]*,\s*0\)/);
