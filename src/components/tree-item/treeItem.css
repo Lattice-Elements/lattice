@@ -40,6 +40,21 @@
 
     > .ltc-tree-branch {
         --branch-depth: calc(var(--tree-depth, 0) + 1);
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: var(--indent-guide-offset);
+            bottom: var(--indent-guide-offset);
+            left: calc(1.2em - (var(--indent-guide-width) / 2) - 1px);
+            border-inline-end:
+                    var(--indent-guide-width)
+                    var(--indent-guide-style)
+                    var(--indent-guide-color);
+            padding-left: calc(var(--tree-depth, 0) * var(--tree-indent, 1.5em));
+            z-index: 1;
+        }
     }
 
     &[expanded] {
