@@ -1,4 +1,5 @@
 import './register-components.js';
+import { treeReady } from './tree-fixtures.js';
 import { renderFinished } from '@ui5/webcomponents-base/dist/Render.js';
 
 function nextEvent(element, type) {
@@ -56,6 +57,29 @@ function shoelaceUpdate(property, value) {
 }
 
 export const fixtures = {
+    tree: {
+        lattice: {
+            markup: `<ltc-tree selection-mode="single">
+                <ltc-tree-item expanded>Documents
+                    <ltc-tree-item>Proposal.pdf</ltc-tree-item>
+                    <ltc-tree-item>Timeline.xlsx</ltc-tree-item>
+                </ltc-tree-item>
+                <ltc-tree-item>Images</ltc-tree-item>
+            </ltc-tree>`,
+            ready: treeReady,
+            update: tree => tree.querySelector('ltc-tree-item').select(),
+        },
+    },
+    'tree-item': {
+        lattice: {
+            markup: `<ltc-tree-item expanded>Documents
+                <ltc-tree-item>Proposal.pdf</ltc-tree-item>
+                <ltc-tree-item>Timeline.xlsx</ltc-tree-item>
+            </ltc-tree-item>`,
+            ready: treeReady,
+            update: item => item.select(),
+        },
+    },
     alert: {
         lattice: {
             markup: `<ltc-alert open variant="primary">
