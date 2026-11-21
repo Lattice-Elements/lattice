@@ -1,5 +1,6 @@
 import { createFacade } from './shared.js';
 import { registerStyles } from './componentStyleManager.js';
+import { queueBuild } from './coordinator.js';
 
 export default class LatticeComponent extends HTMLElement {
     static present(Presenter) {
@@ -15,7 +16,7 @@ export default class LatticeComponent extends HTMLElement {
 
             constructor() {
                 super();
-                this.presenter = new this.constructor.Presenter(this);
+                this.presenter = new Presenter(this);
             }
         }
 
@@ -37,11 +38,12 @@ export default class LatticeComponent extends HTMLElement {
     }
 
     connectedCallback() {
+        if (!this.isConnected) return;
         registerStyles(this);
         this.classList.add(this.constructor.defaultTagName);
         if (!this.presenter.built) {
             this.presenter.replay(this.presenter.constructor.properties);
-            this.presenter.build();
+            queueBuild(this.presenter);
         }
         this.presenter.connected?.();
     }
