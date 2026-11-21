@@ -1,5 +1,5 @@
 name: Basic
-description: Items with children can be expanded and collapsed as desired by the user.
+description: Items with children can be expanded and collapsed by the user.
 source: |-
   <ltc-tree>
     <ltc-tree-item>Classics

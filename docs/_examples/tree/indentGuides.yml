@@ -8,14 +8,18 @@ source: |-
     <ltc-tree-item expanded>Classics
       <ltc-tree-item>Lord of the Rings</ltc-tree-item>
     </ltc-tree-item>
-    <ltc-tree-item expanded>Science Fiction / Fantasy
+    <ltc-tree-item expanded style="
+      --indent-guide-width: 2px;
+      --indent-guide-color: var(--ltc-color-danger-500);
+      --indent-guide-offset: 0.5em;
+    ">Science Fiction / Fantasy
       <ltc-tree-item>Earth</ltc-tree-item>
       <ltc-tree-item>The Integral Trees</ltc-tree-item>
       <ltc-tree-item>Gideon the Ninth</ltc-tree-item>
       <ltc-tree-item>Worm</ltc-tree-item>
     </ltc-tree-item>
-    <ltc-tree-item expanded>Webcomics
-      <ltc-tree-item expanded>Manwhua
+    <ltc-tree-item expanded class="dashed-lines">Webcomics
+      <ltc-tree-item expanded class="green-lines">Manwhua
         <ltc-tree-item>A Painter Who Draws Dungeons</ltc-tree-item>
         <ltc-tree-item>Return of the Blossoming Blade</ltc-tree-item>
         <ltc-tree-item>The Shepherd Wizard</ltc-tree-item>
@@ -29,5 +33,13 @@ source: |-
   <style>
     .tree-with-lines {
       --indent-guide-width: 1px;
+    }
+  
+    .dashed-lines {
+      --indent-guide-style: dashed;
+    }
+  
+    .green-lines {
+      --indent-guide-color: var(--ltc-color-success-500);
     }
   </style>
