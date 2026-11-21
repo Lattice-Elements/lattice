@@ -8,20 +8,25 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     Disabled,
     Expanded,
     Selected
-).proxy('select', 'deselect', 'append') {
+) {
     static styles = styles;
 
+    static get methods() {
+        return ['select', 'deselect', 'append'];
+    }
+
     connected() {
-        this.host.addEventListener('tree-item-disconnected', event => {
-            if (event.target === this.host) return;
-            if (this.hasChildren) return;
-            this.state.chevron.remove();
-            delete this.state.chevron;
-        });
+        const branch = this.host.parentElement;
+        const owner = branch?.parentElement?.presenter;
+        this.parentTreeItem = owner?.nodes === branch ? owner : null;
+        this.syncChevron();
+        this.parentTreeItem?.syncChevron();
     }
 
     disconnected() {
-        this.emit('tree-item-disconnected');
+        const previousParent = this.parentTreeItem;
+        this.parentTreeItem = null;
+        previousParent?.syncChevron();
     }
 
     attachChevron() {
@@ -34,11 +39,19 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         });
     }
 
+    syncChevron() {
+        if (!this.body) return;
+        if (this.hasChildren)
+            return this.attachChevron();
+        this.state.chevron?.remove();
+        delete this.state.chevron;
+    }
+
     isTreeNode(node) {
-        if (node.nodeType !== Node.ELEMENT_NODE) return false;
+        if (node?.nodeType !== Node.ELEMENT_NODE) return false;
         const registry = this.host.ownerDocument.defaultView.customElements;
         const Component = registry.get(node.localName);
-        return Component?.isTreeItem;
+        return Boolean(Component?.isTreeItem);
     }
 
     getSlotKey(node) {
@@ -69,8 +82,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     }
 
     toggle() {
-        const isOpen = this.host.hasAttribute('open');
-        this.host.toggleAttribute('open', !isOpen);
+        this.expanded = !this.expanded;
     }
 
     select() {
@@ -81,10 +93,13 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         this.selected = false;
     }
 
-    append(node) {
-        if (!this.isTreeNode(node))
-            return this.appendToHost(node);
-        this.nodes.append(node);
-        this.attachChevron();
+    append(...nodes) {
+        if (!this.nodes) return this.appendToHost(...nodes);
+        const groups = Map.groupBy(nodes, node => this.isTreeNode(node));
+        const treeNodes = groups.get(true) || [];
+        const otherNodes = groups.get(false) || [];
+        this.nodes.append(...treeNodes);
+        this.appendToHost(...otherNodes);
+        this.syncChevron();
     }
 }

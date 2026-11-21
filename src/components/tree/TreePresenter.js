@@ -12,14 +12,15 @@ export default class TreePresenter extends ComponentPresenter.with(
 
     constructor(host) {
         super(host);
-
-        host.setAttribute('data-tree-root', '');
-
-        host.addEventListener('click', event => {
+        this.host.addEventListener('click', event => {
             const node = event.target.closest('.ltc-tree-item');
             if (!node) return;
             this.selection = this.getNewSelection(node);
         });
+    }
+
+    connected() {
+        this.host.setAttribute('data-tree-root', '');
     }
 
     provision(data) {

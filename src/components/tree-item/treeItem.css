@@ -32,7 +32,7 @@
         }
     }
 
-    &:not([open]) {
+    &:not([expanded]) {
         > .ltc-tree-branch {
             display: none;
         }
@@ -42,7 +42,7 @@
         --branch-depth: calc(var(--tree-depth, 0) + 1);
     }
 
-    &[open] {
+    &[expanded] {
         > [data-slot="body"] > .ltc-icon[name="chevron-right"] > svg {
             transform: rotate(90deg);
         }
