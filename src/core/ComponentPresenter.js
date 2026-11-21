@@ -125,9 +125,13 @@ export default class ComponentPresenter {
         return Object.hasOwn(this.slots, slot) ? slot : 'body';
     }
 
+    appendToHost(...nodes) {
+        Element.prototype.append.call(this.host, ...nodes);
+    }
+
     attach(key, ...nodes) {
         if (!nodes.length) return;
-        this.host.append(...nodes);
+        this.appendToHost(...nodes);
     }
 
     createBodySlot(tagName = 'div') {

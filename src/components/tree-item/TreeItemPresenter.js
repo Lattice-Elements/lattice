@@ -81,14 +81,6 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         this.selected = false;
     }
 
-    appendToHost(...nodes) {
-        Element.prototype.append.call(this.host, ...nodes);
-    }
-
-    attach(key, ...nodes) {
-        this.appendToHost(...nodes);
-    }
-
     append(node) {
         if (!this.isTreeNode(node))
             return this.appendToHost(node);
