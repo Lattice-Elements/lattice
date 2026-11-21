@@ -8,8 +8,8 @@ Loading.init = function() {
 };
 
 Loading.sync = function() {
-    if (this.loading) this.root.setAttribute('aria-busy', 'true');
-    if (!this.loading) this.root.removeAttribute('aria-busy');
+    if (this.loading) this.host.setAttribute('aria-busy', 'true');
+    if (!this.loading) this.host.removeAttribute('aria-busy');
 };
 
 export default Loading;

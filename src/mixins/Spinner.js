@@ -13,7 +13,7 @@ const Spinner = {
     },
 
     createSpinner() {
-        const spinner = this.root.ownerDocument.createElement('ltc-icon');
+        const spinner = this.host.ownerDocument.createElement('ltc-icon');
         spinner.className = 'ltc-loading-spinner';
         spinner.setAttribute('library', 'core');
         spinner.setAttribute('name', 'spinner');
@@ -22,7 +22,7 @@ const Spinner = {
 
     attachSpinner() {
         this.state.spinner ||= this.createSpinner();
-        this.root.prepend(this.state.spinner);
+        this.host.prepend(this.state.spinner);
     },
 };
 

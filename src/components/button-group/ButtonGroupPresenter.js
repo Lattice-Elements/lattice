@@ -7,13 +7,13 @@ export default class ButtonGroupPresenter extends ComponentPresenter.with(
 ) {
     static styles = styles;
 
-    constructor(root) {
-        super(root);
+    constructor(host) {
+        super(host);
         this.watch('label', () => {
             if (this.label == null)
-                this.root.removeAttribute('aria-label');
+                this.host.removeAttribute('aria-label');
             else
-                this.root.setAttribute('aria-label', this.label);
+                this.host.setAttribute('aria-label', this.label);
         });
     }
 };

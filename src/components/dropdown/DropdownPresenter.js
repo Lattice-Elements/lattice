@@ -19,9 +19,9 @@ export default class DropdownPresenter extends ComponentPresenter.with(
         return ['show', 'hide', 'reposition'];
     }
 
-    constructor(root) {
-        super(root);
-        this.control = root.ownerDocument.createElement('ltc-poppup');
+    constructor(host) {
+        super(host);
+        this.control = host.ownerDocument.createElement('ltc-poppup');
     }
 
     show() {
@@ -41,6 +41,6 @@ export default class DropdownPresenter extends ComponentPresenter.with(
         super.build();
         for (const node of this.childNodes)
             this.control.append(node);
-        this.root.appepnd(this.control);
+        this.host.appepnd(this.control);
     }
 }

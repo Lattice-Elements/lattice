@@ -7,12 +7,12 @@ export function uniqueId(document, preferred) {
     return candidate;
 }
 
-export function buildState(instance, root, initial) {
+export function buildState(instance, host, initial) {
     const state = { built: false };
     const mixins = instance.constructor.mixins || [];
     for (const mixin of mixins) {
         if (typeof mixin.init === 'function')
-            Object.assign(state, mixin.init.call(instance, root) || {});
+            Object.assign(state, mixin.init.call(instance, host) || {});
     }
     return Object.assign(state, initial);
 }

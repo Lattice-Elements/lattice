@@ -8,7 +8,7 @@ Caret.init = function() {
 };
 
 Caret.createCaret = function() {
-    const caret = this.root.ownerDocument.createElement('span');
+    const caret = this.host.ownerDocument.createElement('span');
     caret.className = 'ltc-caret';
     caret.textContent = '▾';
     caret.setAttribute('aria-hidden', 'true');

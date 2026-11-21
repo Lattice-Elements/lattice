@@ -8,11 +8,25 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     Disabled,
     Expanded,
     Selected
-).proxy('select', 'deselect') {
+).proxy('select', 'deselect', 'append') {
     static styles = styles;
 
+    connected() {
+        this.host.addEventListener('tree-item-disconnected', event => {
+            if (event.target === this.host) return;
+            if (this.hasChildren) return;
+            this.state.chevron.remove();
+            delete this.state.chevron;
+        });
+    }
+
+    disconnected() {
+        this.emit('tree-item-disconnected');
+    }
+
     attachChevron() {
-        this.state.chevron ||= this.createChevron();
+        if (this.state.chevron) return;
+        this.state.chevron = this.createChevron();
         this.body.prepend(this.state.chevron);
         this.state.chevron.addEventListener('click', event => {
             event.stopPropagation();
@@ -20,36 +34,43 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         });
     }
 
+    isTreeNode(node) {
+        if (node.nodeType !== Node.ELEMENT_NODE) return false;
+        const registry = this.host.ownerDocument.defaultView.customElements;
+        const Component = registry.get(node.localName);
+        return Component?.isTreeItem;
+    }
+
     getSlotKey(node) {
-        if (node.nodeType === Node.ELEMENT_NODE) {
-            const registry = node.ownerDocument.defaultView?.customElements
-                ?? this.root.ownerDocument.defaultView.customElements;
-            const Component = registry.get(node.localName);
-            if (Component?.isTreeItem) return 'nodes';
-        }
-        return super.getSlotKey(node);
+        return this.isTreeNode(node)
+            ? 'nodes'
+            : super.getSlotKey(node);
     }
 
     get slots() {
         return {
             body: () => this.createBodySlot(),
             nodes: () => {
-                this.nodes ||= this.root.ownerDocument.createElement('div');
+                this.nodes ||= this.host.ownerDocument.createElement('div');
                 this.nodes.className = 'ltc-tree-branch';
                 return this.nodes;
             }
         };
     }
 
+    get hasChildren() {
+        if (!this.nodes) return null;
+        return this.nodes.children.length > 0;
+    }
+
     build() {
         super.build();
-        if (this.nodes.children.length > 0)
-            this.attachChevron();
+        if (this.hasChildren) this.attachChevron();
     }
 
     toggle() {
-        const isOpen = this.root.hasAttribute('open');
-        this.root.toggleAttribute('open', !isOpen);
+        const isOpen = this.host.hasAttribute('open');
+        this.host.toggleAttribute('open', !isOpen);
     }
 
     select() {
@@ -58,5 +79,20 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
 
     deselect() {
         this.selected = false;
+    }
+
+    appendToHost(...nodes) {
+        Element.prototype.append.call(this.host, ...nodes);
+    }
+
+    attach(key, ...nodes) {
+        this.appendToHost(...nodes);
+    }
+
+    append(node) {
+        if (!this.isTreeNode(node))
+            return this.appendToHost(node);
+        this.nodes.append(node);
+        this.attachChevron();
     }
 }

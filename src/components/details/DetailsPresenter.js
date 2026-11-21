@@ -11,21 +11,21 @@ export default class DetailsPresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur', 'click') {
     static styles = styles;
 
-    constructor(root) {
-        super(root);
-        this.control = root.ownerDocument.createElement('details');
+    constructor(host) {
+        super(host);
+        this.control = host.ownerDocument.createElement('details');
 
         this.control.addEventListener('toggle', () => {
-            if (this.root.hasAttribute('open') === this.open) return;
+            if (this.host.hasAttribute('open') === this.open) return;
             this.changed('open');
         });
 
         this.watch('open', () => {
-            this.root.toggleAttribute('open', this.open);
+            this.host.toggleAttribute('open', this.open);
         });
 
         this.watch('disabled', () => {
-            this.root.setAttribute('aria-disabled', String(this.disabled));
+            this.host.setAttribute('aria-disabled', String(this.disabled));
         });
     }
 
@@ -38,7 +38,7 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         return {
             body: () => this.createBodySlot(),
             summary: () => {
-                this.summary ||= this.root.ownerDocument.createElement('summary');
+                this.summary ||= this.host.ownerDocument.createElement('summary');
                 return this.summary;
             }
         };
@@ -61,6 +61,6 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         super.build();
         this.attachChevron();
         this.summary.addEventListener('click', event => this.handleSummaryClick(event));
-        this.root.append(this.control);
+        this.host.append(this.control);
     }
 }

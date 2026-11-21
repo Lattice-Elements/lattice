@@ -9,22 +9,22 @@ export default function Attribute(key, values = identity, attribute = key) {
 
     Object.defineProperty(mixin, key, {
         get() {
-            return values.read(this.root.getAttribute(attribute));
+            return values.read(this.host.getAttribute(attribute));
         },
 
         set(value) {
             value = values.write(value);
             if (value == null) {
-                if (!this.root.hasAttribute(attribute)) return;
-                this.root.removeAttribute(attribute);
+                if (!this.host.hasAttribute(attribute)) return;
+                this.host.removeAttribute(attribute);
             } else {
                 value = String(value);
-                if (value === this.root.getAttribute(attribute)) return;
-                this.root.setAttribute(attribute, value);
+                if (value === this.host.getAttribute(attribute)) return;
+                this.host.setAttribute(attribute, value);
             }
 
             // Component hosts notify through attributeChangedCallback.
-            if (this.root.presenter !== this) this.changed(key);
+            if (this.host.presenter !== this) this.changed(key);
         },
     });
 

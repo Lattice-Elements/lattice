@@ -23,32 +23,32 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
 ) {
     static styles = styles;
 
-    constructor(root) {
-        super(root);
-        this.control = this.root.ownerDocument.createElement('input');
+    constructor(host) {
+        super(host);
+        this.control = this.host.ownerDocument.createElement('input');
         this.control.setAttribute('type', 'checkbox');
-        this.checkIcon = this.root.ownerDocument.createElement('ltc-icon');
+        this.checkIcon = this.host.ownerDocument.createElement('ltc-icon');
         this.checkIcon.setAttribute('library', 'core');
         this.checkIcon.setAttribute('name', 'check');
-        this.box = this.root.ownerDocument.createElement('span');
+        this.box = this.host.ownerDocument.createElement('span');
         this.box.className = 'ltc-checkbox-box';
 
         this.watch('checked', () => {
             if (this.checked && this.indeterminate)
                 this.indeterminate = false;
-            this.root.toggleAttribute('checked', this.checked);
+            this.host.toggleAttribute('checked', this.checked);
             this.updateCheckIcon();
         });
 
         this.watch('defaultChecked', () => {
-            this.root.toggleAttribute('default-checked', this.defaultChecked);
+            this.host.toggleAttribute('default-checked', this.defaultChecked);
             this.changed('checked');
         });
 
         this.watch('indeterminate', () => {
             if (this.indeterminate && this.checked)
                 this.checked = false;
-            this.root.toggleAttribute('indeterminate', this.indeterminate);
+            this.host.toggleAttribute('indeterminate', this.indeterminate);
             const iconName = this.indeterminate ? 'indeterminate' : 'check';
             this.checkIcon.setAttribute('name', iconName);
             this.updateCheckIcon();

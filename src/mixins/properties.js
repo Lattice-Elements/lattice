@@ -9,6 +9,7 @@ import {
 } from '../core/propertyValues.js';
 
 export const Active = Attribute('active', attributePresence);
+export const ArrowPlacement = Attribute('ArrowPlacement', fallback('anchor'));
 export const Autocapitalize = ControlAttribute('autocapitalize');
 export const Autocomplete = ControlAttribute('autocomplete');
 export const Autocorrect = ControlAttribute('autocorrect');

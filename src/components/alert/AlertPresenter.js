@@ -21,8 +21,8 @@ export default class AlertPresenter extends ComponentPresenter.with(
         return ['show', 'hide', 'toast'];
     }
 
-    constructor(root) {
-        super(root);
+    constructor(host) {
+        super(host);
 
         this.watch('active', () => {
             return this.active
@@ -30,8 +30,8 @@ export default class AlertPresenter extends ComponentPresenter.with(
                 : this.onHide();
         });
 
-        root.addEventListener('mouseenter', () => this.stopAutoHide());
-        root.addEventListener('mouseleave', () => this.resumeAutoHide());
+        host.addEventListener('mouseenter', () => this.stopAutoHide());
+        host.addEventListener('mouseleave', () => this.resumeAutoHide());
     }
 
     get slots() {
@@ -86,7 +86,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
 
     async animationsFinished() {
         await Promise.allSettled(
-            this.root.getAnimations().map(animation => animation.finished)
+            this.host.getAnimations().map(animation => animation.finished)
         );
     }
 

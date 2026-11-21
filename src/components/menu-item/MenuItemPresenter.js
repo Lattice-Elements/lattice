@@ -26,10 +26,10 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
 ) {
     static styles = styles;
 
-    constructor(root) {
-        super(root);
+    constructor(host) {
+        super(host);
         this.watch(['loading', 'disabled'], () => {
-            this.root.setAttribute(
+            this.host.setAttribute(
                 'aria-disabled',
                 String(this.loading || this.disabled),
             );
@@ -37,20 +37,20 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
 
         this.watch('type', () => {
             const role = ROLES_BY_TYPE[this.type] || 'menuitem';
-            this.root.setAttribute('role', role);
+            this.host.setAttribute('role', role);
         });
 
         this.watch(['checked', 'type'], () => {
             if (Object.hasOwn(ROLES_BY_TYPE, this.type))
-                this.root.setAttribute('aria-checked', String(this.checked));
+                this.host.setAttribute('aria-checked', String(this.checked));
             else
-                this.root.removeAttribute('aria-checked');
+                this.host.removeAttribute('aria-checked');
         });
 
-        root.addEventListener('click', () => {
+        host.addEventListener('click', () => {
             if (this.type === 'checkbox')
                 this.checked = !this.checked;
-            this.emit('ltc-select', { item: root });
+            this.emit('ltc-select', { item: host });
         });
     }
 
@@ -69,7 +69,7 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
 
     build() {
         if (this.state.built) return;
-        this.root.setAttribute('tabindex', '-1');
+        this.host.setAttribute('tabindex', '-1');
         super.build();
     }
 }

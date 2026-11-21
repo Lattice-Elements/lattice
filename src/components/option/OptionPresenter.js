@@ -11,10 +11,10 @@ export default class OptionPresenter extends ComponentPresenter.with(
 ) {
     static styles = styles;
 
-    constructor(root) {
-        super(root);
+    constructor(host) {
+        super(host);
         this.watch('disabled', () => {
-            this.root.setAttribute('aria-disabled', String(this.disabled),);
+            this.host.setAttribute('aria-disabled', String(this.disabled),);
         });
     }
 

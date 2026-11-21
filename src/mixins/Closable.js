@@ -8,10 +8,10 @@ Closable.init = function() {
 };
 
 Closable.createCloseButton = function() {
-    const button = this.root.ownerDocument.createElement('ltc-button');
+    const button = this.host.ownerDocument.createElement('ltc-button');
     button.setAttribute('variant', 'icon');
     button.dataset.slot = 'close';
-    const icon = this.root.ownerDocument.createElement('ltc-icon');
+    const icon = this.host.ownerDocument.createElement('ltc-icon');
     icon.setAttribute('library', 'core');
     icon.setAttribute('name', 'close');
     button.append(icon);
@@ -20,7 +20,7 @@ Closable.createCloseButton = function() {
 
 Closable.attachCloseButton = function() {
     this.state.closeButton ||= this.createCloseButton();
-    this.root.append(this.state.closeButton);
+    this.host.append(this.state.closeButton);
 };
 
 Closable.sync = function() {

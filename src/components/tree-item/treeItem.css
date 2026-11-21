@@ -6,6 +6,7 @@
     > [data-slot="body"] {
         border-inline-start: 3px solid transparent;
         position: relative;
+        padding-top: 2px;
         padding-inline-start: calc(
                 var(--tree-depth, 0) * var(--tree-indent, 1.5em) + 2em
         );
@@ -25,7 +26,6 @@
 
             > svg {
                 position: relative;
-                inset-block-start: -2px;
                 flex-shrink: 0;
                 transition: transform 0.2s ease-in-out;
             }

@@ -25,9 +25,9 @@ export default class ButtonPresenter extends ComponentPresenter.with(
 ) {
     static styles = styles;
 
-    constructor(root) {
-        super(root);
-        this.control = root.ownerDocument.createElement('button');
+    constructor(host) {
+        super(host);
+        this.control = host.ownerDocument.createElement('button');
         this.control.type = 'button';
         this.watch(['loading', 'disabled'], () => {
             this.control.disabled = this.loading || this.disabled;
@@ -54,6 +54,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     build() {
         if (this.state.built) return;
         super.build();
-        this.root.append(this.control);
+        this.host.append(this.control);
     }
 };

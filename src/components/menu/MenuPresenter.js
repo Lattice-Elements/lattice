@@ -6,6 +6,6 @@ export default class MenuPresenter extends ComponentPresenter {
 
     build() {
         if (this.state.built) return;
-        this.root.setAttribute('role', 'menu');
+        this.host.setAttribute('role', 'menu');
     }
 }

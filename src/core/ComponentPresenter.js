@@ -58,9 +58,9 @@ export default class ComponentPresenter {
 
     #watchers = {};
 
-    constructor(root, initial = {}) {
-        this.root = root;
-        this.state = buildState(this, root, initial);
+    constructor(host, initial = {}) {
+        this.host = host;
+        this.state = buildState(this, host, initial);
     }
 
     get built() {
@@ -68,7 +68,7 @@ export default class ComponentPresenter {
     }
 
     brand(key) {
-        this.root[key] = true;
+        this.host[key] = true;
         return this;
     }
 
@@ -98,10 +98,10 @@ export default class ComponentPresenter {
 
     replay(propertyKeys) {
         for (const prop of propertyKeys) {
-            if (!Object.hasOwn(this.root, prop)) continue;
-            const value = this.root[prop];
-            delete this.root[prop];
-            this.root[prop] = value;
+            if (!Object.hasOwn(this.host, prop)) continue;
+            const value = this.host[prop];
+            delete this.host[prop];
+            this.host[prop] = value;
         }
         return this;
     }
@@ -112,7 +112,7 @@ export default class ComponentPresenter {
             composed: true,
             detail
         });
-        this.root.dispatchEvent(event);
+        this.host.dispatchEvent(event);
     }
 
     get slots() {
@@ -127,11 +127,11 @@ export default class ComponentPresenter {
 
     attach(key, ...nodes) {
         if (!nodes.length) return;
-        this.root.append(...nodes);
+        this.host.append(...nodes);
     }
 
     createBodySlot(tagName = 'div') {
-        this.body ||= this.root.ownerDocument.createElement(tagName);
+        this.body ||= this.host.ownerDocument.createElement(tagName);
         this.body.setAttribute('data-slot', 'body');
         return this.body;
     }
@@ -155,7 +155,7 @@ export default class ComponentPresenter {
         const slotKeys = Object.keys(this.slots);
         if (!slotKeys.length) return;
         const groupedChildNodes = this.groupChildNodes(
-            [...this.root.childNodes].filter(node => {
+            [...this.host.childNodes].filter(node => {
                 return !this.managedChildNodes.includes(node);
             })
         );

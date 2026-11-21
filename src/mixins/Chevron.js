@@ -2,7 +2,7 @@ const Chevron = {
     id: 'Chevron',
 
     createChevron() {
-        const chevron = this.root.ownerDocument.createElement('ltc-icon');
+        const chevron = this.host.ownerDocument.createElement('ltc-icon');
         chevron.setAttribute('library', 'core');
         chevron.setAttribute('name', 'chevron-right');
         return chevron;
@@ -10,7 +10,7 @@ const Chevron = {
 
     attachChevron() {
         this.state.chevron ||= this.createChevron();
-        this.root.append(this.state.chevron);
+        this.host.append(this.state.chevron);
     }
 };
 

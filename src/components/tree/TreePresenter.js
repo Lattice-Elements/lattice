@@ -10,12 +10,12 @@ export default class TreePresenter extends ComponentPresenter.with(
 
     #selection = [];
 
-    constructor(root) {
-        super(root);
+    constructor(host) {
+        super(host);
 
-        root.setAttribute('data-tree-root', '');
+        host.setAttribute('data-tree-root', '');
 
-        root.addEventListener('click', event => {
+        host.addEventListener('click', event => {
             const node = event.target.closest('.ltc-tree-item');
             if (!node) return;
             this.selection = this.getNewSelection(node);

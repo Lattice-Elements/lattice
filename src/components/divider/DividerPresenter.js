@@ -7,11 +7,11 @@ export default class DividerPresenter extends ComponentPresenter.with(
 ) {
     static styles = styles;
 
-    constructor(root) {
-        super(root);
+    constructor(host) {
+        super(host);
         this.watch('vertical', () => {
             const orientation = this.vertical ? 'vertical' : 'horizontal';
-            this.root.setAttribute('aria-orientation', orientation);
+            this.host.setAttribute('aria-orientation', orientation);
         });
     }
 }
