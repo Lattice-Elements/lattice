@@ -13,3 +13,9 @@ export { default as MenuPresenter } from './components/menu/MenuPresenter.js';
 export {
     default as MenuItemPresenter
 } from './components/menu-item/MenuItemPresenter.js';
+export {
+    default as TreePresenter
+} from './components/tree/TreePresenter.js';
+export {
+    default as TreeItemPresenter
+} from './components/tree-item/TreeItemPresenter.js';

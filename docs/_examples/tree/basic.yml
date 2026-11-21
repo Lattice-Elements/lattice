@@ -1,0 +1,24 @@
+name: Basic
+description: Used to display hierarchical data.
+source: |-
+  <ltc-tree>
+    <ltc-tree-item>Classics
+      <ltc-tree-item>Lord of the Rings</ltc-tree-item>
+    </ltc-tree-item>
+    <ltc-tree-item>Science Fiction / Fantasy
+      <ltc-tree-item>Earth</ltc-tree-item>
+      <ltc-tree-item>The Integral Trees</ltc-tree-item>
+      <ltc-tree-item>Gideon the Ninth</ltc-tree-item>
+      <ltc-tree-item>Worm</ltc-tree-item>
+    </ltc-tree-item>
+    <ltc-tree-item>Webcomics
+      <ltc-tree-item>Manwhua
+        <ltc-tree-item>A Painter Who Draws Dungeons</ltc-tree-item>
+        <ltc-tree-item>Return of the Blossoming Blade</ltc-tree-item>
+        <ltc-tree-item>The Shepherd Wizard</ltc-tree-item>
+        <ltc-tree-item>Surviving the Game as a Barbarian</ltc-tree-item>
+      </ltc-tree-item>
+      <ltc-tree-item>Mare Internum</ltc-tree-item>
+      <ltc-tree-item>Dresden Codak</ltc-tree-item>
+    </ltc-tree-item>
+  </ltc-tree>

@@ -8,9 +8,6 @@ import {
     replaceNullish,
 } from '../core/propertyValues.js';
 
-// ControlAttribute preserves native content-attribute semantics when host
-// attributes are set or removed. The corresponding IDL properties may use
-// different names or coerce and normalize values instead of removing them.
 export const Active = Attribute('active', attributePresence);
 export const Autocapitalize = ControlAttribute('autocapitalize');
 export const Autocomplete = ControlAttribute('autocomplete');
@@ -26,11 +23,16 @@ export const Distance = Attribute('distance', numberValue(0))
 export const Duration = Attribute('duration', numberValue(Infinity));
 export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
 export const Enterkeyhint = ControlAttribute('enterkeyhint');
+export const Expanded = Attribute('expanded', attributePresence);
 export const Hoist = Attribute('hoist', attributePresence);
 export const Indeterminate = ControlProperty('indeterminate', booleanValue);
 export const Inputmode = ControlAttribute('inputmode');
 export const InputVariant = Attribute('variant', fallback('standard'));
-export const LabelPosition = Attribute('labelPosition', fallback('top'), 'label-position');
+export const LabelPosition = Attribute(
+    'labelPosition',
+    fallback('top'),
+    'label-position'
+);
 export const IconName = Attribute('name');
 export const Label = Attribute('label');
 export const Library = Attribute('library', fallback('default'));
@@ -49,6 +51,12 @@ export const Placeholder = ControlAttribute('placeholder');
 export const Placement = Attribute('placement', fallback('bottom-start'));
 export const Readonly = ControlAttribute('readonly', attributePresence);
 export const Required = ControlAttribute('required', attributePresence);
+export const Selected = Attribute('selected', attributePresence);
+export const SelectionMode = Attribute(
+    'selectionMode',
+    fallback('single'),
+    'selection-mode'
+);
 export const Size = Attribute('size', fallback('medium'));
 export const Skidding = Attribute('skidding', numberValue(0));
 export const Step = ControlAttribute('step');

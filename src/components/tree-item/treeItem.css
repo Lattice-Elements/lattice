@@ -1,0 +1,51 @@
+.ltc-tree-item {
+    display: block;
+    cursor: default;
+    user-select: none;
+
+    > [data-slot="body"] {
+        border-inline-start: 3px solid transparent;
+        position: relative;
+        padding-inline-start: calc(
+                var(--tree-depth, 0) * var(--tree-indent, 1.5em) + 2em
+        );
+
+        > [name="chevron-right"] {
+            position: absolute;
+            inset-inline-start: calc(var(--tree-depth, 0) * var(--tree-indent, 1.5em));
+            inset-block-start: 0;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2em 0.5em;
+
+            > svg {
+                transition: transform 0.2s ease-in-out;
+            }
+        }
+    }
+
+    &:not([open]) {
+        > .ltc-tree-branch {
+            display: none;
+        }
+    }
+
+    > .ltc-tree-branch {
+        --branch-depth: calc(var(--tree-depth, 0) + 1);
+    }
+
+    &[open] {
+        > [data-slot="body"] > .ltc-icon[name="chevron-right"] > svg {
+            transform: rotate(90deg);
+        }
+    }
+
+    &[selected] > [data-slot="body"] {
+        border-inline-start-color: var(--ltc-color-primary-600);
+        background: var(--ltc-color-neutral-100);
+    }
+}
+
+.ltc-tree-branch > .ltc-tree-item {
+    --tree-depth: var(--branch-depth);
+}

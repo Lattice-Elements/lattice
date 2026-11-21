@@ -16,3 +16,5 @@ export { default as LatticeMenuItem } from './components/menu-item/LatticeMenuIt
 export { default as LatticeOption } from './components/option/LatticeOption.js';
 export { default as LatticePopup } from './components/popup/LatticePopup.js';
 export { default as LatticeShadow } from './components/shadow/LatticeShadow.js';
+export { default as LatticeTree } from './components/tree/LatticeTree.js';
+export { default as LatticeTreeItem } from './components/tree-item/LatticeTreeItem.js';
