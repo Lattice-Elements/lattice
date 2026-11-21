@@ -16,9 +16,17 @@
             inset-block-start: 0;
             display: inline-flex;
             align-items: center;
-            padding: 0.2em 0.5em;
+            justify-content: center;
+            box-sizing: border-box;
+            inline-size: 2em;
+            block-size: 1lh;
+            padding-inline: 0.5em;
+            cursor: pointer;
 
             > svg {
+                position: relative;
+                inset-block-start: -2px;
+                flex-shrink: 0;
                 transition: transform 0.2s ease-in-out;
             }
         }
