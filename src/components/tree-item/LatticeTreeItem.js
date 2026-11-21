@@ -4,11 +4,15 @@ import TreeItemPresenter from './TreeItemPresenter.js';
 /*
  * @name Tree Item
  * @tag ltc-tree-item
- * @description An item in a Tree.
+ * @description A tree item represents a hierarchical node in a tree.
  *
  * @default-slot body - The tree item's content.
  * @slot nodes - The child nodes of the tree item. Child tree items are appended to this
  * slot automatically.
+ *
+ * @prop {boolean} [expanded=false] - Expands the tree item.
+ * @prop {boolean} [selected=false] - Draws the tree item in a selected state.
+ * @prop {boolean} [disabled=false] - Disables the tree item.
  */
 class LatticeTreeItem extends LatticeComponent.present(TreeItemPresenter) {
     static defaultTagName = 'ltc-tree-item';

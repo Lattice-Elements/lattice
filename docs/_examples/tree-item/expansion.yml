@@ -1,0 +1,19 @@
+name: Expansion
+description: Use the `expanded` attribute to expand a tree item initially.
+source: |-
+  <ltc-tree>
+    <ltc-tree-item expanded>
+      Item 1
+      <ltc-tree-item expanded>
+        Item A
+        <ltc-tree-item>Item Z</ltc-tree-item>
+        <ltc-tree-item>Item Y</ltc-tree-item>
+        <ltc-tree-item>Item X</ltc-tree-item>
+      </ltc-tree-item>
+      <ltc-tree-item>Item B</ltc-tree-item>
+      <ltc-tree-item>Item C</ltc-tree-item>
+    </ltc-tree-item>
+    <ltc-tree-item>Item 2</ltc-tree-item>
+    <ltc-tree-item>Item 3</ltc-tree-item>
+  </ltc-tree>
+

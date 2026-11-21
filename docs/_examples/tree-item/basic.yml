@@ -1,0 +1,15 @@
+name: Nested Tree Items
+description: |-
+  A tree item can contain other tree items. 
+  This allows the node to be expanded or collapsed by the user.
+source: |-
+  <ltc-tree>
+    <ltc-tree-item>
+      Item 1
+      <ltc-tree-item>Item A</ltc-tree-item>
+      <ltc-tree-item>Item B</ltc-tree-item>
+      <ltc-tree-item>Item C</ltc-tree-item>
+    </ltc-tree-item>
+    <ltc-tree-item>Item 2</ltc-tree-item>
+    <ltc-tree-item>Item 3</ltc-tree-item>
+  </ltc-tree>

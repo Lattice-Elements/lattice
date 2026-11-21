@@ -1,0 +1,13 @@
+name: Selection
+description: Use the `selected` attribute to select a tree item initially.
+source: |-
+  <ltc-tree>
+    <ltc-tree-item selected>
+      Item 1
+      <ltc-tree-item>Item A</ltc-tree-item>
+      <ltc-tree-item>Item B</ltc-tree-item>
+      <ltc-tree-item>Item C</ltc-tree-item>
+    </ltc-tree-item>
+    <ltc-tree-item>Item 2</ltc-tree-item>
+    <ltc-tree-item>Item 3</ltc-tree-item>
+  </ltc-tree>
