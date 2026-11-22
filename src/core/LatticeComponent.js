@@ -1,8 +1,10 @@
 import { createFacade } from './shared.js';
 import { registerStyles } from './componentStyleManager.js';
-import { queueBuild } from './coordinator.js';
+import { queueBuild } from './queueBuild.js';
 
 export default class LatticeComponent extends HTMLElement {
+    static dependencies = [];
+
     static present(Presenter) {
         class Component extends this {
             static Presenter = Presenter;
@@ -24,8 +26,6 @@ export default class LatticeComponent extends HTMLElement {
         return Component;
     }
 
-    static dependencies = [];
-
     static register(tagName) {
         tagName ||= this.defaultTagName;
         if (!tagName || typeof tagName !== 'string')
@@ -37,10 +37,13 @@ export default class LatticeComponent extends HTMLElement {
         customElements.define(tagName, this);
     }
 
+    #eventHandlers = [];
+
     connectedCallback() {
         if (!this.isConnected) return;
         registerStyles(this);
         this.classList.add(this.constructor.defaultTagName);
+        if (!this.presenter) return;
         if (!this.presenter.built) {
             this.presenter.replay(this.presenter.constructor.properties);
             queueBuild(this.presenter);
@@ -49,7 +52,14 @@ export default class LatticeComponent extends HTMLElement {
     }
 
     disconnectedCallback() {
-        this.presenter.disconnected?.();
+        for (const { eventName, callback } of this.#eventHandlers)
+            this.removeEventListener(eventName, callback);
+        this.presenter?.disconnected?.();
+    }
+
+    on(eventName, callback) {
+        this.addEventListener(eventName, callback);
+        this.#eventHandlers.push({ eventName, callback });
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
