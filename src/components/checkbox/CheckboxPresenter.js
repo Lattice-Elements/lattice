@@ -1,5 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import Value from '../../mixins/Value.js';
+import ControlValue from '../../mixins/ControlValue.js';
 import {
     Checked,
     ControlDisabled,
@@ -19,7 +19,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     Name,
     Required,
     Size,
-    Value,
+    ControlValue,
 ) {
     static styles = styles;
 

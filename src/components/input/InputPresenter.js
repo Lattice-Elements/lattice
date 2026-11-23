@@ -2,7 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import Type from '../../mixins/Type.js';
-import Value from '../../mixins/Value.js';
+import ControlValue from '../../mixins/ControlValue.js';
 import {
     Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
     Enterkeyhint, Inputmode, LabelPosition, Max, Maxlength, Min, Minlength, Name,
@@ -33,7 +33,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     Size,
     Step,
     Type,
-    Value,
+    ControlValue,
 ).proxy(
     'focus', 'blur',
     'select', 'setSelectionRange', 'setRangeText',

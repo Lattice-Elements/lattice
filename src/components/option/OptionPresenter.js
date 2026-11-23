@@ -1,13 +1,13 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import {
     Disabled,
-    MenuItemValue,
+    Value,
 } from '../../mixins/properties.js';
 import styles from './option.css';
 
 export default class OptionPresenter extends ComponentPresenter.with(
     Disabled,
-    MenuItemValue,
+    Value,
 ) {
     static styles = styles;
 

@@ -3,7 +3,7 @@ import Attribute from '../../src/mixins/factories/Attribute.js';
 import ControlAttribute from '../../src/mixins/factories/ControlAttribute.js';
 import ControlProperty from '../../src/mixins/factories/ControlProperty.js';
 import Type from '../../src/mixins/Type.js';
-import Value from '../../src/mixins/Value.js';
+import ControlValue from '../../src/mixins/ControlValue.js';
 import {
     attributePresence,
     booleanValue,
@@ -101,7 +101,7 @@ describe('property mixins', () => {
     });
 
     it('preserves native type and value content-attribute behavior', () => {
-        const { presenter } = createPresenter(Type, Value);
+        const { presenter } = createPresenter(Type, ControlValue);
         presenter.control = document.createElement('input');
         presenter.control.setAttribute('value', 'initial');
         presenter.value = 'live';

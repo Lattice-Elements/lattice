@@ -6,7 +6,7 @@ import {
     Disabled,
     MenuItemChecked,
     MenuItemType,
-    MenuItemValue,
+    Value,
 } from '../../mixins/properties.js';
 import styles from './menuItem.css';
 
@@ -21,7 +21,7 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
     Loading,
     MenuItemChecked,
     MenuItemType,
-    MenuItemValue,
+    Value,
     StateMarker,
 ) {
     static styles = styles;
