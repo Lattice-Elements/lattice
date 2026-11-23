@@ -1,0 +1,22 @@
+import LatticeComponent from '../../core/LatticeComponent.js';
+import ViewPresenter from './ViewPresenter.js';
+
+/**
+ * @name View
+ * @tag ltc-view
+ * @description Content which can be lazily rendered.
+ *
+ * @prop {boolean} [active=false] - Corresponds to the view's display state.
+ * @prop {string} value - The value for the view, used to work with a parent ltc-router.
+ */
+class LatticeView extends LatticeComponent.present(ViewPresenter) {
+    static defaultTagName = 'ltc-view';
+
+    activate() {
+        if (this.children.length !== 1) return;
+        const template = this.querySelector(':scope > template');
+        if (template) this.append(template.content.cloneNode(true));
+    }
+}
+
+export default LatticeView;

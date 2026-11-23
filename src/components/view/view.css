@@ -1,0 +1,7 @@
+.ltc-view {
+    display: none;
+
+    &[active] {
+        display: block;
+    }
+}

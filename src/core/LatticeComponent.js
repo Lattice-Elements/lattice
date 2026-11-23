@@ -6,7 +6,7 @@ export default class LatticeComponent extends HTMLElement {
     static dependencies = [];
 
     static present(Presenter) {
-        class Component extends this {
+        class Component extends LatticeComponent {
             static Presenter = Presenter;
 
             static get observedAttributes() {
