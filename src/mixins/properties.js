@@ -61,6 +61,7 @@ export const Size = Attribute('size', fallback('medium'));
 export const Skidding = Attribute('skidding', numberValue(0));
 export const Step = ControlAttribute('step');
 export const Sync = Attribute('sync');
+export const Transition = Attribute('transition');
 export const Value = Attribute('value');
 export const Variant = Attribute('variant');
 export const Vertical = Attribute('vertical', attributePresence);

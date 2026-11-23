@@ -1,0 +1,76 @@
+.ltc-router {
+    display: grid;
+
+    > .ltc-view {
+        grid-area: 1 / 1;
+        min-width: 0;
+
+        &[data-router-state="leaving"]:not([active]) {
+            pointer-events: none;
+        }
+    }
+
+    &[transition="fade"],
+    &[transition="carousel"] {
+        > .ltc-view {
+            animation-duration: var(--ltc-transition-medium);
+            animation-timing-function: ease;
+            animation-fill-mode: both;
+        }
+    }
+
+    &[transition="fade"] {
+        > .ltc-view[data-router-state="entering"][active] {
+            animation-name: ltc-router-fade-in;
+        }
+
+        > .ltc-view[data-router-state="leaving"]:not([active]) {
+            animation-name: ltc-router-fade-out;
+        }
+    }
+
+    &[transition="carousel"] {
+        overflow: clip;
+        --ltc-router-enter-x: 100%;
+        --ltc-router-exit-x: -100%;
+
+        &[data-direction="backward"] {
+            --ltc-router-enter-x: -100%;
+            --ltc-router-exit-x: 100%;
+        }
+
+        > .ltc-view[data-router-state="entering"][active] {
+            animation-name: ltc-router-slide-in;
+        }
+
+        > .ltc-view[data-router-state="leaving"]:not([active]) {
+            animation-name: ltc-router-slide-out;
+        }
+    }
+}
+
+@keyframes ltc-router-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ltc-router-fade-out {
+    from { display: block; opacity: 1; }
+    to { display: none; opacity: 0; }
+}
+
+@keyframes ltc-router-slide-in {
+    from { translate: var(--ltc-router-enter-x) 0; }
+    to { translate: 0 0; }
+}
+
+@keyframes ltc-router-slide-out {
+    from { display: block; translate: 0 0; }
+    to { display: none; translate: var(--ltc-router-exit-x) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ltc-router[transition] > .ltc-view {
+        animation-duration: 0s;
+    }
+}
