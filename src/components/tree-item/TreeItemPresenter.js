@@ -1,13 +1,14 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Chevron from '../../mixins/Chevron.js';
-import { Disabled, Expanded, Selected } from '../../mixins/properties.js';
+import { Disabled, Expanded, Value, Selected } from '../../mixins/properties.js';
 import styles from './treeItem.css';
 
 export default class TreeItemPresenter extends ComponentPresenter.with(
     Chevron,
     Disabled,
     Expanded,
-    Selected
+    Selected,
+    Value
 ) {
     static styles = styles;
 
@@ -65,7 +66,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
             body: () => this.createBodySlot(),
             nodes: () => {
                 this.nodes ||= this.host.ownerDocument.createElement('div');
-                this.nodes.className = 'ltc-tree-branch';
+                this.nodes.setAttribute('data-slot', 'nodes');
                 return this.nodes;
             }
         };

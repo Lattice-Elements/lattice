@@ -17,6 +17,10 @@ import TreeItemPresenter from './TreeItemPresenter.js';
 class LatticeTreeItem extends LatticeComponent.present(TreeItemPresenter) {
     static defaultTagName = 'ltc-tree-item';
     static isTreeItem = true;
+
+    get isLeaf() {
+        return !this.presenter.hasChildren;
+    }
 }
 
 export default LatticeTreeItem;

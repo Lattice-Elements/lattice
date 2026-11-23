@@ -8,6 +8,10 @@ export default class TreePresenter extends ComponentPresenter.with(
 ) {
     static styles = styles;
 
+    static get methods() {
+        return ['provision'];
+    }
+
     #selection = [];
 
     constructor(host) {
@@ -24,23 +28,32 @@ export default class TreePresenter extends ComponentPresenter.with(
     }
 
     provision(data) {
-
+        for (const node of data.nodes) {
+            const item = this.host.ownerDocument.createElement('ltc-tree-item');
+            data.render(item, node);
+            this.host.append(item);
+        }
     }
 
     get selection() {
-        return this.#selection;
+        return this.#selection.map(node => {
+            return node.hasAttribute('value')
+                ? node.getAttribute('value')
+                : node.innerText;
+        });
     }
 
     set selection(nodes) {
-        this.deselect();
+        this.clear();
         for (const node of nodes)
             node.select();
         this.#selection = nodes;
+        this.emit('ltc-selection-change', { selection: this.selection });
     }
 
-    deselect() {
-        if (!this.selection) return;
-        for (const node of this.selection)
+    clear() {
+        if (!this.#selection) return;
+        for (const node of this.#selection)
             node.deselect();
     }
 

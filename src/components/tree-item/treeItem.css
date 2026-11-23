@@ -33,14 +33,18 @@
     }
 
     &:not([expanded]) {
-        > .ltc-tree-branch {
+        > [data-slot="nodes"] {
             display: none;
         }
     }
 
-    > .ltc-tree-branch {
+    > [data-slot="nodes"] {
         --branch-depth: calc(var(--tree-depth, 0) + 1);
         position: relative;
+
+        > .ltc-tree-item {
+            --tree-depth: var(--branch-depth);
+        }
 
         &::before {
             content: "";
@@ -67,8 +71,4 @@
         border-inline-start-color: var(--ltc-color-primary-600);
         background: var(--ltc-color-neutral-100);
     }
-}
-
-.ltc-tree-branch > .ltc-tree-item {
-    --tree-depth: var(--branch-depth);
 }

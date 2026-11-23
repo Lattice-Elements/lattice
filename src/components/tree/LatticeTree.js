@@ -15,6 +15,10 @@ import TreePresenter from './TreePresenter.js';
  */
 class LatticeTree extends LatticeComponent.present(TreePresenter) {
     static defaultTagName = 'ltc-tree';
+
+    get selection() {
+        return this.presenter.selection;
+    }
 }
 
 export default LatticeTree;
