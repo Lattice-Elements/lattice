@@ -132,8 +132,8 @@ describe('ltc-tooltip', () => {
         });
 
         it('prefers slotted content over the content attribute', () => {
-            const tooltip = mount('', '<button>Target</button>',
-                '<span data-slot="content"><strong>Rich</strong> text</span>');
+            const content = '<span data-slot="content"><strong>Rich</strong> text</span>';
+            const tooltip = mount('', '<button>Target</button>', content);
 
             expect(tipOf(tooltip).textContent.trim()).toBe('Rich text');
             expect(targetOf(tooltip).tagName).toBe('BUTTON');
