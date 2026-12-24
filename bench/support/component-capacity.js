@@ -3,7 +3,7 @@ function assert(condition, message) {
 }
 
 function nextFrame() {
-    return new Promise(resolve => requestAnimationFrame(resolve));
+    return new Promise(resolve => { requestAnimationFrame(resolve); });
 }
 
 export function componentCapacity(component, implementation, fixture) {
@@ -58,15 +58,18 @@ export function componentCapacity(component, implementation, fixture) {
                 }
             };
         } finally {
-            try {
-                for (const element of elements) element.remove();
-                await fixture.afterDisconnect?.(elements);
-                if (initialChildren !== undefined) {
-                    assert(host.childElementCount === initialChildren, `${id} leaked benchmark DOM`);
-                }
-            } finally {
-                host.remove();
-            }
+            await cleanUp(host, elements, initialChildren);
+        }
+    }
+
+    async function cleanUp(host, elements, initialChildren) {
+        try {
+            for (const element of elements) element.remove();
+            await fixture.afterDisconnect?.(elements);
+            if (initialChildren !== undefined)
+                assert(host.childElementCount === initialChildren, `${id} leaked benchmark DOM`);
+        } finally {
+            host.remove();
         }
     }
 

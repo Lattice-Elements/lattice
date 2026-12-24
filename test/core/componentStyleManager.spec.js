@@ -37,9 +37,9 @@ for (const [tagName, Component] of [
     ['ltc-test-style-probe-alias', AliasStyleProbe],
     [OtherStyleProbe.defaultTagName, OtherStyleProbe],
     [UnstyledProbe.defaultTagName, UnstyledProbe],
-]) {
+])
     if (!customElements.get(tagName)) customElements.define(tagName, Component);
-}
+
 
 describe('component style manager', () => {
     let fixtures;

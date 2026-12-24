@@ -13,10 +13,10 @@ class SectionPresenter extends ComponentPresenter.with() {
 function sectionedRoot() {
     const root = document.createElement('div');
     // Deliberately out of order: suffix, body text, prefix.
-    root.innerHTML =
-        '<span data-slot="suffix">suffix</span>' +
-        'body text' +
-        '<span data-slot="prefix">prefix</span>';
+    root.innerHTML
+        = '<span data-slot="suffix">suffix</span>'
+        + 'body text'
+        + '<span data-slot="prefix">prefix</span>';
     return root;
 }
 

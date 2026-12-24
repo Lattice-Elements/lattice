@@ -10,12 +10,16 @@ export function treeMarkup(count, nested = false) {
     return `<ltc-tree>${items}</ltc-tree>`;
 }
 
+function iconLoaded(icon) {
+    return new Promise((resolve, reject) => {
+        icon.addEventListener('ltc-load', resolve, { once: true });
+        icon.addEventListener('ltc-error', () => reject(new Error('Tree icon failed to load')), { once: true });
+    });
+}
+
 export async function treeReady(element) {
-    await Promise.all([...element.querySelectorAll('ltc-icon')].map(icon => {
-        if (icon.querySelector('svg')) return;
-        return new Promise((resolve, reject) => {
-            icon.addEventListener('ltc-load', resolve, { once: true });
-            icon.addEventListener('ltc-error', () => reject(new Error('Tree icon failed to load')), { once: true });
-        });
-    }));
+    const pending = [...element.querySelectorAll('ltc-icon')]
+        .filter(icon => !icon.querySelector('svg'))
+        .map(iconLoaded);
+    await Promise.all(pending);
 }

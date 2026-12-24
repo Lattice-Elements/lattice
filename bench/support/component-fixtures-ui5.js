@@ -21,7 +21,7 @@ import '@ui5/webcomponents/dist/Tree.js';
 import '@ui5/webcomponents/dist/TreeItem.js';
 
 function nextEvent(element, type) {
-    return new Promise(resolve => element.addEventListener(type, resolve, { once: true }));
+    return new Promise(resolve => { element.addEventListener(type, resolve, { once: true }); });
 }
 
 function ui5Update(property, value) {

@@ -3,7 +3,7 @@ import { treeReady } from './tree-fixtures.js';
 import { renderFinished } from '@ui5/webcomponents-base/dist/Render.js';
 
 function nextEvent(element, type) {
-    return new Promise(resolve => element.addEventListener(type, resolve, { once: true }));
+    return new Promise(resolve => { element.addEventListener(type, resolve, { once: true }); });
 }
 
 async function shoelaceReady(element) {

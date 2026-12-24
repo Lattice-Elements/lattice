@@ -4,7 +4,7 @@ import ViewPresenter from '../../src/components/view/ViewPresenter.js';
 class TestView extends Component.present(ViewPresenter) {}
 customElements.define('test-transition-view', TestView);
 
-const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+const settle = () => new Promise(resolve => { setTimeout(resolve, 0); });
 
 describe('ViewPresenter lifecycle', () => {
     let host;

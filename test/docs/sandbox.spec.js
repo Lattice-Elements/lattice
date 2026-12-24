@@ -57,9 +57,9 @@ describe('<ltc-playground>', () => {
         // (see ../../docs/_scripts/playground.js); escaping round-trips, so
         // its text content equals the source markup.
         const source = markup ?? DEFAULT_MARKUP;
-        el.innerHTML =
-            renderPreviewShell({ component: 'stub', exampleId: id }) +
-            renderCodePanel({ language: 'html', label: 'HTML', highlightedCode: escapeHtml(source) });
+        el.innerHTML
+            = renderPreviewShell({ component: 'stub', exampleId: id })
+            + renderCodePanel({ language: 'html', label: 'HTML', highlightedCode: escapeHtml(source) });
         document.body.append(el);
         hosts.push(el);
         return el;

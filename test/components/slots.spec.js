@@ -37,9 +37,9 @@ describe('component slot structure', () => {
 
     it('menu-item normalizes sections into prefix/body/suffix order', () => {
         const el = mount('ltc-menu-item',
-            '<span data-slot="suffix">suffix</span>' +
-            'body text' +
-            '<span data-slot="prefix">prefix</span>');
+                         '<span data-slot="suffix">suffix</span>'
+            + 'body text'
+            + '<span data-slot="prefix">prefix</span>');
         expect([...el.children].map(node => slotKey(el.presenter, node)))
             .toEqual(['prefix', 'body', 'suffix']);
         expect(el.getAttribute('tabindex')).toBe('-1');
@@ -48,11 +48,11 @@ describe('component slot structure', () => {
 
     it('card normalizes sections into media/header/body/footer order', () => {
         const root = document.createElement('div');
-        root.innerHTML =
-            '<div data-slot="footer">footer</div>' +
-            '<div data-slot="media">media</div>' +
-            '<p>body text</p>' +
-            '<h2 data-slot="header">header</h2>';
+        root.innerHTML
+            = '<div data-slot="footer">footer</div>'
+            + '<div data-slot="media">media</div>'
+            + '<p>body text</p>'
+            + '<h2 data-slot="header">header</h2>';
         const presenter = new CardPresenter(root);
         presenter.build();
         expect([...root.children].map(node => slotKey(presenter, node)))

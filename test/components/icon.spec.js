@@ -15,7 +15,7 @@ describe('ltc-icon', () => {
     });
 
     function flush() {
-        return new Promise(resolve => setTimeout(resolve, 0));
+        return new Promise(resolve => { setTimeout(resolve, 0); });
     }
 
     function mount(tag, attrs = {}) {
@@ -43,7 +43,7 @@ describe('ltc-icon', () => {
 
     it('defaults to the default library placeholder when no library is given', async () => {
         const el = document.createElement('ltc-icon');
-        const failed = new Promise(resolve => el.addEventListener('ltc-error', resolve, { once: true }));
+        const failed = new Promise(resolve => { el.addEventListener('ltc-error', resolve, { once: true }); });
         el.setAttribute('name', 'check');
         document.body.append(el);
         hosts.push(el);
@@ -102,7 +102,7 @@ describe('ltc-icon', () => {
 
     it('emits ltc-load on success', async () => {
         const el = document.createElement('ltc-icon');
-        const loaded = new Promise(resolve => el.addEventListener('ltc-load', resolve, { once: true }));
+        const loaded = new Promise(resolve => { el.addEventListener('ltc-load', resolve, { once: true }); });
         el.setAttribute('library', 'core');
         el.setAttribute('name', 'check');
         document.body.append(el);
@@ -113,7 +113,7 @@ describe('ltc-icon', () => {
 
     it('emits ltc-error for an unknown library without rendering undefined', async () => {
         const el = document.createElement('ltc-icon');
-        const failed = new Promise(resolve => el.addEventListener('ltc-error', resolve, { once: true }));
+        const failed = new Promise(resolve => { el.addEventListener('ltc-error', resolve, { once: true }); });
         el.setAttribute('library', 'no-such-lib');
         el.setAttribute('name', 'check');
         document.body.append(el);
@@ -124,7 +124,7 @@ describe('ltc-icon', () => {
 
     it('emits ltc-error for an unknown icon without rendering undefined', async () => {
         const el = document.createElement('ltc-icon');
-        const failed = new Promise(resolve => el.addEventListener('ltc-error', resolve, { once: true }));
+        const failed = new Promise(resolve => { el.addEventListener('ltc-error', resolve, { once: true }); });
         el.setAttribute('library', 'core');
         el.setAttribute('name', 'no-such-icon');
         document.body.append(el);

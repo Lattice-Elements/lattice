@@ -150,7 +150,6 @@ describe('CheckboxPresenter', () => {
         form.append(el);
         document.body.append(form);
         hosts.push(form);
-        const control = controlOf(el);
         el.checked = true;
         expect(el.hasAttribute('checked')).toBeTrue();
 

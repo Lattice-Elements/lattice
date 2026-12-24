@@ -21,9 +21,9 @@ const iconTemplates = {
 };
 
 icons.addIconResolver('benchmark-lion', (iconset, name) => {
-    if (iconset !== 'core' || !iconTemplates[name]) {
+    if (iconset !== 'core' || !iconTemplates[name])
         throw new Error(`Unknown benchmark Lion icon: ${iconset}:${name}`);
-    }
+
     return iconTemplates[name];
 });
 
@@ -40,7 +40,7 @@ async function litReady(element) {
 
 async function drawerReady(element) {
     await litReady(element);
-    await new Promise(resolve => setTimeout(resolve));
+    await new Promise(resolve => { setTimeout(resolve); });
 }
 
 function fixture(markup, property, value) {
