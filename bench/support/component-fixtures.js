@@ -530,6 +530,15 @@ export const fixtures = {
             ...litUpdate('selected', true)
         }
     },
+    popup: {
+        lattice: {
+            markup: `<ltc-popup placement="top" distance="8" arrow>
+                <ltc-button data-slot="anchor">Project details</ltc-button>
+                <div role="dialog">Updated today by the design team.</div>
+            </ltc-popup>`,
+            update: element => { element.placement = 'bottom'; }
+        }
+    },
     dropdown: {
         // Add the Lattice fixture and scenario when ltc-dropdown is available.
         lattice: null,

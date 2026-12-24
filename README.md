@@ -87,7 +87,7 @@ must not be interpreted as single-component latency.
 
 | Library | Benchmarked components | Notes |
 | --- | --- | --- |
-| Lattice | badge, button, button group, card, checkbox, details, divider, icon, input, menu, menu item | Reference implementations that currently have lifecycle scenarios |
+| Lattice | alert, badge, button, button group, card, checkbox, details, divider, icon, input, menu, menu item, popup, tree, tree item | Reference implementations that currently have lifecycle scenarios |
 | Shoelace | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item, visually hidden | All planned component names except `shadow` |
 | Web Awesome | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item | All planned component names except `shadow` and `visually-hidden`; `wa-dropdown` and `wa-dropdown-item` also represent menu and menu item |
 | Lion | button, checkbox, details, dialog, drawer, icon, input, multi-select, option, radio, radio group, range, select, switch, tab group, textarea, tooltip | Unstyled white-label components; only public visual primitives with reasonably matching behavior are included |
