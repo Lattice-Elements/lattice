@@ -56,6 +56,32 @@ function shoelaceUpdate(property, value) {
     };
 }
 
+const NESTED_MENU_GROUPS = [
+    ['Frame', ['Gold', 'Silver', 'Bronze', 'Iron'], 'Gold'],
+    ['Border', ['Thin', 'Thick', 'Ornate', 'None'], 'Ornate'],
+    ['Background', ['Parchment', 'Stone', 'Wood', 'Plain'], 'Stone'],
+];
+
+const NESTED_MENU_PROVISION = {
+    items: NESTED_MENU_GROUPS.map(([name, options, checked]) => ({
+        name,
+        items: options.map(option => ({ name: option, checked: option === checked })),
+    })),
+    render(element, item) {
+        element.textContent = item.name;
+        if (item.items) return;
+        element.type = 'checkbox';
+        element.value = item.name.toLowerCase();
+        element.checked = item.checked;
+    },
+};
+
+function provisionNestedMenu(element) {
+    document.adoptNode(element);
+    customElements.upgrade(element);
+    element.querySelector('ltc-menu').provision(NESTED_MENU_PROVISION);
+}
+
 export const fixtures = {
     tree: {
         lattice: {
@@ -609,6 +635,16 @@ export const fixtures = {
                     </ltc-menu-item>
                 </ltc-menu>
             </ltc-dropdown>`,
+            update: element => { element.placement = 'bottom-end'; }
+        }
+    },
+    'nested-menu-provisioned': {
+        lattice: {
+            markup: `<ltc-dropdown placement="bottom-start">
+                <ltc-button data-slot="trigger" caret>Frame / Gold</ltc-button>
+                <ltc-menu></ltc-menu>
+            </ltc-dropdown>`,
+            beforeConnect: provisionNestedMenu,
             update: element => { element.placement = 'bottom-end'; }
         }
     },
