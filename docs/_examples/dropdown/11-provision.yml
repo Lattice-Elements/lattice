@@ -1,0 +1,34 @@
+name: Menus From Data
+description: |-
+  Call a menu's `provision()` to build its items from data. Nested `items`, an array or a
+  function returning one, become submenus that are created when they first open, so large
+  menus only build what is shown.
+source: |-
+  <ltc-dropdown class="dropdown-provision">
+    <ltc-button data-slot="trigger" caret>File</ltc-button>
+    <ltc-menu></ltc-menu>
+  </ltc-dropdown>
+
+  <script>
+    const DIVIDER = { isDivider: true };
+    const dropdown = document.querySelector('.dropdown-provision');
+    dropdown.querySelector('ltc-menu').provision({
+      items: [
+        { label: 'New project', value: 'new' },
+        { label: 'Open recent', items: () => [
+          { label: 'Core set', value: 'core' },
+          { label: 'Expansion', value: 'expansion' },
+        ] },
+        DIVIDER,
+        { label: 'Export', items: [
+          { label: 'PNG images', value: 'png' },
+          { label: 'Print sheet', value: 'print' },
+        ] },
+      ],
+      render(element, item) {
+        element.value = item.value ?? '';
+        element.textContent = item.label;
+      },
+      isDivider: item => item.isDivider,
+    });
+  </script>

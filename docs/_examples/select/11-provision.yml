@@ -1,0 +1,34 @@
+name: Choices From Data
+description: |-
+  Call `provision()` with `{ items, render, isDivider }` to build the choices from data.
+  `render(element, item)` fills each option or menu item. Items with nested `items` make
+  the select a nested menu, and each submenu is only created when it first opens or holds
+  the selected value.
+source: |-
+  <ltc-select class="select-provision" label="Background" value="stone"
+    style="max-width: 300px;"></ltc-select>
+
+  <script>
+    const select = document.querySelector('.select-provision');
+    select.provision({
+      items: [
+        { id: 'plain', name: 'Plain' },
+        { separator: true },
+        { id: 'texture', name: 'Texture', items: [
+          { id: 'parchment', name: 'Parchment' },
+          { id: 'stone', name: 'Stone' },
+          { id: 'wood', name: 'Wood' },
+        ] },
+        { id: 'gradient', name: 'Gradient', items: [
+          { id: 'dawn', name: 'Dawn' },
+          { id: 'dusk', name: 'Dusk' },
+        ] },
+      ],
+      render(element, item) {
+        element.value = item.id;
+        element.textContent = item.name;
+        if (!item.items) element.type = 'radio';
+      },
+      isDivider: item => item.separator,
+    });
+  </script>
