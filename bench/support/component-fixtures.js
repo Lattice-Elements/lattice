@@ -588,34 +588,38 @@ export const fixtures = {
                 <ltc-menu>
                     <ltc-menu-item>
                         Frame
-                        <ltc-menu data-slot="submenu">
-                            <ltc-menu-item type="checkbox" value="gold" checked>Gold</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="silver">Silver</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="bronze">Bronze</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="iron">Iron</ltc-menu-item>
-                        </ltc-menu>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="gold" checked>Gold</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="silver">Silver</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="bronze">Bronze</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="iron">Iron</ltc-menu-item>
                     </ltc-menu-item>
                     <ltc-menu-item>
                         Border
-                        <ltc-menu data-slot="submenu">
-                            <ltc-menu-item type="checkbox" value="thin">Thin</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="thick">Thick</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="ornate" checked>Ornate</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="none">None</ltc-menu-item>
-                        </ltc-menu>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="thin">Thin</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="thick">Thick</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="ornate" checked>Ornate</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="none">None</ltc-menu-item>
                     </ltc-menu-item>
                     <ltc-menu-item>
                         Background
-                        <ltc-menu data-slot="submenu">
-                            <ltc-menu-item type="checkbox" value="parchment">Parchment</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="stone" checked>Stone</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="wood">Wood</ltc-menu-item>
-                            <ltc-menu-item type="checkbox" value="plain">Plain</ltc-menu-item>
-                        </ltc-menu>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="parchment">Parchment</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="stone" checked>Stone</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="wood">Wood</ltc-menu-item>
+                        <ltc-menu-item data-slot="submenu" type="checkbox" value="plain">Plain</ltc-menu-item>
                     </ltc-menu-item>
                 </ltc-menu>
             </ltc-dropdown>`,
             update: element => { element.placement = 'bottom-end'; }
+        }
+    },
+    option: {
+        lattice: {
+            markup: `<ltc-option value="priority">
+                <span data-slot="prefix">!</span>
+                High priority
+                <span data-slot="suffix">P1</span>
+            </ltc-option>`,
+            update: element => { element.disabled = true; }
         }
     },
     tooltip: {
