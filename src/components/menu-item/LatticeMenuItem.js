@@ -1,6 +1,7 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
 import MenuItemPresenter from './MenuItemPresenter.js';
 import LatticeIcon from '../icon/LatticeIcon.js';
+import LatticePopup from '../popup/LatticePopup.js';
 
 /*
  * @name Menu item
@@ -10,7 +11,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @slot prefix - Content rendered before the item's label.
  * @default-slot body - The item's label.
  * @slot suffix - Content rendered after the item's label.
- * @slot submenu - A nested menu rendered as a submenu of the item.
+ * @slot submenu - A nested `ltc-menu` that opens beside the item on hover, click,
+ * Enter, or ArrowRight. Its popup is created the first time it opens.
  *
  * @prop {boolean} checked - Draws the item in a checked state.
  * @prop {boolean} [disabled=false] - Disables the item.
@@ -18,11 +20,15 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {string} type - The item's selection behavior.
  * @values type: checkbox, radio
  * @prop {string} value - The value associated with the item.
+ *
+ * @method getTextLabel() - Returns the item's label text without prefix or suffix.
+ * @method showSubmenu() - Opens the item's submenu.
+ * @method hideSubmenu() - Closes the item's submenu and any submenus nested in it.
  */
 class LatticeMenuItem extends LatticeComponent.present(MenuItemPresenter) {
     static defaultTagName = 'ltc-menu-item';
     static isMenuItem = true;
-    static dependencies = [LatticeIcon];
+    static dependencies = [LatticeIcon, LatticePopup];
 }
 
 export default LatticeMenuItem;

@@ -297,6 +297,43 @@ describe('ltc-dropdown', () => {
         });
     });
 
+    describe('submenus', () => {
+        function nestedMenu() {
+            return `<ltc-menu>
+                <ltc-menu-item value="find">Find
+                    <ltc-menu data-slot="submenu">
+                        <ltc-menu-item value="next">Find next</ltc-menu-item>
+                    </ltc-menu>
+                </ltc-menu-item>
+            </ltc-menu>`;
+        }
+
+        it('closes when an item in a submenu is selected', () => {
+            const dropdown = mount('open', nestedMenu());
+            const [find] = items(dropdown);
+            const selected = [];
+            dropdown.addEventListener('ltc-select', event => selected.push(event.detail.item.value));
+
+            find.showSubmenu();
+            find.submenu.querySelector('ltc-menu-item').click();
+
+            expect(selected).toEqual(['next']);
+            expect(dropdown.open).toBeFalse();
+            expect(find.submenuOpen).toBeFalse();
+        });
+
+        it('closes open submenus when hidden', () => {
+            const dropdown = mount('open', nestedMenu());
+            const [find] = items(dropdown);
+            find.showSubmenu();
+
+            dropdown.hide();
+
+            expect(find.submenuOpen).toBeFalse();
+            expect(find.getAttribute('aria-expanded')).toBe('false');
+        });
+    });
+
     describe('sizing', () => {
         it('grows the panel to the trigger width without shrinking wider content', async () => {
             const dropdown = mount('open', '<div style="width: 20px;">Narrow</div>');

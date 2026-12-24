@@ -146,6 +146,12 @@ export default class DropdownPresenter extends ComponentPresenter.with(
         this.state.popup.active = this.open;
         this.updateTriggerExpanded();
         this.updateDismissal();
+        this.closeSubmenusWhenHidden();
+    }
+
+    closeSubmenusWhenHidden() {
+        if (this.open) return;
+        for (const item of this.menuItems) item.hideSubmenu?.();
     }
 
     updateTriggerExpanded() {

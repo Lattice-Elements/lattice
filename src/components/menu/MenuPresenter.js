@@ -1,4 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { closestMenuItem, menuItemsOf } from './menuItems.js';
+import Typeahead from './Typeahead.js';
 import styles from './menu.css';
 
 const KEY_ACTIONS = {
@@ -8,10 +10,12 @@ const KEY_ACTIONS = {
     'ArrowUp': menu => menu.focusItemAt(menu.currentIndex - 1),
     'Home': menu => menu.focusItemAt(0),
     'End': menu => menu.focusItemAt(-1),
+    'ArrowRight': menu => menu.enterSubmenu(menu.currentItem),
+    'ArrowLeft': menu => menu.leaveSubmenu(),
 };
 
-function isMenuItem(element) {
-    return Boolean(customElements.get(element.localName)?.isMenuItem);
+function typeahead(menu, event) {
+    menu.focusMatchingItem(event.key);
 }
 
 export default class MenuPresenter extends ComponentPresenter {
@@ -19,12 +23,14 @@ export default class MenuPresenter extends ComponentPresenter {
 
     constructor(host) {
         super(host);
+        this.state.typeahead = new Typeahead();
         host.addEventListener('keydown', event => this.handleKeyDown(event));
         host.addEventListener('focusin', event => this.handleFocusIn(event));
+        host.addEventListener('mouseover', event => this.handleMouseOver(event));
     }
 
     get items() {
-        return [...this.host.children].filter(isMenuItem);
+        return menuItemsOf(this.host);
     }
 
     get currentItem() {
@@ -33,6 +39,10 @@ export default class MenuPresenter extends ComponentPresenter {
 
     get currentIndex() {
         return Math.max(0, this.items.indexOf(this.currentItem));
+    }
+
+    get parentItem() {
+        return closestMenuItem(this.host.parentElement);
     }
 
     build() {
@@ -48,27 +58,84 @@ export default class MenuPresenter extends ComponentPresenter {
             item.setAttribute('tabindex', item === current ? '0' : '-1');
     }
 
-    focusItemAt(index) {
-        const items = this.items;
-        if (!items.length) return;
-        const item = items.at(index % items.length);
+    focusItem(item) {
+        if (!item) return;
         this.setCurrentItem(item);
         item.focus();
     }
 
+    focusItemAt(index) {
+        const items = this.items;
+        if (!items.length) return;
+        this.focusItem(items.at(index % items.length));
+    }
+
+    focusMatchingItem(key) {
+        const items = this.items;
+        const start = this.currentIndex;
+        const ordered = [...items.slice(start + 1), ...items.slice(0, start + 1)];
+        this.focusItem(this.state.typeahead.match(key, ordered));
+    }
+
     activateCurrentItem() {
-        this.currentItem?.click();
+        const item = this.currentItem;
+        if (item?.hasSubmenu) return this.enterSubmenu(item);
+        item?.click();
+    }
+
+    enterSubmenu(item) {
+        if (!item?.hasSubmenu) return;
+        this.openSubmenu(item);
+        const submenuItems = menuItemsOf(item.submenu);
+        submenuItems[0]?.focus();
+    }
+
+    leaveSubmenu() {
+        const parentItem = this.parentItem;
+        if (!parentItem) return;
+        parentItem.hideSubmenu();
+        parentItem.focus();
+    }
+
+    openSubmenu(item) {
+        this.closeSubmenus(item);
+        item.showSubmenu();
+    }
+
+    closeSubmenus(except = null) {
+        for (const item of this.items) {
+            if (item === except) continue;
+            item.hideSubmenu();
+        }
+    }
+
+    itemFor(node) {
+        const item = closestMenuItem(node);
+        return this.items.includes(item) ? item : null;
     }
 
     handleKeyDown(event) {
-        if (!Object.hasOwn(KEY_ACTIONS, event.key)) return;
         if (!this.items.includes(event.target)) return;
+        const action = this.keyAction(event);
+        if (!action) return;
         event.preventDefault();
-        KEY_ACTIONS[event.key](this);
+        action(this, event);
+    }
+
+    keyAction(event) {
+        if (Object.hasOwn(KEY_ACTIONS, event.key)) return KEY_ACTIONS[event.key];
+        return Typeahead.accepts(event) ? typeahead : null;
     }
 
     handleFocusIn(event) {
         if (!this.items.includes(event.target)) return;
         this.setCurrentItem(event.target);
+    }
+
+    handleMouseOver(event) {
+        const item = this.itemFor(event.target);
+        if (!item || item.submenuOpen) return;
+        this.closeSubmenus(item);
+        item.showSubmenu();
     }
 }

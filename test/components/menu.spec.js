@@ -104,22 +104,148 @@ describe('ltc-menu', () => {
         expect(selected).toEqual([]);
     });
 
-    it('leaves keys from nested menus to the nested menu', () => {
+    describe('submenus', () => {
+        function nestedMarkup() {
+            return `<ltc-menu>
+                <ltc-menu-item value="find">Find
+                    <ltc-menu data-slot="submenu">
+                        <ltc-menu-item value="next">Find next</ltc-menu-item>
+                        <ltc-menu-item value="previous">Find previous</ltc-menu-item>
+                    </ltc-menu>
+                </ltc-menu-item>
+                <ltc-menu-item value="replace">Replace</ltc-menu-item>
+            </ltc-menu>`;
+        }
+
+        function parts(menu) {
+            const [find, replace] = items(menu);
+            const [next, previous] = find.submenu.querySelectorAll(':scope > ltc-menu-item');
+            return { find, replace, next, previous };
+        }
+
+        function isShown(item) {
+            return item.matches('[aria-expanded="true"]')
+                && Boolean(item.querySelector(':scope > ltc-popup > [popover]:popover-open'));
+        }
+
+        it('announces a submenu and creates its popup only when opened', () => {
+            const menu = mount(nestedMarkup());
+            const { find, replace } = parts(menu);
+
+            expect(find.hasSubmenu).toBeTrue();
+            expect(replace.hasSubmenu).toBeFalse();
+            expect(find.getAttribute('aria-haspopup')).toBe('menu');
+            expect(find.getAttribute('aria-expanded')).toBe('false');
+            expect(find.querySelector('ltc-popup')).toBeNull();
+
+            find.showSubmenu();
+
+            expect(isShown(find)).toBeTrue();
+            find.hideSubmenu();
+            expect(isShown(find)).toBeFalse();
+        });
+
+        it('opens with ArrowRight and closes with ArrowLeft', () => {
+            const menu = mount(nestedMarkup());
+            const { find, next } = parts(menu);
+            find.focus();
+
+            press(find, 'ArrowRight');
+            expect(isShown(find)).toBeTrue();
+            expect(document.activeElement).toBe(next);
+
+            press(next, 'ArrowLeft');
+            expect(isShown(find)).toBeFalse();
+            expect(document.activeElement).toBe(find);
+        });
+
+        it('opens with Enter instead of selecting', () => {
+            const menu = mount(nestedMarkup());
+            const { find, next } = parts(menu);
+            const selected = [];
+            menu.addEventListener('ltc-select', event => selected.push(event.detail.item.value));
+            find.focus();
+
+            press(find, 'Enter');
+
+            expect(selected).toEqual([]);
+            expect(document.activeElement).toBe(next);
+        });
+
+        it('leaves keys from the submenu to the submenu', () => {
+            const menu = mount(nestedMarkup());
+            const { find, next, previous } = parts(menu);
+            press(find, 'ArrowRight');
+
+            press(next, 'ArrowDown');
+
+            expect(document.activeElement).toBe(previous);
+            expect(isShown(find)).toBeTrue();
+        });
+
+        it('toggles on click and selects items inside it once', () => {
+            const menu = mount(nestedMarkup());
+            const { find, next } = parts(menu);
+            const selected = [];
+            menu.addEventListener('ltc-select', event => selected.push(event.detail.item.value));
+
+            find.click();
+            expect(isShown(find)).toBeTrue();
+            next.click();
+
+            expect(selected).toEqual(['next']);
+            expect(isShown(find)).toBeTrue();
+        });
+
+        it('opens on hover and closes when a sibling is hovered', () => {
+            const menu = mount(nestedMarkup());
+            const { find, replace, next } = parts(menu);
+
+            find.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+            expect(isShown(find)).toBeTrue();
+            next.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+            expect(isShown(find)).toBeTrue();
+            replace.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+            expect(isShown(find)).toBeFalse();
+        });
+    });
+
+    describe('type to select', () => {
+        it('focuses the next item whose label starts with the typed text', () => {
+            const menu = mount(`<ltc-menu>
+                <ltc-menu-item>Apple</ltc-menu-item>
+                <ltc-menu-item>Banana <kbd data-slot="suffix">B</kbd></ltc-menu-item>
+                <ltc-menu-item>Blueberry</ltc-menu-item>
+                <ltc-menu-item>Cherry</ltc-menu-item>
+            </ltc-menu>`);
+            const [apple, banana, blueberry, cherry] = items(menu);
+            apple.focus();
+
+            press(apple, 'b');
+            expect(document.activeElement).toBe(banana);
+            press(banana, 'l');
+            expect(document.activeElement).toBe(blueberry);
+            press(blueberry, 'x');
+            expect(document.activeElement).toBe(blueberry);
+            expect(cherry.tabIndex).toBe(-1);
+        });
+    });
+
+    it('draws check marks without extra elements', () => {
         const menu = mount(`<ltc-menu>
-            <ltc-menu-item>Find
-                <ltc-menu data-slot="submenu">
-                    <ltc-menu-item>Find next</ltc-menu-item>
-                    <ltc-menu-item>Find previous</ltc-menu-item>
-                </ltc-menu>
-            </ltc-menu-item>
-            <ltc-menu-item>Replace</ltc-menu-item>
+            <ltc-menu-item type="checkbox" checked>Wrap</ltc-menu-item>
+            <ltc-menu-item type="radio" checked>Left</ltc-menu-item>
         </ltc-menu>`);
-        const [findNext, findPrevious] = menu.querySelectorAll('ltc-menu ltc-menu ltc-menu-item');
-        findNext.focus();
+        const [checkbox, radio] = items(menu);
 
-        press(findNext, 'ArrowDown');
+        expect(checkbox.querySelector('ltc-icon')).toBeNull();
+        expect(getComputedStyle(checkbox, '::before').maskImage).toContain('svg');
+        expect(getComputedStyle(radio, '::before').maskImage).toContain('svg');
+        expect(checkbox.getAttribute('aria-checked')).toBe('true');
 
-        expect(document.activeElement).toBe(findPrevious);
+        checkbox.click();
+        expect(checkbox.getAttribute('aria-checked')).toBe('false');
+        expect(getComputedStyle(checkbox, '::before').content).toBe('none');
     });
 
     it('keeps its roving tabindex across reconnects', () => {
