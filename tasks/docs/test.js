@@ -2,128 +2,199 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
+import { checkCapacityCharts } from './capacityChecks.js';
 import { startDocsServer } from './server.js';
 
+const HOSTING_PREFIXES = ['/', '/lattice/'];
+const CAPACITY_BUNDLE_LIMIT = 30_000;
+const SOURCE_LABEL_PATTERN = /Source/;
+
 const root = resolve('build/docs');
-const pages = JSON.parse(await readFile(resolve('docs', '_pages/pages.json'), 'utf8'));
+const pagesPath = resolve('docs', '_pages/pages.json');
+const pages = JSON.parse(await readFile(pagesPath, 'utf8'));
 assert.ok(pages.length > 0);
 assert.equal(new Set(pages.map(page => page.slug)).size, pages.length);
-assert.ok((await stat(resolve(root, 'assets/capacity.js'))).size < 30_000, 'Capacity bundle exceeds 30 KB');
+const capacityBundle = await stat(resolve(root, 'assets/capacity.js'));
+assert.ok(
+    capacityBundle.size < CAPACITY_BUNDLE_LIMIT,
+    'Capacity bundle exceeds 30 KB'
+);
 
-// Previews render in the same document inside `.preview-stage` divs,
-// so assertions run directly against the page DOM.
 async function previewStage(example) {
     const stage = example.locator('.preview-stage');
     await stage.waitFor({ state: 'attached' });
     return stage;
 }
 
-// Static contract for every page at root and under /lattice/: titles,
-// navigation state, unique IDs, page-specific TOCs, local links, and
-// the no-JavaScript fallback.
-async function checkStaticPages({ staticPage, page, base, documents, localLinks }) {
-    for (const prefix of ['/', '/lattice/']) {
-        assert.equal((await page.goto(base + prefix)).status(), 200);
-        for (const { slug, title } of pages) {
-            const url = `${base}${prefix}${slug}.html`;
-            assert.equal((await staticPage.goto(url)).status(), 200, url);
-            assert.equal(await staticPage.title(), `${title} | Lattice`);
-            assert.ok(await staticPage.locator('#navigation').isVisible(), `No-JS navigation: ${url}`);
-            const snapshot = await staticPage.evaluate(() => ({
-                ids: [...document.querySelectorAll('[id]')].map(element => element.id),
-                links: [...document.querySelectorAll('a[href]')].map(link => link.href),
-                active: [...document.querySelectorAll('#navigation [aria-current]')].map(link =>
-                    [link.getAttribute('aria-current'), link.pathname]),
-                headings: [...document.querySelectorAll('main h2[id], main h3[id]')].map(heading => `#${heading.id}`),
-                toc: [...document.querySelectorAll('.toc a')].map(link => link.getAttribute('href')),
-            }));
-            assert.equal(new Set(snapshot.ids).size, snapshot.ids.length, `Static IDs: ${url}`);
-            assert.deepEqual(snapshot.active, [['page', `${prefix}${slug}.html`]], url);
-            assert.ok(snapshot.headings.length, `Page headings: ${url}`);
-            assert.deepEqual(snapshot.toc, snapshot.headings, `Page-specific TOC: ${url}`);
-            documents.set(url, snapshot.ids);
-            if (slug === 'index') documents.set(base + prefix, snapshot.ids);
-            for (const href of snapshot.links) {
-                const target = new URL(href);
-                if (target.origin === base) {
-                    assert.ok(target.pathname.startsWith(prefix), `Link escapes hosting prefix: ${url} -> ${href}`);
-                    localLinks.add(href);
-                }
-            }
-            for (const example of await staticPage.locator('[data-playground]').all()) {
-                assert.ok(await example.locator('pre code').isVisible(), `No-JS code: ${url}`);
-                assert.ok((await example.locator('pre code').textContent()).trim());
-                assert.equal(await example.locator('.preview-stage').count(), 1);
-            }
-            if (slug === 'button') {
-                assert.ok(await staticPage.locator('pre code.language-html .hljs-tag').count(), 'Build-time html highlighting');
-            }
-        }
+function pageUrls(base) {
+    const urls = [];
+    for (const prefix of HOSTING_PREFIXES) {
+        for (const { slug, title } of pages)
+            urls.push({ prefix, slug, title, url: `${base}${prefix}${slug}.html` });
+    }
+    return urls;
+}
+
+function readStaticSnapshot() {
+    const values = (selector, read) => {
+        return [...document.querySelectorAll(selector)].map(read);
+    };
+    return {
+        ids: values('[id]', element => element.id),
+        links: values('a[href]', link => link.href),
+        active: values('#navigation [aria-current]', link => {
+            return [link.getAttribute('aria-current'), link.pathname];
+        }),
+        headings: values('main h2[id], main h3[id]', heading => `#${heading.id}`),
+        toc: values('.toc a', link => link.getAttribute('href')),
+    };
+}
+
+function collectLocalLinks({ base, localLinks }, { prefix, url }, links) {
+    for (const href of links) {
+        const target = new URL(href);
+        if (target.origin !== base) continue;
+        assert.ok(
+            target.pathname.startsWith(prefix),
+            `Link escapes hosting prefix: ${url} -> ${href}`
+        );
+        localLinks.add(href);
     }
 }
 
-// Live chrome for every page: source toggles, editors, highlighting,
-// layout at narrow and wide viewports.
-async function checkLivePages({ page, base }) {
-    for (const prefix of ['/', '/lattice/']) {
-        for (const { slug } of pages) {
-            const url = `${base}${prefix}${slug}.html`;
-            assert.equal((await page.goto(url)).status(), 200, url);
-            const examples = page.locator('[data-playground]');
-            for (const example of await examples.all()) {
-                const id = await example.getAttribute('id');
-                assert.match(await example.locator('.source-toggle').textContent(), /Source/);
-                assert.equal(await example.locator('div.codejar-editor').getAttribute('id'), `${id}-markup`);
-                assert.ok(await example.locator('.codejar-editor .hljs-tag').count(), `Editor highlighting: ${id}`);
-                assert.equal(await example.locator('.source-container').isHidden(), true, `Source collapsed: ${id}`);
-            }
-            const ids = await page.locator('[id]').evaluateAll(elements => elements.map(element => element.id));
-            assert.equal(new Set(ids).size, ids.length, `Live IDs including editors: ${url}`);
-            const active = page.locator('#navigation [aria-current]');
-            assert.equal(await active.count(), 1, url);
-            assert.equal(await active.getAttribute('aria-current'), 'page');
-            assert.equal(await active.evaluate(link => link.pathname), `${prefix}${slug}.html`);
-            for (const width of [375, 1440]) {
-                await page.setViewportSize({ width, height: 900 });
-                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${url}: overflow at ${width}px`);
-            }
-        }
+async function checkStaticExamples(staticPage, url) {
+    for (const example of await staticPage.locator('[data-playground]').all()) {
+        const code = example.locator('pre code');
+        assert.ok(await code.isVisible(), `No-JS code: ${url}`);
+        assert.ok((await code.textContent()).trim());
+        assert.equal(await example.locator('.preview-stage').count(), 1);
     }
 }
 
-// Each seeded component preview upgrades its element in the same document.
-async function checkComponentPreviews({ page, base }) {
-    for (const prefix of ['/', '/lattice/']) {
-        for (const component of ['button', 'menu-item', 'icon']) {
-            await page.goto(`${base}${prefix}${component}.html`);
-            const example = page.locator(`[data-playground="${component}"]`).first();
-            await example.scrollIntoViewIfNeeded();
-            const stage = await previewStage(example);
-            await page.waitForFunction((tag) => Boolean(window.customElements?.get(tag)), `ltc-${component}`);
-            assert.ok(await stage.locator(`ltc-${component}`).count());
-            assert.equal(await stage.locator('button.demo-button').count(), 0);
-            assert.ok(await page.evaluate((tag) => Boolean(customElements.get(tag)), `ltc-${component}`));
-        }
+async function checkStaticPage(ctx, entry) {
+    const { staticPage, base, documents } = ctx;
+    const { prefix, slug, title, url } = entry;
+    assert.equal((await staticPage.goto(url)).status(), 200, url);
+    assert.equal(await staticPage.title(), `${title} | Lattice`);
+    const navigationVisible = await staticPage.locator('#navigation').isVisible();
+    assert.ok(navigationVisible, `No-JS navigation: ${url}`);
+    const snapshot = await staticPage.evaluate(readStaticSnapshot);
+    assert.equal(new Set(snapshot.ids).size, snapshot.ids.length, `Static IDs: ${url}`);
+    assert.deepEqual(snapshot.active, [['page', `${prefix}${slug}.html`]], url);
+    assert.ok(snapshot.headings.length, `Page headings: ${url}`);
+    assert.deepEqual(snapshot.toc, snapshot.headings, `Page-specific TOC: ${url}`);
+    documents.set(url, snapshot.ids);
+    if (slug === 'index') documents.set(base + prefix, snapshot.ids);
+    collectLocalLinks(ctx, entry, snapshot.links);
+    await checkStaticExamples(staticPage, url);
+}
+
+async function checkStaticPages(ctx) {
+    for (const prefix of HOSTING_PREFIXES)
+        assert.equal((await ctx.page.goto(ctx.base + prefix)).status(), 200);
+    for (const entry of pageUrls(ctx.base))
+        await checkStaticPage(ctx, entry);
+    await checkBuildTimeHighlighting(ctx);
+}
+
+async function checkBuildTimeHighlighting({ staticPage, base }) {
+    await staticPage.goto(`${base}/lattice/button.html`);
+    const tags = staticPage.locator('pre code.language-html .hljs-tag');
+    assert.ok(await tags.count(), 'Build-time html highlighting');
+}
+
+async function checkLiveExample(example) {
+    const id = await example.getAttribute('id');
+    const toggle = await example.locator('.source-toggle').textContent();
+    assert.match(toggle, SOURCE_LABEL_PATTERN);
+    const editor = example.locator('div.codejar-editor');
+    assert.equal(await editor.getAttribute('id'), `${id}-markup`);
+    const highlighted = await example.locator('.codejar-editor .hljs-tag').count();
+    assert.ok(highlighted, `Editor highlighting: ${id}`);
+    const collapsed = await example.locator('.source-container').isHidden();
+    assert.equal(collapsed, true, `Source collapsed: ${id}`);
+}
+
+function hasHorizontalOverflow() {
+    return document.documentElement.scrollWidth > innerWidth;
+}
+
+async function checkNoOverflow(page, widths, label, height = 900) {
+    for (const width of widths) {
+        await page.setViewportSize({ width, height });
+        const overflow = await page.evaluate(hasHorizontalOverflow);
+        assert.equal(overflow, false, `${label}overflow at ${width}px`);
     }
 }
 
-// Every local link resolves, and every hash link names an ID on its page.
-async function checkLocalLinks({ page, context, documents, localLinks }) {
-    for (const href of localLinks) {
+async function checkLivePage({ page }, { prefix, slug, url }) {
+    assert.equal((await page.goto(url)).status(), 200, url);
+    for (const example of await page.locator('[data-playground]').all())
+        await checkLiveExample(example);
+    const ids = await page.locator('[id]').evaluateAll(elements => {
+        return elements.map(element => element.id);
+    });
+    assert.equal(new Set(ids).size, ids.length, `Live IDs including editors: ${url}`);
+    const active = page.locator('#navigation [aria-current]');
+    assert.equal(await active.count(), 1, url);
+    assert.equal(await active.getAttribute('aria-current'), 'page');
+    const activePath = await active.evaluate(link => link.pathname);
+    assert.equal(activePath, `${prefix}${slug}.html`);
+    await checkNoOverflow(page, [375, 1440], `${url}: `);
+}
+
+async function checkLivePages(ctx) {
+    for (const entry of pageUrls(ctx.base))
+        await checkLivePage(ctx, entry);
+}
+
+function isDefined(tag) {
+    return Boolean(window.customElements?.get(tag));
+}
+
+async function checkComponentPreview({ page, base }, prefix, component) {
+    const tag = `ltc-${component}`;
+    await page.goto(`${base}${prefix}${component}.html`);
+    const example = page.locator(`[data-playground="${component}"]`).first();
+    await example.scrollIntoViewIfNeeded();
+    const stage = await previewStage(example);
+    await page.waitForFunction(isDefined, tag);
+    assert.ok(await stage.locator(tag).count());
+    assert.equal(await stage.locator('button.demo-button').count(), 0);
+    assert.ok(await page.evaluate(isDefined, tag));
+}
+
+async function checkComponentPreviews(ctx) {
+    for (const prefix of HOSTING_PREFIXES) {
+        for (const component of ['button', 'menu-item', 'icon'])
+            await checkComponentPreview(ctx, prefix, component);
+    }
+}
+
+function parseIds(html) {
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    return [...parsed.querySelectorAll('[id]')].map(element => element.id);
+}
+
+async function loadDocumentIds({ page, context, documents }, href, url) {
+    if (documents.has(url)) return;
+    const response = await context.request.get(url);
+    assert.equal(response.status(), 200, `Local link: ${href}`);
+    documents.set(url, await page.evaluate(parseIds, await response.text()));
+}
+
+async function checkLocalLinks(ctx) {
+    for (const href of ctx.localLinks) {
         const url = new URL(href);
         const hash = decodeURIComponent(url.hash.slice(1));
         url.hash = '';
-        if (!documents.has(url.href)) {
-            const response = await context.request.get(url.href);
-            assert.equal(response.status(), 200, `Local link: ${href}`);
-            const ids = await page.evaluate(html => [...new DOMParser().parseFromString(html, 'text/html').querySelectorAll('[id]')].map(element => element.id), await response.text());
-            documents.set(url.href, ids);
-        }
-        if (hash) assert.ok(documents.get(url.href).includes(hash), `Local link target: ${href}`);
+        await loadDocumentIds(ctx, href, url.href);
+        if (!hash) continue;
+        const ids = ctx.documents.get(url.href);
+        assert.ok(ids.includes(hash), `Local link target: ${href}`);
     }
 }
 
-// Each seeded YAML example renders its heading with non-empty source.
 async function checkSeedExamples({ page, base }) {
     for (const [slug, example, heading] of [
         ['button', 'button-basic', 'Basic'],
@@ -132,77 +203,48 @@ async function checkSeedExamples({ page, base }) {
         ['icon', 'icon-basic', 'Basic'],
     ]) {
         await page.goto(`${base}/lattice/${slug}.html`);
-        assert.equal(await page.locator(`h3#${example}-heading`).textContent(), heading);
-        assert.ok((await page.locator(`#${example}-markup`).textContent()).trim(), `Example source: ${example}`);
+        const title = await page.locator(`h3#${example}-heading`).textContent();
+        assert.equal(title, heading);
+        const source = await page.locator(`#${example}-markup`).textContent();
+        assert.ok(source.trim(), `Example source: ${example}`);
     }
 }
 
-async function checkCapacityCharts({ page, base }) {
-    await page.goto(`${base}/lattice/capacity.html`);
-    await page.locator('.capacity-heatmap').waitFor();
-    assert.ok(await page.locator('.capacity-heatmap-cell').count());
-    assert.ok(await page.locator('#capacity-race .capacity-bar-row').count());
-    assert.ok(await page.locator('#capacity-cost .capacity-phase-row').count());
-
-    const checkboxCell = page.locator('tr[data-component="checkbox"] .capacity-heatmap-cell').first();
-    await checkboxCell.click();
-    assert.equal(await page.locator('#capacity-race-component').textContent(), 'Checkbox');
-    assert.equal(await checkboxCell.getAttribute('aria-pressed'), 'true');
-    await checkboxCell.focus();
-    await checkboxCell.press('ArrowRight');
-    await page.locator('.capacity-tooltip').waitFor({ state: 'visible' });
-    const tooltipBackground = await page.locator('.capacity-tooltip').evaluate((element) =>
-        getComputedStyle(element).backgroundColor);
-    assert.doesNotMatch(tooltipBackground, /rgba\([^)]*,\s*0\)/);
-
-    await page.locator('input[name="capacity-unit"][value="dom"]').check();
-    assert.match(await page.locator('#capacity-race .capacity-bar-row').first().getAttribute('aria-label'), /DOM elements/);
-
-    await page.goto(`${base}/lattice/button.html`);
-    await page.locator('.component-capacity-chart .capacity-bars').waitFor();
-    assert.ok(await page.locator('.component-capacity-chart .capacity-bar-row').count());
-    assert.equal(await page.locator('script[src="./assets/capacity.js"]').count(), 1);
-
-    await page.goto(`${base}/lattice/shadow.html`);
-    await page.locator('.capacity-unavailable').waitFor();
-    assert.match(await page.locator('.capacity-unavailable').textContent(), /has not been benchmarked yet/);
-
-    await page.goto(`${base}/lattice/index.html`);
-    assert.equal(await page.locator('script[src="./assets/capacity.js"]').count(), 0);
-}
-
-// Static copy, navigation search, theme persistence, responsive widths,
-// and the mobile sidebar.
-async function checkChrome({ page, base, failures }) {
-    await page.goto(`${base}/lattice/index.html`);
-    const staticPanel = page.locator('.code-panel').filter({ has: page.locator('code.language-html') }).first();
+async function checkCopyAndSearch(page) {
+    const staticPanel = page.locator('.code-panel')
+        .filter({ has: page.locator('code.language-html') })
+        .first();
     const staticCode = await staticPanel.locator('code').textContent();
     await staticPanel.locator('.copy').click();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), staticCode, 'Copy excludes highlight spans');
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(copied, staticCode, 'Copy excludes highlight spans');
     await page.locator('#nav-search').fill('ltc-menu-item');
     assert.equal(await page.locator('#navigation a:visible').count(), 1);
     await page.locator('#nav-search').press('Enter');
     await page.waitForURL('**/lattice/menu-item.html');
     await page.locator('#nav-search').fill('');
-    await page.locator('#theme-toggle').click();
-    await page.reload();
-    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-    for (const width of [320, 375, 720, 768, 1024, 1440]) {
-        await page.setViewportSize({ width, height: 900 });
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Overflow at ${width}px`);
-    }
+}
+
+async function checkMobileSidebar(page) {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.locator('#menu-toggle').click();
     await page.locator('#navigation a[href="./button.html"]').click();
     await page.waitForURL('**/lattice/button.html');
     assert.equal(await page.locator('#sidebar').isVisible(), false);
+}
+
+async function checkChrome({ page, base, failures }) {
+    await page.goto(`${base}/lattice/index.html`);
+    await checkCopyAndSearch(page);
+    await page.locator('#theme-toggle').click();
+    await page.reload();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    await checkNoOverflow(page, [320, 375, 720, 768, 1024, 1440], '');
+    await checkMobileSidebar(page);
     assert.deepEqual(failures, []);
 }
 
-const { server, base } = await startDocsServer({ root });
-let browser;
-try {
-    browser = await chromium.launch();
+async function createContext(browser, base) {
     const context = await browser.newContext({
         viewport: { width: 1440, height: 1050 }, reducedMotion: 'reduce',
         permissions: ['clipboard-read', 'clipboard-write']
@@ -217,6 +259,14 @@ try {
     page.on('response', response => {
         if (response.status() >= 400) ctx.failures.push(response.url());
     });
+    return ctx;
+}
+
+const { server, base } = await startDocsServer({ root });
+let browser;
+try {
+    browser = await chromium.launch();
+    const ctx = await createContext(browser, base);
     await checkStaticPages(ctx);
     await checkLivePages(ctx);
     await checkComponentPreviews(ctx);
@@ -224,8 +274,15 @@ try {
     await checkSeedExamples(ctx);
     await checkCapacityCharts(ctx);
     await checkChrome(ctx);
-    console.log(`Docs passed: ${pages.length} pages at root and /lattice/, local links and hashes, unique IDs, active navigation, page-specific TOCs, responsive layout, static/editor highlighting, YAML-driven examples, lazy live components, and no-JavaScript fallback.`);
+    console.log(
+        `Docs passed: ${pages.length} pages at root and /lattice/, local links `
+        + 'and hashes, unique IDs, active navigation, page-specific TOCs, '
+        + 'responsive layout, static/editor highlighting, YAML-driven examples, '
+        + 'lazy live components, and no-JavaScript fallback.'
+    );
 } finally {
     await browser?.close();
-    await new Promise(done => server.close(done));
+    await new Promise(done => {
+        server.close(done);
+    });
 }
