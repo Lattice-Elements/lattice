@@ -7,4 +7,8 @@
     padding: var(--ltc-spacing-x-small) 0;
     overflow: auto;
     overscroll-behavior: none;
+
+    > .ltc-divider {
+        --ltc-divider-spacing: var(--ltc-spacing-x-small);
+    }
 }

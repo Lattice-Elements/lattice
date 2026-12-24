@@ -155,6 +155,10 @@
                 > .ltc-option {
                     font-size: inherit;
                 }
+
+                > .ltc-divider {
+                    --ltc-divider-spacing: var(--ltc-spacing-x-small);
+                }
             }
 
             > .ltc-menu {
