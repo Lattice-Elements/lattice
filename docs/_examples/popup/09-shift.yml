@@ -1,16 +1,18 @@
 name: Shift
 description: |-
   When the popup would overflow the side of its boundary, `shift` slides it along the
-  anchor to keep it in view. Use `shift-padding` to keep it away from the edge. Scroll the
-  container horizontally to see the popup shift.
+  anchor to keep it in view. Use `shift-padding` to keep it away from the edge. Turn
+  shift off to see the start of the popup clipped by the container instead.
 source: |-
   <div class="popup-shift">
     <div class="overflow">
       <ltc-popup placement="top" boundary="scroll" shift shift-padding="10" active>
         <span data-slot="anchor"></span>
-        <div class="box"></div>
+        <div class="box">This popup stays inside the container.</div>
       </ltc-popup>
     </div>
+
+    <label><input type="checkbox" checked> Shift</label>
   </div>
 
   <style>
@@ -23,14 +25,28 @@ source: |-
       display: block;
       width: 150px;
       height: 150px;
-      margin: 75px 500px 25px;
+      margin: 75px 0 10px 10px;
       border: dashed 2px var(--ltc-color-neutral-600);
     }
 
     .popup-shift .box {
       width: 300px;
-      height: 50px;
+      padding: var(--ltc-spacing-medium);
+      color: var(--ltc-color-neutral-0);
       background: var(--ltc-color-primary-600);
       border-radius: var(--ltc-border-radius-medium);
     }
+
+    .popup-shift label {
+      display: inline-block;
+      margin-top: var(--ltc-spacing-medium);
+    }
   </style>
+
+  <script>
+    const shiftExample = document.querySelector('.popup-shift');
+    const shiftToggle = shiftExample.querySelector('input');
+    shiftToggle.addEventListener('change', () => {
+      shiftExample.querySelector('ltc-popup').shift = shiftToggle.checked;
+    });
+  </script>

@@ -5,6 +5,8 @@ description: |-
   `hoist` or `strategy` option to remember. While the anchor is scrolled out of view, the
   popup hides.
 source: |-
+  <ltc-button class="popup-top-layer-toggle">Toggle</ltc-button>
+
   <div class="popup-top-layer">
     <ltc-popup placement="bottom-start" distance="4" active>
       <span data-slot="anchor">Anchor</span>
@@ -15,6 +17,7 @@ source: |-
   <style>
     .popup-top-layer {
       height: 60px;
+      margin: var(--ltc-spacing-medium) 0 120px;
       padding: var(--ltc-spacing-small);
       overflow: hidden;
       transform: translateZ(0);
@@ -36,3 +39,10 @@ source: |-
       border-radius: var(--ltc-border-radius-medium);
     }
   </style>
+
+  <script>
+    const topLayerPopup = document.querySelector('.popup-top-layer ltc-popup');
+    document.querySelector('.popup-top-layer-toggle').addEventListener('click', () => {
+      topLayerPopup.active = !topLayerPopup.active;
+    });
+  </script>

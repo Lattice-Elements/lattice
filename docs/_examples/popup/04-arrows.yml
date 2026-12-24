@@ -37,7 +37,7 @@ source: |-
     }
 
     .popup-arrows .box {
-      width: 200px;
+      width: 100px;
       height: 50px;
       background: var(--ltc-color-primary-600);
       border-radius: var(--ltc-border-radius-medium);

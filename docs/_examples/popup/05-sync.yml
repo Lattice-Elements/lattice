@@ -2,7 +2,7 @@ name: Syncing with the Anchor's Dimensions
 description: Use `sync` to match the popup's width, height, or both to its anchor's.
 source: |-
   <div class="popup-sync">
-    <ltc-popup placement="top" sync="width" active>
+    <ltc-popup placement="right" distance="8" sync="width" active>
       <span data-slot="anchor"></span>
       <div class="box"></div>
     </ltc-popup>
@@ -23,7 +23,7 @@ source: |-
       display: block;
       width: 150px;
       height: 150px;
-      margin: 75px auto 25px;
+      margin: 25px 50px;
       border: dashed 2px var(--ltc-color-neutral-600);
     }
 
