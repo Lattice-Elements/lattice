@@ -172,6 +172,35 @@ class HoverStates extends StateStrategy {
     }
 }
 
+class SubmenuStates extends StateStrategy {
+    static label = 'submenu';
+    static selector = '[aria-haspopup="menu"]';
+
+    async states() {
+        return [{ label: `${this.name} opened`, apply: () => this.open() }];
+    }
+
+    async open() {
+        await this.control.evaluate(item => {
+            const items = [];
+            for (let element = item; element; element = element.parentElement)
+                if (element.hasSubmenu) items.unshift(element);
+            item.closest('ltc-dropdown')?.show();
+            for (const owner of items) owner.showSubmenu();
+        });
+    }
+
+    async reset() {
+        await this.control.evaluate(item => {
+            item.closest('ltc-dropdown')?.hide();
+            let outermost = item;
+            for (let element = item; element; element = element.parentElement)
+                if (element.hasSubmenu) outermost = element;
+            outermost.hideSubmenu();
+        });
+    }
+}
+
 function isScrollContainer(element) {
     const style = getComputedStyle(element);
     const scrolls = value => value === 'auto' || value === 'scroll';
@@ -187,6 +216,7 @@ export const stateStrategies = [
     RangeStates,
     ButtonStates,
     TriggerStates,
+    SubmenuStates,
     HoverStates,
     ScrollStates,
 ];
