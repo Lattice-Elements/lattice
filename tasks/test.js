@@ -51,74 +51,116 @@ async function verifyModuleContracts() {
     assert.equal(registeredOnImport.registered, false);
 }
 
-async function main() {
-    await verifyModuleContracts();
-    const { values } = parseArgs({ options: { coverage: { type: 'boolean', default: false } } });
-    const specs = await discover('test', '.spec.js');
-    if (!specs.length) throw new Error('No Jasmine specs found in test/');
+const JAVASCRIPT_PATTERN = /\.js$/;
+const JASMINE_PATH = resolve(jasmineCore.files.path, 'jasmine.js');
 
-    const coverageMap = coverage.createCoverageMap({});
-    const instrumented = new Map();
-    if (values.coverage) {
-        await rm('coverage', { recursive: true, force: true });
-        const instrumenter = createInstrumenter({ esModules: true });
-        // Seed every source file so unimported code is reported as uncovered.
-        for (const path of await discover('src', '.js')) {
-            instrumented.set(path, instrumenter.instrumentSync(await readFile(path, 'utf8'), path));
-            coverageMap.addFileCoverage(instrumenter.lastFileCoverage());
-        }
-    }
-    const plugins = values.coverage ? [{
+function createCoveragePlugin(instrumented) {
+    return {
         name: 'source-coverage',
         setup(build) {
-            build.onLoad({ filter: /\.js$/ }, args => {
+            build.onLoad({ filter: JAVASCRIPT_PATTERN }, args => {
                 const contents = instrumented.get(args.path);
                 if (contents !== undefined) return { contents, loader: 'js' };
             });
         }
-    }] : [];
-    const source = `
-        import jasmineCore from ${JSON.stringify(resolve(jasmineCore.files.path, 'jasmine.js'))};
+    };
+}
+
+async function prepareCoverage(enabled) {
+    const coverageMap = coverage.createCoverageMap({});
+    if (!enabled) return { coverageMap, plugins: [] };
+    await rm('coverage', { recursive: true, force: true });
+    const instrumenter = createInstrumenter({ esModules: true });
+    const instrumented = new Map();
+    for (const path of await discover('src', '.js')) {
+        const source = await readFile(path, 'utf8');
+        instrumented.set(path, instrumenter.instrumentSync(source, path));
+        coverageMap.addFileCoverage(instrumenter.lastFileCoverage());
+    }
+    return { coverageMap, plugins: [createCoveragePlugin(instrumented)] };
+}
+
+function buildRunnerSource(specs) {
+    const imports = specs
+        .map(path => `await import(${JSON.stringify(path)});`)
+        .join('\n');
+    return `
+        import jasmineCore from ${JSON.stringify(JASMINE_PATH)};
         jasmineCore.installGlobals();
         const env = jasmine.getEnv();
         env.configure({ random: true });
+        const describeFailure = f => f.message + '\\n' + (f.stack || '');
         window.runTests = async () => {
             const specs = [];
             const suiteFailures = [];
             env.addReporter({
                 specDone(result) {
-                    specs.push({ name: result.fullName, status: result.status,
-                        failures: result.failedExpectations.map(f => f.message + '\\n' + (f.stack || '')) });
+                    specs.push({
+                        name: result.fullName,
+                        status: result.status,
+                        failures: result.failedExpectations.map(describeFailure)
+                    });
                 },
                 suiteDone(result) {
-                    suiteFailures.push(...result.failedExpectations.map(f => f.message + '\\n' + (f.stack || '')));
+                    suiteFailures.push(
+                        ...result.failedExpectations.map(describeFailure)
+                    );
                 }
             });
-            ${specs.map(path => `await import(${JSON.stringify(path)});`).join('\n')}
+            ${imports}
             const result = await env.execute();
-            return { specs, suiteFailures, status: result.overallStatus,
-                failures: result.failedExpectations.map(f => f.message + '\\n' + (f.stack || '')),
-                incompleteReason: result.incompleteReason, seed: result.order.seed,
-                coverage: globalThis.__coverage__ || {} };
+            return {
+                specs,
+                suiteFailures,
+                status: result.overallStatus,
+                failures: result.failedExpectations.map(describeFailure),
+                incompleteReason: result.incompleteReason,
+                seed: result.order.seed,
+                coverage: globalThis.__coverage__ || {}
+            };
         };
     `;
-    const result = await withBrowser({
-        source,
-        plugins,
-    }, page => page.evaluate(() => window.runTests()));
+}
+
+function printResults(result) {
     for (const spec of result.specs) {
         console.log(`${spec.status}: ${spec.name}`);
         for (const failure of spec.failures) console.error(failure);
     }
-    for (const failure of [...result.suiteFailures, ...result.failures]) console.error(failure);
+    for (const failure of [...result.suiteFailures, ...result.failures])
+        console.error(failure);
     if (result.incompleteReason) console.error(result.incompleteReason);
     console.log(`${result.specs.length} specs; ${result.status}; seed ${result.seed}`);
-    if (values.coverage) {
-        coverageMap.merge(result.coverage);
-        const context = report.createContext({ dir: resolve('coverage'), coverageMap });
-        for (const format of ['text', 'html', 'lcovonly', 'json']) reports.create(format).execute(context);
-    }
-    if (result.status !== 'passed' || !result.specs.length || result.suiteFailures.length) process.exitCode = 1;
+}
+
+function writeCoverage(coverageMap, result) {
+    coverageMap.merge(result.coverage);
+    const context = report.createContext({ dir: resolve('coverage'), coverageMap });
+    for (const format of ['text', 'html', 'lcovonly', 'json'])
+        reports.create(format).execute(context);
+}
+
+function hasFailed(result) {
+    return result.status !== 'passed'
+        || !result.specs.length
+        || result.suiteFailures.length > 0;
+}
+
+async function main() {
+    await verifyModuleContracts();
+    const { values } = parseArgs({
+        options: { coverage: { type: 'boolean', default: false } }
+    });
+    const specs = await discover('test', '.spec.js');
+    if (!specs.length) throw new Error('No Jasmine specs found in test/');
+    const { coverageMap, plugins } = await prepareCoverage(values.coverage);
+    const result = await withBrowser({
+        source: buildRunnerSource(specs),
+        plugins,
+    }, page => page.evaluate(() => window.runTests()));
+    printResults(result);
+    if (values.coverage) writeCoverage(coverageMap, result);
+    if (hasFailed(result)) process.exitCode = 1;
 }
 
 main().catch(error => {
