@@ -1,3 +1,5 @@
+import { writeAttribute } from '../core/shared.js';
+
 const StateMarker = {
     id: 'StateMarker',
 
@@ -13,6 +15,7 @@ const StateMarker = {
             return this.checked ? 'check' : 'unchecked';
         if (this.type === 'radio')
             return this.checked ? 'record-circle' : 'circle';
+        return null;
     },
 
     createStateMarker() {
@@ -29,7 +32,7 @@ const StateMarker = {
 
     updateStateMarker() {
         this.attachStateMarker();
-        this.state.marker.setAttribute('name', this.stateIcon);
+        writeAttribute(this.state.marker, 'name', this.stateIcon);
     },
 };
 

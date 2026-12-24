@@ -1,11 +1,11 @@
 import ControlProperty from './factories/ControlProperty.js';
+import { writeAttribute } from '../core/shared.js';
 
 const Type = ControlProperty('type');
 
 Type.attributeChanged = function(value) {
     const oldValue = this.type;
-    if (value == null) this.control.removeAttribute('type');
-    else this.control.setAttribute('type', value);
+    writeAttribute(this.control, 'type', value);
     if (oldValue !== this.type) this.changed('type');
 };
 

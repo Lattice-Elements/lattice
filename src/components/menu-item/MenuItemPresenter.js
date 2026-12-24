@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { writeAttribute } from '../../core/shared.js';
 import Chevron from '../../mixins/Chevron.js';
 import Loading from '../../mixins/Loading.js';
 import StateMarker from '../../mixins/StateMarker.js';
@@ -41,10 +42,7 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
         });
 
         this.watch(['checked', 'type'], () => {
-            if (Object.hasOwn(ROLES_BY_TYPE, this.type))
-                this.host.setAttribute('aria-checked', String(this.checked));
-            else
-                this.host.removeAttribute('aria-checked');
+            writeAttribute(this.host, 'aria-checked', this.ariaChecked);
         });
 
         host.addEventListener('click', () => {
@@ -52,6 +50,11 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
                 this.checked = !this.checked;
             this.emit('ltc-select', { item: host });
         });
+    }
+
+    get ariaChecked() {
+        if (!Object.hasOwn(ROLES_BY_TYPE, this.type)) return null;
+        return String(this.checked);
     }
 
     get slots() {

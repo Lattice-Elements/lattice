@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { writeAttribute } from '../../core/shared.js';
 import { Transition, Value } from '../../mixins/properties.js';
 import styles from './router.css';
 
@@ -35,11 +36,9 @@ class RouterPresenter extends ComponentPresenter.with(
             ? 'backward'
             : 'forward';
 
-        for (const view of views) {
-            if (view === previous) view.dataset.routerState = 'leaving';
-            else if (view === next) view.dataset.routerState = 'entering';
-            else delete view.dataset.routerState;
-        }
+        const states = new Map([[previous, 'leaving'], [next, 'entering']]);
+        for (const view of views)
+            writeAttribute(view, 'data-router-state', states.get(view));
 
         for (const view of views)
             view.active = view === next;

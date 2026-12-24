@@ -7,6 +7,20 @@ export function uniqueId(document, preferred) {
     return candidate;
 }
 
+export function writeAttribute(element, name, value) {
+    if (value == null) return removeAttribute(element, name);
+    const text = String(value);
+    if (text === element.getAttribute(name)) return false;
+    element.setAttribute(name, text);
+    return true;
+}
+
+function removeAttribute(element, name) {
+    if (!element.hasAttribute(name)) return false;
+    element.removeAttribute(name);
+    return true;
+}
+
 export function buildState(instance, host, initial) {
     const state = { built: false };
     const mixins = instance.constructor.mixins || [];
@@ -20,8 +34,8 @@ export function buildState(instance, host, initial) {
 export function applyProperty(owner, mixin, key) {
     if (owner.has(key)) {
         throw new Error(
-            `Lattice: "${key}" from ${mixin.id ?? '(unknown)'} ` +
-            `overwrites the same key from ${owner.get(key)}`
+            `Lattice: "${key}" from ${mixin.id ?? '(unknown)'} `
+            + `overwrites the same key from ${owner.get(key)}`
         );
     }
     owner.set(key, mixin.id ?? '(unknown)');

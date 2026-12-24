@@ -1,4 +1,5 @@
 import { identity } from '../../core/propertyValues.js';
+import { writeAttribute } from '../../core/shared.js';
 
 export default function Attribute(key, values = identity, attribute = key) {
     const mixin = {
@@ -13,15 +14,12 @@ export default function Attribute(key, values = identity, attribute = key) {
         },
 
         set(value) {
-            value = values.write(value);
-            if (value == null) {
-                if (!this.host.hasAttribute(attribute)) return;
-                this.host.removeAttribute(attribute);
-            } else {
-                value = String(value);
-                if (value === this.host.getAttribute(attribute)) return;
-                this.host.setAttribute(attribute, value);
-            }
+            const written = writeAttribute(
+                this.host,
+                attribute,
+                values.write(value)
+            );
+            if (!written) return;
 
             // Component hosts notify through attributeChangedCallback.
             if (this.host.presenter !== this) this.changed(key);

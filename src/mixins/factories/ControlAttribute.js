@@ -1,4 +1,5 @@
 import { identity } from '../../core/propertyValues.js';
+import { writeAttribute } from '../../core/shared.js';
 
 export default function ControlAttribute(key, values = identity) {
     const mixin = {
@@ -12,15 +13,7 @@ export default function ControlAttribute(key, values = identity) {
         },
 
         set(value) {
-            value = values.write(value);
-            if (value == null) {
-                if (!this.control.hasAttribute(key)) return;
-                this.control.removeAttribute(key);
-            } else {
-                value = String(value);
-                if (value === this.control.getAttribute(key)) return;
-                this.control.setAttribute(key, value);
-            }
+            if (!writeAttribute(this.control, key, values.write(value))) return;
             this.changed(key);
         },
     });
