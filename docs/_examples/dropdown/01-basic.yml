@@ -1,0 +1,24 @@
+name: Basic
+description: |-
+  Dropdowns consist of a trigger and a panel. Activating the trigger exposes the panel,
+  and interacting outside of the panel closes it. The arrow keys, Home, and End move
+  through a menu, Enter or Space selects, and Escape closes the panel.
+
+  Dropdowns are designed to work well with menus, but the panel can hold any content.
+source: |-
+  <ltc-dropdown>
+    <ltc-button data-slot="trigger" caret>Dropdown</ltc-button>
+    <ltc-menu>
+      <ltc-menu-item>Dropdown Item 1</ltc-menu-item>
+      <ltc-menu-item>Dropdown Item 2</ltc-menu-item>
+      <ltc-menu-item>Dropdown Item 3</ltc-menu-item>
+      <ltc-divider></ltc-divider>
+      <ltc-menu-item type="checkbox" checked>Checkbox</ltc-menu-item>
+      <ltc-menu-item disabled>Disabled</ltc-menu-item>
+      <ltc-divider></ltc-divider>
+      <ltc-menu-item>
+        Shortcut
+        <kbd data-slot="suffix">Ctrl+K</kbd>
+      </ltc-menu-item>
+    </ltc-menu>
+  </ltc-dropdown>

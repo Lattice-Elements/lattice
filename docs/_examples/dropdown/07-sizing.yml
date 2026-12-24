@@ -1,0 +1,40 @@
+name: Sizing to the Trigger
+description: |-
+  By default the panel is at least as wide as its trigger, and wider content is never
+  squeezed to fit. Set `sync` to `width` to match the trigger exactly, or to `none` to
+  size the panel by its content alone.
+source: |-
+  <div class="dropdown-sizing">
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger" caret>A wide trigger for a short menu</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item>Small</ltc-menu-item>
+        <ltc-menu-item>Medium</ltc-menu-item>
+        <ltc-menu-item>Large</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger" caret>Narrow</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item>A menu item that is wider than its trigger</ltc-menu-item>
+        <ltc-menu-item>Another long menu item</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+
+    <ltc-dropdown sync="none">
+      <ltc-button data-slot="trigger" caret>Content width only</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item>Short</ltc-menu-item>
+        <ltc-menu-item>Items</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+  </div>
+
+  <style>
+    .dropdown-sizing {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ltc-spacing-medium);
+    }
+  </style>

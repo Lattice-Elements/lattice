@@ -1,0 +1,35 @@
+name: Getting the Selected Item
+description: |-
+  When dropdowns are used with menus, listen for the `ltc-select` event to determine
+  which menu item was selected. The menu item element is exposed in
+  `event.detail.item`. Set `value` on menu items to make commands easy to identify.
+source: |-
+  <div class="dropdown-selection">
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger" caret>Edit</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="cut">Cut</ltc-menu-item>
+        <ltc-menu-item value="copy">Copy</ltc-menu-item>
+        <ltc-menu-item value="paste">Paste</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+
+    <span class="reporter">Nothing selected yet</span>
+  </div>
+
+  <style>
+    .dropdown-selection {
+      display: flex;
+      align-items: center;
+      gap: var(--ltc-spacing-medium);
+    }
+  </style>
+
+  <script>
+    const selectionExample = document.querySelector('.dropdown-selection');
+    const selectionReporter = selectionExample.querySelector('.reporter');
+
+    selectionExample.querySelector('ltc-dropdown').addEventListener('ltc-select', event => {
+      selectionReporter.textContent = `Selected ${event.detail.item.value}`;
+    });
+  </script>

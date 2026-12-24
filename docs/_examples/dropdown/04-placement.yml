@@ -1,0 +1,16 @@
+name: Placement
+description: |-
+  The preferred placement of the panel can be set with the `placement` attribute. The
+  actual position may vary to keep the panel inside the viewport.
+source: |-
+  <ltc-dropdown placement="top-start">
+    <ltc-button data-slot="trigger" caret>Edit</ltc-button>
+    <ltc-menu>
+      <ltc-menu-item>Cut</ltc-menu-item>
+      <ltc-menu-item>Copy</ltc-menu-item>
+      <ltc-menu-item>Paste</ltc-menu-item>
+      <ltc-divider></ltc-divider>
+      <ltc-menu-item>Find</ltc-menu-item>
+      <ltc-menu-item>Replace</ltc-menu-item>
+    </ltc-menu>
+  </ltc-dropdown>

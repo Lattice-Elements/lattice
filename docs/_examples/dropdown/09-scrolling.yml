@@ -1,0 +1,19 @@
+name: Scrolling Long Menus
+description: |-
+  A panel taller than the space around its trigger fills the available height. Hover
+  the arrows at its top and bottom or use the mouse wheel to scroll it.
+source: |-
+  <ltc-dropdown>
+    <ltc-button data-slot="trigger" caret>Choose a font size</ltc-button>
+    <ltc-menu class="dropdown-font-sizes"></ltc-menu>
+  </ltc-dropdown>
+
+  <script>
+    const fontSizeMenu = document.querySelector('.dropdown-font-sizes');
+    for (let size = 8; size <= 96; size += 2) {
+      const item = document.createElement('ltc-menu-item');
+      item.value = String(size);
+      item.textContent = `${size} px`;
+      fontSizeMenu.append(item);
+    }
+  </script>

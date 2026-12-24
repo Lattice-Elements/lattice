@@ -1,0 +1,24 @@
+name: No Hoisting Needed
+description: |-
+  The panel renders in the browser's top layer, so a container with `overflow: hidden`
+  or a transform never clips it. There is no `hoist` option to remember.
+source: |-
+  <div class="dropdown-no-hoist">
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger" caret>Clipped container</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item>Item 1</ltc-menu-item>
+        <ltc-menu-item>Item 2</ltc-menu-item>
+        <ltc-menu-item>Item 3</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+  </div>
+
+  <style>
+    .dropdown-no-hoist {
+      padding: var(--ltc-spacing-medium);
+      overflow: hidden;
+      border: solid 1px var(--ltc-color-neutral-300);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+  </style>

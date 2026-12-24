@@ -1,0 +1,13 @@
+name: Staying Open on Select
+description: |-
+  Selecting a menu item closes the dropdown. Add `stay-open-on-select` to keep it open,
+  which suits menus of checkbox items.
+source: |-
+  <ltc-dropdown stay-open-on-select>
+    <ltc-button data-slot="trigger" caret>View</ltc-button>
+    <ltc-menu>
+      <ltc-menu-item type="checkbox" checked>Show grid</ltc-menu-item>
+      <ltc-menu-item type="checkbox" checked>Show rulers</ltc-menu-item>
+      <ltc-menu-item type="checkbox">Snap to guides</ltc-menu-item>
+    </ltc-menu>
+  </ltc-dropdown>

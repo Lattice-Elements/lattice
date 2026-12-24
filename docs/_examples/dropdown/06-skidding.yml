@@ -1,0 +1,16 @@
+name: Skidding
+description: |-
+  The offset of the panel along the trigger can be customized using the `skidding`
+  attribute. This value is specified in pixels.
+source: |-
+  <ltc-dropdown skidding="30">
+    <ltc-button data-slot="trigger" caret>Edit</ltc-button>
+    <ltc-menu>
+      <ltc-menu-item>Cut</ltc-menu-item>
+      <ltc-menu-item>Copy</ltc-menu-item>
+      <ltc-menu-item>Paste</ltc-menu-item>
+      <ltc-divider></ltc-divider>
+      <ltc-menu-item>Find</ltc-menu-item>
+      <ltc-menu-item>Replace</ltc-menu-item>
+    </ltc-menu>
+  </ltc-dropdown>
