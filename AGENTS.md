@@ -2,6 +2,7 @@
 
 Before completing a code-changing task:
 - Run `npm test` after the final edit. Do not introduce new failures; compare against the failures present before your change.
+- Run `npm run lint` after the final edit. It must exit cleanly with no warnings; do not add `eslint-disable` comments or relax rules to get there.
 - After changing docs examples, component doc blocks, or docs tooling, also run `npm run build:docs` and `npm run test:docs`.
 - After changing exports, entry points, or the build, also run `npm run build`, `npm run validate:package`, and `npm run test:package`.
 - Fix failures rather than weakening tests or checks.
