@@ -1,0 +1,12 @@
+name: Basic
+description: |-
+  Selects open a list of `ltc-option` elements. Click the select or press ArrowDown to
+  open it, move through the options with the arrow keys or by typing, and press Enter to
+  choose. Focus stays on the select while the list is open.
+source: |-
+  <ltc-select label="Frame" placeholder="Choose a frame" style="max-width: 300px;">
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+    <ltc-option value="bronze">Bronze</ltc-option>
+    <ltc-option value="iron">Iron</ltc-option>
+  </ltc-select>

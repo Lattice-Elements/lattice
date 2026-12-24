@@ -1,0 +1,12 @@
+name: Multiple
+description: |-
+  Add `multiple` to allow more than one value. The value becomes an array, the list stays
+  open while you choose, and the select summarizes labels past `max-options-visible`.
+source: |-
+  <ltc-select label="Frames" value="gold silver bronze" multiple clearable
+    max-options-visible="2" style="max-width: 300px;">
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+    <ltc-option value="bronze">Bronze</ltc-option>
+    <ltc-option value="iron">Iron</ltc-option>
+  </ltc-select>

@@ -1,0 +1,8 @@
+name: Clearable
+description: Add `clearable` to show a clear button when the select has a value.
+source: |-
+  <ltc-select label="Frame" value="silver" clearable style="max-width: 300px;">
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+    <ltc-option value="bronze">Bronze</ltc-option>
+  </ltc-select>

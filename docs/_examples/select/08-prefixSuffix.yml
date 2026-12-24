@@ -1,0 +1,8 @@
+name: Prefix and Suffix
+description: Use the `prefix` and `suffix` slots to add content inside the select.
+source: |-
+  <ltc-select label="Theme" value="dark" style="max-width: 300px;">
+    <ltc-icon data-slot="prefix" name="palette"></ltc-icon>
+    <ltc-option value="dark">Dark</ltc-option>
+    <ltc-option value="light">Light</ltc-option>
+  </ltc-select>

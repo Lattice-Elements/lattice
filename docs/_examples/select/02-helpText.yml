@@ -1,0 +1,9 @@
+name: Help Text
+description: Add descriptive help text with the `help-text` slot. It is announced with the select.
+source: |-
+  <ltc-select label="Experience" value="novice" style="max-width: 300px;">
+    <ltc-option value="novice">Novice</ltc-option>
+    <ltc-option value="intermediate">Intermediate</ltc-option>
+    <ltc-option value="advanced">Advanced</ltc-option>
+    <span data-slot="help-text">Please tell us your skill level.</span>
+  </ltc-select>

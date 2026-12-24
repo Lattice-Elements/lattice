@@ -1,0 +1,7 @@
+name: Label Position
+description: Set `label-position="start"` to place the label beside the select.
+source: |-
+  <ltc-select label="Frame" label-position="start" value="gold" style="max-width: 300px;">
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+  </ltc-select>

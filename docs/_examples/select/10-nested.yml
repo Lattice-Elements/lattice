@@ -1,0 +1,18 @@
+name: Nested Choices
+description: |-
+  Use `ltc-menu-item` children with submenus to nest choices. The select opens a menu,
+  checks the chosen radio item, and shows its path.
+source: |-
+  <ltc-select label="Card style" value="ornate" style="max-width: 300px;">
+    <ltc-menu-item>
+      Frame
+      <ltc-menu-item data-slot="submenu" type="radio" value="gold">Gold</ltc-menu-item>
+      <ltc-menu-item data-slot="submenu" type="radio" value="silver">Silver</ltc-menu-item>
+    </ltc-menu-item>
+    <ltc-menu-item>
+      Border
+      <ltc-menu-item data-slot="submenu" type="radio" value="thin">Thin</ltc-menu-item>
+      <ltc-menu-item data-slot="submenu" type="radio" value="ornate">Ornate</ltc-menu-item>
+    </ltc-menu-item>
+    <ltc-menu-item type="radio" value="plain">Plain</ltc-menu-item>
+  </ltc-select>

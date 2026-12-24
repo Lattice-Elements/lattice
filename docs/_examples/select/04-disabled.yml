@@ -1,0 +1,13 @@
+name: Disabled
+description: Use `disabled` on the select to disable it, or on an option to skip it.
+source: |-
+  <div style="display: grid; gap: var(--ltc-spacing-medium); max-width: 300px;">
+    <ltc-select label="Disabled select" placeholder="Disabled" disabled>
+      <ltc-option value="gold">Gold</ltc-option>
+    </ltc-select>
+    <ltc-select label="Disabled option" placeholder="Choose a frame">
+      <ltc-option value="gold">Gold</ltc-option>
+      <ltc-option value="silver" disabled>Silver</ltc-option>
+      <ltc-option value="bronze">Bronze</ltc-option>
+    </ltc-select>
+  </div>

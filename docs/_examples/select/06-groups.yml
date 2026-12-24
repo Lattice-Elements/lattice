@@ -1,0 +1,10 @@
+name: Grouping Options
+description: Separate groups of options with `ltc-divider`.
+source: |-
+  <ltc-select label="Finish" value="matte" style="max-width: 300px;">
+    <ltc-option value="matte">Matte</ltc-option>
+    <ltc-option value="satin">Satin</ltc-option>
+    <ltc-divider></ltc-divider>
+    <ltc-option value="gloss">Gloss</ltc-option>
+    <ltc-option value="foil">Foil</ltc-option>
+  </ltc-select>
