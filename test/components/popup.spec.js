@@ -332,6 +332,25 @@ describe('ltc-popup', () => {
             popup.sync = null;
             expect(surfaceOf(popup).style.width).toBe('');
         });
+
+        it('grows to the anchor width without shrinking with min-width sync', async () => {
+            const popup = mount(popupMarkup(
+                'active placement="bottom" sync="min-width"',
+                '<div style="width: 40px;">Narrow</div>'
+            ));
+            await repositioned(popup);
+
+            expect(surfaceOf(popup).getBoundingClientRect().width).toBeCloseTo(100, 0);
+
+            const widened = repositioned(popup);
+            popup.querySelector('[style*="width: 40px"]').style.width = '180px';
+            popup.reposition();
+            await widened;
+            expect(surfaceOf(popup).getBoundingClientRect().width).toBeCloseTo(180, 0);
+
+            popup.sync = null;
+            expect(surfaceOf(popup).style.minWidth).toBe('');
+        });
     });
 
     describe('arrow', () => {

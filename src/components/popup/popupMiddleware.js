@@ -11,10 +11,19 @@ const AUTO_SIZE_AXES = {
     vertical: ['height'],
     both: ['width', 'height'],
 };
-const SYNC_AXES = {
+const SYNC_PROPERTIES = {
     width: ['width'],
     height: ['height'],
     both: ['width', 'height'],
+    'min-width': ['minWidth'],
+    'min-height': ['minHeight'],
+    'min-both': ['minWidth', 'minHeight'],
+};
+const SYNCED_DIMENSIONS = {
+    width: 'width',
+    height: 'height',
+    minWidth: 'width',
+    minHeight: 'height',
 };
 const FALLBACK_STRATEGIES = {
     'best-fit': 'bestFit',
@@ -26,18 +35,20 @@ function offsetMiddleware(presenter) {
 }
 
 function syncMiddleware(presenter) {
-    const axes = lookup(SYNC_AXES, presenter.sync);
-    if (!axes) return null;
+    const properties = lookup(SYNC_PROPERTIES, presenter.sync);
+    if (!properties) return null;
     return size({
         apply: ({ rects, elements }) => {
-            syncSize(elements.floating, rects.reference, axes);
+            syncSize(elements.floating, rects.reference, properties);
         },
     });
 }
 
-function syncSize(popup, reference, axes) {
-    popup.style.width = axes.includes('width') ? `${reference.width}px` : '';
-    popup.style.height = axes.includes('height') ? `${reference.height}px` : '';
+function syncSize(popup, reference, properties) {
+    for (const [property, dimension] of Object.entries(SYNCED_DIMENSIONS)) {
+        const synced = properties.includes(property);
+        popup.style[property] = synced ? `${reference[dimension]}px` : '';
+    }
 }
 
 function fallbackPlacements(presenter) {
@@ -112,8 +123,8 @@ export function createMiddleware(presenter) {
 }
 
 export function resetSyncedSize(popup) {
-    popup.style.width = '';
-    popup.style.height = '';
+    for (const property of Object.keys(SYNCED_DIMENSIONS))
+        popup.style[property] = '';
 }
 
 export function resetAvailableSize(popup) {

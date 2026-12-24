@@ -52,8 +52,9 @@ import PopupPresenter from './PopupPresenter.js';
  * @values autoSize: horizontal, vertical, both
  * @prop {number} [autoSizePadding=0] - The padding in pixels between the popup and the
  * boundary when sizing.
- * @prop {string} sync - Matches the popup's width, height, or both to its anchor's.
- * @values sync: width, height, both
+ * @prop {string} sync - Matches the popup's width, height, or both to its anchor's. The
+ * min- values only grow the popup to the anchor's size and never shrink it.
+ * @values sync: width, height, both, min-width, min-height, min-both
  * @prop {boolean} [hoverBridge=false] - Fills the gap between the anchor and the popup
  * with an invisible element, so the pointer can travel between them without leaving.
  *

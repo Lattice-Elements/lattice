@@ -1,5 +1,8 @@
 name: Syncing with the Anchor's Dimensions
-description: Use `sync` to match the popup's width, height, or both to its anchor's.
+description: |-
+  Use `sync` to match the popup's width, height, or both to its anchor's. The
+  `min-width`, `min-height`, and `min-both` values grow the popup to the anchor's size
+  without shrinking content that is already larger.
 source: |-
   <div class="popup-sync">
     <ltc-popup placement="right" distance="8" sync="width" active>
