@@ -580,5 +580,13 @@ export const fixtures = {
                 await litReady(element);
             }
         }
+    },
+    tooltip: {
+        lattice: {
+            markup: `<ltc-tooltip content="View project details" placement="top">
+                <ltc-button>Details</ltc-button>
+            </ltc-tooltip>`,
+            update: element => { element.content = 'View complete project details'; }
+        }
     }
 };
