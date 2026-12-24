@@ -72,14 +72,18 @@ export class Playground extends HTMLElement {
         // The editor replaces the static panel; the static snippet stays in
         // place for no-JavaScript readers since this only runs with JS.
         this.innerHTML = (
-            renderPreviewShell({ component: this.dataset.playground || 'unknown', exampleId: this.id }) +
-            `<ltc-button class="source-toggle" 
-                aria-expanded="false" 
+            renderPreviewShell({
+                component: this.dataset.playground || 'unknown',
+                exampleId: this.id,
+            })
+            + `<ltc-button class="source-toggle"
+                aria-expanded="false"
                 aria-controls="${this.id}-source"
                 caret
             >Source</ltc-button>
             <div class="source-container" id="${this.id}-source" hidden>
-                <div id="${this.id}-markup" class="codejar-editor hljs" spellcheck="false">
+                <div id="${this.id}-markup" class="codejar-editor hljs"
+                    spellcheck="false">
                     ${escapeHtml(this.initialMarkup)}
                 </div>
                 <ltc-button-group class="source-actions">
@@ -132,8 +136,8 @@ export class Playground extends HTMLElement {
     setExpanded(open) {
         this.sourceContainer.hidden = !open;
         this.toggle.setAttribute('aria-expanded', String(open));
-        if (open) this.actions.prepend(this.toggle);
-        else this.previewElement.after(this.toggle);
+        if (open) return this.actions.prepend(this.toggle);
+        this.previewElement.after(this.toggle);
     }
 
     cancelPending() {

@@ -1,5 +1,7 @@
 export const NUMBER = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 
+const WORD_START_PATTERN = /\b\w/g;
+
 const IMPLEMENTATION_ORDER = [
     'lattice',
     'shoelace',
@@ -10,7 +12,9 @@ const IMPLEMENTATION_ORDER = [
 ];
 
 export function label(value) {
-    return value.replaceAll('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+    return value
+        .replaceAll('-', ' ')
+        .replace(WORD_START_PATTERN, (letter) => letter.toUpperCase());
 }
 
 export function capacityValue(result, unit = 'fixtures') {

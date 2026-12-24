@@ -27,6 +27,15 @@ function initTheme(toggle) {
     });
 }
 
+function matchesSearch(link, query) {
+    return !query || link.textContent.toLowerCase().includes(query);
+}
+
+function hasVisibleLink(group) {
+    const links = [...group.querySelectorAll('a')];
+    return links.some((link) => !link.classList.contains(HIDDEN_CLASS));
+}
+
 function initSearch(input) {
     const links = [...document.querySelectorAll('#navigation a')];
     const groups = [...document.querySelectorAll('#navigation .nav-group')];
@@ -34,12 +43,11 @@ function initSearch(input) {
     input.addEventListener('input', () => {
         const query = input.value.trim().toLowerCase();
         for (const link of links)
-            link.classList.toggle(HIDDEN_CLASS, Boolean(query) && !link.textContent.toLowerCase().includes(query));
-        for (const group of groups)
-            group.classList.toggle(
-                HIDDEN_CLASS,
-                Boolean(query) && ![...group.querySelectorAll('a')].some((link) => !link.classList.contains(HIDDEN_CLASS)),
-            );
+            link.classList.toggle(HIDDEN_CLASS, !matchesSearch(link, query));
+        for (const group of groups) {
+            const hidden = Boolean(query) && !hasVisibleLink(group);
+            group.classList.toggle(HIDDEN_CLASS, hidden);
+        }
     });
 
     input.addEventListener('keydown', (event) => {

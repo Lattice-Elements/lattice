@@ -7,7 +7,7 @@ const HTML_ESCAPES = {
     '<': '&lt;',
     '>': '&gt;',
     '"': '&quot;',
-    "'": '&#39;',
+    '\'': '&#39;',
 };
 
 const ESCAPE_PATTERN = /[&<>"']/g;
@@ -23,7 +23,7 @@ export function escapeHtml(value) {
 export function renderPreviewShell({ component, exampleId }) {
     return (
         `<div class="component-preview">
-            <div class="preview-stage" 
+            <div class="preview-stage"
                  aria-label="Live ${component} example: ${exampleId}"></div>
         </div>`
     );

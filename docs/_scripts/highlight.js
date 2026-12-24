@@ -23,8 +23,10 @@ function setupDocs() {
     setupStaticCopy(document);
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupDocs);
-} else {
-    setupDocs();
+function onReady(callback) {
+    if (document.readyState !== 'loading') return callback();
+    document.addEventListener('DOMContentLoaded', callback);
 }
+
+onReady(setupDocs);
+
