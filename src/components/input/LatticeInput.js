@@ -25,7 +25,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} autocorrect - Controls automatic spelling correction while editing.
  * @values autocorrect: on, off
  * @prop {boolean} [autofocus=false] - Focuses the input when the page loads.
- * @prop {string} enterkeyhint - Hints at the action label to display on a virtual keyboard's enter key.
+ * @prop {string} enterkeyhint - Hints at the action label to display on a virtual
+ * keyboard's enter key.
  * @values enterkeyhint: enter, done, go, next, previous, search, send
  * @prop {string} inputmode - Hints at the type of virtual keyboard to display.
  * @values inputmode: none, text, decimal, numeric, tel, search, email, url
@@ -40,16 +41,20 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {boolean} [required=false] - Marks the input as required.
  * @prop {string} step - The interval between valid numeric values.
  * @prop {string} [type=text] - The type of the underlying native input.
- * @values type: date, datetime-local, email, number, password, search, tel, text, time, url
+ * @values type: date, datetime-local, email, number, password, search, tel, text, time,
+ * url
  * @prop {string} value - The current value of the input.
  *
  * @method focus(options) - Sets focus on the input.
  * @method blur() - Removes focus from the input.
  * @method select() - Selects all the text in the input.
- * @method setSelectionRange() - Sets the start and end positions of the text selection (0-based).
+ * @method setSelectionRange() - Sets the start and end positions of the text selection
+ * (0-based).
  * @method setRangeText() - Replaces a range of text with a new string.
- * @method stepUp() - Increments the value of a numeric input type by the value of the step attribute.
- * @method stepDown() - Decrements the value of a numeric input type by the value of the step attribute.
+ * @method stepUp() - Increments the value of a numeric input type by the value of the
+ * step attribute.
+ * @method stepDown() - Decrements the value of a numeric input type by the value of the
+ * step attribute.
  * @method showPicker() - Displays the browser picker for an input element if supported.
  */
 class LatticeInput extends LatticeComponent.present(InputPresenter) {

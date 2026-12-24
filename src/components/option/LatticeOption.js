@@ -4,7 +4,8 @@ import OptionPresenter from './OptionPresenter.js';
 /*
  * @name Option
  * @tag ltc-option
- * @description Options define the selectable items within various form controls such as select.
+ * @description Options define the selectable items within various form controls such as
+ * select.
  *
  * @slot prefix - Content rendered before the option's label.
  * @default-slot body - The item's label.

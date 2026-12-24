@@ -8,7 +8,8 @@ import TreePresenter from './TreePresenter.js';
  *
  * @default-slot body - The tree's content.
  *
- * @prop {string} [selection-mode=single] - The selection mode to use for items in the tree.
+ * @prop {string} [selection-mode=single] - The selection mode to use for items in the
+ * tree.
  * @values selection-mode: single, multiple, leaf
  * @prop {string} [size=medium] - The size to use for items in the tree.
  * @values size: small, medium, large

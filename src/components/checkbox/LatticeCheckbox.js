@@ -5,7 +5,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
 /*
  * @name Checkbox
  * @tag ltc-checkbox
- * @description Checkboxes let users toggle an option between checked and unchecked states.
+ * @description Checkboxes let users toggle an option between checked and unchecked
+ * states.
  *
  * @default-slot body - The checkbox's label.
  * @slot help-text - Supplementary help text displayed with the checkbox.
