@@ -18,6 +18,8 @@ export { default as LatticePopup } from './components/popup/LatticePopup.js';
 export { default as LatticeRouter } from './components/router/LatticeRouter.js';
 export { default as LatticeSelect } from './components/select/LatticeSelect.js';
 export { default as LatticeShadow } from './components/shadow/LatticeShadow.js';
+export { default as LatticeTab } from './components/tab/LatticeTab.js';
+export { default as LatticeTabs } from './components/tabs/LatticeTabs.js';
 export { default as LatticeTooltip } from './components/tooltip/LatticeTooltip.js';
 export { default as LatticeTree } from './components/tree/LatticeTree.js';
 export { default as LatticeTreeItem } from './components/tree-item/LatticeTreeItem.js';

@@ -10,6 +10,7 @@ import {
     wordList,
 } from '../core/propertyValues.js';
 
+export const Activation = Attribute('activation', fallback('auto'));
 export const Active = Attribute('active', attributePresence);
 export const AriaDescribedBy = ControlAttribute(
     'ariaDescribedBy',
@@ -116,6 +117,7 @@ export const StayOpenOnSelect = Attribute(
 );
 export const Step = ControlAttribute('step');
 export const Sync = Attribute('sync');
+export const TabsPlacement = Attribute('placement', fallback('top'));
 export const TooltipDistance = Attribute('distance', numberValue(8));
 export const TooltipTrigger = Attribute('trigger', fallback('hover focus'));
 export const Transition = Attribute('transition');

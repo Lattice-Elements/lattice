@@ -1,0 +1,40 @@
+.ltc-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ltc-spacing-x-small);
+    padding: var(--ltc-spacing-medium) var(--ltc-spacing-large);
+    font-size: var(--ltc-font-size-small);
+    font-weight: var(--ltc-font-weight-semibold);
+    color: var(--ltc-color-neutral-600);
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    transition:
+        color var(--ltc-transition-fast),
+        border-color var(--ltc-transition-fast);
+
+    &:hover:not([disabled]),
+    &[active]:not([disabled]) {
+        color: var(--ltc-color-primary-600);
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: var(--ltc-focus-ring);
+        outline-offset: calc(-1 * var(--ltc-focus-ring-width) - var(--ltc-focus-ring-offset));
+    }
+
+    &[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ltc-tab {
+        transition: none;
+    }
+}

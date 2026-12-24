@@ -26,8 +26,12 @@ export function subscribersOf(publisher) {
     return scopedMatches(publisher, keySelector('subscribe', '~=', key));
 }
 
-export function publishSelection(publisher, selection) {
-    for (const subscriber of subscribersOf(publisher))
+export function publishSelection(
+    publisher,
+    selection,
+    subscribers = subscribersOf(publisher)
+) {
+    for (const subscriber of subscribers)
         subscriber.onSelectionChange?.(selection, publisher);
 }
 
