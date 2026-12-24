@@ -21,6 +21,7 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  */
 class LatticeMenuItem extends LatticeComponent.present(MenuItemPresenter) {
     static defaultTagName = 'ltc-menu-item';
+    static isMenuItem = true;
     static dependencies = [LatticeIcon];
 }
 

@@ -29,27 +29,14 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
 
     constructor(host) {
         super(host);
-        this.watch(['loading', 'disabled'], () => {
-            this.host.setAttribute(
-                'aria-disabled',
-                String(this.loading || this.disabled),
-            );
-        });
+        this.watch(['loading', 'disabled'], () => this.updateAriaDisabled());
+        this.watch('type', () => this.updateRole());
+        this.watch(['checked', 'type'], () => this.updateAriaChecked());
+        host.addEventListener('click', () => this.select());
+    }
 
-        this.watch('type', () => {
-            const role = ROLES_BY_TYPE[this.type] || 'menuitem';
-            this.host.setAttribute('role', role);
-        });
-
-        this.watch(['checked', 'type'], () => {
-            writeAttribute(this.host, 'aria-checked', this.ariaChecked);
-        });
-
-        host.addEventListener('click', () => {
-            if (this.type === 'checkbox')
-                this.checked = !this.checked;
-            this.emit('ltc-select', { item: host });
-        });
+    get inactive() {
+        return this.loading || this.disabled;
     }
 
     get ariaChecked() {
@@ -72,7 +59,28 @@ export default class MenuItemPresenter extends ComponentPresenter.with(
 
     build() {
         if (this.state.built) return;
-        this.host.setAttribute('tabindex', '-1');
         super.build();
+        if (!this.host.hasAttribute('tabindex')) this.host.setAttribute('tabindex', '-1');
+        this.updateRole();
+        this.updateAriaChecked();
+        this.updateAriaDisabled();
+    }
+
+    select() {
+        if (this.inactive) return;
+        if (this.type === 'checkbox') this.checked = !this.checked;
+        this.emit('ltc-select', { item: this.host });
+    }
+
+    updateRole() {
+        this.host.setAttribute('role', ROLES_BY_TYPE[this.type] || 'menuitem');
+    }
+
+    updateAriaChecked() {
+        writeAttribute(this.host, 'aria-checked', this.ariaChecked);
+    }
+
+    updateAriaDisabled() {
+        this.host.setAttribute('aria-disabled', String(this.inactive));
     }
 }
