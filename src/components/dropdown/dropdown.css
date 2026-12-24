@@ -1,0 +1,16 @@
+.ltc-dropdown {
+    display: inline-block;
+
+    > .ltc-popup {
+        --ltc-popup-background: var(--ltc-color-neutral-50);
+        --ltc-popup-border: solid 1px var(--ltc-color-neutral-200);
+        --ltc-popup-border-radius: var(--ltc-border-radius-medium);
+        --ltc-popup-shadow: var(--ltc-shadow-large);
+
+        > [popover] > [data-slot="body"] > .ltc-menu {
+            border: none;
+            border-radius: 0;
+            background: none;
+        }
+    }
+}

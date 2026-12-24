@@ -36,6 +36,8 @@ export const ControlDisabled = ControlProperty('disabled', booleanValue);
 export const Color = Attribute('color', fallback('default'));
 export const Countdown = Attribute('countdown');
 export const Disabled = Attribute('disabled', attributePresence);
+export const DropdownOpen = Attribute('open', attributePresence);
+export const DropdownSync = Attribute('sync', fallback('min-width'));
 export const Distance = Attribute('distance', numberValue(0));
 export const Duration = Attribute('duration', numberValue(Infinity));
 export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
@@ -53,7 +55,6 @@ export const FlipFallbackStrategy = Attribute(
     'flip-fallback-strategy'
 );
 export const FlipPadding = Attribute('flipPadding', numberValue(0), 'flip-padding');
-export const Hoist = Attribute('hoist', attributePresence);
 export const HoverBridge = Attribute('hoverBridge', attributePresence, 'hover-bridge');
 export const Indeterminate = ControlProperty('indeterminate', booleanValue);
 export const Inputmode = ControlAttribute('inputmode');
@@ -92,6 +93,11 @@ export const Shift = Attribute('shift', attributePresence);
 export const ShiftPadding = Attribute('shiftPadding', numberValue(0), 'shift-padding');
 export const Size = Attribute('size', fallback('medium'));
 export const Skidding = Attribute('skidding', numberValue(0));
+export const StayOpenOnSelect = Attribute(
+    'stayOpenOnSelect',
+    attributePresence,
+    'stay-open-on-select'
+);
 export const Step = ControlAttribute('step');
 export const Sync = Attribute('sync');
 export const Transition = Attribute('transition');

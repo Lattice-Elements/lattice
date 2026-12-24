@@ -7,6 +7,9 @@ export { default as CardPresenter } from './components/card/CardPresenter.js';
 export { default as CheckboxPresenter } from './components/checkbox/CheckboxPresenter.js';
 export { default as DetailsPresenter } from './components/details/DetailsPresenter.js';
 export { default as DividerPresenter } from './components/divider/DividerPresenter.js';
+export {
+    default as DropdownPresenter
+} from './components/dropdown/DropdownPresenter.js';
 export { default as IconPresenter } from './components/icon/IconPresenter.js';
 export { default as InputPresenter } from './components/input/InputPresenter.js';
 export { default as MenuPresenter } from './components/menu/MenuPresenter.js';
