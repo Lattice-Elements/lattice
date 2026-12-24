@@ -15,6 +15,8 @@
  *   @values <name>: <value>, ...
  *   @method <signature> - <description>
  *
+ * A line that does not start with a tag continues the previous tag's text.
+ *
  * A strategy handles each tag in jsDocStrategies.js.
  *
  * The module reads sources as text instead of importing it, so the
@@ -57,11 +59,24 @@ function extractCommentLines(source, className) {
     if (commentStart === -1 || commentEnd === -1 || commentEnd > classIndex)
         throw new Error(`Could not find the JSDoc block for ${className}`);
 
-    return source
+    const lines = source
         .slice(commentStart + 2, commentEnd)
         .split('\n')
         .map((line) => line.replace(/^\s*\*\s?/, '').trim())
         .filter((line) => line.length > 0);
+    return foldContinuationLines(lines);
+}
+
+function foldContinuationLines(lines) {
+    const folded = [];
+    for (const line of lines) {
+        if (line.startsWith('@') || !folded.length) {
+            folded.push(line);
+            continue;
+        }
+        folded[folded.length - 1] += ` ${line}`;
+    }
+    return folded;
 }
 
 function parseComponentDoc(source, className, fallbackTag) {
