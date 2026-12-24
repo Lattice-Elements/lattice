@@ -159,6 +159,19 @@ class TriggerStates extends StateStrategy {
     }
 }
 
+class HoverStates extends StateStrategy {
+    static label = 'hover target';
+    static selector = 'ltc-tooltip:not([trigger]) > :first-child';
+
+    async states() {
+        return [{ label: `${this.name} hovered`, apply: () => this.control.hover() }];
+    }
+
+    async reset() {
+        await this.control.page().mouse.move(1, 1);
+    }
+}
+
 function isScrollContainer(element) {
     const style = getComputedStyle(element);
     const scrolls = value => value === 'auto' || value === 'scroll';
@@ -174,5 +187,6 @@ export const stateStrategies = [
     RangeStates,
     ButtonStates,
     TriggerStates,
+    HoverStates,
     ScrollStates,
 ];
