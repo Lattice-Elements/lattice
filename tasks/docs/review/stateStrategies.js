@@ -120,6 +120,45 @@ class ScrollStates extends StateStrategy {
     }
 }
 
+const OPEN_POPOVER_BODY = '[popover]:popover-open > [data-slot="body"]';
+
+class TriggerStates extends StateStrategy {
+    static label = 'trigger';
+    static selector = '[data-slot="trigger"]';
+
+    get openBody() {
+        return this.control.locator(`xpath=..`).locator(OPEN_POPOVER_BODY).first();
+    }
+
+    async states() {
+        const open = { label: `${this.name} opened`, apply: () => this.open() };
+        if (!await this.scrollsWhenOpen()) return [open];
+        return [open, {
+            label: `${this.name} opened and scrolled to the end`,
+            apply: async () => {
+                await this.open();
+                await scrollTo(this.openBody, [1, 1]);
+            },
+        }];
+    }
+
+    async open() {
+        if (await this.openBody.count()) return;
+        await this.control.click();
+    }
+
+    async scrollsWhenOpen() {
+        await this.open();
+        const scrolls = await this.openBody.evaluate(isScrollContainer);
+        await this.reset();
+        return scrolls;
+    }
+
+    async reset() {
+        await this.control.page().mouse.click(1, 1);
+    }
+}
+
 function isScrollContainer(element) {
     const style = getComputedStyle(element);
     const scrolls = value => value === 'auto' || value === 'scroll';
@@ -134,5 +173,6 @@ export const stateStrategies = [
     CheckboxStates,
     RangeStates,
     ButtonStates,
+    TriggerStates,
     ScrollStates,
 ];
