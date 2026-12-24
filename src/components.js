@@ -20,6 +20,7 @@ export { default as LatticeOption } from './components/option/LatticeOption.js';
 export { default as LatticePopup } from './components/popup/LatticePopup.js';
 export { default as LatticeRouter } from './components/router/LatticeRouter.js';
 export { default as LatticeShadow } from './components/shadow/LatticeShadow.js';
+export { default as LatticeTooltip } from './components/tooltip/LatticeTooltip.js';
 export { default as LatticeTree } from './components/tree/LatticeTree.js';
 export { default as LatticeTreeItem } from './components/tree-item/LatticeTreeItem.js';
 export { default as LatticeView } from './components/view/LatticeView.js';

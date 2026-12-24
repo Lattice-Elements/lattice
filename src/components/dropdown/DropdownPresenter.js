@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import {
-    Disabled, Distance, DropdownOpen, DropdownSync, Placement, Skidding, StayOpenOnSelect,
+    Disabled, Distance, DropdownSync, Placement, ReflectedOpen, Skidding,
+    StayOpenOnSelect,
 } from '../../mixins/properties.js';
 import DropdownDismissal from './DropdownDismissal.js';
 import styles from './dropdown.css';
@@ -21,9 +22,9 @@ const MENU_ITEM = '[role^="menuitem"]';
 export default class DropdownPresenter extends ComponentPresenter.with(
     Disabled,
     Distance,
-    DropdownOpen,
     DropdownSync,
     Placement,
+    ReflectedOpen,
     Skidding,
     StayOpenOnSelect,
 ) {

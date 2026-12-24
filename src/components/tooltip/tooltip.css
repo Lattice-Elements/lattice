@@ -1,0 +1,36 @@
+.ltc-tooltip {
+    --ltc-tooltip-max-width: 20rem;
+    --ltc-tooltip-show-delay: 150ms;
+    --ltc-tooltip-hide-delay: 0ms;
+    --ltc-tooltip-background: var(--ltc-color-neutral-800);
+    --ltc-tooltip-arrow-size: 6px;
+
+    display: contents;
+
+    > [role="tooltip"] {
+        display: none;
+    }
+
+    > .ltc-popup {
+        --ltc-popup-background: var(--ltc-tooltip-background);
+        --ltc-popup-border-radius: var(--ltc-border-radius-medium);
+        --ltc-popup-padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-x-small);
+        --ltc-popup-arrow-size: var(--ltc-tooltip-arrow-size);
+
+        > [popover] {
+            pointer-events: none;
+            user-select: none;
+
+            > [data-slot="body"] > [role="tooltip"] {
+                max-width: var(--ltc-tooltip-max-width);
+                font-family: var(--ltc-font-sans);
+                font-size: var(--ltc-font-size-small);
+                font-weight: var(--ltc-font-weight-normal);
+                line-height: var(--ltc-line-height-dense);
+                text-align: start;
+                white-space: normal;
+                color: var(--ltc-color-neutral-0);
+            }
+        }
+    }
+}

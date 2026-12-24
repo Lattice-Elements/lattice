@@ -18,6 +18,9 @@ export {
 } from './components/menu-item/MenuItemPresenter.js';
 export { default as PopupPresenter } from './components/popup/PopupPresenter.js';
 export {
+    default as TooltipPresenter
+} from './components/tooltip/TooltipPresenter.js';
+export {
     default as TreePresenter
 } from './components/tree/TreePresenter.js';
 export {

@@ -15,6 +15,12 @@ export function writeAttribute(element, name, value) {
     return true;
 }
 
+export function addAttributeToken(element, name, token) {
+    const tokens = (element.getAttribute(name) ?? '').split(' ').filter(Boolean);
+    if (tokens.includes(token)) return;
+    element.setAttribute(name, [...tokens, token].join(' '));
+}
+
 function removeAttribute(element, name) {
     if (!element.hasAttribute(name)) return false;
     element.removeAttribute(name);
