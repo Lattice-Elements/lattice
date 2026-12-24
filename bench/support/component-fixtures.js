@@ -622,6 +622,26 @@ export const fixtures = {
             update: element => { element.disabled = true; }
         }
     },
+    select: {
+        lattice: {
+            markup: `<ltc-select label="Project status" value="draft" clearable>
+                <ltc-option value="draft">Draft</ltc-option>
+                <ltc-option value="review">In review</ltc-option>
+                <ltc-option value="published">Published</ltc-option>
+            </ltc-select>`,
+            update: element => { element.value = 'review'; }
+        }
+    },
+    'multi-select': {
+        lattice: {
+            markup: `<ltc-select label="Review states" value="draft" multiple clearable>
+                <ltc-option value="draft">Draft</ltc-option>
+                <ltc-option value="review">In review</ltc-option>
+                <ltc-option value="approved">Approved</ltc-option>
+            </ltc-select>`,
+            update: element => { element.value = ['review', 'approved']; }
+        }
+    },
     tooltip: {
         lattice: {
             markup: `<ltc-tooltip content="View project details" placement="top">
