@@ -4,3 +4,4 @@ build/
 coverage/
 benchmark-results/
 .idea/
+.ai/
