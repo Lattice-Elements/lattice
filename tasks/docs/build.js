@@ -16,7 +16,7 @@
  * since GitHub Pages cannot serve the sibling dist/ directory.
  */
 
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import hljs from 'highlight.js/lib/core';
@@ -26,6 +26,7 @@ import javascript from 'highlight.js/lib/languages/javascript';
 import css from 'highlight.js/lib/languages/css';
 
 import { build } from '../build.js';
+import { textAssetLoaders } from '../esbuild.js';
 import { loadComponentPages } from './components.js';
 import { escapeHtml, renderPreviewShell } from './templates/html.js';
 import { renderCodePanel } from './templates/codePanel.js';
@@ -62,6 +63,10 @@ const HIGHLIGHT_THEME_DEST = 'build/docs/assets/highlightjs-github-dark.css';
 const DOCS_STYLESHEET_SOURCE = 'docs/_styles/docs.css';
 const DOCS_STYLESHEET_DEST = 'build/docs/assets/docs.css';
 const COMPONENT_SNAPSHOT_OUTDIR = 'build/docs/assets/components';
+const COMPONENTS_SCRIPT_ENTRYPOINT = 'docs/_scripts/components.js';
+const COMPONENTS_SCRIPT_OUTFILE = 'build/docs/assets/lattice.js';
+const ICONS_SOURCE = 'node_modules/@shoelace-style/shoelace/dist/assets/icons';
+const ICONS_DEST = 'build/docs/assets/icons';
 
 const HEADING_PATTERN = /<h([123])\s+id="([^"]+)">([^<]+)<\/h[123]>/g;
 const CODE_BLOCK_PATTERN
@@ -260,6 +265,22 @@ async function bundleCapacityScript() {
     });
 }
 
+async function bundleComponentsScript() {
+    await esbuild.build({
+        entryPoints: [COMPONENTS_SCRIPT_ENTRYPOINT],
+        outfile: COMPONENTS_SCRIPT_OUTFILE,
+        bundle: true,
+        format: 'iife',
+        sourcemap: true,
+        target: ['es2020'],
+        loader: textAssetLoaders,
+    });
+}
+
+async function copyIcons() {
+    await cp(ICONS_SOURCE, ICONS_DEST, { recursive: true });
+}
+
 async function copyCapacityResults() {
     await copyFile(CAPACITY_RESULTS_SOURCE, CAPACITY_RESULTS_DEST);
 }
@@ -296,6 +317,8 @@ export async function buildDocs() {
     await copyDocsStylesheet();
     await copyNoJekyll();
     await snapshotComponentsForPages();
+    await bundleComponentsScript();
+    await copyIcons();
 
     console.log(`[docs] generated ${pageCount} pages and local syntax highlighting`);
 }
