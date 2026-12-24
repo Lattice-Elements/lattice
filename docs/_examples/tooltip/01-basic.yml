@@ -1,0 +1,9 @@
+name: Basic
+description: |-
+  A tooltip's target is its first child element. Set the tooltip's text with the
+  `content` attribute. Hovering or focusing the target shows the tooltip, and Escape
+  hides it.
+source: |-
+  <ltc-tooltip content="This is a tooltip">
+    <ltc-button>Hover Me</ltc-button>
+  </ltc-tooltip>

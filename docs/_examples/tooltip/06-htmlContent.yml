@@ -1,0 +1,10 @@
+name: HTML in Tooltips
+description: |-
+  Put rich content in an element with `data-slot="content"`. It takes precedence over
+  the `content` attribute. Tooltips ignore the pointer, so keep their content
+  non-interactive.
+source: |-
+  <ltc-tooltip>
+    <span data-slot="content">I'm not <strong>just</strong> a tooltip, I'm a <em>tooltip</em> with HTML!</span>
+    <ltc-button>Hover Me</ltc-button>
+  </ltc-tooltip>

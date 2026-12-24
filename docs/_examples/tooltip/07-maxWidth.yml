@@ -1,0 +1,11 @@
+name: Setting a Maximum Width
+description: |-
+  Use `--ltc-tooltip-max-width` to change the width the tooltip can grow to before its
+  content wraps.
+source: |-
+  <ltc-tooltip
+    style="--ltc-tooltip-max-width: 80px;"
+    content="This tooltip will wrap after only 80 pixels."
+  >
+    <ltc-button>Hover Me</ltc-button>
+  </ltc-tooltip>

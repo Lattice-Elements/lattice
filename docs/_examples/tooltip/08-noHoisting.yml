@@ -1,0 +1,21 @@
+name: No Hoisting Needed
+description: |-
+  Tooltips render in the browser's top layer, so a container with `overflow: hidden` or
+  a transform never clips them. There is no `hoist` option to remember.
+source: |-
+  <div class="tooltip-no-hoist">
+    <ltc-tooltip content="This tooltip escapes its clipped container" trigger="manual" open>
+      <ltc-button>Clipped container</ltc-button>
+    </ltc-tooltip>
+  </div>
+
+  <style>
+    .tooltip-no-hoist {
+      margin-top: var(--ltc-spacing-2x-large);
+      padding: var(--ltc-spacing-small);
+      overflow: hidden;
+      transform: translateZ(0);
+      border: solid 1px var(--ltc-color-neutral-300);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+  </style>

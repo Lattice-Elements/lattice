@@ -1,0 +1,7 @@
+name: Removing Arrows
+description: |-
+  Set `--ltc-tooltip-arrow-size` to `0` to remove the arrow.
+source: |-
+  <ltc-tooltip content="This is a tooltip" style="--ltc-tooltip-arrow-size: 0;">
+    <ltc-button>No Arrow</ltc-button>
+  </ltc-tooltip>

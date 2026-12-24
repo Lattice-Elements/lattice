@@ -1,0 +1,8 @@
+name: Click Trigger
+description: |-
+  Set the `trigger` attribute to `click` to toggle the tooltip on click instead of
+  hover and focus.
+source: |-
+  <ltc-tooltip content="Click again to dismiss" trigger="click">
+    <ltc-button>Click to Toggle</ltc-button>
+  </ltc-tooltip>
