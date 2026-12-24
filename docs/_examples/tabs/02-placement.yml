@@ -1,0 +1,27 @@
+name: Placement
+description: |-
+  Set `placement` to `bottom`, `start`, or `end` to move the indicator to that edge.
+  Tabs at the start or end are vertical and use the up and down arrow keys. Lay the
+  tabs and router out with ordinary CSS.
+source: |-
+  <div style="display: flex; gap: 1rem;">
+    <ltc-tabs publish="placement-tabs" placement="start">
+      <ltc-tab value="general">General</ltc-tab>
+      <ltc-tab value="custom">Custom</ltc-tab>
+      <ltc-tab value="advanced">Advanced</ltc-tab>
+    </ltc-tabs>
+    <ltc-router subscribe="placement-tabs" style="padding-block: 0.75rem;">
+      <ltc-view value="general">This is the general view.</ltc-view>
+      <ltc-view value="custom">This is the custom view.</ltc-view>
+      <ltc-view value="advanced">This is the advanced view.</ltc-view>
+    </ltc-router>
+  </div>
+  <br>
+  <ltc-router subscribe="bottom-tabs" style="padding-block: 1rem;">
+    <ltc-view value="general">This is the general view.</ltc-view>
+    <ltc-view value="custom">This is the custom view.</ltc-view>
+  </ltc-router>
+  <ltc-tabs publish="bottom-tabs" placement="bottom">
+    <ltc-tab value="general">General</ltc-tab>
+    <ltc-tab value="custom">Custom</ltc-tab>
+  </ltc-tabs>

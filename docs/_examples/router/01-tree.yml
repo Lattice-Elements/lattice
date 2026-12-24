@@ -1,0 +1,21 @@
+name: Driven by a Tree
+description: |-
+  Any component that publishes a selection can drive a router. Here a tree chooses
+  the settings page, and its `publish` key matches the router's `subscribe`.
+source: |-
+  <div style="display: grid; grid-template-columns: 12rem 1fr; gap: 1rem;">
+    <ltc-tree publish="settings-pages" selection-mode="leaf">
+      <ltc-tree-item value="appearance">Appearance</ltc-tree-item>
+      <ltc-tree-item expanded>Editor
+        <ltc-tree-item value="formatting">Formatting</ltc-tree-item>
+        <ltc-tree-item value="shortcuts">Shortcuts</ltc-tree-item>
+      </ltc-tree-item>
+      <ltc-tree-item value="storage">Storage</ltc-tree-item>
+    </ltc-tree>
+    <ltc-router subscribe="settings-pages" transition="fade">
+      <ltc-view value="appearance">Appearance settings.</ltc-view>
+      <ltc-view value="formatting">Formatting settings.</ltc-view>
+      <ltc-view value="shortcuts">Shortcut settings.</ltc-view>
+      <ltc-view value="storage">Storage settings.</ltc-view>
+    </ltc-router>
+  </div>

@@ -214,6 +214,31 @@ class SubmenuStates extends StateStrategy {
     }
 }
 
+class TabStates extends StateStrategy {
+    static label = 'tab';
+    static selector = 'ltc-tab:not([active], [disabled])';
+
+    async states() {
+        this.original = await this.control.evaluate(tab => tab.parentElement.value);
+        return [{ label: `${this.name} chosen`, apply: () => this.control.click() }];
+    }
+
+    async reset() {
+        await this.control.evaluate((tab, value) => {
+            tab.parentElement.value = value;
+        }, this.original);
+    }
+}
+
+class PublishedTreeItemStates extends StateStrategy {
+    static label = 'tree item';
+    static selector = 'ltc-tree[publish] ltc-tree-item[value]';
+
+    async states() {
+        return [{ label: `${this.name} selected`, apply: () => this.control.click() }];
+    }
+}
+
 function isScrollContainer(element) {
     const style = getComputedStyle(element);
     const scrolls = value => value === 'auto' || value === 'scroll';
@@ -231,6 +256,8 @@ export const stateStrategies = [
     TriggerStates,
     SelectListStates,
     SubmenuStates,
+    TabStates,
+    PublishedTreeItemStates,
     HoverStates,
     ScrollStates,
 ];

@@ -1,0 +1,14 @@
+name: Other Content in the Tab Bar
+description: |-
+  Children other than `ltc-tab` stay in the tab bar without becoming tabs, which
+  leaves room for actions beside the tabs.
+source: |-
+  <ltc-tabs publish="actions-tabs" style="align-items: center;">
+    <ltc-tab value="errors">Errors</ltc-tab>
+    <ltc-tab value="warnings">Warnings</ltc-tab>
+    <ltc-button size="small" style="margin-inline-start: auto;">Clear all</ltc-button>
+  </ltc-tabs>
+  <ltc-router subscribe="actions-tabs" style="padding: 1rem 0;">
+    <ltc-view value="errors">No errors reported.</ltc-view>
+    <ltc-view value="warnings">No warnings reported.</ltc-view>
+  </ltc-router>

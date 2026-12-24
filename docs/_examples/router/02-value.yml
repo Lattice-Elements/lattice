@@ -1,0 +1,18 @@
+name: Choosing a View in Code
+description: |-
+  Without a publisher, set the router's `value` to show the matching view.
+source: |-
+  <ltc-button class="router-next">Next view</ltc-button>
+  <ltc-router class="router-by-value" transition="fade" style="padding: 1rem 0;">
+    <ltc-view value="one">View one.</ltc-view>
+    <ltc-view value="two">View two.</ltc-view>
+    <ltc-view value="three">View three.</ltc-view>
+  </ltc-router>
+
+  <script>
+    const router = document.querySelector('.router-by-value');
+    const order = ['one', 'two', 'three'];
+    document.querySelector('.router-next').addEventListener('click', () => {
+      router.value = order[(order.indexOf(router.value) + 1) % order.length];
+    });
+  </script>

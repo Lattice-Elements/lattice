@@ -1,0 +1,27 @@
+name: Scoped Keys
+description: |-
+  Keys reach the whole document. When a fragment repeats, mark its root with
+  `ltc-scope` so each copy's tabs only drive the router beside them.
+source: |-
+  <div style="display: flex; gap: 2rem;">
+    <section ltc-scope>
+      <ltc-tabs publish="panel">
+        <ltc-tab value="front">Front</ltc-tab>
+        <ltc-tab value="back">Back</ltc-tab>
+      </ltc-tabs>
+      <ltc-router subscribe="panel" style="padding: 1rem 0;">
+        <ltc-view value="front">First card, front.</ltc-view>
+        <ltc-view value="back">First card, back.</ltc-view>
+      </ltc-router>
+    </section>
+    <section ltc-scope>
+      <ltc-tabs publish="panel">
+        <ltc-tab value="front">Front</ltc-tab>
+        <ltc-tab value="back">Back</ltc-tab>
+      </ltc-tabs>
+      <ltc-router subscribe="panel" style="padding: 1rem 0;">
+        <ltc-view value="front">Second card, front.</ltc-view>
+        <ltc-view value="back">Second card, back.</ltc-view>
+      </ltc-router>
+    </section>
+  </div>

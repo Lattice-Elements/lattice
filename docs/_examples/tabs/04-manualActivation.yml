@@ -1,0 +1,16 @@
+name: Manual Activation
+description: |-
+  By default, moving focus with the arrow keys also chooses the tab. With
+  `activation="manual"`, the arrow keys only move focus, and Enter or Space chooses
+  the focused tab.
+source: |-
+  <ltc-tabs publish="manual-tabs" activation="manual">
+    <ltc-tab value="general">General</ltc-tab>
+    <ltc-tab value="custom">Custom</ltc-tab>
+    <ltc-tab value="advanced">Advanced</ltc-tab>
+  </ltc-tabs>
+  <ltc-router subscribe="manual-tabs" style="padding: 1rem 0;">
+    <ltc-view value="general">This is the general view.</ltc-view>
+    <ltc-view value="custom">This is the custom view.</ltc-view>
+    <ltc-view value="advanced">This is the advanced view.</ltc-view>
+  </ltc-router>

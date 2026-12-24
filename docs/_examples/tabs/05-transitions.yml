@@ -1,0 +1,15 @@
+name: Transitions
+description: |-
+  The router animates between views. Set its `transition` to `fade` or `carousel`.
+  Carousel slides in the direction of the chosen tab.
+source: |-
+  <ltc-tabs publish="carousel-tabs">
+    <ltc-tab value="first">First</ltc-tab>
+    <ltc-tab value="second">Second</ltc-tab>
+    <ltc-tab value="third">Third</ltc-tab>
+  </ltc-tabs>
+  <ltc-router subscribe="carousel-tabs" transition="carousel" style="padding: 1rem 0;">
+    <ltc-view value="first">The first view slides in from the start.</ltc-view>
+    <ltc-view value="second">The second view sits between the others.</ltc-view>
+    <ltc-view value="third">The third view slides in from the end.</ltc-view>
+  </ltc-router>

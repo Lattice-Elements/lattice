@@ -1,0 +1,14 @@
+name: Disabled Tabs
+description: |-
+  Disabled tabs can't be chosen, and the arrow keys skip them.
+source: |-
+  <ltc-tabs publish="disabled-tabs">
+    <ltc-tab value="general">General</ltc-tab>
+    <ltc-tab value="custom" disabled>Custom</ltc-tab>
+    <ltc-tab value="advanced">Advanced</ltc-tab>
+  </ltc-tabs>
+  <ltc-router subscribe="disabled-tabs" style="padding: 1rem 0;">
+    <ltc-view value="general">This is the general view.</ltc-view>
+    <ltc-view value="custom">This is the custom view.</ltc-view>
+    <ltc-view value="advanced">This is the advanced view.</ltc-view>
+  </ltc-router>

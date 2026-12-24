@@ -1,0 +1,17 @@
+name: Lazy Content
+description: |-
+  A view whose only child is a `template` renders the template's content the first
+  time it becomes active, then keeps it.
+source: |-
+  <ltc-tabs publish="lazy-tabs">
+    <ltc-tab value="summary">Summary</ltc-tab>
+    <ltc-tab value="details">Details</ltc-tab>
+  </ltc-tabs>
+  <ltc-router subscribe="lazy-tabs" style="padding: 1rem 0;">
+    <ltc-view value="summary">The summary renders right away.</ltc-view>
+    <ltc-view value="details">
+      <template>
+        <ltc-input>Rendered on first visit</ltc-input>
+      </template>
+    </ltc-view>
+  </ltc-router>

@@ -1,0 +1,44 @@
+name: Custom Styles
+description: |-
+  The indicator is a border on the chosen tab, so tabs restyle with ordinary CSS.
+  Set `--ltc-tabs-indicator-color`, `--ltc-tabs-track-color`, and
+  `--ltc-tabs-track-width`, or style `ltc-tab[active]` directly, as these folder tabs
+  do.
+source: |-
+  <ltc-tabs class="folder-tabs" publish="folder-tabs">
+    <ltc-tab value="cards">Cards</ltc-tab>
+    <ltc-tab value="statistics">Statistics</ltc-tab>
+    <ltc-tab value="settings">Settings</ltc-tab>
+  </ltc-tabs>
+  <ltc-router class="folder-views" subscribe="folder-tabs">
+    <ltc-view value="cards">Cards workspace.</ltc-view>
+    <ltc-view value="statistics">Statistics workspace.</ltc-view>
+    <ltc-view value="settings">Settings workspace.</ltc-view>
+  </ltc-router>
+  <style>
+    .folder-tabs > ltc-tab {
+      padding-block: 0.5rem;
+      border: 1px solid transparent;
+      border-block-end-color: var(--ltc-color-neutral-300);
+      border-start-start-radius: var(--ltc-border-radius-medium);
+      border-start-end-radius: var(--ltc-border-radius-medium);
+    }
+
+    .folder-tabs > ltc-tab[active] {
+      border-color: var(--ltc-color-neutral-300);
+      border-block-end-color: transparent;
+      background: var(--ltc-color-neutral-50);
+    }
+
+    .folder-tabs {
+      --ltc-tabs-track-width: 0;
+      box-shadow: inset 0 -1px var(--ltc-color-neutral-300);
+    }
+
+    .folder-views {
+      padding: 1rem;
+      background: var(--ltc-color-neutral-50);
+      border: 1px solid var(--ltc-color-neutral-300);
+      border-block-start: 0;
+    }
+  </style>

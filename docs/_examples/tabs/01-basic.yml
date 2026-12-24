@@ -1,0 +1,15 @@
+name: Basic
+description: |-
+  Tabs choose a value. Give them a `publish` key and list that key in a router's
+  `subscribe` attribute, and the router shows the `ltc-view` with the chosen value.
+source: |-
+  <ltc-tabs publish="basic-tabs">
+    <ltc-tab value="general">General</ltc-tab>
+    <ltc-tab value="custom">Custom</ltc-tab>
+    <ltc-tab value="advanced">Advanced</ltc-tab>
+  </ltc-tabs>
+  <ltc-router subscribe="basic-tabs" style="padding: 1rem 0;">
+    <ltc-view value="general">This is the general view.</ltc-view>
+    <ltc-view value="custom">This is the custom view.</ltc-view>
+    <ltc-view value="advanced">This is the advanced view.</ltc-view>
+  </ltc-router>
