@@ -46,6 +46,24 @@ describe('component registration', () => {
         expect(customElements.get(Parent.defaultTagName)).toBe(Parent);
     });
 
+    it('registers components that depend on each other', () => {
+        class First extends LatticeComponent {
+            static defaultTagName = 'ltc-test-registration-first';
+            static get dependencies() {
+                return [Second];
+            }
+        }
+        class Second extends LatticeComponent {
+            static defaultTagName = 'ltc-test-registration-second';
+            static dependencies = [First];
+        }
+
+        register(First);
+
+        expect(customElements.get(First.defaultTagName)).toBe(First);
+        expect(customElements.get(Second.defaultTagName)).toBe(Second);
+    });
+
     it('is idempotent for the same constructor and tag', () => {
         class Component extends LatticeComponent {
             static defaultTagName = 'ltc-test-registration-idempotent';
