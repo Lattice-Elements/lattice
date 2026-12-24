@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { writeAttribute } from '../../core/shared.js';
 import { Transition, Value } from '../../mixins/properties.js';
+import { viewsOf, viewValue } from './routerViews.js';
 import styles from './router.css';
 
 class RouterPresenter extends ComponentPresenter.with(
@@ -12,42 +13,51 @@ class RouterPresenter extends ComponentPresenter.with(
     constructor(host) {
         super(host);
         this.watch('value', () => this.updateView());
-        if (!this.activeView)
-            this.activateFirstView();
     }
 
     get views() {
-        return Array.from(this.host.children).filter(node => {
-            return node.classList.contains('ltc-view');
-        });
+        return viewsOf(this.host);
     }
 
     get activeView() {
-        return this.views.find(view => view.active);
+        return this.views.find(view => view.hasAttribute('active'));
+    }
+
+    get initialValue() {
+        return this.value ?? viewValue(this.activeView ?? this.views[0]);
+    }
+
+    viewFor(value) {
+        return this.views.find(view => viewValue(view) === value);
+    }
+
+    build() {
+        if (this.state.built) return;
+        super.build();
+        const value = this.initialValue;
+        this.showView(this.viewFor(value));
+        this.value = value;
+    }
+
+    showView(next, states = new Map()) {
+        for (const view of this.views) {
+            writeAttribute(view, 'data-router-state', states.get(view));
+            writeAttribute(view, 'active', view === next ? '' : null);
+        }
+    }
+
+    directionBetween(previous, next) {
+        const views = this.views;
+        return views.indexOf(next) < views.indexOf(previous) ? 'backward' : 'forward';
     }
 
     updateView() {
-        const views = this.views;
+        if (!this.state.built) return;
         const previous = this.activeView;
-        const next = views.find(view => view.value === this.value);
+        const next = this.viewFor(this.value);
         if (previous === next) return;
-
-        this.host.dataset.direction = views.indexOf(next) < views.indexOf(previous)
-            ? 'backward'
-            : 'forward';
-
-        const states = new Map([[previous, 'leaving'], [next, 'entering']]);
-        for (const view of views)
-            writeAttribute(view, 'data-router-state', states.get(view));
-
-        for (const view of views)
-            view.active = view === next;
-    }
-
-    activateFirstView() {
-        const [firstView] = this.views;
-        if (!firstView) return;
-        this.value = firstView.value;
+        this.host.dataset.direction = this.directionBetween(previous, next);
+        this.showView(next, new Map([[previous, 'leaving'], [next, 'entering']]));
     }
 }
 

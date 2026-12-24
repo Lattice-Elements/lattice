@@ -11,6 +11,7 @@ import ViewPresenter from './ViewPresenter.js';
  */
 class LatticeView extends LatticeComponent.present(ViewPresenter) {
     static defaultTagName = 'ltc-view';
+    static isView = true;
 
     activate() {
         if (this.children.length !== 1) return;
