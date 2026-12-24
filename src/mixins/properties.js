@@ -1,19 +1,33 @@
 import Attribute from './factories/Attribute.js';
 import ControlAttribute from './factories/ControlAttribute.js';
 import ControlProperty from './factories/ControlProperty.js';
+import StateProperty from './factories/StateProperty.js';
 import {
     attributePresence,
     booleanValue,
-    fallback, numberValue,
+    fallback, identity, numberValue,
     replaceNullish,
+    wordList,
 } from '../core/propertyValues.js';
 
 export const Active = Attribute('active', attributePresence);
-export const ArrowPlacement = Attribute('ArrowPlacement', fallback('anchor'));
+export const ArrowPadding = Attribute('arrowPadding', numberValue(10), 'arrow-padding');
+export const ArrowPlacement = Attribute(
+    'arrowPlacement',
+    fallback('anchor'),
+    'arrow-placement'
+);
 export const Autocapitalize = ControlAttribute('autocapitalize');
 export const Autocomplete = ControlAttribute('autocomplete');
 export const Autocorrect = ControlAttribute('autocorrect');
 export const Autofocus = ControlAttribute('autofocus', attributePresence);
+export const AutoSize = Attribute('autoSize', identity, 'auto-size');
+export const AutoSizePadding = Attribute(
+    'autoSizePadding',
+    numberValue(0),
+    'auto-size-padding'
+);
+export const Boundary = Attribute('boundary', fallback('viewport'));
 export const Checked = ControlProperty('checked', booleanValue);
 export const ButtonType = ControlProperty('type', replaceNullish('button'));
 export const ControlDisabled = ControlProperty('disabled', booleanValue);
@@ -25,7 +39,20 @@ export const Duration = Attribute('duration', numberValue(Infinity));
 export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
 export const Enterkeyhint = ControlAttribute('enterkeyhint');
 export const Expanded = Attribute('expanded', attributePresence);
+export const Flip = Attribute('flip', attributePresence);
+export const FlipFallbackPlacements = Attribute(
+    'flipFallbackPlacements',
+    wordList,
+    'flip-fallback-placements'
+);
+export const FlipFallbackStrategy = Attribute(
+    'flipFallbackStrategy',
+    fallback('best-fit'),
+    'flip-fallback-strategy'
+);
+export const FlipPadding = Attribute('flipPadding', numberValue(0), 'flip-padding');
 export const Hoist = Attribute('hoist', attributePresence);
+export const HoverBridge = Attribute('hoverBridge', attributePresence, 'hover-bridge');
 export const Indeterminate = ControlProperty('indeterminate', booleanValue);
 export const Inputmode = ControlAttribute('inputmode');
 export const InputVariant = Attribute('variant', fallback('standard'));
@@ -49,6 +76,8 @@ export const Pattern = ControlAttribute('pattern');
 export const Pill = Attribute('pill');
 export const Placeholder = ControlAttribute('placeholder');
 export const Placement = Attribute('placement', fallback('bottom-start'));
+export const PopupAnchor = StateProperty('anchor');
+export const PopupPlacement = Attribute('placement', fallback('top'));
 export const Readonly = ControlAttribute('readonly', attributePresence);
 export const Required = ControlAttribute('required', attributePresence);
 export const Selected = Attribute('selected', attributePresence);
@@ -57,6 +86,8 @@ export const SelectionMode = Attribute(
     fallback('single'),
     'selection-mode'
 );
+export const Shift = Attribute('shift', attributePresence);
+export const ShiftPadding = Attribute('shiftPadding', numberValue(0), 'shift-padding');
 export const Size = Attribute('size', fallback('medium'));
 export const Skidding = Attribute('skidding', numberValue(0));
 export const Step = ControlAttribute('step');

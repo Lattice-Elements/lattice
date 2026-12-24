@@ -1,3 +1,5 @@
+const WORD_SEPARATOR = /\s+/;
+
 export const identity = {
     read(value) {
         return value;
@@ -63,3 +65,13 @@ export function replaceNullish(defaultValue) {
         },
     };
 }
+
+export const wordList = {
+    read(value) {
+        return value?.split(WORD_SEPARATOR).filter(Boolean) ?? [];
+    },
+
+    write(value) {
+        return value == null ? null : [].concat(value).join(' ');
+    },
+};
