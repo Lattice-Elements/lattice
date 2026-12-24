@@ -19,6 +19,9 @@ export {
 export { default as OptionPresenter } from './components/option/OptionPresenter.js';
 export { default as PopupPresenter } from './components/popup/PopupPresenter.js';
 export {
+    default as SelectPresenter
+} from './components/select/SelectPresenter.js';
+export {
     default as TooltipPresenter
 } from './components/tooltip/TooltipPresenter.js';
 export {

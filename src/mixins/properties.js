@@ -40,6 +40,7 @@ export const ButtonType = ControlProperty('type', replaceNullish('button'));
 export const ControlDisabled = ControlProperty('disabled', booleanValue);
 export const Color = Attribute('color', fallback('default'));
 export const Content = Attribute('content');
+export const Current = Attribute('current', attributePresence);
 export const Countdown = Attribute('countdown');
 export const Disabled = Attribute('disabled', attributePresence);
 export const DropdownSync = Attribute('sync', fallback('min-width'));
@@ -76,8 +77,14 @@ export const Max = ControlAttribute('max');
 export const Maxlength = ControlAttribute('maxlength');
 export const MenuItemType = Attribute('type');
 export const MenuItemChecked = Attribute('checked', attributePresence);
+export const MaxOptionsVisible = Attribute(
+    'maxOptionsVisible',
+    numberValue(3),
+    'max-options-visible'
+);
 export const Min = ControlAttribute('min');
 export const Minlength = ControlAttribute('minlength');
+export const Multiple = Attribute('multiple', attributePresence);
 export const Name = ControlAttribute('name');
 export const Open = ControlProperty('open', booleanValue);
 export const Pattern = ControlAttribute('pattern');
@@ -89,6 +96,9 @@ export const PopupPlacement = Attribute('placement', fallback('top'));
 export const Readonly = ControlAttribute('readonly', attributePresence);
 export const ReflectedOpen = Attribute('open', attributePresence);
 export const Required = ControlAttribute('required', attributePresence);
+export const SelectName = Attribute('name');
+export const SelectPlaceholder = Attribute('placeholder');
+export const SelectRequired = Attribute('required', attributePresence);
 export const Selected = Attribute('selected', attributePresence);
 export const SelectionMode = Attribute(
     'selectionMode',

@@ -1,0 +1,42 @@
+const VALUE_MISSING_MESSAGE = 'Please select an item in the list.';
+
+export default class SelectForm {
+    #customMessage = '';
+
+    constructor(select, internals) {
+        this.select = select;
+        this.internals = internals;
+    }
+
+    get submittedValue() {
+        const { values } = this.select.state;
+        if (!values.length) return null;
+        if (!this.select.multiple) return values[0];
+        const data = new FormData();
+        for (const value of values) data.append(this.select.name ?? '', value);
+        return data;
+    }
+
+    update() {
+        this.internals.setFormValue(this.submittedValue);
+        this.updateValidity();
+    }
+
+    setCustomValidity(message) {
+        this.#customMessage = message ?? '';
+        this.updateValidity();
+    }
+
+    updateValidity() {
+        if (!this.select.built) return;
+        if (this.#customMessage)
+            return this.setValidity({ customError: true }, this.#customMessage);
+        if (this.select.required && !this.select.state.values.length)
+            return this.setValidity({ valueMissing: true }, VALUE_MISSING_MESSAGE);
+        this.internals.setValidity({});
+    }
+
+    setValidity(flags, message) {
+        this.internals.setValidity(flags, message, this.select.trigger);
+    }
+}

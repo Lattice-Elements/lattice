@@ -1,0 +1,297 @@
+import '../../src/all.js';
+
+function press(target, key) {
+    const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+    target.dispatchEvent(event);
+    return event;
+}
+
+describe('ltc-select', () => {
+    const hosts = [];
+
+    function mount(attributes = '', choices = frameOptions(), container = 'div') {
+        const host = document.createElement(container);
+        host.innerHTML = `<ltc-select label="Frame" ${attributes}>${choices}</ltc-select>`;
+        document.body.append(host);
+        hosts.push(host);
+        return host.querySelector('ltc-select');
+    }
+
+    function frameOptions() {
+        return `
+            <ltc-option value="gold">Gold</ltc-option>
+            <ltc-option value="silver">Silver</ltc-option>
+            <ltc-option value="bronze" disabled>Bronze</ltc-option>
+            <ltc-option value="iron">Iron</ltc-option>`;
+    }
+
+    function combobox(select) {
+        return select.querySelector(':scope > .ltc-select-combobox');
+    }
+
+    function displayText(select) {
+        return select.querySelector('.ltc-select-display').textContent;
+    }
+
+    function options(select) {
+        return [...select.querySelectorAll('ltc-option')];
+    }
+
+    function currentOption(select) {
+        const id = combobox(select).getAttribute('aria-activedescendant');
+        return id ? document.getElementById(id) : null;
+    }
+
+    function recordEvents(select) {
+        const events = [];
+        for (const type of ['input', 'change', 'ltc-clear'])
+            select.addEventListener(type, () => events.push(type));
+        return events;
+    }
+
+    afterEach(() => {
+        for (const host of hosts.splice(0)) host.remove();
+    });
+
+    describe('as a listbox', () => {
+        it('builds a labelled combobox that controls a listbox of its options', () => {
+            const select = mount();
+            const trigger = combobox(select);
+            const listbox = select.querySelector('[role="listbox"]');
+            const label = select.querySelector(':scope > label');
+
+            expect(trigger.getAttribute('role')).toBe('combobox');
+            expect(trigger.getAttribute('aria-haspopup')).toBe('listbox');
+            expect(trigger.getAttribute('aria-expanded')).toBe('false');
+            expect(trigger.getAttribute('aria-controls')).toBe(listbox.id);
+            expect(trigger.getAttribute('aria-labelledby')).toBe(label.id);
+            expect(label.textContent).toBe('Frame');
+            expect(options(select).every(option => listbox.contains(option))).toBeTrue();
+        });
+
+        it('shows the placeholder until a value is selected', () => {
+            const select = mount('placeholder="Choose a frame"');
+
+            expect(select.value).toBe('');
+            expect(displayText(select)).toBe('Choose a frame');
+
+            select.value = 'silver';
+
+            expect(displayText(select)).toBe('Silver');
+            expect(options(select)[1].selected).toBeTrue();
+            expect(options(select)[1].getAttribute('aria-selected')).toBe('true');
+        });
+
+        it('reads its value from the attribute, or else from selected options', () => {
+            const fromAttribute = mount('value="iron"');
+            const fromOptions = mount('', `
+                <ltc-option value="gold">Gold</ltc-option>
+                <ltc-option value="silver" selected>Silver</ltc-option>`);
+
+            expect(fromAttribute.value).toBe('iron');
+            expect(displayText(fromAttribute)).toBe('Iron');
+            expect(fromOptions.value).toBe('silver');
+            expect(displayText(fromOptions)).toBe('Silver');
+        });
+
+        it('applies a value set before it connects', () => {
+            const select = document.createElement('ltc-select');
+            select.value = 'gold';
+            select.innerHTML = frameOptions();
+            const host = document.createElement('div');
+            host.append(select);
+            document.body.append(host);
+            hosts.push(host);
+
+            expect(displayText(select)).toBe('Gold');
+            expect(options(select)[0].selected).toBeTrue();
+        });
+
+        it('opens from the keyboard and moves the active option past disabled ones', () => {
+            const select = mount('value="silver"');
+            const trigger = combobox(select);
+            trigger.focus();
+
+            press(trigger, 'ArrowDown');
+            expect(select.open).toBeTrue();
+            expect(currentOption(select)).toBe(options(select)[1]);
+            expect(options(select)[1].current).toBeTrue();
+
+            press(trigger, 'ArrowDown');
+            expect(currentOption(select)).toBe(options(select)[3]);
+            press(trigger, 'Home');
+            expect(currentOption(select)).toBe(options(select)[0]);
+            press(trigger, 'i');
+            expect(currentOption(select)).toBe(options(select)[3]);
+            expect(document.activeElement).toBe(trigger);
+        });
+
+        it('selects the active option with Enter, closes, and emits input and change', () => {
+            const select = mount();
+            const events = recordEvents(select);
+            const trigger = combobox(select);
+            trigger.focus();
+
+            press(trigger, 'ArrowDown');
+            press(trigger, 'ArrowDown');
+            press(trigger, 'Enter');
+
+            expect(select.value).toBe('silver');
+            expect(select.open).toBeFalse();
+            expect(events).toEqual(['input', 'change']);
+            expect(trigger.hasAttribute('aria-activedescendant')).toBeFalse();
+        });
+
+        it('selects a clicked option without leaking ltc-select', () => {
+            const select = mount('open');
+            const leaked = [];
+            select.parentElement.addEventListener('ltc-select', () => leaked.push(true));
+
+            options(select)[3].click();
+
+            expect(select.value).toBe('iron');
+            expect(select.open).toBeFalse();
+            expect(leaked).toEqual([]);
+        });
+
+        it('toggles values when multiple and summarizes hidden labels', () => {
+            const select = mount('multiple max-options-visible="1" value="gold iron"');
+
+            expect(select.value).toEqual(['gold', 'iron']);
+            expect(displayText(select)).toBe('Gold +1');
+
+            select.show();
+            options(select)[1].click();
+            options(select)[0].click();
+
+            expect(select.value).toEqual(['iron', 'silver']);
+            expect(select.open).toBeTrue();
+            expect(select.querySelector('[role="listbox"]')
+                .getAttribute('aria-multiselectable')).toBe('true');
+        });
+
+        it('clears its value from the clear button', () => {
+            const select = mount('clearable value="gold"');
+            const events = recordEvents(select);
+            const clear = select.querySelector('.ltc-select-clear');
+
+            expect(clear.hidden).toBeFalse();
+            clear.click();
+
+            expect(select.value).toBe('');
+            expect(clear.hidden).toBeTrue();
+            expect(select.open).toBeFalse();
+            expect(events).toEqual(['input', 'change', 'ltc-clear']);
+        });
+
+        it('does not open while disabled', () => {
+            const select = mount('disabled');
+
+            combobox(select).click();
+
+            expect(select.open).toBeFalse();
+            expect(combobox(select).tabIndex).toBe(-1);
+        });
+    });
+
+    describe('in a form', () => {
+        function mountForm(attributes, choices = frameOptions()) {
+            const select = mount(`name="frame" ${attributes}`, choices, 'form');
+            return { select, form: select.closest('form') };
+        }
+
+        it('submits its value under its name', () => {
+            const { form, select } = mountForm('value="gold"');
+
+            expect(new FormData(form).get('frame')).toBe('gold');
+            select.value = '';
+            expect(new FormData(form).has('frame')).toBeFalse();
+        });
+
+        it('submits each value when multiple', () => {
+            const { form } = mountForm('multiple value="gold iron"');
+
+            expect(new FormData(form).getAll('frame')).toEqual(['gold', 'iron']);
+        });
+
+        it('is invalid while required and empty', () => {
+            const { select } = mountForm('required');
+
+            expect(select.checkValidity()).toBeFalse();
+            expect(select.validity.valueMissing).toBeTrue();
+            select.value = 'gold';
+            expect(select.checkValidity()).toBeTrue();
+        });
+
+        it('restores its default value on form reset', () => {
+            const { form, select } = mountForm('value="gold"');
+            select.value = 'iron';
+
+            form.reset();
+
+            expect(select.value).toBe('gold');
+            expect(displayText(select)).toBe('Gold');
+        });
+    });
+
+    describe('with nested menu items', () => {
+        function nestedChoices() {
+            return `
+                <ltc-menu-item>Frame
+                    <ltc-menu-item data-slot="submenu" type="radio" value="gold">Gold</ltc-menu-item>
+                    <ltc-menu-item data-slot="submenu" type="radio" value="silver">Silver</ltc-menu-item>
+                </ltc-menu-item>
+                <ltc-menu-item type="radio" value="none">None</ltc-menu-item>`;
+        }
+
+        it('opens a menu and shows the selected item with its path', () => {
+            const select = mount('value="silver"', nestedChoices());
+            const trigger = combobox(select);
+
+            expect(trigger.getAttribute('role')).toBe('button');
+            expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
+            expect(select.querySelector('ltc-menu')).not.toBeNull();
+            expect(displayText(select)).toBe('Frame / Silver');
+            expect(select.querySelector('[value="silver"]').checked).toBeTrue();
+        });
+
+        it('selects an item from a submenu and closes', () => {
+            const select = mount('', nestedChoices());
+            const events = recordEvents(select);
+            const frame = select.querySelector('ltc-menu > ltc-menu-item');
+            select.show();
+            frame.showSubmenu();
+
+            select.querySelector('[value="gold"]').click();
+
+            expect(select.value).toBe('gold');
+            expect(select.open).toBeFalse();
+            expect(frame.submenuOpen).toBeFalse();
+            expect(events).toEqual(['input', 'change']);
+            expect(displayText(select)).toBe('Frame / Gold');
+        });
+
+        it('focuses the first item when opened from the keyboard', () => {
+            const select = mount('', nestedChoices());
+            const trigger = combobox(select);
+            trigger.focus();
+
+            press(trigger, 'ArrowDown');
+
+            expect(select.open).toBeTrue();
+            expect(document.activeElement).toBe(select.querySelector('ltc-menu > ltc-menu-item'));
+        });
+    });
+
+    it('keeps one trigger and list across reconnects', () => {
+        const select = mount('value="gold"');
+        const parent = select.parentElement;
+
+        select.remove();
+        parent.append(select);
+
+        expect(select.querySelectorAll('.ltc-select-combobox').length).toBe(1);
+        expect(select.querySelectorAll('[role="listbox"]').length).toBe(1);
+        expect(displayText(select)).toBe('Gold');
+    });
+});
