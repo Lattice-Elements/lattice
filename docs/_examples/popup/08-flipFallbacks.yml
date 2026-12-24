@@ -1,0 +1,38 @@
+name: Flip Fallbacks
+description: |-
+  List placements in `flip-fallback-placements` to control what flip tries, in order.
+  When none of them fit, `flip-fallback-strategy` decides between the best fit and the
+  initial placement.
+source: |-
+  <div class="popup-flip-fallbacks">
+    <div class="overflow">
+      <ltc-popup placement="top" boundary="scroll" flip flip-fallback-placements="right left"
+        flip-fallback-strategy="initial" active>
+        <span data-slot="anchor"></span>
+        <div class="box"></div>
+      </ltc-popup>
+    </div>
+  </div>
+
+  <style>
+    .popup-flip-fallbacks .overflow {
+      height: 300px;
+      overflow: auto;
+      border: solid 2px var(--ltc-color-neutral-200);
+    }
+
+    .popup-flip-fallbacks [data-slot="anchor"] {
+      display: block;
+      width: 150px;
+      height: 150px;
+      margin: 250px auto;
+      border: dashed 2px var(--ltc-color-neutral-600);
+    }
+
+    .popup-flip-fallbacks .box {
+      width: 100px;
+      height: 50px;
+      background: var(--ltc-color-primary-600);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+  </style>

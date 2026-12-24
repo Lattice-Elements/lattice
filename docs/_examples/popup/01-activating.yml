@@ -1,0 +1,39 @@
+name: Activating
+description: |-
+  Popups are hidden until the `active` attribute is set. Popup only positions content; it
+  provides no styles of its own, so most popups are built into other components rather
+  than used directly.
+source: |-
+  <div class="popup-activating">
+    <ltc-popup placement="top" active>
+      <span data-slot="anchor"></span>
+      <div class="box"></div>
+    </ltc-popup>
+
+    <ltc-button>Toggle</ltc-button>
+  </div>
+
+  <style>
+    .popup-activating [data-slot="anchor"] {
+      display: block;
+      width: 150px;
+      height: 150px;
+      margin: 50px;
+      border: dashed 2px var(--ltc-color-neutral-600);
+    }
+
+    .popup-activating .box {
+      width: 100px;
+      height: 50px;
+      background: var(--ltc-color-primary-600);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+  </style>
+
+  <script>
+    const activating = document.querySelector('.popup-activating');
+    const activatingPopup = activating.querySelector('ltc-popup');
+    activating.querySelector('ltc-button').addEventListener('click', () => {
+      activatingPopup.active = !activatingPopup.active;
+    });
+  </script>

@@ -1,0 +1,61 @@
+name: Auto-size
+description: |-
+  Set `auto-size` to `vertical`, `horizontal`, or `both` to limit the popup to the space
+  available. Content that no longer fits scrolls with the mouse wheel, and arrow buttons
+  appear at the top and bottom edges to scroll toward the hidden content while hovered.
+  Style the popup's surface with `--ltc-popup-background`, `--ltc-popup-border`,
+  `--ltc-popup-border-radius`, `--ltc-popup-shadow`, and `--ltc-popup-padding`. Scroll the
+  container to see the popup resize.
+source: |-
+  <div class="popup-auto-size">
+    <div class="overflow">
+      <ltc-popup placement="bottom-start" boundary="scroll" auto-size="vertical"
+        auto-size-padding="10" active>
+        <span data-slot="anchor"></span>
+        <ol class="items"></ol>
+      </ltc-popup>
+    </div>
+  </div>
+
+  <style>
+    .popup-auto-size ltc-popup {
+      --ltc-popup-background: var(--ltc-color-neutral-0);
+      --ltc-popup-border: solid 1px var(--ltc-color-neutral-200);
+      --ltc-popup-border-radius: var(--ltc-border-radius-medium);
+      --ltc-popup-shadow: var(--ltc-shadow-large);
+    }
+
+    .popup-auto-size .overflow {
+      height: 300px;
+      overflow: auto;
+      border: solid 2px var(--ltc-color-neutral-200);
+    }
+
+    .popup-auto-size [data-slot="anchor"] {
+      display: block;
+      width: 150px;
+      height: 50px;
+      margin: 50px 50px 400px;
+      border: dashed 2px var(--ltc-color-neutral-600);
+    }
+
+    .popup-auto-size .items {
+      width: 150px;
+      margin: 0;
+      padding: var(--ltc-spacing-x-small) 0;
+      list-style: none;
+    }
+
+    .popup-auto-size .items > li {
+      padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-medium);
+    }
+  </style>
+
+  <script>
+    const autoSizeItems = document.querySelector('.popup-auto-size .items');
+    for (let index = 1; index <= 30; index++) {
+      const item = document.createElement('li');
+      item.textContent = `Item ${index}`;
+      autoSizeItems.append(item);
+    }
+  </script>

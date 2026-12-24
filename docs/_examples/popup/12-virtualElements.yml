@@ -1,0 +1,40 @@
+name: Virtual Elements
+description: |-
+  Set the `anchor` property to any object with a `getBoundingClientRect()` method to
+  anchor the popup to something that is not an element, such as the mouse pointer. Move
+  the pointer over the box.
+source: |-
+  <div class="popup-virtual">
+    <ltc-popup placement="right-start" distance="12">
+      <div class="box"></div>
+    </ltc-popup>
+  </div>
+
+  <style>
+    .popup-virtual {
+      height: 200px;
+      border: dashed 2px var(--ltc-color-neutral-600);
+    }
+
+    .popup-virtual .box {
+      width: 50px;
+      height: 50px;
+      background: var(--ltc-color-primary-600);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+  </style>
+
+  <script>
+    const virtualArea = document.querySelector('.popup-virtual');
+    const virtualPopup = virtualArea.querySelector('ltc-popup');
+    let pointer = new DOMRect();
+    virtualPopup.anchor = { getBoundingClientRect: () => pointer };
+    virtualArea.addEventListener('pointermove', event => {
+      pointer = new DOMRect(event.clientX, event.clientY, 0, 0);
+      virtualPopup.active = true;
+      virtualPopup.reposition();
+    });
+    virtualArea.addEventListener('pointerleave', () => {
+      virtualPopup.active = false;
+    });
+  </script>

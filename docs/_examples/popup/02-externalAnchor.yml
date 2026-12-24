@@ -1,0 +1,27 @@
+name: External Anchors
+description: |-
+  When the anchor lives outside the popup, set the `anchor` attribute to its `id`. The
+  `anchor` property also accepts an element reference.
+source: |-
+  <span id="popup-external-anchor" class="popup-external-anchor"></span>
+
+  <ltc-popup anchor="popup-external-anchor" placement="top" active>
+    <div class="popup-external-box"></div>
+  </ltc-popup>
+
+  <style>
+    .popup-external-anchor {
+      display: inline-block;
+      width: 150px;
+      height: 150px;
+      margin: 50px;
+      border: dashed 2px var(--ltc-color-neutral-600);
+    }
+
+    .popup-external-box {
+      width: 100px;
+      height: 50px;
+      background: var(--ltc-color-primary-600);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+  </style>

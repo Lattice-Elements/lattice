@@ -1,0 +1,35 @@
+name: Hover Bridge
+description: |-
+  When a gap separates the anchor from the popup, `hover-bridge` fills it with an
+  invisible element, so the pointer never leaves while traveling between them. This keeps
+  `mouseenter` and `mouseleave` handlers simple. The bridge is shown in red here for
+  clarity.
+source: |-
+  <div class="popup-hover-bridge">
+    <ltc-popup placement="top" distance="30" hover-bridge active>
+      <span data-slot="anchor"></span>
+      <div class="box"></div>
+    </ltc-popup>
+  </div>
+
+  <style>
+    .popup-hover-bridge [data-slot="anchor"] {
+      display: block;
+      width: 150px;
+      height: 150px;
+      margin: 100px 50px 25px;
+      border: dashed 2px var(--ltc-color-neutral-600);
+    }
+
+    .popup-hover-bridge .box {
+      width: 100px;
+      height: 50px;
+      background: var(--ltc-color-primary-600);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+
+    .popup-hover-bridge [data-hover-bridge] {
+      background: var(--ltc-color-danger-500);
+      opacity: 0.25;
+    }
+  </style>

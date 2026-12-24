@@ -1,0 +1,72 @@
+name: Placement
+description: |-
+  Use `placement` to set the preferred side and alignment of the popup, `distance` to move
+  it away from the anchor, and `skidding` to slide it along the anchor.
+source: |-
+  <div class="popup-placement">
+    <ltc-popup placement="top" active>
+      <span data-slot="anchor"></span>
+      <div class="box"></div>
+    </ltc-popup>
+
+    <div class="options">
+      <label>
+        Placement
+        <select name="placement">
+          <option>top</option>
+          <option>top-start</option>
+          <option>top-end</option>
+          <option>bottom</option>
+          <option>bottom-start</option>
+          <option>bottom-end</option>
+          <option>right</option>
+          <option>right-start</option>
+          <option>right-end</option>
+          <option>left</option>
+          <option>left-start</option>
+          <option>left-end</option>
+        </select>
+      </label>
+      <label>Distance <input type="range" name="distance" min="-50" max="50" value="0"></label>
+      <label>Skidding <input type="range" name="skidding" min="-50" max="50" value="0"></label>
+    </div>
+  </div>
+
+  <style>
+    .popup-placement [data-slot="anchor"] {
+      display: block;
+      width: 150px;
+      height: 150px;
+      margin: 75px auto;
+      border: dashed 2px var(--ltc-color-neutral-600);
+    }
+
+    .popup-placement .box {
+      width: 100px;
+      height: 50px;
+      background: var(--ltc-color-primary-600);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+
+    .popup-placement .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--ltc-spacing-medium);
+    }
+
+    .popup-placement label {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ltc-spacing-2x-small);
+    }
+  </style>
+
+  <script>
+    const placement = document.querySelector('.popup-placement');
+    const placementPopup = placement.querySelector('ltc-popup');
+    for (const control of placement.querySelectorAll('select, input')) {
+      control.addEventListener('input', () => {
+        placementPopup[control.name] = control.value;
+      });
+    }
+  </script>

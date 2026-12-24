@@ -1,0 +1,59 @@
+name: Arrows
+description: |-
+  Add an arrow that points at the anchor with the `arrow` attribute. Use `arrow-placement`
+  to align it to the start, end, or center of the popup instead, and `arrow-padding` to
+  keep it away from the popup's corners. Style it with `--ltc-popup-arrow-size` and
+  `--ltc-popup-arrow-color`.
+source: |-
+  <div class="popup-arrows">
+    <ltc-popup placement="top" distance="8" arrow active>
+      <span data-slot="anchor"></span>
+      <div class="box"></div>
+    </ltc-popup>
+
+    <label>
+      Arrow placement
+      <select>
+        <option>anchor</option>
+        <option>start</option>
+        <option>end</option>
+        <option>center</option>
+      </select>
+    </label>
+  </div>
+
+  <style>
+    .popup-arrows ltc-popup {
+      --ltc-popup-arrow-size: 8px;
+      --ltc-popup-arrow-color: var(--ltc-color-primary-600);
+    }
+
+    .popup-arrows [data-slot="anchor"] {
+      display: block;
+      width: 150px;
+      height: 150px;
+      margin: 75px auto 25px;
+      border: dashed 2px var(--ltc-color-neutral-600);
+    }
+
+    .popup-arrows .box {
+      width: 200px;
+      height: 50px;
+      background: var(--ltc-color-primary-600);
+      border-radius: var(--ltc-border-radius-medium);
+    }
+
+    .popup-arrows label {
+      display: inline-flex;
+      flex-direction: column;
+      gap: var(--ltc-spacing-2x-small);
+    }
+  </style>
+
+  <script>
+    const arrows = document.querySelector('.popup-arrows');
+    const arrowsSelect = arrows.querySelector('select');
+    arrowsSelect.addEventListener('input', () => {
+      arrows.querySelector('ltc-popup').arrowPlacement = arrowsSelect.value;
+    });
+  </script>
