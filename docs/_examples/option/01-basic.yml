@@ -1,0 +1,16 @@
+name: Basic
+description: |-
+  Options draw a check mark when `selected`, and support the same `prefix` and `suffix`
+  slots as menu items. Selects manage `selected` for you; these options sit in a plain
+  listbox to show their states.
+source: |-
+  <div role="listbox" aria-label="Frame" style="max-width: 250px;">
+    <ltc-option value="gold" selected>Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+    <ltc-option value="bronze" disabled>Bronze</ltc-option>
+    <ltc-option value="iron">
+      <ltc-icon data-slot="prefix" name="shield"></ltc-icon>
+      Iron
+      <kbd data-slot="suffix">I</kbd>
+    </ltc-option>
+  </div>

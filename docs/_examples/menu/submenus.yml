@@ -1,5 +1,5 @@
 name: Submenus
-description: To create a submenu, nest an `<ltc-menu data-slot="submenu">` in any menu item.
+description: To create a submenu, put menu items with `data-slot="submenu"` inside any menu item.
 source: |-
   <ltc-menu style="max-width: 200px;">
     <ltc-menu-item value="undo">Undo</ltc-menu-item>
@@ -11,18 +11,14 @@ source: |-
     <ltc-divider></ltc-divider>
     <ltc-menu-item>
       Find
-      <ltc-menu data-slot="submenu">
-        <ltc-menu-item value="find">Find…</ltc-menu-item>
-        <ltc-menu-item value="find-previous">Find Next</ltc-menu-item>
-        <ltc-menu-item value="find-next">Find Previous</ltc-menu-item>
-      </ltc-menu>
+      <ltc-menu-item data-slot="submenu" value="find">Find…</ltc-menu-item>
+      <ltc-menu-item data-slot="submenu" value="find-previous">Find Next</ltc-menu-item>
+      <ltc-menu-item data-slot="submenu" value="find-next">Find Previous</ltc-menu-item>
     </ltc-menu-item>
     <ltc-menu-item>
       Transformations
-      <ltc-menu data-slot="submenu">
-        <ltc-menu-item value="uppercase">Make uppercase</ltc-menu-item>
-        <ltc-menu-item value="lowercase">Make lowercase</ltc-menu-item>
-        <ltc-menu-item value="capitalize">Capitalize</ltc-menu-item>
-      </ltc-menu>
+      <ltc-menu-item data-slot="submenu" value="uppercase">Make uppercase</ltc-menu-item>
+      <ltc-menu-item data-slot="submenu" value="lowercase">Make lowercase</ltc-menu-item>
+      <ltc-menu-item data-slot="submenu" value="capitalize">Capitalize</ltc-menu-item>
     </ltc-menu-item>
   </ltc-menu>
