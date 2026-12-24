@@ -11,6 +11,11 @@ import {
 } from '../core/propertyValues.js';
 
 export const Active = Attribute('active', attributePresence);
+export const AriaDescribedBy = ControlAttribute(
+    'ariaDescribedBy',
+    identity,
+    'aria-describedby'
+);
 export const AriaExpanded = ControlAttribute('ariaExpanded', identity, 'aria-expanded');
 export const AriaHasPopup = ControlAttribute('ariaHasPopup', identity, 'aria-haspopup');
 export const ArrowPadding = Attribute('arrowPadding', numberValue(10), 'arrow-padding');
