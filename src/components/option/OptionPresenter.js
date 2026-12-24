@@ -1,28 +1,26 @@
-import ComponentPresenter from '../../core/ComponentPresenter.js';
-import {
-    Disabled,
-    Value,
-} from '../../mixins/properties.js';
+import { Selected } from '../../mixins/properties.js';
+import ItemPresenter from '../menu-item/ItemPresenter.js';
 import styles from './option.css';
 
-export default class OptionPresenter extends ComponentPresenter.with(
-    Disabled,
-    Value,
-) {
-    static styles = styles;
+export default class OptionPresenter extends ItemPresenter.with(Selected) {
+    static styles = [ItemPresenter.styles, styles];
 
     constructor(host) {
         super(host);
-        this.watch('disabled', () => {
-            this.host.setAttribute('aria-disabled', String(this.disabled),);
-        });
+        this.watch('selected', () => this.updateAriaSelected());
     }
 
-    get slots() {
-        return {
-            prefix: null,
-            body: () => this.createBodySlot('span'),
-            suffix: null,
-        };
+    get role() {
+        return 'option';
+    }
+
+    build() {
+        if (this.state.built) return;
+        super.build();
+        this.updateAriaSelected();
+    }
+
+    updateAriaSelected() {
+        this.host.setAttribute('aria-selected', String(this.selected));
     }
 }

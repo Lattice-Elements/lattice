@@ -6,13 +6,14 @@ import LatticePopup from '../popup/LatticePopup.js';
 /*
  * @name Menu item
  * @tag ltc-menu-item
- * @description Menu items represent a single selectable action inside a menu.
+ * @description Menu items represent a single action or choice inside a menu. Options,
+ * the choices inside a select, share their layout and slots and are documented below.
  *
  * @slot prefix - Content rendered before the item's label.
  * @default-slot body - The item's label.
  * @slot suffix - Content rendered after the item's label.
- * @slot submenu - A nested `ltc-menu` that opens beside the item on hover, click,
- * Enter, or ArrowRight. Its popup is created the first time it opens.
+ * @slot submenu - Menu items that open in a submenu beside the item on hover, click,
+ * Enter, or ArrowRight. The submenu and its popup are created the first time it opens.
  *
  * @prop {boolean} checked - Draws the item in a checked state.
  * @prop {boolean} [disabled=false] - Disables the item.

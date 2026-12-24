@@ -301,9 +301,7 @@ describe('ltc-dropdown', () => {
         function nestedMenu() {
             return `<ltc-menu>
                 <ltc-menu-item value="find">Find
-                    <ltc-menu data-slot="submenu">
-                        <ltc-menu-item value="next">Find next</ltc-menu-item>
-                    </ltc-menu>
+                    <ltc-menu-item data-slot="submenu" value="next">Find next</ltc-menu-item>
                 </ltc-menu-item>
             </ltc-menu>`;
         }

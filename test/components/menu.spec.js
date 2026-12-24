@@ -108,10 +108,8 @@ describe('ltc-menu', () => {
         function nestedMarkup() {
             return `<ltc-menu>
                 <ltc-menu-item value="find">Find
-                    <ltc-menu data-slot="submenu">
-                        <ltc-menu-item value="next">Find next</ltc-menu-item>
-                        <ltc-menu-item value="previous">Find previous</ltc-menu-item>
-                    </ltc-menu>
+                    <ltc-menu-item data-slot="submenu" value="next">Find next</ltc-menu-item>
+                    <ltc-menu-item data-slot="submenu" value="previous">Find previous</ltc-menu-item>
                 </ltc-menu-item>
                 <ltc-menu-item value="replace">Replace</ltc-menu-item>
             </ltc-menu>`;
@@ -119,7 +117,7 @@ describe('ltc-menu', () => {
 
         function parts(menu) {
             const [find, replace] = items(menu);
-            const [next, previous] = find.submenu.querySelectorAll(':scope > ltc-menu-item');
+            const [next, previous] = find.querySelectorAll(':scope > [data-slot="submenu"]');
             return { find, replace, next, previous };
         }
 

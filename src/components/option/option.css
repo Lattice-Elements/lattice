@@ -1,37 +1,7 @@
 .ltc-option {
-    display: flex;
-    align-items: center;
-    position: relative;
-    font-family: var(--ltc-font-sans);
-    font-size: var(--ltc-font-size-medium);
-    font-weight: var(--ltc-font-weight-normal);
-    line-height: var(--ltc-line-height-normal);
-    letter-spacing: var(--ltc-letter-spacing-normal);
-    color: var(--ltc-color-neutral-700);
-    padding: var(--ltc-spacing-x-small);
-    padding-right: var(--ltc-spacing-medium);
-    transition: var(--ltc-transition-fast) fill;
-    cursor: pointer;
-
-    /* children */
-    > [data-slot="prefix"],
-    > [data-slot="suffix"] {
-        flex: 0 0 auto;
-        display: flex;
-        align-items: center;
-    }
-
-    > [data-slot="body"] {
-        flex: 1 1 auto;
-        display: inline-block;
-        line-height: var(--ltc-line-height-dense);
-    }
-
-    /* states */
-    &:active,
-    &:hover {
-        background-color: var(--ltc-color-primary-600);
-        color: var(--ltc-color-neutral-0);
-        opacity: 1;
+    /* markers */
+    &[selected]::before {
+        content: '';
+        mask-image: var(--ltc-item-check);
     }
 }

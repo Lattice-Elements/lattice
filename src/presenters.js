@@ -16,6 +16,7 @@ export { default as MenuPresenter } from './components/menu/MenuPresenter.js';
 export {
     default as MenuItemPresenter
 } from './components/menu-item/MenuItemPresenter.js';
+export { default as OptionPresenter } from './components/option/OptionPresenter.js';
 export { default as PopupPresenter } from './components/popup/PopupPresenter.js';
 export {
     default as TooltipPresenter
