@@ -2,6 +2,13 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { Disabled, Value } from '../../mixins/properties.js';
 import itemStyles from './item.css';
 
+function textOutsideSlots(host) {
+    let text = '';
+    for (const node of host.childNodes)
+        if (!node.dataset?.slot) text += node.textContent;
+    return text.trim();
+}
+
 export default class ItemPresenter extends ComponentPresenter.with(
     Disabled,
     Value,
@@ -42,7 +49,8 @@ export default class ItemPresenter extends ComponentPresenter.with(
     }
 
     getTextLabel() {
-        return this.body?.textContent.trim() ?? '';
+        if (this.body) return this.body.textContent.trim();
+        return textOutsideSlots(this.host);
     }
 
     handleClick() {

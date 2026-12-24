@@ -4,4 +4,10 @@
         content: '';
         mask-image: var(--ltc-item-check);
     }
+
+    /* states */
+    &[current]:not([disabled]) {
+        background-color: var(--ltc-color-neutral-100);
+        color: var(--ltc-color-neutral-1000);
+    }
 }

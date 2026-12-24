@@ -13,6 +13,8 @@ import OptionPresenter from './OptionPresenter.js';
  * @default-slot body - The option's label.
  * @slot suffix - Content rendered after the option's label.
  *
+ * @prop {boolean} [current=false] - Highlights the option that keyboard actions apply
+ * to. Selects manage it while open.
  * @prop {boolean} [disabled=false] - Disables the option.
  * @prop {boolean} [selected=false] - Draws the option as selected.
  * @prop {string} value - The value associated with the option.
@@ -21,6 +23,7 @@ import OptionPresenter from './OptionPresenter.js';
  */
 class LatticeOption extends LatticeComponent.present(OptionPresenter) {
     static defaultTagName = 'ltc-option';
+    static isOption = true;
 }
 
 export default LatticeOption;
