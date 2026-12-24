@@ -17,7 +17,7 @@ export default class ComponentPresenter {
             delete descriptors.reflectedProps;
             delete descriptors.attributeChanged;
             delete descriptors.init;
-            delete descriptors.sync;
+            delete descriptors.afterBuild;
             for (const key in descriptors)
                 applyProperty(owner, mixin, key);
             Object.defineProperties(Mixed.prototype, descriptors);
@@ -175,6 +175,6 @@ export default class ComponentPresenter {
         this.state.built = true;
         this.buildSlots();
         for (const mixin of this.constructor.mixins || [])
-            mixin.sync?.call(this);
+            mixin.afterBuild?.call(this);
     }
 }

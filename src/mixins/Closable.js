@@ -4,7 +4,7 @@ import { attributePresence } from '../core/propertyValues.js';
 const Closable = Attribute('closable', attributePresence);
 
 Closable.init = function() {
-    this.watch('closable', () => Closable.sync.call(this));
+    this.watch('closable', () => Closable.afterBuild.call(this));
 };
 
 Closable.createCloseButton = function() {
@@ -23,7 +23,7 @@ Closable.attachCloseButton = function() {
     this.host.append(this.state.closeButton);
 };
 
-Closable.sync = function() {
+Closable.afterBuild = function() {
     if (this.closable && !this.state.closeButton?.isConnected)
         this.attachCloseButton();
     if (!this.closable && this.state.closeButton?.isConnected)

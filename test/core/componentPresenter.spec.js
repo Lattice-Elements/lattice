@@ -109,12 +109,12 @@ describe('ComponentPresenter slot construction', () => {
 });
 
 describe('ComponentPresenter mixin lifecycle', () => {
-    it('merges defaults, applies initial values and syncs once on build', () => {
-        let syncCount = 0;
+    it('merges defaults, applies initial values and runs afterBuild once', () => {
+        let afterBuildCount = 0;
         const mixin = {
             id: 'Lifecycle',
             init() { return { status: 'default' }; },
-            sync() { syncCount++; },
+            afterBuild() { afterBuildCount++; },
         };
         class Presenter extends ComponentPresenter.with(mixin) {
             constructor(root) {
@@ -124,9 +124,24 @@ describe('ComponentPresenter mixin lifecycle', () => {
         const presenter = new Presenter(document.createElement('div'));
 
         expect(presenter.state.status).toBe('initial');
-        expect(syncCount).toBe(0);
+        expect(afterBuildCount).toBe(0);
         presenter.build();
         presenter.build();
-        expect(syncCount).toBe(1);
+        expect(afterBuildCount).toBe(1);
+    });
+
+    it('keeps a sync property separate from the afterBuild hook', () => {
+        const Sync = {
+            id: 'Sync',
+            props: ['sync'],
+            get sync() { return this.host.dataset.sync; },
+        };
+        class Presenter extends ComponentPresenter.with(Sync) {}
+        const host = document.createElement('div');
+        host.dataset.sync = 'width';
+        const presenter = new Presenter(host);
+
+        expect(() => presenter.build()).not.toThrow();
+        expect(presenter.sync).toBe('width');
     });
 });

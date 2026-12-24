@@ -103,7 +103,7 @@ Before completing a code-changing task:
 
 **7.3.** Compose properties from mixins. Reuse the shared mixins in `src/mixins/properties.js` before creating new ones, and create new ones with the `Attribute`, `ControlAttribute`, and `ControlProperty` factories. Use `Attribute` for state reflected on the host, `ControlAttribute` for attributes forwarded to the native control, and `ControlProperty` for IDL properties forwarded to the native control.
 
-**7.4.** Put reusable behavior in a behavior mixin under `src/mixins/` following the existing shape: an `id`, optional `init` that registers watchers, optional `sync` run after build, and `create*` and `attach*` methods that presenters may override. A presenter overrides `attach*` to place a generated node, as `DetailsPresenter.attachChevron` does.
+**7.4.** Put reusable behavior in a behavior mixin under `src/mixins/` following the existing shape: an `id`, optional `init` that registers watchers, optional `afterBuild` run after build, and `create*` and `attach*` methods that presenters may override. A presenter overrides `attach*` to place a generated node, as `DetailsPresenter.attachChevron` does.
 
 **7.5.** React to state through `watch(key, callback)` and `changed(key)`. Reflected `Attribute` properties notify through `attributeChangedCallback`; do not call `changed` for them from the host's own presenter.
 

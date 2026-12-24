@@ -4,7 +4,7 @@ import { attributePresence } from '../core/propertyValues.js';
 const Arrow = Attribute('arrow', attributePresence);
 
 Arrow.init = function() {
-    this.watch('arrow', () => Arrow.sync.call(this));
+    this.watch('arrow', () => Arrow.afterBuild.call(this));
 };
 
 Arrow.createArrow = function() {
@@ -19,7 +19,7 @@ Arrow.attachArrow = function() {
     this.control.append(this.state.arrow);
 };
 
-Arrow.sync = function() {
+Arrow.afterBuild = function() {
     if (this.arrow && !this.state.arrow?.isConnected)
         this.attachArrow();
     if (!this.arrow && this.state.arrow?.isConnected)

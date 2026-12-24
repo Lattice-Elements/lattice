@@ -4,10 +4,10 @@ import { attributePresence } from '../core/propertyValues.js';
 const Loading = Attribute('loading', attributePresence);
 
 Loading.init = function() {
-    this.watch('loading', () => Loading.sync.call(this));
+    this.watch('loading', () => Loading.afterBuild.call(this));
 };
 
-Loading.sync = function() {
+Loading.afterBuild = function() {
     if (this.loading) this.host.setAttribute('aria-busy', 'true');
     if (!this.loading) this.host.removeAttribute('aria-busy');
 };

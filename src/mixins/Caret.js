@@ -4,7 +4,7 @@ import { attributePresence } from '../core/propertyValues.js';
 const Caret = Attribute('caret', attributePresence);
 
 Caret.init = function() {
-    this.watch('caret', () => Caret.sync.call(this));
+    this.watch('caret', () => Caret.afterBuild.call(this));
 };
 
 Caret.createCaret = function() {
@@ -20,7 +20,7 @@ Caret.attachCaret = function() {
     this.control.append(this.state.caret);
 };
 
-Caret.sync = function() {
+Caret.afterBuild = function() {
     if (this.caret && !this.state.caret?.isConnected)
         this.attachCaret();
     if (!this.caret && this.state.caret?.isConnected)
