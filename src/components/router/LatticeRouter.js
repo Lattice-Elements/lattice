@@ -4,18 +4,23 @@ import RouterPresenter from './RouterPresenter.js';
 /**
  * @name Router
  * @tag ltc-router
- * @description Chooses to render a view based on a provided value.
+ * @description Routers show the child `ltc-view` whose value matches their own and
+ * can animate between views. A router follows the selection of any element whose
+ * `publish` key it lists in `subscribe`, such as tabs or a tree, wherever that
+ * element sits in the document. Mark an ancestor with `ltc-scope` to keep keys local
+ * to a repeated fragment.
  *
+ * @prop {string} value - The value of the view to show. Defaults to the first view.
  * @prop {string} [transition=none] - The transition to use when the view changes.
  * @values transition: none, fade, carousel
+ * @prop {string} subscribe - Space-separated `publish` keys whose selection the
+ * router follows.
+ *
+ * @method onSelectionChange(selection) - Shows the view matching the last value of a
+ * published selection.
  */
 class LatticeRouter extends LatticeComponent.present(RouterPresenter) {
     static defaultTagName = 'ltc-router';
-
-    onSelectionChange(selection) {
-        if (!selection.length) return;
-        this.value = selection.at(-1);
-    }
 }
 
 export default LatticeRouter;

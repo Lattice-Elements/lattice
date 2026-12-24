@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { publishedSelection } from '../../core/selectionPublishing.js';
 import { writeAttribute } from '../../core/shared.js';
 import { Transition, Value } from '../../mixins/properties.js';
 import { viewsOf, viewValue } from './routerViews.js';
@@ -9,6 +10,10 @@ class RouterPresenter extends ComponentPresenter.with(
     Value,
 ) {
     static styles = styles;
+
+    static get methods() {
+        return ['onSelectionChange'];
+    }
 
     constructor(host) {
         super(host);
@@ -24,7 +29,14 @@ class RouterPresenter extends ComponentPresenter.with(
     }
 
     get initialValue() {
-        return this.value ?? viewValue(this.activeView ?? this.views[0]);
+        return publishedSelection(this.host).at(-1)
+            ?? this.value
+            ?? viewValue(this.activeView ?? this.views[0]);
+    }
+
+    onSelectionChange(selection) {
+        if (!selection.length) return;
+        this.value = selection.at(-1);
     }
 
     viewFor(value) {

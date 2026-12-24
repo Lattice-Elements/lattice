@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { provisionNodes } from '../../core/provision.js';
+import { publishSelection } from '../../core/selectionPublishing.js';
 import { SelectionMode, Size } from '../../mixins/properties.js';
 import styles from './tree.css';
 
@@ -49,6 +50,7 @@ export default class TreePresenter extends ComponentPresenter.with(
             node.select();
         this.#selection = nodes;
         this.emit('ltc-selection-change', { selection: this.selection });
+        publishSelection(this.host, this.selection);
     }
 
     clear() {

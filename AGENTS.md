@@ -40,7 +40,7 @@ Before completing a code-changing task:
 
 **3.1.** Prefer structural dispatch over conditional dispatch. When several behaviors implement the same concept, represent them as separate implementations rather than branches in one function.
 
-**3.2.** The Strategy pattern is a favored pattern in this codebase. Seriously consider it for most problems involving varying behavior, multiple cases, recognition, or dispatch. Existing examples: `src/core/coordinationStrategies.js`, the `attach` map in `InputPresenter`, and `tasks/docs/jsDocStrategies.js`.
+**3.2.** The Strategy pattern is a favored pattern in this codebase. Seriously consider it for most problems involving varying behavior, multiple cases, recognition, or dispatch. Existing examples: the select mode registry in `src/components/select/selectModes.js`, the `attach` map in `InputPresenter`, and `tasks/docs/jsDocStrategies.js`.
 
 **3.3.** Strategy systems should normally use an explicitly ordered registry. The first matching strategy owns the input.
 
@@ -118,7 +118,7 @@ Before completing a code-changing task:
 
 **7.10.** List every Lattice element a component creates in its `dependencies`, such as `LatticeIcon` for a component that creates `ltc-icon`.
 
-**7.11.** Prefer small event-based contracts between components. Emit completed user actions with `this.emit('ltc-<action>', detail)`. Cross-component wiring that is not parent-child belongs in a coordination strategy, not in direct references between components.
+**7.11.** Prefer small event-based contracts between components. Emit completed user actions with `this.emit('ltc-<action>', detail)`. Cross-component wiring that is not parent-child goes through keyed `publish`/`subscribe` attributes (`src/core/selectionPublishing.js`), not direct references between components.
 
 **7.12.** Put component DOM lookups in named getters, as `RouterPresenter.views` does. Do not scatter `querySelector` results throughout presenter methods.
 

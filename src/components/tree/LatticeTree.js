@@ -12,6 +12,8 @@ import TreePresenter from './TreePresenter.js';
  * @prop {string} [selection-mode=single] - The selection mode to use for items in the
  * tree.
  * @values selection-mode: single, multiple, leaf
+ * @prop {string} publish - A key that subscribers, such as routers, use to follow
+ * the tree's selection.
  * @prop {string} [size=medium] - The size to use for items in the tree.
  * @values size: small, medium, large
  *
