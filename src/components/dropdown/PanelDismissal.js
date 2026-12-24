@@ -1,4 +1,4 @@
-export default class DropdownDismissal {
+export default class PanelDismissal {
     #listening = false;
 
     constructor(presenter) {
