@@ -1,11 +1,8 @@
 name: Checkbox Menu Items
 description: |-
-  Set the type attribute to checkbox to create a menu item that will toggle on and off 
-  when selected. You can use the checked attribute to set the initial state.
-
-  Checkbox menu items are visually indistinguishable from regular menu items. Their 
-  ability to be toggled is primarily inferred from context, much like you’d find in the
-  menu of a native app.
+  Set the type attribute to checkbox to create a menu item that toggles on and off
+  when selected. Use the checked attribute to set the initial state. Checked items
+  draw a check mark in the item's marker column.
 source: |-
   <ltc-menu style="max-width: 200px;">
     <ltc-menu-item type="checkbox">Autosave</ltc-menu-item>

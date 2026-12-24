@@ -1,0 +1,11 @@
+name: Radio Menu Items
+description: |-
+  Set the type attribute to radio to mark the item that represents the current choice.
+  Checked radio items draw a dot in the item's marker column. Selecting a radio item
+  emits `ltc-select` and leaves updating `checked` to you.
+source: |-
+  <ltc-menu style="max-width: 200px;">
+    <ltc-menu-item type="radio" checked>Left</ltc-menu-item>
+    <ltc-menu-item type="radio">Center</ltc-menu-item>
+    <ltc-menu-item type="radio">Right</ltc-menu-item>
+  </ltc-menu>

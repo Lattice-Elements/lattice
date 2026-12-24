@@ -1,0 +1,36 @@
+name: Submenus
+description: |-
+  Nest an `<ltc-menu data-slot="submenu">` in a menu item to open a submenu beside it.
+  Submenus open on hover, click, Enter, or ArrowRight, and ArrowLeft returns to the parent.
+  Selecting an item in any submenu closes the dropdown.
+source: |-
+  <ltc-dropdown>
+    <ltc-button data-slot="trigger" caret>Edit</ltc-button>
+    <ltc-menu style="max-width: 200px;">
+      <ltc-menu-item value="undo">Undo</ltc-menu-item>
+      <ltc-menu-item value="redo">Redo</ltc-menu-item>
+      <ltc-divider></ltc-divider>
+      <ltc-menu-item>
+        Find
+        <ltc-menu data-slot="submenu">
+          <ltc-menu-item value="find">Find…</ltc-menu-item>
+          <ltc-menu-item value="find-next">Find Next</ltc-menu-item>
+          <ltc-menu-item value="find-previous">Find Previous</ltc-menu-item>
+        </ltc-menu>
+      </ltc-menu-item>
+      <ltc-menu-item>
+        Transformations
+        <ltc-menu data-slot="submenu">
+          <ltc-menu-item value="uppercase">Make uppercase</ltc-menu-item>
+          <ltc-menu-item value="lowercase">Make lowercase</ltc-menu-item>
+          <ltc-menu-item>
+            Case style
+            <ltc-menu data-slot="submenu">
+              <ltc-menu-item type="radio" checked value="sentence">Sentence case</ltc-menu-item>
+              <ltc-menu-item type="radio" value="title">Title Case</ltc-menu-item>
+            </ltc-menu>
+          </ltc-menu-item>
+        </ltc-menu>
+      </ltc-menu-item>
+    </ltc-menu>
+  </ltc-dropdown>

@@ -3,7 +3,7 @@ description: Add content to the start and end of menu items using the `prefix` a
 source: |-
   <ltc-menu style="max-width: 250px;">
     <ltc-menu-item>
-      <ltc-icon slot="prefix" name="house"></ltc-icon>
+      <ltc-icon data-slot="prefix" name="house"></ltc-icon>
       Home
     </ltc-menu-item>
   

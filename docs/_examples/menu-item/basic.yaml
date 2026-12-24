@@ -15,6 +15,6 @@ source: |-
     </ltc-menu-item>
     <ltc-menu-item>
       Suffix Hotkey
-      <kbd data-slot="suffix">Ctrl+H</ltc-icon>
+      <kbd data-slot="suffix">Ctrl+H</kbd>
     </ltc-menu-item>
   </ltc-menu>
