@@ -43,6 +43,7 @@
     "test:package": "node tasks/test-package.js",
     "validate:package": "node tasks/validate-package.js",
     "test:docs": "node tasks/docs/test.js",
+    "review:docs": "node tasks/docs/review.js",
     "bench": "node tasks/bench.js",
     "bench:capacity": "node tasks/capacity.js",
     "bench:capacity:summary": "node tasks/capacity-summary.js",
