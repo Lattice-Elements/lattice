@@ -75,7 +75,7 @@ class ButtonStates extends StateStrategy {
     static label = 'button';
     static selector = [
         'ltc-button:not([data-slot])',
-        'button:not([data-slot], ltc-button *)',
+        'button:not([data-slot], ltc-button *, .ltc-select-clear)',
     ].join(', ');
 
     async states() {
@@ -172,9 +172,22 @@ class HoverStates extends StateStrategy {
     }
 }
 
+class SelectListStates extends StateStrategy {
+    static label = 'select list';
+    static selector = 'ltc-select:not([disabled]) > .ltc-select-combobox';
+
+    async states() {
+        return [{ label: `${this.name} opened`, apply: () => this.control.click() }];
+    }
+
+    async reset() {
+        await this.control.page().mouse.click(1, 1);
+    }
+}
+
 class SubmenuStates extends StateStrategy {
     static label = 'submenu';
-    static selector = '[aria-haspopup="menu"]';
+    static selector = 'ltc-menu-item[aria-haspopup="menu"]';
 
     async states() {
         return [{ label: `${this.name} opened`, apply: () => this.open() }];
@@ -185,14 +198,14 @@ class SubmenuStates extends StateStrategy {
             const items = [];
             for (let element = item; element; element = element.parentElement)
                 if (element.hasSubmenu) items.unshift(element);
-            item.closest('ltc-dropdown')?.show();
+            item.closest('ltc-dropdown, ltc-select')?.show();
             for (const owner of items) owner.showSubmenu();
         });
     }
 
     async reset() {
         await this.control.evaluate(item => {
-            item.closest('ltc-dropdown')?.hide();
+            item.closest('ltc-dropdown, ltc-select')?.hide();
             let outermost = item;
             for (let element = item; element; element = element.parentElement)
                 if (element.hasSubmenu) outermost = element;
@@ -216,6 +229,7 @@ export const stateStrategies = [
     RangeStates,
     ButtonStates,
     TriggerStates,
+    SelectListStates,
     SubmenuStates,
     HoverStates,
     ScrollStates,
