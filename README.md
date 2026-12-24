@@ -87,7 +87,7 @@ must not be interpreted as single-component latency.
 
 | Library | Benchmarked components | Notes |
 | --- | --- | --- |
-| Lattice | alert, badge, button, button group, card, checkbox, details, divider, dropdown, icon, input, menu, menu item, multi-select, nested menu, nested menu (provisioned), option, popup, select, tooltip, tree, tree item | Reference implementations that currently have lifecycle scenarios |
+| Lattice | alert, badge, button, button group, card, checkbox, details, divider, dropdown, icon, input, menu, menu item, multi-select, nested menu, nested menu (provisioned), option, popup, select, tab, tab group, tab panel, tooltip, tree, tree item | Reference implementations that currently have lifecycle scenarios |
 | Shoelace | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, nested menu, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item, visually hidden | All planned component names except `shadow`, plus a nested menu scenario |
 | Web Awesome | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item | All planned component names except `shadow` and `visually-hidden`; `wa-dropdown` and `wa-dropdown-item` also represent menu and menu item |
 | Lion | button, checkbox, details, dialog, drawer, icon, input, multi-select, option, radio, radio group, range, select, switch, tab group, textarea, tooltip | Unstyled white-label components; only public visual primitives with reasonably matching behavior are included |
@@ -105,6 +105,9 @@ submenus instead: a dropdown whose menu holds three submenus of four checkbox
 items each, modelled on a nested select-like field. The provisioned variant builds
 the same menu from data with `provision()`, which creates each submenu's items
 only when that submenu first opens.
+Lattice has no tab group element: its tab group scenario is `ltc-tabs` publishing
+to an `ltc-router` inside an `ltc-scope` wrapper, and its tab panel scenario is an
+`ltc-view`.
 FAST Components was considered but is deprecated on npm, while FAST Element is
 an authoring framework rather than a prebuilt component library. Radix UI was
 also considered, but its primitives are React components rather than custom

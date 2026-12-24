@@ -678,6 +678,33 @@ export const fixtures = {
             update: element => { element.value = ['review', 'approved']; }
         }
     },
+    tab: {
+        lattice: {
+            markup: '<ltc-tab value="activity">Activity</ltc-tab>',
+            update: element => { element.disabled = true; }
+        }
+    },
+    'tab-group': {
+        lattice: {
+            markup: `<div ltc-scope>
+                <ltc-tabs publish="project">
+                    <ltc-tab value="overview">Overview</ltc-tab>
+                    <ltc-tab value="activity">Activity</ltc-tab>
+                </ltc-tabs>
+                <ltc-router subscribe="project">
+                    <ltc-view value="overview">Project summary and status.</ltc-view>
+                    <ltc-view value="activity">Recent project changes.</ltc-view>
+                </ltc-router>
+            </div>`,
+            update: element => { element.querySelector('ltc-tabs').placement = 'start'; }
+        }
+    },
+    'tab-panel': {
+        lattice: {
+            markup: '<ltc-view value="activity">Recent project changes.</ltc-view>',
+            update: element => { element.active = true; }
+        }
+    },
     tooltip: {
         lattice: {
             markup: `<ltc-tooltip content="View project details" placement="top">
