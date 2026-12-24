@@ -68,11 +68,9 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     }
 
     updateCheckIcon() {
-        if (this.checked || this.indeterminate) {
-            this.box.append(this.checkIcon);
-        } else if (this.checkIcon.isConnected) {
-            this.checkIcon.remove();
-        }
+        if (this.checked || this.indeterminate)
+            return this.box.append(this.checkIcon);
+        this.checkIcon.remove();
     }
 
     get slots() {

@@ -1,6 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import styles from './popup.css';
-import { computePosition } from '@floating-ui/dom';
 import {
     Active, ArrowPlacement, Distance, Placement, Skidding
 } from '../../mixins/properties.js';

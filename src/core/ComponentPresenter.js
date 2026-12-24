@@ -37,7 +37,7 @@ export default class ComponentPresenter {
             Object.defineProperty(Proxied.prototype, method, {
                 writable: true,
                 configurable: true,
-                value: function() {
+                value() {
                     return this.control[method](...arguments);
                 }
             });
@@ -77,7 +77,7 @@ export default class ComponentPresenter {
             ? [keyOrKeys]
             : keyOrKeys;
         for (const key of keys) {
-            this.#watchers[key] ||= []
+            this.#watchers[key] ||= [];
             this.#watchers[key].push(callback);
         }
     }

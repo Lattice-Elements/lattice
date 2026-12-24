@@ -81,10 +81,10 @@ export default class InputPresenter extends ComponentPresenter.with(
 
     static {
         Object.assign(this.prototype.attach, {
-            label: function (nodes) { this.host.prepend(...nodes); },
-            prefix: function (nodes) { this.box.prepend(...nodes); },
-            suffix: function (nodes) { this.box.append(...nodes); },
-            'help-text': function (nodes) { this.host.append(...nodes); },
+            label(nodes) { this.host.prepend(...nodes); },
+            prefix(nodes) { this.box.prepend(...nodes); },
+            suffix(nodes) { this.box.append(...nodes); },
+            'help-text'(nodes) { this.host.append(...nodes); },
         });
     }
 

@@ -16,7 +16,7 @@ const icons = {
     'record-circle': recordCircle,
     spinner,
     unchecked: '',
-}
+};
 
 export default class CoreIconLibrary extends IconLibrary {
     resolveIconSVG(iconName) {

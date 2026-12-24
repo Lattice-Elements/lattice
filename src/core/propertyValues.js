@@ -37,7 +37,7 @@ export function numberValue(defaultValue = 0){
         write(value) {
             return Number(value);
         }
-    }
+    };
 }
 
 export function fallback(defaultValue) {

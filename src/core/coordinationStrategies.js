@@ -1,5 +1,5 @@
 const coordinationStrategies = {
-    selection: function() {
+    selection() {
         this.on('ltc-selection-change', event => {
             if (event.target.getAttribute?.('publish') !== 'selection')
                 return;
@@ -9,7 +9,7 @@ const coordinationStrategies = {
                 subscriber.onSelectionChanged?.(event);
         });
     }
-}
+};
 
 export function getCoordinationStrategy(type) {
     if (!Object.hasOwn(coordinationStrategies, type))

@@ -5,7 +5,7 @@ const libraries = new Map();
 
 export function registerIconLibrary(libraryId, library, overwrite = false) {
     const instance = typeof library === 'function' ? new library() : library;
-    if (!(instance instanceof IconLibrary) || typeof instance.resolveIconSVG !== 'function')
+    if (!(instance instanceof IconLibrary))
         throw new Error('Library must be an instance of IconLibrary.');
     if (libraries.has(libraryId) && !overwrite)
         throw new Error(`Library ${libraryId} already exists`);
