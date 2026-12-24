@@ -14,7 +14,7 @@ class LatticeRouter extends LatticeComponent.present(RouterPresenter) {
 
     onSelectionChange(selection) {
         if (!selection.length) return;
-        this.value = selection.pop();
+        this.value = selection.at(-1);
     }
 }
 

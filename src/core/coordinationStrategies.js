@@ -6,7 +6,7 @@ const coordinationStrategies = {
             event.stopPropagation();
             const subscribers = this.querySelectorAll('[subscribe~="selection"]');
             for (const subscriber of subscribers)
-                subscriber.onSelectionChanged?.(event);
+                subscriber.onSelectionChange?.(event.detail.selection);
         });
     }
 };
