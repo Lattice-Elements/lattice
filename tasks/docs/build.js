@@ -64,10 +64,13 @@ const DOCS_STYLESHEET_DEST = 'build/docs/assets/docs.css';
 const COMPONENT_SNAPSHOT_OUTDIR = 'build/docs/assets/components';
 
 const HEADING_PATTERN = /<h([123])\s+id="([^"]+)">([^<]+)<\/h[123]>/g;
-const CODE_BLOCK_PATTERN =
-    /<pre>\s*<code class="language-([a-z]+)">([\s\S]*?)<\/code>\s*<\/pre>/g;
-const LIVE_EXAMPLE_OPEN_TAG_PATTERN =
-    /<ltc-playground\s+class="example"\s+data-playground="([a-z-]+)"\s+id="([^"]+)"\s*>/g;
+const CODE_BLOCK_PATTERN
+    = /<pre>\s*<code class="language-([a-z]+)">([\s\S]*?)<\/code>\s*<\/pre>/g;
+const LIVE_EXAMPLE_OPEN_TAG_PATTERN = new RegExp(
+    '<ltc-playground\\s+class="example"\\s+data-playground="([a-z-]+)"'
+        + '\\s+id="([^"]+)"\\s*>',
+    'g'
+);
 const LAYOUT_PLACEHOLDER_PATTERN = /\{\{(\w+)}}/g;
 const PAGE_SCRIPTS = {
     capacity: './assets/capacity.js',
@@ -78,8 +81,8 @@ const HTML_ENTITIES = {
     gt: '>',
     amp: '&',
     quot: '"',
-    apos: "'",
-    '#39': "'",
+    apos: '\'',
+    '#39': '\'',
 };
 
 const ENTITY_PATTERN = /&(lt|gt|amp|quot|apos|#39);/g;
@@ -96,8 +99,6 @@ hljs.registerLanguage('xml', xml);
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('javascript', javascript);
 hljs.registerLanguage('css', css);
-
-const TOC_SUBSECTION_LEVEL = '3';
 
 function decodeHtmlEntities(value) {
     return value.replace(ENTITY_PATTERN, (_, entity) => HTML_ENTITIES[entity]);
@@ -128,7 +129,9 @@ function highlightOneCodeBlock(language, escapedCode) {
         throw new Error(`Unknown code language: ${language}`);
 
     const rawCode = decodeHtmlEntities(escapedCode);
-    const highlightedCode = hljs.highlight(rawCode, { language: highlightLanguage }).value;
+    const highlightedCode = hljs
+        .highlight(rawCode, { language: highlightLanguage })
+        .value;
 
     return renderCodePanel({ language, highlightedCode });
 }
@@ -190,8 +193,8 @@ function renderPageScripts(scripts = []) {
 }
 
 async function buildPage(page, allPages, layoutHtml) {
-    const rawContent = page.content ??
-        await readFile(PAGE_FRAGMENT_PATH(page.slug), 'utf8');
+    const rawContent = page.content
+        ?? await readFile(PAGE_FRAGMENT_PATH(page.slug), 'utf8');
 
     const tableOfContents = buildTableOfContents(rawContent);
     const withHighlightedCode = highlightCodeBlocks(rawContent);

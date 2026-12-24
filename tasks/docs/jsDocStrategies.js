@@ -16,34 +16,43 @@ function tagStrategy(pattern, apply) {
 
 const PROP_DEFAULT_PATTERN = /^\[([\w-]+)(?:=(.+))?]$/;
 const PROP_NAME_PATTERN = /^[\w-]+$/;
+const NAME_TAG_PATTERN = /^@name\s+(.+)$/;
+const TAG_TAG_PATTERN = /^@tag\s+(\S+)$/;
+const DESCRIPTION_TAG_PATTERN = /^@description\s+(.+)$/;
+const SLOT_TAG_PATTERN = /^@(default-)?slot\s+([\w-]+)\s+-\s+(.+)$/;
+const PROP_TAG_PATTERN = /^@prop\s+\{([^}]+)}\s+(\S+)\s+-\s+(.+)$/;
+const VALUES_TAG_PATTERN = /^@values\s+([\w-]+)\s*:\s*(.+)$/;
+const METHOD_TAG_PATTERN = /^@method\s+(\S+)\s+-\s+(.+)$/;
 
 function parsePropertyToken(token, className) {
     const defaultMatch = token.match(PROP_DEFAULT_PATTERN);
-    if (defaultMatch) return { name: defaultMatch[1], default: defaultMatch[2] ?? null };
+    if (defaultMatch)
+        return { name: defaultMatch[1], default: defaultMatch[2] ?? null };
     if (PROP_NAME_PATTERN.test(token)) return { name: token, default: null };
     throw new Error(`Invalid @prop name for ${className}: ${token}`);
 }
 
 const Strategies = [
-    tagStrategy(/^@name\s+(.+)$/, (doc, match) => {
+    tagStrategy(NAME_TAG_PATTERN, (doc, match) => {
         doc.name = match[1];
     }),
-    tagStrategy(/^@tag\s+(\S+)$/, (doc, match) => {
+    tagStrategy(TAG_TAG_PATTERN, (doc, match) => {
         doc.tag = match[1];
     }),
-    tagStrategy(/^@description\s+(.+)$/, (doc, match) => {
+    tagStrategy(DESCRIPTION_TAG_PATTERN, (doc, match) => {
         doc.description = match[1];
     }),
-    tagStrategy(/^@(default-)?slot\s+([\w-]+)\s+-\s+(.+)$/, (doc, match) => {
+    tagStrategy(SLOT_TAG_PATTERN, (doc, match) => {
         doc.slots.push({
             name: match[2],
             description: match[3],
             isDefault: Boolean(match[1])
         });
     }),
-    tagStrategy(/^@prop\s+\{([^}]+)}\s+(\S+)\s+-\s+(.+)$/, (doc, match, options) => {
+    tagStrategy(PROP_TAG_PATTERN, (doc, match, options) => {
         const { propertiesByName, className } = options;
-        const { name, default: defaultValue } = parsePropertyToken(match[2], className);
+        const { name, default: defaultValue }
+            = parsePropertyToken(match[2], className);
         const property = {
             name,
             type: match[1],
@@ -54,14 +63,17 @@ const Strategies = [
         doc.properties.push(property);
         propertiesByName.set(name, property);
     }),
-    tagStrategy(/^@values\s+([\w-]+)\s*:\s*(.+)$/, (doc, match, options) => {
+    tagStrategy(VALUES_TAG_PATTERN, (doc, match, options) => {
         const { propertiesByName, className } = options;
         const property = propertiesByName.get(match[1]);
-        if (!property)
-            throw new Error(`@values for unknown property ${match[1]} on ${className}`);
+        if (!property) {
+            throw new Error(
+                `@values for unknown property ${match[1]} on ${className}`
+            );
+        }
         property.values = match[2];
     }),
-    tagStrategy(/^@method\s+(\S+)\s+-\s+(.+)$/, (doc, match) => {
+    tagStrategy(METHOD_TAG_PATTERN, (doc, match) => {
         doc.methods.push({ signature: match[1], description: match[2] });
     }),
 ];

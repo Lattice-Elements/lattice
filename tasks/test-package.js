@@ -28,7 +28,8 @@ async function serveFile(request, response) {
     }
 
     try {
-        response.setHeader('Content-Type', contentTypes[extname(path)] || 'application/octet-stream');
+        const contentType = contentTypes[extname(path)] || 'application/octet-stream';
+        response.setHeader('Content-Type', contentType);
         response.end(await readFile(path));
     } catch {
         response.writeHead(404).end();
@@ -117,7 +118,9 @@ async function main() {
         console.log('[package] browser ESM, theme, and IIFE smoke tests passed');
     } finally {
         await browser?.close();
-        await new Promise(resolvePromise => server.close(resolvePromise));
+        await new Promise(resolvePromise => {
+            server.close(resolvePromise);
+        });
     }
 }
 

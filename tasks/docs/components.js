@@ -33,12 +33,16 @@ const COMPONENTS_INDEX_PATH = 'src/components.js';
 const COMPONENTS_GROUP = 'Components';
 const TAG_PREFIX_PATTERN = /^ltc-/;
 
+const COMMENT_PREFIX_PATTERN = /^\s*\*\s?/;
 const EXPORT_PATTERN = /export\s*{\s*default\s+as\s+(\w+)\s*}\s*from\s*'([^']+)'/g;
 
 function parseComponentIndex(source) {
     const exports = [...source.matchAll(EXPORT_PATTERN)];
-    if (!exports.length)
-        throw new Error(`Could not find the components export in ${COMPONENTS_INDEX_PATH}`);
+    if (!exports.length) {
+        throw new Error(
+            `Could not find the components export in ${COMPONENTS_INDEX_PATH}`
+        );
+    }
     const filesByClass = new Map(exports.map(
         ([, className, specifier]) => [className, specifier]
     ));
@@ -62,7 +66,7 @@ function extractCommentLines(source, className) {
     const lines = source
         .slice(commentStart + 2, commentEnd)
         .split('\n')
-        .map((line) => line.replace(/^\s*\*\s?/, '').trim())
+        .map((line) => line.replace(COMMENT_PREFIX_PATTERN, '').trim())
         .filter((line) => line.length > 0);
     return foldContinuationLines(lines);
 }
@@ -79,6 +83,13 @@ function foldContinuationLines(lines) {
     return folded;
 }
 
+function applyCommentLine(doc, context, line) {
+    const strategy = getJsdocTagStrategy(line);
+    if (strategy) return strategy.apply(doc, context);
+    if (line.startsWith('@'))
+        throw new Error(`Unknown JSDoc tag for ${context.className}: ${line}`);
+}
+
 function parseComponentDoc(source, className, fallbackTag) {
     const doc = {
         name: null,
@@ -90,15 +101,8 @@ function parseComponentDoc(source, className, fallbackTag) {
     };
     const context = { propertiesByName: new Map(), className };
 
-    for (const line of extractCommentLines(source, className)) {
-        const strategy = getJsdocTagStrategy(line);
-        if (!strategy) {
-            if (line.startsWith('@'))
-                throw new Error(`Unknown JSDoc tag for ${className}: ${line}`);
-            continue;
-        }
-        strategy.apply(doc, context);
-    }
+    for (const line of extractCommentLines(source, className))
+        applyCommentLine(doc, context, line);
 
     if (!doc.name) throw new Error(`Missing @name for ${className}`);
     if (!doc.description) throw new Error(`Missing @description for ${className}`);

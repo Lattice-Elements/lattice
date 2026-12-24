@@ -15,10 +15,10 @@ export function renderNavigationLink({ slug, title, tag, isCurrentPage }) {
 
 export function renderNavigationGroup({ groupName, linksHtml }) {
     return (
-        `<div class="nav-group">` +
-        `<h2>${groupName}</h2>` +
-        `${linksHtml}` +
-        `</div>`
+        `<div class="nav-group">`
+        + `<h2>${groupName}</h2>`
+        + `${linksHtml}`
+        + `</div>`
     );
 }
 

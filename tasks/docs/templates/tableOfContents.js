@@ -18,5 +18,5 @@ export function renderTableOfContents(entries) {
         `<ul>
             ${entries.map(entry => renderTocEntry(entry)).join('\n')}
         </ul>`
-    )
+    );
 }

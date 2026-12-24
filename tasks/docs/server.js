@@ -19,12 +19,14 @@ const MIME_TYPES = {
     '.txt': 'text/plain',
 };
 
+const BASE_PATH_PATTERN = /^\/lattice\//;
+
 export async function startDocsServer({ root = resolve('build/docs'), port = 0 } = {}) {
     const serverRoot = resolve(root);
     const server = createServer(async (request, response) => {
         try {
             const pathname = new URL(request.url, 'http://localhost').pathname
-                .replace(/^\/lattice\//, '/');
+                .replace(BASE_PATH_PATTERN, '/');
             const path = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
             const file = resolve(serverRoot, `.${path}`);
             if (!file.startsWith(serverRoot + sep)) {
@@ -32,12 +34,16 @@ export async function startDocsServer({ root = resolve('build/docs'), port = 0 }
                 return;
             }
             const content = await readFile(file);
-            response.setHeader('Content-Type', MIME_TYPES[extname(file)] || 'application/octet-stream');
+            const contentType = MIME_TYPES[extname(file)]
+                || 'application/octet-stream';
+            response.setHeader('Content-Type', contentType);
             response.end(content);
         } catch {
             response.writeHead(404).end();
         }
     });
-    await new Promise(done => server.listen(port, '127.0.0.1', done));
+    await new Promise(done => {
+        server.listen(port, '127.0.0.1', done);
+    });
     return { server, base: `http://127.0.0.1:${server.address().port}` };
 }

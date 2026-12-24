@@ -71,6 +71,27 @@ async function loadExampleFile(slug, file, seenIds, skip) {
     };
 }
 
+async function readExampleDirectories() {
+    try {
+        return await readdir(EXAMPLES_DIR, { withFileTypes: true });
+    } catch (error) {
+        if (error.code === 'ENOENT') return [];
+        throw error;
+    }
+}
+
+async function loadComponentExamples(slug, seenIds, skip) {
+    const files = (await readdir(resolve(EXAMPLES_DIR, slug)))
+        .filter((file) => YAML_PATTERN.test(file))
+        .sort();
+    const examples = [];
+    for (const file of files) {
+        const example = await loadExampleFile(slug, file, seenIds, skip);
+        if (example) examples.push(example);
+    }
+    return examples;
+}
+
 export async function loadExamplesBySlug(validSlugs) {
     const examplesBySlug = new Map();
     const seenIds = new Set();
@@ -81,28 +102,13 @@ export async function loadExamplesBySlug(validSlugs) {
         console.error(`[docs] Skipping example ${label}: ${reason}`);
     };
 
-    let entries;
-    try {
-        entries = await readdir(EXAMPLES_DIR, { withFileTypes: true });
-    } catch (error) {
-        if (error.code === 'ENOENT') return examplesBySlug;
-        throw error;
-    }
-
-    for (const entry of entries) {
+    for (const entry of await readExampleDirectories()) {
         if (!entry.isDirectory()) continue;
         if (!slugs.has(entry.name)) {
             skip(entry.name, 'no matching component page');
             continue;
         }
-        const files = (await readdir(resolve(EXAMPLES_DIR, entry.name)))
-            .filter((file) => YAML_PATTERN.test(file))
-            .sort();
-        const examples = [];
-        for (const file of files) {
-            const example = await loadExampleFile(entry.name, file, seenIds, skip);
-            if (example) examples.push(example);
-        }
+        const examples = await loadComponentExamples(entry.name, seenIds, skip);
         examplesBySlug.set(entry.name, examples);
     }
 

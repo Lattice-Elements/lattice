@@ -1,4 +1,5 @@
 import { watch } from 'node:fs/promises';
+import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { buildDocs } from './build.js';
 import { startDocsServer } from './server.js';
@@ -11,6 +12,7 @@ const watchPaths = ['docs', 'src', 'tasks/docs', 'benchmark-results'];
 let debounceTimer;
 let rebuilding = false;
 let rebuildQueued = false;
+let changedPath = null;
 
 async function rebuild() {
     if (rebuilding) {
@@ -21,7 +23,7 @@ async function rebuild() {
     rebuilding = true;
     do {
         rebuildQueued = false;
-        console.log('[docs] change detected, rebuilding');
+        console.log(`[docs] ${changedPath} changed, rebuilding`);
         try {
             await buildDocs();
         } catch (error) {
@@ -32,15 +34,17 @@ async function rebuild() {
     rebuilding = false;
 }
 
-function scheduleRebuild() {
+function scheduleRebuild(path, change) {
+    changedPath = join(path, change.filename ?? '');
     clearTimeout(debounceTimer);
     debounceTimer = setTimeout(rebuild, 150);
 }
 
 async function watchPath(path) {
     try {
-        for await (const _ of watch(path, { recursive: true }))
-            scheduleRebuild();
+        const changes = watch(path, { recursive: true });
+        for await (const change of changes)
+            scheduleRebuild(path, change);
     } catch (error) {
         console.error(`[docs] unable to watch ${path}`);
         console.error(error);
