@@ -14,6 +14,8 @@
  *   \@prop {<type>} [<name>=<default>] - <description>
  *   @values <name>: <value>, ...
  *   @method <signature> - <description>
+ *   @page <slug> - document this component as a section of another
+ *                  component's page; its navigation link points there
  *
  * A line that does not start with a tag continues the previous tag's text.
  *
@@ -97,7 +99,8 @@ function parseComponentDoc(source, className, fallbackTag) {
         description: null,
         slots: [],
         properties: [],
-        methods: []
+        methods: [],
+        page: null,
     };
     const context = { propertiesByName: new Map(), className };
 
@@ -112,16 +115,42 @@ function parseComponentDoc(source, className, fallbackTag) {
     return { ...doc, className };
 }
 
-function toPageEntry(doc, examples) {
+function toPageEntry(doc, examplesBySlug, companions) {
+    const withExamples = (entry) => ({
+        ...entry,
+        examples: examplesBySlug.get(slugOf(entry)) ?? [],
+    });
     return {
-        slug: doc.tag.replace(TAG_PREFIX_PATTERN, ''),
+        slug: slugOf(doc),
         title: doc.name,
         description: doc.description,
         group: COMPONENTS_GROUP,
         tag: doc.tag,
         scripts: ['capacity'],
-        content: renderComponentPage({ ...doc, examples }),
+        content: renderComponentPage({
+            ...withExamples(doc),
+            companions: companions.map(withExamples),
+        }),
     };
+}
+
+function toNavigationEntry(doc) {
+    return {
+        slug: slugOf(doc),
+        title: doc.name,
+        group: COMPONENTS_GROUP,
+        tag: doc.tag,
+        href: `${doc.page}.html#${slugOf(doc)}`,
+    };
+}
+
+function companionsOf(doc, docs) {
+    return docs.filter((candidate) => candidate.page === slugOf(doc));
+}
+
+function toEntry(doc, docs, examplesBySlug) {
+    if (doc.page) return toNavigationEntry(doc);
+    return toPageEntry(doc, examplesBySlug, companionsOf(doc, docs));
 }
 
 function slugOf(doc) {
@@ -144,5 +173,5 @@ export async function loadComponentPages() {
 
     const examplesBySlug = await loadExamplesBySlug(docs.map(slugOf));
 
-    return docs.map((doc) => toPageEntry(doc, examplesBySlug.get(slugOf(doc)) ?? []));
+    return docs.map((doc) => toEntry(doc, docs, examplesBySlug));
 }

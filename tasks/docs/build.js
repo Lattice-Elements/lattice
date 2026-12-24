@@ -165,7 +165,7 @@ function buildNavigation(pages, currentSlug) {
         const pagesInGroup = pages.filter((page) => page.group === groupName);
         const linksHtml = pagesInGroup
             .map((page) => renderNavigationLink({
-                slug: page.slug,
+                href: page.href ?? `${page.slug}.html`,
                 title: escapeHtml(page.title),
                 tag: page.tag ?? '',
                 isCurrentPage: page.slug === currentSlug,
@@ -226,10 +226,11 @@ async function buildAllPages() {
     const componentPages = await loadComponentPages();
     const pages = [...staticPages, ...componentPages];
     const layoutHtml = await readFile(LAYOUT_PATH, 'utf8');
-    for (const page of pages)
+    const builtPages = pages.filter((page) => !page.href);
+    for (const page of builtPages)
         await buildPage(page, pages, layoutHtml);
 
-    return pages.length;
+    return builtPages.length;
 }
 
 async function bundleHighlightScript() {
