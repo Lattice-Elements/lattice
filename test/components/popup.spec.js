@@ -299,6 +299,12 @@ describe('ltc-popup', () => {
             await repositioned(popup);
 
             expect(surfaceOf(popup).getBoundingClientRect().width).toBeCloseTo(100, 0);
+            expect(bodyOf(popup).getBoundingClientRect().width).toBeCloseTo(100, 0);
+
+            const synced = repositioned(popup);
+            popup.sync = 'height';
+            await synced;
+            expect(bodyOf(popup).getBoundingClientRect().height).toBeCloseTo(30, 0);
 
             popup.sync = null;
             expect(surfaceOf(popup).style.width).toBe('');
