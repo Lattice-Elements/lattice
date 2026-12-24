@@ -3,6 +3,10 @@ export default class SelectMode {
         return true;
     }
 
+    static matchesItems() {
+        return true;
+    }
+
     constructor(select) {
         this.select = select;
         this.list = this.createList();
@@ -27,6 +31,8 @@ export default class SelectMode {
 
     prepareTrigger() {
         this.trigger.setAttribute('role', this.triggerRole);
+        this.trigger.removeAttribute('aria-controls');
+        this.trigger.removeAttribute('aria-activedescendant');
     }
 
     opened() {}

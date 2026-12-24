@@ -294,4 +294,68 @@ describe('ltc-select', () => {
         expect(select.querySelectorAll('[role="listbox"]').length).toBe(1);
         expect(displayText(select)).toBe('Gold');
     });
+
+    describe('provision', () => {
+        function provisionData(items) {
+            return {
+                items,
+                render(element, item) {
+                    element.value = item.id;
+                    element.textContent = item.name;
+                },
+                isDivider: item => item.separator,
+            };
+        }
+
+        it('replaces its options with ones rendered from data and keeps its value', () => {
+            const select = mount('value="stone"');
+
+            select.provision(provisionData([
+                { id: 'parchment', name: 'Parchment' },
+                { separator: true },
+                { id: 'stone', name: 'Stone' },
+            ]));
+
+            expect(options(select).map(option => option.value)).toEqual(['parchment', 'stone']);
+            expect(select.querySelector('[role="listbox"] > ltc-divider')).not.toBeNull();
+            expect(displayText(select)).toBe('Stone');
+            expect(options(select)[1].selected).toBeTrue();
+        });
+
+        it('becomes a nested menu for nested data and shows a value from an unopened submenu', () => {
+            const select = mount('value="silver"');
+
+            select.provision(provisionData([
+                { id: 'frame', name: 'Frame', items: [
+                    { id: 'gold', name: 'Gold' },
+                    { id: 'silver', name: 'Silver' },
+                ] },
+                { id: 'border', name: 'Border', items: [{ id: 'thin', name: 'Thin' }] },
+            ]));
+            const [frame, border] = select.querySelectorAll('ltc-menu > ltc-menu-item');
+
+            expect(combobox(select).getAttribute('aria-haspopup')).toBe('menu');
+            expect(combobox(select).hasAttribute('aria-controls')).toBeFalse();
+            expect(displayText(select)).toBe('Frame / Silver');
+            expect(select.querySelector('[value="silver"]').checked).toBeTrue();
+            expect(frame.submenu).not.toBeNull();
+            expect(border.querySelector('ltc-menu-item')).toBeNull();
+        });
+
+        it('applies data provided before it connects', () => {
+            const select = document.createElement('ltc-select');
+            select.value = 'stone';
+            select.provision(provisionData([
+                { id: 'parchment', name: 'Parchment' },
+                { id: 'stone', name: 'Stone' },
+            ]));
+            const host = document.createElement('div');
+            host.append(select);
+            document.body.append(host);
+            hosts.push(host);
+
+            expect(options(select).length).toBe(2);
+            expect(displayText(select)).toBe('Stone');
+        });
+    });
 });

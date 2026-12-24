@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { provisionNodes } from '../../core/provision.js';
 import { SelectionMode, Size } from '../../mixins/properties.js';
 import styles from './tree.css';
 
@@ -27,12 +28,15 @@ export default class TreePresenter extends ComponentPresenter.with(
         this.host.setAttribute('data-tree-root', '');
     }
 
-    provision(data) {
-        for (const node of data.nodes) {
-            const item = this.host.ownerDocument.createElement('ltc-tree-item');
-            data.render(item, node);
-            this.host.append(item);
-        }
+    provision(provision) {
+        this.clear();
+        this.#selection = [];
+        this.host.replaceChildren(...this.provisionItems(provision));
+    }
+
+    provisionItems(provision) {
+        const nest = (item, nested) => item.append(...this.provisionItems(nested));
+        return provisionNodes(this.host.ownerDocument, provision, 'ltc-tree-item', nest);
     }
 
     get selection() {

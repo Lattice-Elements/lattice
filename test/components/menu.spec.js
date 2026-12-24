@@ -257,4 +257,58 @@ describe('ltc-menu', () => {
         expect(items(menu).map(item => item.getAttribute('tabindex')))
             .toEqual(['-1', '-1', '0']);
     });
+
+    describe('provision', () => {
+        const DIVIDER = { divider: true };
+
+        function provisionData(items) {
+            return {
+                items,
+                render(element, item) {
+                    element.value = item.id;
+                    element.textContent = item.name;
+                },
+                isDivider: item => item.divider,
+            };
+        }
+
+        it('replaces its items with ones rendered from data, including dividers', () => {
+            const menu = mount(menuMarkup());
+
+            menu.provision(provisionData([
+                { id: 'undo', name: 'Undo' }, DIVIDER, { id: 'redo', name: 'Redo' },
+            ]));
+
+            expect([...menu.children].map(child => child.localName))
+                .toEqual(['ltc-menu-item', 'ltc-divider', 'ltc-menu-item']);
+            expect(items(menu).map(item => item.value)).toEqual(['undo', 'redo']);
+            expect(items(menu).map(item => item.getAttribute('tabindex')))
+                .toEqual(['0', '-1']);
+        });
+
+        it('creates submenu items from nested data only when the submenu opens', () => {
+            const menu = mount('<ltc-menu></ltc-menu>');
+            let resolved = 0;
+            menu.provision(provisionData([{
+                id: 'find',
+                name: 'Find',
+                items: () => {
+                    resolved++;
+                    return [{ id: 'next', name: 'Find next' }];
+                },
+            }]));
+            const [find] = items(menu);
+
+            expect(find.hasSubmenu).toBeTrue();
+            expect(find.getAttribute('aria-haspopup')).toBe('menu');
+            expect(find.querySelector('ltc-menu-item')).toBeNull();
+            expect(resolved).toBe(0);
+
+            find.showSubmenu();
+
+            expect(resolved).toBe(1);
+            expect(find.submenu.querySelector('ltc-menu-item').value).toBe('next');
+            expect(find.getTextLabel()).toBe('Find');
+        });
+    });
 });

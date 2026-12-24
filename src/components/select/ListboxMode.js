@@ -1,3 +1,4 @@
+import { provisionNodes } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
 import Typeahead from '../menu/Typeahead.js';
 import SelectMode from './SelectMode.js';
@@ -77,6 +78,11 @@ export default class ListboxMode extends SelectMode {
 
     updateMultiselectable() {
         this.list.setAttribute('aria-multiselectable', String(this.select.multiple));
+    }
+
+    provision(provision) {
+        const document = this.select.host.ownerDocument;
+        this.list.replaceChildren(...provisionNodes(document, provision, 'ltc-option'));
     }
 
     applySelection(values) {

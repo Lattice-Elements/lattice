@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { closestMenuItem, menuItemsOf } from './menuItems.js';
+import { provisionNodes } from '../../core/provision.js';
 import Typeahead from './Typeahead.js';
 import styles from './menu.css';
 
@@ -20,6 +21,10 @@ function typeahead(menu, event) {
 
 export default class MenuPresenter extends ComponentPresenter {
     static styles = styles;
+
+    static get methods() {
+        return ['provision'];
+    }
 
     constructor(host) {
         super(host);
@@ -50,6 +55,15 @@ export default class MenuPresenter extends ComponentPresenter {
         super.build();
         this.host.setAttribute('role', 'menu');
         this.setCurrentItem(this.items[0]);
+    }
+
+    provision(provision) {
+        const nest = (item, nested) => item.provision(nested);
+        const document = this.host.ownerDocument;
+        this.host.replaceChildren(
+            ...provisionNodes(document, provision, 'ltc-menu-item', nest)
+        );
+        if (this.built) this.setCurrentItem(this.items[0]);
     }
 
     setCurrentItem(current) {

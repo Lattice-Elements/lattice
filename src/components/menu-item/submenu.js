@@ -8,10 +8,9 @@ const SUBMENU_POPUP_ATTRIBUTES = {
     'auto-size-padding': '10',
 };
 
-export function createSubmenu(item, items) {
+export function createSubmenu(item) {
     const document = item.ownerDocument;
     const menu = document.createElement('ltc-menu');
-    menu.append(...items);
     const popup = document.createElement('ltc-popup');
     for (const [name, value] of Object.entries(SUBMENU_POPUP_ATTRIBUTES))
         popup.setAttribute(name, value);

@@ -1,3 +1,4 @@
+import { resolveItems } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import {
@@ -6,7 +7,7 @@ import {
 } from '../../mixins/properties.js';
 import PanelPresenter from '../dropdown/PanelPresenter.js';
 import SelectForm from './SelectForm.js';
-import { selectModeFor } from './selectModes.js';
+import { selectModeFor, selectModeForItems } from './selectModes.js';
 import SelectValue from './SelectValue.js';
 import { sameValues, toggled } from './selectValues.js';
 import styles from './select.css';
@@ -29,6 +30,7 @@ export default class SelectPresenter extends PanelPresenter.with(
         return [
             ...super.methods,
             'focus', 'blur', 'checkValidity', 'reportValidity', 'setCustomValidity',
+            'provision',
         ];
     }
 
@@ -146,6 +148,29 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.adoptInitialValues();
         this.applyValue();
         this.updateControls();
+        if (this.state.provision) this.applyProvision();
+    }
+
+    provision(provision) {
+        this.state.provision = provision;
+        if (this.built) this.applyProvision();
+    }
+
+    applyProvision() {
+        const items = resolveItems(this.state.provision.items);
+        const Mode = selectModeForItems(items);
+        this.replaceMode(new Mode(this));
+        this.mode.provision({ ...this.state.provision, items });
+        this.adoptInitialValues();
+        this.applyValue();
+    }
+
+    replaceMode(mode) {
+        this.hide();
+        this.mode.list.replaceWith(mode.list);
+        this.state.mode = mode;
+        this.prepareTrigger();
+        mode.prepareTrigger();
     }
 
     describeWithHelpText() {

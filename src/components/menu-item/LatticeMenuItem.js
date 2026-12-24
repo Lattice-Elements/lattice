@@ -1,6 +1,7 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
 import MenuItemPresenter from './MenuItemPresenter.js';
 import LatticeIcon from '../icon/LatticeIcon.js';
+import LatticeMenu from '../menu/LatticeMenu.js';
 import LatticePopup from '../popup/LatticePopup.js';
 
 /*
@@ -25,11 +26,16 @@ import LatticePopup from '../popup/LatticePopup.js';
  * @method getTextLabel() - Returns the item's label text without prefix or suffix.
  * @method showSubmenu() - Opens the item's submenu.
  * @method hideSubmenu() - Closes the item's submenu and any submenus nested in it.
+ * @method provision(provision) - Builds the item's submenu from data when it first
+ * opens. Takes the same object as the menu's `provision()`.
  */
 class LatticeMenuItem extends LatticeComponent.present(MenuItemPresenter) {
     static defaultTagName = 'ltc-menu-item';
     static isMenuItem = true;
-    static dependencies = [LatticeIcon, LatticePopup];
+
+    static get dependencies() {
+        return [LatticeIcon, LatticeMenu, LatticePopup];
+    }
 }
 
 export default LatticeMenuItem;

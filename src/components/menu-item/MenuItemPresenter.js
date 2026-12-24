@@ -1,3 +1,4 @@
+import { hasItems } from '../../core/provision.js';
 import { writeAttribute } from '../../core/shared.js';
 import Loading from '../../mixins/Loading.js';
 import Spinner from '../../mixins/Spinner.js';
@@ -21,7 +22,7 @@ export default class MenuItemPresenter extends ItemPresenter.with(
     static styles = [ItemPresenter.styles, styles];
 
     static get methods() {
-        return [...super.methods, 'showSubmenu', 'hideSubmenu'];
+        return [...super.methods, 'showSubmenu', 'hideSubmenu', 'provision'];
     }
 
     static get getters() {
@@ -52,7 +53,8 @@ export default class MenuItemPresenter extends ItemPresenter.with(
     }
 
     get hasSubmenu() {
-        return Boolean(this.state.submenuItems?.length);
+        const { submenuItems, submenuProvision } = this.state;
+        return Boolean(submenuItems?.length) || hasItems(submenuProvision?.items);
     }
 
     get submenu() {
@@ -103,10 +105,23 @@ export default class MenuItemPresenter extends ItemPresenter.with(
         this.host.setAttribute('aria-expanded', 'false');
     }
 
+    provision(provision) {
+        this.state.submenuProvision = provision;
+        this.state.submenu?.menu.provision(provision);
+        if (this.built) this.announceSubmenu();
+    }
+
     attachSubmenu() {
-        const submenu = createSubmenu(this.host, this.state.submenuItems);
+        const submenu = createSubmenu(this.host);
+        this.fillSubmenu(submenu.menu);
         this.appendToHost(submenu.popup);
         return submenu;
+    }
+
+    fillSubmenu(menu) {
+        const { submenuItems, submenuProvision } = this.state;
+        if (submenuProvision) return menu.provision(submenuProvision);
+        menu.append(...submenuItems);
     }
 
     announceSubmenu() {

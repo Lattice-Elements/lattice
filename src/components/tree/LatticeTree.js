@@ -1,4 +1,5 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
+import LatticeTreeItem from '../tree-item/LatticeTreeItem.js';
 import TreePresenter from './TreePresenter.js';
 
 /*
@@ -13,9 +14,13 @@ import TreePresenter from './TreePresenter.js';
  * @values selection-mode: single, multiple, leaf
  * @prop {string} [size=medium] - The size to use for items in the tree.
  * @values size: small, medium, large
+ *
+ * @method provision(provision) - Replaces the items with ones built from data:
+ * `{ items, render(element, item) }`. An item's `items` become its child items.
  */
 class LatticeTree extends LatticeComponent.present(TreePresenter) {
     static defaultTagName = 'ltc-tree';
+    static dependencies = [LatticeTreeItem];
 
     get selection() {
         return this.presenter.selection;

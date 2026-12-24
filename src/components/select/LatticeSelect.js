@@ -1,5 +1,7 @@
 import LatticeComponent from '../../core/LatticeComponent.js';
+import LatticeDivider from '../divider/LatticeDivider.js';
 import LatticeMenu from '../menu/LatticeMenu.js';
+import LatticeOption from '../option/LatticeOption.js';
 import LatticePopup from '../popup/LatticePopup.js';
 import SelectPresenter from './SelectPresenter.js';
 
@@ -44,11 +46,14 @@ import SelectPresenter from './SelectPresenter.js';
  * @method checkValidity() - Returns whether the select satisfies its constraints.
  * @method reportValidity() - Checks validity and shows the browser's message if invalid.
  * @method setCustomValidity(message) - Sets a custom validation message; empty clears it.
+ * @method provision(provision) - Replaces the choices with ones built from data:
+ * `{ items, render(element, item), isDivider(item) }`. Items with nested `items` make
+ * the select a nested menu whose submenus are created when first opened.
  */
 class LatticeSelect extends LatticeComponent.present(SelectPresenter) {
     static defaultTagName = 'ltc-select';
     static formAssociated = true;
-    static dependencies = [LatticeMenu, LatticePopup];
+    static dependencies = [LatticeDivider, LatticeMenu, LatticeOption, LatticePopup];
 
     formResetCallback() {
         this.presenter.resetValues();

@@ -9,3 +9,7 @@ const SELECT_MODES = [
 export function selectModeFor(nodes) {
     return SELECT_MODES.find(Mode => Mode.matches(nodes));
 }
+
+export function selectModeForItems(items) {
+    return SELECT_MODES.find(Mode => Mode.matchesItems(items));
+}

@@ -1,5 +1,10 @@
+import { hasItems } from '../../core/provision.js';
 import { closestMenuItem, isMenuItem, menuItemsOf } from '../menu/menuItems.js';
 import SelectMode from './SelectMode.js';
+
+function isLeaf(item) {
+    return !item.hasSubmenu && !item.querySelector('ltc-menu-item');
+}
 
 const OPENING_KEYS = new Set(['ArrowDown', 'ArrowUp', 'Enter', ' ']);
 const PATH_SEPARATOR = ' / ';
@@ -7,6 +12,10 @@ const PATH_SEPARATOR = ' / ';
 export default class MenuMode extends SelectMode {
     static matches(nodes) {
         return nodes.some(isMenuItem);
+    }
+
+    static matchesItems(items) {
+        return items.some(item => hasItems(item.items));
     }
 
     get popupKind() {
@@ -19,7 +28,29 @@ export default class MenuMode extends SelectMode {
 
     get choices() {
         const items = this.list.querySelectorAll('ltc-menu-item');
-        return [...items].filter(item => !item.querySelector('ltc-menu-item'));
+        return [...items].filter(isLeaf);
+    }
+
+    get selectedChoices() {
+        this.createSubmenusHolding(this.select.state.values);
+        return super.selectedChoices;
+    }
+
+    createSubmenusHolding(values) {
+        let parents = menuItemsOf(this.list).filter(item => item.hasSubmenu);
+        while (parents.length && !this.holdsAll(values)) {
+            parents = parents.flatMap(parent => menuItemsOf(parent.submenu))
+                .filter(item => item.hasSubmenu);
+        }
+    }
+
+    holdsAll(values) {
+        const held = new Set(this.choices.map(item => item.value ?? ''));
+        return values.every(value => held.has(value));
+    }
+
+    provision(provision) {
+        this.list.provision(provision);
     }
 
     createList() {
@@ -27,6 +58,7 @@ export default class MenuMode extends SelectMode {
     }
 
     applySelection(values) {
+        this.createSubmenusHolding(values);
         for (const item of this.choices)
             item.checked = values.includes(item.value ?? '');
     }

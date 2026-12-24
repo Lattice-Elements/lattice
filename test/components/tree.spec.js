@@ -142,3 +142,33 @@ describe('ltc-tree selection values', () => {
         expect(changes).toEqual([['Images']]);
     });
 });
+
+describe('ltc-tree provision', () => {
+    let tree;
+
+    beforeEach(() => {
+        tree = document.createElement('ltc-tree');
+        tree.innerHTML = '<ltc-tree-item>Old</ltc-tree-item>';
+        document.body.append(tree);
+    });
+
+    afterEach(() => tree.remove());
+
+    it('replaces its items with nested items rendered from data', () => {
+        tree.provision({
+            items: [
+                { name: 'Cards', items: [{ name: 'Forest' }, { name: 'Island' }] },
+                { name: 'Sets' },
+            ],
+            render(element, item) {
+                element.textContent = item.name;
+            },
+        });
+
+        const [cards, sets] = tree.querySelectorAll(':scope > ltc-tree-item');
+        expect(tree.querySelectorAll(':scope > ltc-tree-item').length).toBe(2);
+        expect(tree.textContent).not.toContain('Old');
+        expect(cards.querySelectorAll('ltc-tree-item').length).toBe(2);
+        expect(sets.querySelectorAll('ltc-tree-item').length).toBe(0);
+    });
+});
