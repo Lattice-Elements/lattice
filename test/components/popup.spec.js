@@ -270,6 +270,29 @@ describe('ltc-popup', () => {
             expect(surface.right).toBeLessThanOrEqual(container.right - host.offsetWidth + host.clientWidth + 1);
         });
 
+        it('is clipped by the anchor scroll container with the scroll boundary', async () => {
+            const host = document.createElement('div');
+            host.style.cssText = 'position: fixed; left: 100px; top: 100px; width: 200px; '
+                + 'height: 200px; overflow: hidden;';
+            host.innerHTML = `<ltc-popup placement="bottom-start" boundary="scroll" active>
+                <span data-slot="anchor"
+                    style="display: block; margin-top: 150px; width: 20px; height: 20px;"></span>
+                <div style="width: 120px; height: 80px;">Content</div>
+            </ltc-popup>`;
+            const popup = host.querySelector('ltc-popup');
+            const positioned = repositioned(popup);
+            document.body.append(host);
+            hosts.push(host);
+            await positioned;
+
+            expect(surfaceOf(popup).style.clipPath).toBe('inset(0px 0px 50px)');
+
+            const cleared = repositioned(popup);
+            popup.boundary = 'viewport';
+            await cleared;
+            expect(surfaceOf(popup).style.clipPath).toBe('');
+        });
+
         it('hides the popup while its anchor is scrolled out of view', async () => {
             const host = document.createElement('div');
             host.style.cssText = 'position: fixed; left: 100px; top: 100px; width: 200px; '

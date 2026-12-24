@@ -1,6 +1,5 @@
-import {
-    arrow, flip, getOverflowAncestors, hide, offset, shift, size,
-} from '@floating-ui/dom';
+import { arrow, flip, hide, offset, shift, size } from '@floating-ui/dom';
+import { boundaryFor } from './boundaries.js';
 import lookup from './lookup.js';
 
 const AVAILABLE_SIZE_PROPERTIES = {
@@ -21,21 +20,6 @@ const FALLBACK_STRATEGIES = {
     'best-fit': 'bestFit',
     initial: 'initialPlacement',
 };
-
-const boundaries = {
-    viewport: () => 'clippingAncestors',
-    scroll: presenter => scrollBoundary(presenter.state.anchorElement),
-};
-
-function scrollBoundary(anchor) {
-    if (!(anchor instanceof Element)) return 'clippingAncestors';
-    return getOverflowAncestors(anchor).filter(ancestor => ancestor instanceof Element);
-}
-
-function boundaryFor(presenter) {
-    const boundary = lookup(boundaries, presenter.boundary, boundaries.viewport);
-    return boundary(presenter);
-}
 
 function offsetMiddleware(presenter) {
     return offset({ mainAxis: presenter.distance, crossAxis: presenter.skidding });

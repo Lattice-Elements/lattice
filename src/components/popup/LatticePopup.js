@@ -22,7 +22,8 @@ import PopupPresenter from './PopupPresenter.js';
  * @values placement: top, top-start, top-end, bottom, bottom-start, bottom-end, right,
  * right-start, right-end, left, left-start, left-end
  * @prop {string} [boundary=viewport] - The area that flip, shift, and autoSize keep the
- * popup inside of. Use scroll to also stay inside the anchor's scrolling containers.
+ * popup inside of. With scroll, the popup also stays inside the anchor's scrolling
+ * containers and is clipped by them, as if it were not in the top layer.
  * @values boundary: viewport, scroll
  * @prop {number} [distance=0] - The distance in pixels between the popup and its anchor.
  * @prop {number} [skidding=0] - The distance in pixels to slide the popup along its

@@ -8,6 +8,7 @@ import {
     PopupAnchor, PopupPlacement, Shift, ShiftPadding, Skidding, Sync,
 } from '../../mixins/properties.js';
 import { resolveAnchor } from './anchorResolvers.js';
+import { clipToBoundary } from './boundaries.js';
 import { positionArrow } from './arrowPlacements.js';
 import { updateHoverBridge } from './hoverBridge.js';
 import {
@@ -161,6 +162,7 @@ export default class PopupPresenter extends ComponentPresenter.with(
         writeAttribute(this.host, 'data-current-placement', placement);
         const { referenceHidden } = middlewareData.hide;
         this.host.toggleAttribute('data-anchor-hidden', referenceHidden);
+        clipToBoundary(this);
         positionArrow(this, placement, middlewareData.arrow);
         updateHoverBridge(this, placement);
         this.emit('ltc-reposition');
