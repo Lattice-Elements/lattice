@@ -1,5 +1,19 @@
 import { applyProperty, buildState } from './shared.js';
 
+const UPPERCASE_LETTER = /[A-Z]/g;
+
+function hyphenate(prop) {
+    return prop.replace(UPPERCASE_LETTER, letter => `-${letter.toLowerCase()}`);
+}
+
+function attributeEntries(mixin) {
+    const props = mixin.props || [];
+    return props.map((prop, index) => {
+        const attribute = mixin.attributes?.[index] ?? hyphenate(prop);
+        return [attribute, prop];
+    });
+}
+
 export default class ComponentPresenter {
     static with(...mixins) {
         class Mixed extends this {
@@ -14,6 +28,7 @@ export default class ComponentPresenter {
             const descriptors = Object.getOwnPropertyDescriptors(mixin);
             delete descriptors.id;
             delete descriptors.props;
+            delete descriptors.attributes;
             delete descriptors.reflectedProps;
             delete descriptors.attributeChanged;
             delete descriptors.init;
@@ -49,6 +64,11 @@ export default class ComponentPresenter {
     static get properties() {
         const mixins = this.mixins || [];
         return mixins.flatMap(mixin => mixin.props || []);
+    }
+
+    static get attributeProperties() {
+        const mixins = this.mixins || [];
+        return new Map(mixins.flatMap(attributeEntries));
     }
 
     static get reflectedProperties() {

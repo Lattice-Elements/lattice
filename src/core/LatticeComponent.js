@@ -2,21 +2,17 @@ import { createFacade } from './shared.js';
 import { registerStyles } from './componentStyleManager.js';
 import { queueBuild } from './queueBuild.js';
 
-const UPPERCASE_LETTER = /[A-Z]/g;
-const HYPHENATED_LETTER = /-([a-z])/g;
-
 export default class LatticeComponent extends HTMLElement {
     static dependencies = [];
+    static attributeProperties = new Map();
 
     static present(Presenter) {
         class Component extends LatticeComponent {
             static Presenter = Presenter;
+            static attributeProperties = Presenter.attributeProperties;
 
             static get observedAttributes() {
-                return this.Presenter.properties.map(prop => prop.replace(
-                    UPPERCASE_LETTER,
-                    letter => `-${letter.toLowerCase()}`
-                ));
+                return [...this.attributeProperties.keys()];
             }
 
             constructor() {
@@ -68,10 +64,7 @@ export default class LatticeComponent extends HTMLElement {
     attributeChangedCallback(name, oldValue, newValue) {
         if (oldValue === newValue) return;
         if (!this.presenter) return;
-        const prop = name.replace(
-            HYPHENATED_LETTER,
-            (_, letter) => letter.toUpperCase()
-        );
+        const prop = this.constructor.attributeProperties.get(name);
         if (this.presenter.constructor.reflectedProperties.includes(prop)) {
             this.presenter.changed(prop);
             return;

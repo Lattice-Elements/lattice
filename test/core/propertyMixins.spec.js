@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../src/core/ComponentPresenter.js';
+import LatticeComponent from '../../src/core/LatticeComponent.js';
 import Attribute from '../../src/mixins/factories/Attribute.js';
 import ControlAttribute from '../../src/mixins/factories/ControlAttribute.js';
 import ControlProperty from '../../src/mixins/factories/ControlProperty.js';
@@ -8,6 +9,7 @@ import {
     attributePresence,
     booleanValue,
     fallback,
+    identity,
     replaceNullish,
 } from '../../src/core/propertyValues.js';
 
@@ -139,5 +141,37 @@ describe('property mixins', () => {
         expect(presenter.checked).toBeFalse();
         expect(presenter.control.defaultChecked).toBeTrue();
         expect(presenter.indeterminate).toBeTrue();
+    });
+
+    it('observes the attribute names the factories declare', () => {
+        const Presenter = ComponentPresenter.with(
+            Attribute('label', identity, 'data-label'),
+            ControlAttribute('ariaHasPopup', identity, 'aria-haspopup'),
+            ControlProperty('checked', booleanValue),
+            Attribute('autoSize', identity, 'auto-size'),
+        );
+        class Element extends LatticeComponent.present(Presenter) {}
+
+        expect(Element.observedAttributes)
+            .toEqual(['data-label', 'aria-haspopup', 'checked', 'auto-size']);
+    });
+
+    it('forwards a declared control attribute from the host to the control', () => {
+        const Presenter = ComponentPresenter.with(
+            ControlAttribute('ariaHasPopup', identity, 'aria-haspopup'),
+        );
+        class Element extends LatticeComponent.present(Presenter) {
+            constructor() {
+                super();
+                this.presenter.control = document.createElement('button');
+            }
+        }
+        customElements.define('test-declared-attribute', Element);
+        const element = document.createElement('test-declared-attribute');
+
+        element.setAttribute('aria-haspopup', 'menu');
+
+        expect(element.presenter.control.getAttribute('aria-haspopup')).toBe('menu');
+        expect(element.ariaHasPopup).toBe('menu');
     });
 });

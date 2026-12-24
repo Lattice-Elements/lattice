@@ -5,6 +5,7 @@ export default function Attribute(key, values = identity, attribute = key) {
     const mixin = {
         id: `Attribute:${key}`,
         props: [key],
+        attributes: [attribute],
         reflectedProps: [key],
     };
 
