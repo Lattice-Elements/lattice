@@ -3,6 +3,8 @@ import Caret from '../../mixins/Caret.js';
 import Loading from '../../mixins/Loading.js';
 import Spinner from '../../mixins/Spinner.js';
 import {
+    AriaExpanded,
+    AriaHasPopup,
     Color,
     Disabled,
     ButtonType,
@@ -12,6 +14,8 @@ import {
 import styles from './button.css';
 
 export default class ButtonPresenter extends ComponentPresenter.with(
+    AriaExpanded,
+    AriaHasPopup,
     Caret,
     Color,
     Disabled,
