@@ -540,8 +540,17 @@ export const fixtures = {
         }
     },
     dropdown: {
-        // Add the Lattice fixture and scenario when ltc-dropdown is available.
-        lattice: null,
+        lattice: {
+            markup: `<ltc-dropdown placement="bottom-start">
+                <ltc-button data-slot="trigger" caret>Edit</ltc-button>
+                <ltc-menu>
+                    <ltc-menu-item value="cut">Cut</ltc-menu-item>
+                    <ltc-menu-item value="copy">Copy</ltc-menu-item>
+                    <ltc-menu-item type="checkbox" value="autosave" checked>Autosave</ltc-menu-item>
+                </ltc-menu>
+            </ltc-dropdown>`,
+            update: element => { element.placement = 'bottom-end'; }
+        },
         'web-awesome': {
             variant: 'customized',
             markup: `<wa-dropdown size="small" placement="bottom-end" distance="8" skidding="4">

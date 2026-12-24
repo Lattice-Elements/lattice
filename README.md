@@ -87,7 +87,7 @@ must not be interpreted as single-component latency.
 
 | Library | Benchmarked components | Notes |
 | --- | --- | --- |
-| Lattice | alert, badge, button, button group, card, checkbox, details, divider, icon, input, menu, menu item, popup, tree, tree item | Reference implementations that currently have lifecycle scenarios |
+| Lattice | alert, badge, button, button group, card, checkbox, details, divider, dropdown, icon, input, menu, menu item, popup, tree, tree item | Reference implementations that currently have lifecycle scenarios |
 | Shoelace | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item, visually hidden | All planned component names except `shadow` |
 | Web Awesome | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item | All planned component names except `shadow` and `visually-hidden`; `wa-dropdown` and `wa-dropdown-item` also represent menu and menu item |
 | Lion | button, checkbox, details, dialog, drawer, icon, input, multi-select, option, radio, radio group, range, select, switch, tab group, textarea, tooltip | Unstyled white-label components; only public visual primitives with reasonably matching behavior are included |
@@ -99,8 +99,9 @@ including folders reserved for planned Lattice components. Only reasonably
 equivalent primitives are included; an absent scenario is preferable to
 benchmarking a component with materially different behavior.
 The additional customized Web Awesome dropdown scenario exercises its trigger,
-positioning, item variants, slots, and submenu support. Its Lattice counterpart
-will be added when `ltc-dropdown` is available.
+positioning, item variants, slots, and submenu support. The Lattice dropdown
+scenario matches the plainer Shoelace fixture because Lattice menus do not
+support submenus yet.
 FAST Components was considered but is deprecated on npm, while FAST Element is
 an authoring framework rather than a prebuilt component library. Radix UI was
 also considered, but its primitives are React components rather than custom
