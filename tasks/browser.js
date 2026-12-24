@@ -1,21 +1,19 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createServer } from 'node:http';
 import { build } from 'esbuild';
 import { chromium } from 'playwright';
+import { discoverFiles } from './discover.js';
 import { textAssetLoaders } from './esbuild.js';
 
-export async function discover(directory, suffix) {
-    const files = [];
-    for (const entry of await readdir(directory, { withFileTypes: true })) {
-        const path = resolve(directory, entry.name);
-        if (entry.isDirectory()) files.push(...await discover(path, suffix));
-        else if (entry.isFile() && entry.name.endsWith(suffix)) files.push(path);
-    }
-    return files.sort();
+const RUNNER_HTML = '<!doctype html><html><head><title>Lattice runner</title>'
+    + '</head><body><script src="/runner.js"></script></body></html>';
+
+export function discover(directory, suffix) {
+    return discoverFiles(resolve(directory), suffix);
 }
 
-export async function withBrowser({ source, plugins = [], staticFiles = {}, timeout = 120_000 }, run) {
+async function bundleRunner(source, plugins) {
     const bundle = await build({
         stdin: { contents: source, resolveDir: process.cwd(), sourcefile: 'runner.js' },
         bundle: true,
@@ -26,40 +24,59 @@ export async function withBrowser({ source, plugins = [], staticFiles = {}, time
         loader: textAssetLoaders,
         plugins
     });
-    // Extra URL -> file mappings served alongside the runner.
-    const staticContents = new Map();
+    return bundle.outputFiles[0].text;
+}
+
+async function createRoutes(runner, staticFiles) {
+    const routes = new Map([
+        ['/runner.js', { type: 'text/javascript', body: runner }],
+        ['/', { type: 'text/html', body: RUNNER_HTML }],
+    ]);
     for (const [url, file] of Object.entries(staticFiles)) {
-        staticContents.set(url, await readFile(resolve(file), 'utf8'));
+        const body = await readFile(resolve(file), 'utf8');
+        routes.set(url, { type: 'text/javascript', body });
     }
-    const server = createServer((request, response) => {
-        if (staticContents.has(request.url)) {
-            response.setHeader('Content-Type', 'text/javascript');
-            response.end(staticContents.get(request.url));
-        } else if (request.url === '/runner.js') {
-            response.setHeader('Content-Type', 'text/javascript');
-            response.end(bundle.outputFiles[0].text);
-        } else if (request.url === '/') {
-            response.setHeader('Content-Type', 'text/html');
-            response.end('<!doctype html><html><head><title>Lattice runner</title></head><body><script src="/runner.js"></script></body></html>');
-        } else {
-            response.writeHead(404).end();
-        }
+    return routes;
+}
+
+function createRunnerServer(routes) {
+    return createServer((request, response) => {
+        const route = routes.get(request.url);
+        if (!route) return response.writeHead(404).end();
+        response.setHeader('Content-Type', route.type);
+        response.end(route.body);
     });
+}
+
+function listen(server) {
+    return new Promise((resolve, reject) => {
+        server.once('error', reject);
+        server.listen(0, '127.0.0.1', resolve);
+    });
+}
+
+function pageFailure(page, timeout, onTimer) {
+    return new Promise((_, reject) => {
+        page.on('pageerror', reject);
+        page.on('crash', () => reject(new Error('Browser page crashed')));
+        onTimer(setTimeout(() => {
+            reject(new Error(`Browser runner timed out after ${timeout} ms`));
+        }, timeout));
+    });
+}
+
+export async function withBrowser(options, run) {
+    const { source, plugins = [], staticFiles = {}, timeout = 120_000 } = options;
+    const runner = await bundleRunner(source, plugins);
+    const server = createRunnerServer(await createRoutes(runner, staticFiles));
     let browser;
     let timer;
     try {
-        await new Promise((resolve, reject) => {
-            server.once('error', reject);
-            server.listen(0, '127.0.0.1', resolve);
-        });
+        await listen(server);
         browser = await chromium.launch();
         const page = await browser.newPage();
         return await Promise.race([
-            new Promise((_, reject) => {
-                page.on('pageerror', reject);
-                page.on('crash', () => reject(new Error('Browser page crashed')));
-                timer = setTimeout(() => reject(new Error(`Browser runner timed out after ${timeout} ms`)), timeout);
-            }),
+            pageFailure(page, timeout, value => { timer = value; }),
             (async () => {
                 await page.goto(`http://127.0.0.1:${server.address().port}`);
                 return await run(page);
@@ -68,6 +85,8 @@ export async function withBrowser({ source, plugins = [], staticFiles = {}, time
     } finally {
         clearTimeout(timer);
         await browser?.close();
-        await new Promise(resolve => server.close(resolve));
+        await new Promise(resolve => {
+            server.close(resolve);
+        });
     }
 }
