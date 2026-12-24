@@ -26,6 +26,24 @@ class OtherStyleProbe extends LatticeComponent.present(OtherPresenter) {
     static defaultTagName = 'ltc-test-other-style-probe';
 }
 
+const sharedStyles = '.ltc-test-shared-style-probe { --ltc-test-shared: once; }';
+
+class FirstSharingPresenter extends ComponentPresenter {
+    static styles = [sharedStyles, '.ltc-test-first-sharing-probe { display: block; }'];
+}
+
+class FirstSharingProbe extends LatticeComponent.present(FirstSharingPresenter) {
+    static defaultTagName = 'ltc-test-first-sharing-probe';
+}
+
+class SecondSharingPresenter extends ComponentPresenter {
+    static styles = [sharedStyles, '.ltc-test-second-sharing-probe { display: block; }'];
+}
+
+class SecondSharingProbe extends LatticeComponent.present(SecondSharingPresenter) {
+    static defaultTagName = 'ltc-test-second-sharing-probe';
+}
+
 class UnstyledPresenter extends ComponentPresenter {}
 
 class UnstyledProbe extends LatticeComponent.present(UnstyledPresenter) {
@@ -36,6 +54,8 @@ for (const [tagName, Component] of [
     [StyleProbe.defaultTagName, StyleProbe],
     ['ltc-test-style-probe-alias', AliasStyleProbe],
     [OtherStyleProbe.defaultTagName, OtherStyleProbe],
+    [FirstSharingProbe.defaultTagName, FirstSharingProbe],
+    [SecondSharingProbe.defaultTagName, SecondSharingProbe],
     [UnstyledProbe.defaultTagName, UnstyledProbe],
 ])
     if (!customElements.get(tagName)) customElements.define(tagName, Component);
@@ -105,6 +125,18 @@ describe('component style manager', () => {
         expect(styleElements(root).length).toBe(1);
         expect(styleElements(root)[0].textContent).toContain(probeStyles);
         expect(styleElements(root)[0].textContent).toContain(OtherPresenter.styles);
+    });
+
+    it('appends styles shared between components once', () => {
+        const root = createShadowRoot();
+        mount(root, FirstSharingProbe.defaultTagName);
+        mount(root, SecondSharingProbe.defaultTagName);
+        mount(root, SecondSharingProbe.defaultTagName);
+
+        const text = styleElements(root)[0].textContent;
+        expect(occurrences(text, '--ltc-test-shared: once')).toBe(1);
+        expect(text).toContain('.ltc-test-first-sharing-probe');
+        expect(text).toContain('.ltc-test-second-sharing-probe');
     });
 
     it('does not create a collection for components without styles', () => {

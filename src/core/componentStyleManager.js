@@ -16,6 +16,15 @@ function stylesForElement(element) {
         || createStyleCollection(element, root);
 }
 
+function appendStyles(element, styleCollection, styles) {
+    if (styleCollection.styles.has(styles)) return;
+    const cssText = element.ownerDocument.createTextNode(
+        `@layer lattice {\n${styles}\n}`
+    );
+    styleCollection.styleElement.append(cssText);
+    styleCollection.styles.add(styles);
+}
+
 export function registerStyles(element) {
     const styles = element.constructor.Presenter?.styles;
     if (!styles) return;
@@ -23,9 +32,7 @@ export function registerStyles(element) {
     const styleCollection = stylesForElement(element);
     if (styleCollection.styles.has(styles)) return;
 
-    const cssText = element.ownerDocument.createTextNode(
-        `@layer lattice {\n${styles}\n}`
-    );
-    styleCollection.styleElement.append(cssText);
+    for (const part of [].concat(styles))
+        appendStyles(element, styleCollection, part);
     styleCollection.styles.add(styles);
 }

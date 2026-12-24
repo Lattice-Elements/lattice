@@ -16,9 +16,11 @@ function attributeEntries(mixin) {
 
 export default class ComponentPresenter {
     static with(...mixins) {
+        const allMixins = [...(this.mixins || []), ...mixins];
+
         class Mixed extends this {
             static get mixins() {
-                return mixins;
+                return allMixins;
             }
         }
 

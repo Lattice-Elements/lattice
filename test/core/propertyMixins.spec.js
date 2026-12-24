@@ -156,6 +156,15 @@ describe('property mixins', () => {
             .toEqual(['data-label', 'aria-haspopup', 'checked', 'auto-size']);
     });
 
+    it('keeps a base presenter\'s mixins when a subclass adds more', () => {
+        class BasePresenter extends ComponentPresenter.with(Attribute('size')) {}
+        const Presenter = BasePresenter.with(Attribute('label'));
+        class Element extends LatticeComponent.present(Presenter) {}
+
+        expect(Element.observedAttributes).toEqual(['size', 'label']);
+        expect(BasePresenter.mixins.length).toBe(1);
+    });
+
     it('forwards a declared control attribute from the host to the control', () => {
         const Presenter = ComponentPresenter.with(
             ControlAttribute('ariaHasPopup', identity, 'aria-haspopup'),
