@@ -36,11 +36,7 @@ export default class TreePresenter extends ComponentPresenter.with(
     }
 
     get selection() {
-        return this.#selection.map(node => {
-            return node.hasAttribute('value')
-                ? node.getAttribute('value')
-                : node.innerText;
-        });
+        return this.#selection.map(node => node.selectionValue);
     }
 
     set selection(nodes) {
@@ -61,7 +57,7 @@ export default class TreePresenter extends ComponentPresenter.with(
         if (this.selectionMode === 'single') return [node];
         if (this.selectionMode === 'leaf')
             return node.isLeaf ? [node] : [];
-        const oldSelection = this.selection;
+        const oldSelection = this.#selection;
         return oldSelection.includes(node)
             ? oldSelection.filter(n => n !== node)
             : [...oldSelection, node];

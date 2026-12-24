@@ -42,7 +42,7 @@ describe('ltc-tree single selection', () => {
         sibling.click();
         expect(parent.selected).toBeFalse();
         expect(sibling.selected).toBeTrue();
-        expect(tree.presenter.selection).toEqual([sibling]);
+        expect(tree.selection).toEqual(['Sibling']);
     });
 
     it('selects the nearest item for a click on nested label markup', () => {
@@ -50,7 +50,7 @@ describe('ltc-tree single selection', () => {
         child.querySelector('span').click();
         expect(child.selected).toBeTrue();
         expect(parent.selected).toBeFalse();
-        expect(tree.presenter.selection).toEqual([child]);
+        expect(tree.selection).toEqual(['Child']);
     });
 
     it('keeps a selected item selected when clicked again', () => {
@@ -58,14 +58,14 @@ describe('ltc-tree single selection', () => {
         parent.click();
         parent.click();
         expect(parent.selected).toBeTrue();
-        expect(tree.presenter.selection).toEqual([parent]);
+        expect(tree.selection).toEqual(['Parent']);
     });
 
     it('ignores clicks on the tree background', () => {
         const [parent] = items();
         parent.click();
         tree.click();
-        expect(tree.presenter.selection).toEqual([parent]);
+        expect(tree.selection).toEqual(['Parent']);
     });
 
     it('expands via the chevron without selecting the item', () => {
@@ -73,7 +73,7 @@ describe('ltc-tree single selection', () => {
         parent.querySelector('[name="chevron-right"]').click();
         expect(parent.expanded).toBeTrue();
         expect(parent.selected).toBeFalse();
-        expect(tree.presenter.selection).toEqual([]);
+        expect(tree.selection).toEqual([]);
     });
 
     it('handles one click once after reconnecting', () => {
@@ -84,5 +84,61 @@ describe('ltc-tree single selection', () => {
         const select = spyOn(items()[0], 'select').and.callThrough();
         items()[0].click();
         expect(select).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('ltc-tree selection values', () => {
+    let tree;
+
+    beforeEach(() => {
+        tree = document.createElement('ltc-tree');
+        tree.innerHTML = `
+            <ltc-tree-item value="docs" expanded>Documents
+                <ltc-tree-item>Proposal</ltc-tree-item>
+            </ltc-tree-item>
+            <ltc-tree-item>Images</ltc-tree-item>`;
+        document.body.append(tree);
+    });
+
+    afterEach(() => tree.remove());
+
+    function items() {
+        return [...tree.querySelectorAll('ltc-tree-item')];
+    }
+
+    it('prefers the value attribute and falls back to the item label', () => {
+        const [documents, proposal] = items();
+        documents.click();
+        expect(tree.selection).toEqual(['docs']);
+        proposal.click();
+        expect(tree.selection).toEqual(['Proposal']);
+    });
+
+    it('excludes child labels from an expanded parent without a value', () => {
+        const [documents] = items();
+        documents.removeAttribute('value');
+        documents.click();
+        expect(tree.selection).toEqual(['Documents']);
+    });
+
+    it('toggles items in multiple selection mode', () => {
+        const [documents, , images] = items();
+        tree.selectionMode = 'multiple';
+        documents.click();
+        images.click();
+        expect(tree.selection).toEqual(['docs', 'Images']);
+        documents.click();
+        expect(tree.selection).toEqual(['Images']);
+        expect(documents.selected).toBeFalse();
+        expect(images.selected).toBeTrue();
+    });
+
+    it('publishes the selected values in ltc-selection-change', () => {
+        const changes = [];
+        tree.addEventListener('ltc-selection-change', event => {
+            changes.push(event.detail.selection);
+        });
+        items()[2].click();
+        expect(changes).toEqual([['Images']]);
     });
 });

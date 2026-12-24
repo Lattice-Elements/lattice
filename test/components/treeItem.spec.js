@@ -25,7 +25,7 @@ describe('ltc-tree-item', () => {
     }
 
     function branch(node) {
-        return node.querySelector(':scope > .ltc-tree-branch');
+        return node.querySelector(':scope > [data-slot="nodes"]');
     }
 
     function chevron(node) {
@@ -165,7 +165,7 @@ describe('ltc-tree-item', () => {
         mount(parent);
         expect(branch(parent)).toBe(originalBranch);
         expect(chevron(parent)).toBe(originalChevron);
-        expect(parent.querySelectorAll(':scope > .ltc-tree-branch').length).toBe(1);
+        expect(parent.querySelectorAll(':scope > [data-slot="nodes"]').length).toBe(1);
     });
 
     it('resynchronizes a branch edited while disconnected', () => {

@@ -16,6 +16,10 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         return ['select', 'deselect', 'append'];
     }
 
+    static get getters() {
+        return ['selectionValue'];
+    }
+
     connected() {
         const branch = this.host.parentElement;
         const owner = branch?.parentElement?.presenter;
@@ -70,6 +74,10 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
                 return this.nodes;
             }
         };
+    }
+
+    get selectionValue() {
+        return this.value ?? this.body?.textContent.trim();
     }
 
     get hasChildren() {
