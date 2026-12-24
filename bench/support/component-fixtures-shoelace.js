@@ -82,6 +82,42 @@ export const fixtures = {
         ready: shoelaceReady,
         ...shoelaceUpdate('value', ['review', 'approved'])
     },
+    'nested-menu': {
+        markup: `<sl-dropdown placement="bottom-start">
+            <sl-button slot="trigger" caret>Frame / Gold</sl-button>
+            <sl-menu>
+                <sl-menu-item>
+                    Frame
+                    <sl-menu slot="submenu">
+                        <sl-menu-item type="checkbox" value="gold" checked>Gold</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="silver">Silver</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="bronze">Bronze</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="iron">Iron</sl-menu-item>
+                    </sl-menu>
+                </sl-menu-item>
+                <sl-menu-item>
+                    Border
+                    <sl-menu slot="submenu">
+                        <sl-menu-item type="checkbox" value="thin">Thin</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="thick">Thick</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="ornate" checked>Ornate</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="none">None</sl-menu-item>
+                    </sl-menu>
+                </sl-menu-item>
+                <sl-menu-item>
+                    Background
+                    <sl-menu slot="submenu">
+                        <sl-menu-item type="checkbox" value="parchment">Parchment</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="stone" checked>Stone</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="wood">Wood</sl-menu-item>
+                        <sl-menu-item type="checkbox" value="plain">Plain</sl-menu-item>
+                    </sl-menu>
+                </sl-menu-item>
+            </sl-menu>
+        </sl-dropdown>`,
+        ready: shoelaceReady,
+        ...shoelaceUpdate('placement', 'bottom-end')
+    },
     option: {
         markup: `<sl-option value="priority">
             <span slot="prefix">!</span>
