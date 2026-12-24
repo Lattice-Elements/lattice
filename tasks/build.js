@@ -1,27 +1,20 @@
-import { readdir, rm } from 'node:fs/promises';
+import { rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
+import { discoverFiles } from './discover.js';
 import { textAssetLoaders } from './esbuild.js';
+
+const JAVASCRIPT_PATTERN = /\.js$/;
 
 const relativeJavaScriptPlugin = {
     name: 'external-relative-javascript',
     setup(build) {
-        build.onResolve({ filter: /\.js$/ }, args => {
+        build.onResolve({ filter: JAVASCRIPT_PATTERN }, args => {
             if (args.kind !== 'entry-point' && args.path.startsWith('.'))
                 return { path: args.path, external: true };
         });
     }
 };
-
-async function discoverJavaScript(directory) {
-    const files = [];
-    for (const entry of await readdir(directory, { withFileTypes: true })) {
-        const path = `${directory}/${entry.name}`;
-        if (entry.isDirectory()) files.push(...await discoverJavaScript(path));
-        else if (entry.isFile() && path.endsWith('.js')) files.push(path);
-    }
-    return files.sort();
-}
 
 async function buildIife({ minify, outdir, filename }) {
     await esbuild.build({
@@ -39,7 +32,7 @@ async function buildIife({ minify, outdir, filename }) {
 
 async function buildEsm({ outdir }) {
     await esbuild.build({
-        entryPoints: await discoverJavaScript('src'),
+        entryPoints: await discoverFiles('src', '.js'),
         outdir: `${outdir}/esm`,
         outbase: 'src',
         entryNames: '[dir]/[name]',

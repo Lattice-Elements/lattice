@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
-import { access, readFile, readdir } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { discoverFiles as discover } from './discover.js';
 
-async function discover(directory, suffix) {
-    const files = [];
-    for (const entry of await readdir(directory, { withFileTypes: true })) {
-        const path = `${directory}/${entry.name}`;
-        if (entry.isDirectory()) files.push(...await discover(path, suffix));
-        else if (entry.isFile() && path.endsWith(suffix)) files.push(path);
-    }
-    return files.sort();
-}
+const IMPORT_PATTERN = /(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g;
+const TEXT_ASSET_IMPORT_PATTERN = /from\s*["'][^"']+\.(?:css|html|svg)["']/;
+const THEMES = [
+    'colors.css',
+    'geometry.css',
+    'lattice-dark.css',
+    'transitions.css',
+    'typography.css',
+];
 
 async function exists(path) {
     try {
@@ -18,6 +19,20 @@ async function exists(path) {
         return true;
     } catch {
         return false;
+    }
+}
+
+function validateModuleImports(path, source) {
+    assert(
+        !TEXT_ASSET_IMPORT_PATTERN.test(source),
+        `${path} contains a runtime text-asset import`
+    );
+    for (const [, specifier] of source.matchAll(IMPORT_PATTERN)) {
+        if (!specifier.startsWith('.')) continue;
+        assert(
+            specifier.endsWith('.js'),
+            `${path} has a relative import without a .js extension: ${specifier}`
+        );
     }
 }
 
@@ -38,32 +53,18 @@ export async function validatePackage() {
         'Generated ESM inventory does not mirror src/**/*.js'
     );
 
-    const importPattern = /(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g;
-    for (const path of await discover('dist/esm', '.js')) {
-        const source = await readFile(path, 'utf8');
-        assert(
-            !/from\s*["'][^"']+\.(?:css|html|svg)["']/.test(source),
-            `${path} contains a runtime text-asset import`
-        );
-        for (const [, specifier] of source.matchAll(importPattern)) {
-            if (!specifier.startsWith('.')) continue;
-            assert(
-                specifier.endsWith('.js'),
-                `${path} has a relative import without a .js extension: ${specifier}`
-            );
-        }
-    }
+    for (const path of await discover('dist/esm', '.js'))
+        validateModuleImports(path, await readFile(path, 'utf8'));
 
-    for (const theme of [
-        'colors.css',
-        'geometry.css',
-        'lattice-dark.css',
-        'transitions.css',
-        'typography.css',
-    ]) assert(await exists(`dist/css/theme/${theme}`), `Missing theme: ${theme}`);
+    for (const theme of THEMES)
+        assert(await exists(`dist/css/theme/${theme}`), `Missing theme: ${theme}`);
 
     assert(!await exists('dist/css/index.css'), 'Obsolete dist/css/index.css exists');
-    assert.deepEqual(manifest.files, ['dist'], 'Only dist should be explicitly published');
+    assert.deepEqual(
+        manifest.files,
+        ['dist'],
+        'Only dist should be explicitly published'
+    );
     assert(
         Object.values(manifest.exports).every(target => !target.startsWith('./src/')),
         'Package exports must not target source files'
