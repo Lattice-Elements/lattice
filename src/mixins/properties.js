@@ -95,11 +95,11 @@ export const Placement = Attribute('placement', fallback('bottom-start'));
 export const PopupAnchor = StateProperty('anchor');
 export const PopupPlacement = Attribute('placement', fallback('top'));
 export const Readonly = ControlAttribute('readonly', attributePresence);
+export const ReflectedName = Attribute('name');
 export const ReflectedOpen = Attribute('open', attributePresence);
+export const ReflectedRequired = Attribute('required', attributePresence);
 export const Required = ControlAttribute('required', attributePresence);
-export const SelectName = Attribute('name');
 export const SelectPlaceholder = Attribute('placeholder');
-export const SelectRequired = Attribute('required', attributePresence);
 export const Selected = Attribute('selected', attributePresence);
 export const SelectionMode = Attribute(
     'selectionMode',

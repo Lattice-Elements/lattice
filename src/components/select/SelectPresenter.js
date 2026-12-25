@@ -2,8 +2,8 @@ import { resolveItems } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import {
-    Label, LabelPosition, MaxOptionsVisible, Multiple, SelectName,
-    SelectPlaceholder, SelectRequired, Size,
+    Label, LabelPosition, MaxOptionsVisible, Multiple, ReflectedName,
+    ReflectedRequired, SelectPlaceholder, Size,
 } from '../../mixins/properties.js';
 import PanelPresenter from '../dropdown/PanelPresenter.js';
 import SelectForm from './SelectForm.js';
@@ -18,9 +18,9 @@ export default class SelectPresenter extends PanelPresenter.with(
     LabelPosition,
     MaxOptionsVisible,
     Multiple,
-    SelectName,
+    ReflectedName,
+    ReflectedRequired,
     SelectPlaceholder,
-    SelectRequired,
     SelectValue,
     Size,
 ) {
