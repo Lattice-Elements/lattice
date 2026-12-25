@@ -7,8 +7,10 @@ const IMPORT_PATTERN = /(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g;
 const TEXT_ASSET_IMPORT_PATTERN = /from\s*["'][^"']+\.(?:css|html|svg)["']/;
 const THEMES = [
     'colors.css',
+    'colors-light.css',
     'geometry.css',
     'lattice-dark.css',
+    'lattice-light.css',
     'transitions.css',
     'typography.css',
 ];

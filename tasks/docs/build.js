@@ -58,8 +58,7 @@ const CAPACITY_RESULTS_SOURCE = 'benchmark-results/capacity-results-summary.json
 const CAPACITY_RESULTS_DEST = 'build/docs/assets/capacity-results.json';
 const HIGHLIGHT_LICENSE_SOURCE = 'node_modules/highlight.js/LICENSE';
 const HIGHLIGHT_LICENSE_DEST = 'build/docs/assets/highlightjs-LICENSE.txt';
-const HIGHLIGHT_THEME_SOURCE = 'node_modules/highlight.js/styles/github-dark.css';
-const HIGHLIGHT_THEME_DEST = 'build/docs/assets/highlightjs-github-dark.css';
+const HIGHLIGHT_THEMES = ['github-dark', 'github'];
 const DOCS_STYLESHEET_SOURCE = 'docs/_styles/docs.css';
 const DOCS_STYLESHEET_DEST = 'build/docs/assets/docs.css';
 const COMPONENT_SNAPSHOT_OUTDIR = 'build/docs/assets/components';
@@ -290,8 +289,11 @@ async function copyHighlightLicense() {
     await copyFile(HIGHLIGHT_LICENSE_SOURCE, HIGHLIGHT_LICENSE_DEST);
 }
 
-async function copyHighlightTheme() {
-    await copyFile(HIGHLIGHT_THEME_SOURCE, HIGHLIGHT_THEME_DEST);
+async function copyHighlightThemes() {
+    await Promise.all(HIGHLIGHT_THEMES.map(theme => copyFile(
+        `node_modules/highlight.js/styles/${theme}.css`,
+        `build/docs/assets/highlightjs-${theme}.css`,
+    )));
 }
 
 async function copyDocsStylesheet() {
@@ -314,7 +316,7 @@ export async function buildDocs() {
     await bundleCapacityScript();
     await copyCapacityResults();
     await copyHighlightLicense();
-    await copyHighlightTheme();
+    await copyHighlightThemes();
     await copyDocsStylesheet();
     await copyNoJekyll();
     await snapshotComponentsForPages();

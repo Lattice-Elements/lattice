@@ -51,8 +51,10 @@ async function buildThemes({ minify, outdir }) {
     await esbuild.build({
         entryPoints: [
             'src/theme/colors.css',
+            'src/theme/colors-light.css',
             'src/theme/geometry.css',
             'src/theme/lattice-dark.css',
+            'src/theme/lattice-light.css',
             'src/theme/transitions.css',
             'src/theme/typography.css',
         ],

@@ -1,0 +1,72 @@
+.ltc-theme-dark,
+.ltc-theme-light {
+    --ltc-color-primary-50: var(--ltc-color-sky-50);
+    --ltc-color-primary-100: var(--ltc-color-sky-100);
+    --ltc-color-primary-200: var(--ltc-color-sky-200);
+    --ltc-color-primary-300: var(--ltc-color-sky-300);
+    --ltc-color-primary-400: var(--ltc-color-sky-400);
+    --ltc-color-primary-500: var(--ltc-color-sky-500);
+    --ltc-color-primary-600: var(--ltc-color-sky-600);
+    --ltc-color-primary-700: var(--ltc-color-sky-700);
+    --ltc-color-primary-800: var(--ltc-color-sky-800);
+    --ltc-color-primary-900: var(--ltc-color-sky-900);
+    --ltc-color-primary-950: var(--ltc-color-sky-950);
+
+    --ltc-color-success-50: var(--ltc-color-green-50);
+    --ltc-color-success-100: var(--ltc-color-green-100);
+    --ltc-color-success-200: var(--ltc-color-green-200);
+    --ltc-color-success-300: var(--ltc-color-green-300);
+    --ltc-color-success-400: var(--ltc-color-green-400);
+    --ltc-color-success-500: var(--ltc-color-green-500);
+    --ltc-color-success-600: var(--ltc-color-green-600);
+    --ltc-color-success-700: var(--ltc-color-green-700);
+    --ltc-color-success-800: var(--ltc-color-green-800);
+    --ltc-color-success-900: var(--ltc-color-green-900);
+    --ltc-color-success-950: var(--ltc-color-green-950);
+
+    --ltc-color-warning-50: var(--ltc-color-amber-50);
+    --ltc-color-warning-100: var(--ltc-color-amber-100);
+    --ltc-color-warning-200: var(--ltc-color-amber-200);
+    --ltc-color-warning-300: var(--ltc-color-amber-300);
+    --ltc-color-warning-400: var(--ltc-color-amber-400);
+    --ltc-color-warning-500: var(--ltc-color-amber-500);
+    --ltc-color-warning-600: var(--ltc-color-amber-600);
+    --ltc-color-warning-700: var(--ltc-color-amber-700);
+    --ltc-color-warning-800: var(--ltc-color-amber-800);
+    --ltc-color-warning-900: var(--ltc-color-amber-900);
+    --ltc-color-warning-950: var(--ltc-color-amber-950);
+
+    --ltc-color-danger-50: var(--ltc-color-red-50);
+    --ltc-color-danger-100: var(--ltc-color-red-100);
+    --ltc-color-danger-200: var(--ltc-color-red-200);
+    --ltc-color-danger-300: var(--ltc-color-red-300);
+    --ltc-color-danger-400: var(--ltc-color-red-400);
+    --ltc-color-danger-500: var(--ltc-color-red-500);
+    --ltc-color-danger-600: var(--ltc-color-red-600);
+    --ltc-color-danger-700: var(--ltc-color-red-700);
+    --ltc-color-danger-800: var(--ltc-color-red-800);
+    --ltc-color-danger-900: var(--ltc-color-red-900);
+    --ltc-color-danger-950: var(--ltc-color-red-950);
+
+    --ltc-color-neutral-50: var(--ltc-color-gray-50);
+    --ltc-color-neutral-100: var(--ltc-color-gray-100);
+    --ltc-color-neutral-200: var(--ltc-color-gray-200);
+    --ltc-color-neutral-300: var(--ltc-color-gray-300);
+    --ltc-color-neutral-400: var(--ltc-color-gray-400);
+    --ltc-color-neutral-500: var(--ltc-color-gray-500);
+    --ltc-color-neutral-600: var(--ltc-color-gray-600);
+    --ltc-color-neutral-700: var(--ltc-color-gray-700);
+    --ltc-color-neutral-800: var(--ltc-color-gray-800);
+    --ltc-color-neutral-900: var(--ltc-color-gray-900);
+    --ltc-color-neutral-950: var(--ltc-color-gray-950);
+
+    --ltc-focus-ring-style: solid;
+    --ltc-focus-ring-width: 3px;
+    --ltc-focus-ring: var(--ltc-focus-ring-style) var(--ltc-focus-ring-width)
+    var(--ltc-focus-ring-color);
+    --ltc-focus-ring-offset: 1px;
+    --ltc-focus-shadow: 0 0 0 var(--ltc-focus-ring-width) hsl(198.6 88.7% 48.4% / 40%);
+
+    --ltc-z-index-dropdown: 900;
+    --ltc-z-index-tooltip: 1000;
+}

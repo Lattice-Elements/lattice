@@ -1,8 +1,8 @@
 /**
  * Docs site chrome, styled with lattice design tokens.
  *
- * The lattice theme (class `ltc-theme-dark` on <html>) supplies color,
- * typography, spacing, and radius tokens. This stylesheet only arranges
+ * The lattice theme (class `ltc-theme-dark` or `ltc-theme-light` on <html>)
+ * supplies color, typography, spacing, and radius tokens. This stylesheet only arranges
  * the docs shell — sidebar, navigation, table of contents, reference
  * tables, and code panels — on top of those tokens. Single-column flow
  * keeps narrow viewports free of horizontal overflow.

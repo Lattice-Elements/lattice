@@ -13,6 +13,9 @@ function getStoredTheme() {
 function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     document.documentElement.classList.toggle('ltc-theme-dark', theme === 'dark');
+    document.documentElement.classList.toggle('ltc-theme-light', theme === 'light');
+    for (const link of document.querySelectorAll('link[data-theme]'))
+        link.disabled = link.dataset.theme !== theme;
     try {
         window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {

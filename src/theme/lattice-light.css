@@ -1,0 +1,42 @@
+/*!
+SOURCE: @shoelace-style light theme.
+Copyright (c) 2020 A Beautiful Site, LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+*/
+@import './colors-light.css';
+@import './geometry.css';
+@import './transitions.css';
+@import './typography.css';
+@import './theme-roles.css';
+
+.ltc-theme-light {
+    color-scheme: light;
+
+    --ltc-color-neutral-0: hsl(0, 0%, 100%);
+    --ltc-color-neutral-1000: hsl(0, 0%, 0%);
+
+    --ltc-shadow-x-small: 0 1px 2px hsl(240 3.8% 46.1% / 6%);
+    --ltc-shadow-small: 0 1px 2px hsl(240 3.8% 46.1% / 12%);
+    --ltc-shadow-medium: 0 2px 4px hsl(240 3.8% 46.1% / 12%);
+    --ltc-shadow-large: 0 2px 8px hsl(240 3.8% 46.1% / 12%);
+    --ltc-shadow-x-large: 0 4px 16px hsl(240 3.8% 46.1% / 12%);
+
+    --ltc-overlay-background-color: hsl(240 3.8% 46.1% / 33%);
+
+    --ltc-focus-ring-color: var(--ltc-color-primary-600);
+}
