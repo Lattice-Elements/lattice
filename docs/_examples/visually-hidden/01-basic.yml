@@ -1,0 +1,6 @@
+name: Basic Visually Hidden
+description: |-
+  There is a component in this example. You can't see it, which is how you know it
+  works. Screen readers can, and they say hello.
+source: |-
+  <ltc-visually-hidden>Hello! You found the hidden text. Nobody else can see this.</ltc-visually-hidden>

@@ -1,0 +1,10 @@
+name: Adding Context
+description: |-
+  Use visually hidden content to give assistive technology context that sighted users
+  get from the layout, such as a note that a link opens in a new window.
+source: |-
+  <a href="https://github.com" target="_blank">
+    Visit GitHub
+    <ltc-icon name="box-arrow-up-right"></ltc-icon>
+    <ltc-visually-hidden>opens in a new window</ltc-visually-hidden>
+  </a>

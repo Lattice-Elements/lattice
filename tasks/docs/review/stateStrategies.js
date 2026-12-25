@@ -248,6 +248,19 @@ class HoverStates extends StateStrategy {
     }
 }
 
+class VisuallyHiddenFocusStates extends StateStrategy {
+    static label = 'visually hidden focus target';
+    static selector = 'ltc-visually-hidden :is(a[href], button)';
+
+    async states() {
+        return [{ label: `${this.name} focused`, apply: () => this.control.focus() }];
+    }
+
+    async reset() {
+        await this.control.blur();
+    }
+}
+
 class SelectListStates extends StateStrategy {
     static label = 'select list';
     static selector = 'ltc-select:not([disabled]) > .ltc-select-combobox';
@@ -338,5 +351,6 @@ export const stateStrategies = [
     TabStates,
     PublishedTreeItemStates,
     HoverStates,
+    VisuallyHiddenFocusStates,
     ScrollStates,
 ];

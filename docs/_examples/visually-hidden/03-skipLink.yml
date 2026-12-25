@@ -1,0 +1,9 @@
+name: Skip Links
+description: |-
+  Visually hidden content becomes visible while something inside it has focus. Tab into
+  this example to reveal the skip link.
+source: |-
+  <ltc-visually-hidden>
+    <a href="#visually-hidden-content">Skip to main content</a>
+  </ltc-visually-hidden>
+  <p id="visually-hidden-content" tabindex="-1">Main content</p>
