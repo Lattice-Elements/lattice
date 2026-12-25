@@ -47,3 +47,6 @@ export {
 export {
     default as TreeItemPresenter
 } from './components/tree-item/TreeItemPresenter.js';
+export {
+    default as VisuallyHiddenPresenter
+} from './components/visually-hidden/VisuallyHiddenPresenter.js';

@@ -39,3 +39,6 @@ export { default as LatticeTooltip } from './components/tooltip/LatticeTooltip.j
 export { default as LatticeTree } from './components/tree/LatticeTree.js';
 export { default as LatticeTreeItem } from './components/tree-item/LatticeTreeItem.js';
 export { default as LatticeView } from './components/view/LatticeView.js';
+export {
+    default as LatticeVisuallyHidden
+} from './components/visually-hidden/LatticeVisuallyHidden.js';
