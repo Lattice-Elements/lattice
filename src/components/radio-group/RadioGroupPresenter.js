@@ -58,6 +58,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     }
 
     get radioName() {
+        if (!this.state.form) return this.state.generatedName;
         return this.name ?? this.state.generatedName;
     }
 
@@ -129,14 +130,14 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
 
     connected() {
         const form = this.host.closest('form');
+        form?.addEventListener('reset', this.handleReset);
         if (form === this.state.form) return;
         this.state.form?.removeEventListener('reset', this.handleReset);
         this.state.form = form;
-        form?.addEventListener('reset', this.handleReset);
+        this.syncRadios();
     }
 
     disconnected() {
         this.state.form?.removeEventListener('reset', this.handleReset);
-        this.state.form = null;
     }
 }

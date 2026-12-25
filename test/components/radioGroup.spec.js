@@ -54,18 +54,38 @@ describe('ltc-radio-group', () => {
         expect(group.hasAttribute('aria-labelledby')).toBeFalse();
     });
 
-    it('gives its radios one name, generating a unique one when needed', () => {
-        mount('name="size"');
+    it('gives its radios its name inside a form', () => {
+        mount('name="size"', RADIOS, 'form');
+
         expect(input('small').name).toBe('size');
         expect(input('medium').name).toBe('size');
-        container.remove();
+    });
 
-        mount();
-        const first = input('small').name;
-        container.remove();
-        mount();
-        expect(input('small').name).not.toBe(first);
+    it('keeps same-named groups outside a form independent', () => {
+        mount('name="size" value="small"');
+        const first = group;
+        const firstName = input('small').name;
+        const outer = container;
+        mount('name="size" value="small"');
+
         expect(input('small').name).toBe(input('medium').name);
+        expect(input('small').name).not.toBe(firstName);
+        expect(first.querySelector('input').checked).toBeTrue();
+        expect(input('small').checked).toBeTrue();
+        outer.remove();
+    });
+
+    it('renames its radios when moved into or out of a form', () => {
+        mount('name="size"');
+        const form = document.createElement('form');
+        document.body.append(form);
+
+        form.append(group);
+        expect(input('small').name).toBe('size');
+
+        container.append(group);
+        expect(input('small').name).not.toBe('size');
+        form.remove();
     });
 
     it('checks the radio matching its value', () => {

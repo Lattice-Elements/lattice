@@ -6,8 +6,8 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  * @name Radio Group
  * @tag ltc-radio-group
  * @description Radio groups let users choose one value from a set of `ltc-radio`
- * choices. The radios wrap native inputs that share the group's name, so arrow keys,
- * form submission, validation, and the native `input` and `change` events work like
+ * choices. The radios wrap native inputs that share one name, so arrow keys, form
+ * submission, validation, and the native `input` and `change` events work like
  * native radios.
  *
  * @slot label - The group's label. Alternatively, use the `label` attribute.
@@ -16,8 +16,9 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  *
  * @prop {string} label - The group's label.
  * @prop {string} value - The value of the checked radio.
- * @prop {string} name - The name used for form submission. Groups without one
- * generate a unique name so their radios still group.
+ * @prop {string} name - The name used for form submission. Outside a form, or
+ * without a name, the radios use a generated name, so groups that share a name stay
+ * independent.
  * @prop {boolean} [required=false] - Requires a radio to be checked before the form
  * submits.
  * @prop {boolean} [disabled=false] - Disables every radio in the group.
