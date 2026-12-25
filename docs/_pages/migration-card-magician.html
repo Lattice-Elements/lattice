@@ -566,17 +566,19 @@ ltc-tree-item &gt; [data-slot="body"] {
 }
 ltc-checkbox &gt; label { gap: 0; }</code></pre>
 
-<pre><code class="language-javascript">// Before: src/shared/testing/steps/settings.js &amp; src/journeys/cardEditing.smoke.js
+<pre><code class="language-javascript">// Before: src/shared/testing/steps/settings.js &amp; src/journeys/cardEditing.smoke.js &amp; setSymbol.smoke.js
 const expand = ancestor.shadowRoot.querySelector('[part="expand-button"]');
 await window.cmTest.click(item.shadowRoot.querySelector('[part="label"]'));
 const anchor = select.shadowRoot.querySelector('[part="combobox"]');
 const menu = select.shadowRoot.querySelector('[part="listbox"]');
+const clear = input.shadowRoot.querySelector('[part="clear-button"]');
 
 // After: plain light-DOM queries (no .shadowRoot)
 const expand = ancestor.querySelector(':scope &gt; [data-slot="body"] &gt; .ltc-icon');
 await window.cmTest.click(item.querySelector(':scope &gt; [data-slot="body"]'));
 const anchor = select.querySelector(':scope &gt; .ltc-select-combobox');
-const menu = select.querySelector(':scope &gt; .ltc-popup &gt; [popover] &gt; [data-slot="body"]');</code></pre>
+const menu = select.querySelector(':scope &gt; .ltc-popup &gt; [popover] &gt; [data-slot="body"]');
+const clear = input.querySelector(':scope &gt; .ltc-input-box &gt; .ltc-input-clear');</code></pre>
 
 <h2 id="patterns-that-fight-lattice">Patterns in Card Magician that fight Lattice</h2>
 <ul>
@@ -590,27 +592,23 @@ const menu = select.querySelector(':scope &gt; .ltc-popup &gt; [popover] &gt; [d
 
 <h2 id="gaps-and-open-questions">Gaps and open questions</h2>
 <p>
-    Items below track where Card Magician uses a Shoelace feature that is landing in
-    <code>release-prep</code>, deferred or unsupported, or handled with an app-side adjustment.
+    Items below track where Card Magician uses a Shoelace feature that is planned for a later
+    commit or release, unsupported, or handled with an app-side adjustment. (Clearable
+    <code>ltc-input</code> with <code>ltc-clear</code>, <code>ltc-alert open</code>,
+    <code>ltc-details summary</code> / <code>show()</code> / <code>hide()</code> / toggle events,
+    <code>pill</code> on buttons and inputs, submit button <code>name</code>/<code>value</code>,
+    and constraint validation proxies are already in Lattice.)
 </p>
 
-<h3 id="gaps-landing-in-release-prep">Landing in release-prep</h3>
-<p>
-    These library fills are scheduled for <code>release-prep</code>; verify each call site after
-    pulling those commits:
-</p>
+<h3 id="gaps-planned">Planned</h3>
 <ul>
-    <li><strong><code>ltc-input clearable</code> + <code>ltc-clear</code>:</strong> Covers Card Magician's clearable search/filter inputs (<code>ArtBrowser.js</code>, <code>TypeLineField.js</code>, <code>buildFilterModal.js</code>, <code>RemoteDesignSettings.js</code>, <code>setSymbol.smoke.js</code>).</li>
-    <li><strong><code>ltc-alert open</code> attribute:</strong> Covers <code>UpdateNotice.js</code> (note: <code>toast()</code> is unsupported, and Card Magician does not call it).</li>
-    <li><strong><code>ltc-details summary</code> attribute, <code>show()</code>/<code>hide()</code>, and <code>ltc-show</code>/<code>ltc-after-show</code>/<code>ltc-hide</code>/<code>ltc-after-hide</code>:</strong> Covers <code>src/ui/components/cardForm/focusOtherSection.js</code> and all <code>summary="..."</code> usages.</li>
-    <li><strong><code>help-text</code> attribute on form controls:</strong> Covers <code>RadioField.js</code> and <code>sl-input help-text="..."</code> sites without rewriting them to slots.</li>
-    <li><strong><code>pill</code> on <code>ltc-button</code> and <code>ltc-input</code>, plus <code>name</code>/<code>value</code> on <code>ltc-button</code>:</strong> Covers Card Magician's pill buttons and pill search input.</li>
+    <li><strong><code>help-text</code> attribute on form controls:</strong> Not landed yet (still planned). For now, pass help text via a <code>&lt;span data-slot="help-text"&gt;</code> child in <code>src/ui/components/fieldComponents/RadioField.js</code> and the two <code>sl-input help-text="..."</code> call sites.</li>
+    <li><strong><code>sl-color-picker</code> (planned for a later release):</strong> Used once in <code>src/ui/components/fieldComponents/ColorField.js</code> (and styled in <code>extensions/games/magic/src/ui/editCustomManaSymbol/editCustomManaSymbol.css</code>). Until a Lattice color picker lands, use a native <code>&lt;input type="color"&gt;</code> in <code>ColorField.js</code>.</li>
 </ul>
 
-<h3 id="gaps-deferred-and-unsupported">Deferred and unsupported components</h3>
+<h3 id="gaps-unsupported">Unsupported components</h3>
 <ul>
     <li><strong><code>sl-spinner</code> (unsupported as a component):</strong> Replace the three usages in <code>FloatingStatus.js</code>, <code>ArtBrowser.js</code>, and <code>ArtDiscover.js</code> with <code>&lt;ltc-icon library="core" name="spinner"&gt;&lt;/ltc-icon&gt;</code>, which renders the same spinner.</li>
-    <li><strong><code>sl-color-picker</code> (planned for a later release):</strong> Used once in <code>src/ui/components/fieldComponents/ColorField.js</code> (and styled in <code>extensions/games/magic/src/ui/editCustomManaSymbol/editCustomManaSymbol.css</code>). Until a Lattice color picker lands, use a native <code>&lt;input type="color"&gt;</code> in <code>ColorField.js</code>.</li>
     <li><strong><code>sl-qr-code</code> (out of scope for Lattice's initial release):</strong> Used once in <code>src/ui/settings/remoteDesign/RemotePairingCard.js</code> (tested in <code>RemoteDesignSettings.tests.js</code>). Use <code>lean-qr</code> directly (MIT-licensed, zero dependencies, ~3.6 KB gzipped for a canvas render, versus ~4.9 KB for the unmaintained 2022 <code>qr-creator</code> library that <code>sl-qr-code</code> wraps):
         <pre><code class="language-html">&lt;canvas role="img" aria-label="Scan to connect to Card Magician"&gt;&lt;/canvas&gt;</code></pre>
         <pre><code class="language-javascript">import { generate } from 'lean-qr';

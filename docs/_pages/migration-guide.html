@@ -378,7 +378,7 @@ registerIconLibrary(
             </tr>
             <tr>
                 <td><code>slot="hint"</code> and <code>hint="..."</code></td>
-                <td><code>data-slot="help-text"</code> and <code>help-text="..."</code> <em>(landing in release-prep)</em></td>
+                <td><code>data-slot="help-text"</code> (a <code>help-text</code> attribute is planned)</td>
             </tr>
             <tr>
                 <td><code>appearance="outlined|plain|filled"</code> + <code>variant</code></td>
@@ -469,6 +469,10 @@ registerIconLibrary(
             <tr>
                 <td><code>sl-input::part(input)</code></td>
                 <td><code>ltc-input &gt; .ltc-input-box &gt; input</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-input::part(clear-button)</code></td>
+                <td><code>ltc-input &gt; .ltc-input-box &gt; .ltc-input-clear</code></td>
             </tr>
             <tr>
                 <td><code>sl-input::part(form-control-label)</code></td>
@@ -600,8 +604,6 @@ container.addEventListener('change', event =&gt; {
     <a href="./button-group.html"><code>ltc-button-group</code></a>,
     <a href="./divider.html"><code>ltc-divider</code></a>, and
     <a href="./visually-hidden.html"><code>ltc-visually-hidden</code></a> match Shoelace 1:1.
-    Items marked <em>(landing in release-prep)</em> are scheduled library fills being merged into
-    <code>release-prep</code>.
 </p>
 
 <h3 id="actions-and-navigation">Actions and navigation</h3>
@@ -631,9 +633,9 @@ container.addEventListener('change', event =&gt; {
                 <td>Attributes</td>
                 <td><code>pill</code>, <code>name</code>, <code>value</code>; <code>circle</code>; <code>href</code>, <code>target</code>, <code>rel</code>; <code>form</code>, <code>form*</code></td>
                 <td>
-                    <code>pill</code>, <code>name</code>, <code>value</code> supported <em>(landing in release-prep)</em>.
-                    <code>circle</code> unsupported (use <code>variant="icon"</code>).
-                    <code>form*</code> overrides unsupported (use a native form).
+                    <code>pill</code>, <code>name</code>, and <code>value</code> are supported (a submit button's <code>name</code> and <code>value</code> are included in form data).
+                    <code>circle</code> is unsupported (use <code>variant="icon"</code>).
+                    <code>form*</code> overrides are unsupported (use a native form).
                     <code>href</code> link mode is deliberately omitted (wrap with <code>&lt;a&gt;</code>; see below).
                 </td>
             </tr>
@@ -645,12 +647,12 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Slots</td>
                 <td>default, <code>prefix</code>, <code>suffix</code></td>
-                <td>default (<code>body</code>), <code>data-slot="prefix"</code>, <code>data-slot="suffix"</code> <em>(doc block update landing in release-prep)</em>.</td>
+                <td>default (<code>body</code>), <code>data-slot="prefix"</code>, <code>data-slot="suffix"</code>.</td>
             </tr>
             <tr>
                 <td>Events &amp; methods</td>
                 <td><code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code>, validity methods</td>
-                <td>Native <code>focus</code>/<code>blur</code>/<code>click</code> on the inner <code>&lt;button&gt;</code>; proxies <code>focus()</code>, <code>blur()</code>, <code>click()</code> (and validity methods <em>landing in release-prep</em>). No <code>getForm()</code> (read <code>el.querySelector('button').form</code>).</td>
+                <td>Native <code>focus</code>/<code>blur</code>/<code>click</code> on the inner <code>&lt;button&gt;</code>; proxies <code>focus()</code>, <code>blur()</code>, <code>click()</code>, <code>checkValidity()</code>, <code>reportValidity()</code>, and <code>setCustomValidity()</code>. No <code>getForm()</code> (read <code>el.querySelector('button').form</code>).</td>
             </tr>
         </tbody>
     </table>
@@ -816,12 +818,12 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Attributes</td>
                 <td><code>help-text</code>, <code>form</code>, <code>title</code></td>
-                <td><code>help-text</code> attribute <em>(landing in release-prep)</em> and <code>data-slot="help-text"</code>; adds <code>default-checked</code>.</td>
+                <td>Use <code>data-slot="help-text"</code> (a <code>help-text</code> attribute is planned); adds <code>default-checked</code>.</td>
             </tr>
             <tr>
                 <td>Events &amp; methods</td>
                 <td><code>sl-change</code>, <code>sl-input</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code></td>
-                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code> on inner <code>&lt;input type="checkbox"&gt;</code>; <code>focus()</code>, <code>blur()</code>, <code>click()</code>, and validity methods <em>(landing in release-prep)</em>. No <code>getForm()</code>.</td>
+                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code> on inner <code>&lt;input type="checkbox"&gt;</code>; proxies <code>focus()</code>, <code>blur()</code>, <code>click()</code>, <code>checkValidity()</code>, <code>reportValidity()</code>, and <code>setCustomValidity()</code>. No <code>getForm()</code>.</td>
             </tr>
         </tbody>
     </table>
@@ -841,13 +843,14 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Appearance</td>
                 <td><code>filled</code> (boolean), <code>pill</code></td>
-                <td><code>variant="standard|filled"</code>; <code>pill</code> <em>(landing in release-prep)</em>; adds <code>label-position="top|start"</code>.</td>
+                <td><code>variant="standard|filled"</code>, <code>pill</code>, and <code>label-position="top|start"</code>.</td>
             </tr>
             <tr>
                 <td>Attributes</td>
                 <td><code>help-text</code>, <code>clearable</code>, <code>password-toggle</code>, <code>password-visible</code>, <code>no-spin-buttons</code>, <code>form</code></td>
                 <td>
-                    <code>help-text</code> and functional <code>clearable</code> button <em>(landing in release-prep)</em>.
+                    <code>clearable</code> shows a clear button while the field has a value and is editable (clicking empties the value, emits <code>ltc-clear</code>, <code>input</code>, and <code>change</code> in order, and refocuses the field).
+                    Use <code>data-slot="help-text"</code> for help text (a <code>help-text</code> attribute is planned).
                     <code>password-toggle</code>, <code>password-visible</code>, and <code>no-spin-buttons</code> are unsupported for now.
                 </td>
             </tr>
@@ -859,7 +862,7 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Events &amp; methods</td>
                 <td><code>sl-input</code>, <code>sl-change</code>, <code>sl-clear</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code></td>
-                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code>; <code>ltc-clear</code> and validity method proxies <em>(landing in release-prep)</em>. No <code>getForm()</code>.</td>
+                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code> plus <code>ltc-clear</code>; proxies <code>focus()</code>, <code>blur()</code>, <code>select()</code>, <code>setSelectionRange()</code>, <code>setRangeText()</code>, <code>stepUp()</code>, <code>stepDown()</code>, <code>showPicker()</code>, <code>checkValidity()</code>, <code>reportValidity()</code>, and <code>setCustomValidity()</code>. No <code>getForm()</code>.</td>
             </tr>
         </tbody>
     </table>
@@ -904,12 +907,12 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Group attributes</td>
                 <td><code>label</code>, <code>help-text</code>, <code>name</code>, <code>value</code>, <code>size</code>, <code>form</code>, <code>required</code></td>
-                <td>Adds group-level <code>disabled</code>; <code>help-text</code> attribute <em>(landing in release-prep)</em> and <code>data-slot="help-text"</code>.</td>
+                <td>Adds group-level <code>disabled</code>; use <code>data-slot="help-text"</code> (a <code>help-text</code> attribute is planned).</td>
             </tr>
             <tr>
                 <td>Events &amp; methods</td>
-                <td><code>sl-change</code>, <code>sl-input</code>, <code>sl-invalid</code>; <code>getForm()</code></td>
-                <td>Native <code>input</code>/<code>change</code> bubble from the inner <code>&lt;input type="radio"&gt;</code>; validity proxies <em>(landing in release-prep)</em>. No <code>getForm()</code>.</td>
+                <td><code>sl-change</code>, <code>sl-input</code>, <code>sl-invalid</code>; <code>getForm()</code>, validity methods</td>
+                <td>Native <code>input</code>/<code>change</code> bubble from the inner <code>&lt;input type="radio"&gt;</code>. No group-level validity proxies or <code>getForm()</code> (a radio group has no single native control — call validity methods on a member radio's native <code>&lt;input type="radio"&gt;</code> instead).</td>
             </tr>
         </tbody>
     </table>
@@ -929,12 +932,12 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Attributes &amp; slots</td>
                 <td><code>help-text</code>, <code>form</code>; <code>label</code>, <code>help-text</code> slots</td>
-                <td>Adds <code>size</code>, <code>label-position="top|start"</code>, and <code>data-slot="reference"</code> (tick/label marks); <code>help-text</code> attribute <em>(landing in release-prep)</em>.</td>
+                <td>Adds <code>size</code>, <code>label-position="top|start"</code>, and <code>data-slot="reference"</code> (tick/label marks); use <code>data-slot="help-text"</code> (a <code>help-text</code> attribute is planned).</td>
             </tr>
             <tr>
                 <td>Events &amp; methods</td>
                 <td><code>sl-input</code>, <code>sl-change</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code>, <code>syncRange()</code></td>
-                <td>Native <code>input</code>/<code>change</code>; <code>focus()</code>, <code>blur()</code>, <code>stepUp()</code>, <code>stepDown()</code>, and validity proxies <em>(landing in release-prep)</em>. No <code>getForm()</code>.</td>
+                <td>Native <code>input</code>/<code>change</code>; exposes <code>focus()</code>, <code>blur()</code>, <code>stepUp()</code>, <code>stepDown()</code>, <code>checkValidity()</code>, <code>reportValidity()</code>, and <code>setCustomValidity()</code>. No <code>getForm()</code>.</td>
             </tr>
         </tbody>
     </table>
@@ -961,7 +964,7 @@ container.addEventListener('change', event =&gt; {
                 <td><code>hoist</code>, <code>filled</code>, <code>pill</code>, <code>getTag</code>, <code>help-text</code>, <code>form</code></td>
                 <td>
                     Always top-layer (no <code>hoist</code>). Adds <code>label-position="top|start"</code> and <code>sync</code> (default <code>min-width</code>).
-                    <code>help-text</code> attribute <em>(landing in release-prep)</em>.
+                    Use <code>data-slot="help-text"</code> (a <code>help-text</code> attribute is planned).
                     <code>filled</code>, <code>pill</code>, <code>getTag</code>, and <code>clear-icon</code>/<code>expand-icon</code> slots are unsupported for now.
                 </td>
             </tr>
@@ -993,12 +996,12 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Attributes</td>
                 <td><code>filled</code> (boolean), <code>help-text</code>, <code>form</code></td>
-                <td><code>variant="standard|filled"</code>; adds <code>label-position="top|start"</code> and <code>resize="horizontal|both"</code>; <code>help-text</code> attribute <em>(landing in release-prep)</em>.</td>
+                <td><code>variant="standard|filled"</code>; adds <code>label-position="top|start"</code> and <code>resize="horizontal|both"</code>; use <code>data-slot="help-text"</code> (a <code>help-text</code> attribute is planned).</td>
             </tr>
             <tr>
                 <td>Events &amp; methods</td>
                 <td><code>sl-input</code>, <code>sl-change</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>scrollPosition()</code>, <code>getForm()</code></td>
-                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code>; proxies <code>focus()</code>, <code>blur()</code>, <code>select()</code>, <code>setSelectionRange()</code>, <code>setRangeText()</code> (and validity methods <em>landing in release-prep</em>). Read/write <code>textarea.scrollTop</code> on the inner <code>&lt;textarea&gt;</code> instead of <code>scrollPosition()</code>.</td>
+                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code>; proxies <code>focus()</code>, <code>blur()</code>, <code>select()</code>, <code>setSelectionRange()</code>, <code>setRangeText()</code>, <code>checkValidity()</code>, <code>reportValidity()</code>, and <code>setCustomValidity()</code>. Read/write <code>textarea.scrollTop</code> on the inner <code>&lt;textarea&gt;</code> instead of <code>scrollPosition()</code>.</td>
             </tr>
         </tbody>
     </table>
@@ -1020,7 +1023,7 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Attributes</td>
                 <td><code>variant</code>, <code>open</code>, <code>closable</code>, <code>duration</code></td>
-                <td><code>color="neutral|primary|success|warning|danger"</code>; <code>open</code> <em>(landing in release-prep)</em>; adds <code>countdown="rtl|ltr"</code>.</td>
+                <td><code>color</code> (<code>neutral</code>, <code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>), <code>open</code> (starting open also starts the <code>duration</code> timer), and <code>countdown="rtl|ltr"</code>.</td>
             </tr>
             <tr>
                 <td>Methods &amp; events</td>
@@ -1045,7 +1048,7 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Attributes</td>
                 <td><code>variant</code>, <code>pill</code>, <code>pulse</code></td>
-                <td><code>color="neutral|primary|success|warning|danger"</code>, <code>pill</code> <em>(doc block update landing in release-prep)</em>. <code>pulse</code> is unsupported.</td>
+                <td><code>color</code> (<code>neutral</code>, <code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>) and <code>pill</code>. <code>pulse</code> is unsupported.</td>
             </tr>
         </tbody>
     </table>
@@ -1070,12 +1073,12 @@ container.addEventListener('change', event =&gt; {
             <tr>
                 <td>Attributes &amp; slots</td>
                 <td><code>summary</code>, <code>open</code>, <code>disabled</code>; <code>summary</code>, <code>expand-icon</code>, <code>collapse-icon</code> slots</td>
-                <td><code>summary</code> attribute <em>(landing in release-prep)</em>, <code>data-slot="summary"</code>, <code>open</code>, <code>disabled</code>, <code>name</code>. <code>expand-icon</code>/<code>collapse-icon</code> slots are unsupported (restyle <code>ltc-details &gt; details &gt; summary &gt; .ltc-icon</code> with CSS).</td>
+                <td><code>summary</code> attribute (used when no <code>data-slot="summary"</code> child is given), <code>data-slot="summary"</code>, <code>open</code>, <code>disabled</code>, <code>name</code>. <code>expand-icon</code>/<code>collapse-icon</code> slots are unsupported (restyle <code>ltc-details &gt; details &gt; summary &gt; .ltc-icon</code> with CSS).</td>
             </tr>
             <tr>
                 <td>Methods &amp; events</td>
                 <td><code>show()</code>, <code>hide()</code>; <code>sl-show</code>, <code>sl-after-show</code>, <code>sl-hide</code>, <code>sl-after-hide</code></td>
-                <td><code>show()</code>, <code>hide()</code>, <code>ltc-show</code>, <code>ltc-after-show</code>, <code>ltc-hide</code>, <code>ltc-after-hide</code> <em>(landing in release-prep)</em>, plus proxied <code>focus()</code>, <code>blur()</code>, <code>click()</code>.</td>
+                <td><code>show()</code>, <code>hide()</code>, <code>ltc-show</code>, <code>ltc-after-show</code>, <code>ltc-hide</code>, and <code>ltc-after-hide</code> (for open changes after build; an initial <code>open</code> emits nothing), plus proxied <code>focus()</code>, <code>blur()</code>, <code>click()</code>.</td>
             </tr>
         </tbody>
     </table>
@@ -1335,7 +1338,7 @@ container.addEventListener('change', event =&gt; {
     <li><strong>Form-associated select:</strong> <a href="./select.html"><code>ltc-select</code></a> is the one form-associated custom element (<code>static formAssociated = true</code> + <code>ElementInternals</code>) because it uses a custom button combobox rather than a native <code>&lt;select&gt;</code>. It participates in <code>FormData</code>, reset, disabled fieldsets, and constraint validation through <code>checkValidity()</code>, <code>reportValidity()</code>, <code>setCustomValidity()</code>, <code>form</code>, <code>validity</code>, <code>validationMessage</code>, and <code>willValidate</code>.</li>
     <li><strong>No <code>getForm()</code>:</strong> For light-DOM native wrappers, access <code>.form</code> on the real control directly (for example <code>input.querySelector('input').form</code>). On <code>ltc-select</code>, use the <code>.form</code> getter.</li>
     <li><strong>Focus &amp; roving <code>tabindex</code>:</strong> Because there is no shadow root, focus moves directly onto the real <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code>, or composite widget item. <code>ltc-menu</code>, <code>ltc-tabs</code>, and <code>ltc-tree</code> implement WAI-ARIA APG roving <code>tabindex</code> and keyboard navigation automatically.</li>
-    <li><strong>Automatic ARIA wiring:</strong> Presenters generate unique IDs to link <code>&lt;label&gt;</code>, <code>[data-slot="help-text"]</code>, <code>role="tooltip"</code>, dialog titles, and tab/view pairs (<code>aria-controls</code> / <code>aria-labelledby</code>) automatically when built.</li>
+    <li><strong>Automatic ARIA wiring:</strong> Presenters generate unique IDs to link <code>&lt;label&gt;</code>, <code>role="tooltip"</code>, dialog titles, tab/view pairs (<code>aria-controls</code> / <code>aria-labelledby</code>), and <code>[data-slot="help-text"]</code> via <code>aria-describedby</code> on <code>ltc-checkbox</code>, <code>ltc-radio-group</code>, <code>ltc-range</code>, <code>ltc-select</code>, and <code>ltc-textarea</code> (note that <code>ltc-input</code> does not currently link its help-text slot with <code>aria-describedby</code>).</li>
 </ul>
 
 <h2 id="lattice-specific-patterns">Lattice-specific patterns</h2>
