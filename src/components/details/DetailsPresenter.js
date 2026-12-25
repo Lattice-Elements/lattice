@@ -1,15 +1,20 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Chevron from '../../mixins/Chevron.js';
-import { Disabled, Name, Open } from '../../mixins/properties.js';
+import { Disabled, Name, Open, Summary } from '../../mixins/properties.js';
 import styles from './details.css';
 
 export default class DetailsPresenter extends ComponentPresenter.with(
     Chevron,
     Disabled,
     Name,
-    Open
+    Open,
+    Summary,
 ).proxy('focus', 'blur', 'click') {
     static styles = styles;
+
+    static get methods() {
+        return [...super.methods, 'show', 'hide'];
+    }
 
     constructor(host) {
         super(host);
@@ -22,24 +27,27 @@ export default class DetailsPresenter extends ComponentPresenter.with(
 
         this.watch('open', () => {
             this.host.toggleAttribute('open', this.open);
+            this.announceToggle();
         });
 
         this.watch('disabled', () => {
             this.host.setAttribute('aria-disabled', String(this.disabled));
         });
+
+        this.watch('summary', () => this.updateSummaryText());
     }
 
     attachChevron() {
         this.state.chevron ||= this.createChevron();
-        this.summary.append(this.state.chevron);
+        this.state.summary.append(this.state.chevron);
     }
 
     get slots() {
         return {
             body: () => this.createBodySlot(),
             summary: () => {
-                this.summary ||= this.host.ownerDocument.createElement('summary');
-                return this.summary;
+                this.state.summary ||= this.host.ownerDocument.createElement('summary');
+                return this.state.summary;
             }
         };
     }
@@ -49,18 +57,55 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         this.control.append(...nodes);
     }
 
+    show() {
+        this.open = true;
+    }
+
+    hide() {
+        this.open = false;
+    }
+
     handleSummaryClick(event) {
         event.preventDefault();
         if (this.disabled) return;
         this.open = !this.open;
-        this.summary.focus();
+        this.state.summary.focus();
+    }
+
+    updateSummaryText() {
+        if (!this.state.built || this.state.slottedSummary) return;
+        this.state.summaryText ||= this.host.ownerDocument.createTextNode('');
+        this.state.summaryText.data = this.summary ?? '';
+        if (this.state.summaryText.isConnected) return;
+        this.state.summary.prepend(this.state.summaryText);
+    }
+
+    announceToggle() {
+        if (!this.state.built) return;
+        const [action, after] = this.open
+            ? ['ltc-show', 'ltc-after-show']
+            : ['ltc-hide', 'ltc-after-hide'];
+        this.emit(action);
+        this.emitAfterAnimations(after);
+    }
+
+    async emitAfterAnimations(type) {
+        await this.animationsFinished();
+        this.emit(type);
+    }
+
+    async animationsFinished() {
+        const animations = this.control.getAnimations({ subtree: true });
+        await Promise.allSettled(animations.map(animation => animation.finished));
     }
 
     build() {
         if (this.state.built) return;
         super.build();
+        this.state.slottedSummary = this.state.summary.hasChildNodes();
+        this.updateSummaryText();
         this.attachChevron();
-        this.summary.addEventListener('click', event => this.handleSummaryClick(event));
+        this.state.summary.addEventListener('click', this.handleSummaryClick.bind(this));
         this.host.append(this.control);
     }
 }

@@ -1,0 +1,22 @@
+name: Opening and Closing in Code
+description: |-
+  Call `show()` and `hide()`, or set `open`. Each change emits `ltc-show` or `ltc-hide`,
+  then `ltc-after-show` or `ltc-after-hide` once the expand animation finishes.
+source: |-
+  <div class="details-show-hide" style="display: flex; flex-direction: column; gap: 1rem;">
+    <div>
+      <ltc-button class="details-show">Show</ltc-button>
+      <ltc-button class="details-hide">Hide</ltc-button>
+    </div>
+    <ltc-details summary="Rules text">
+      <ltc-input label="Reminder text" value="This creature can block creatures with flying."></ltc-input>
+    </ltc-details>
+  </div>
+
+  <script>
+    const container = document.querySelector('.details-show-hide');
+    const details = container.querySelector('ltc-details');
+    container.querySelector('.details-show').addEventListener('click', () => details.show());
+    container.querySelector('.details-hide').addEventListener('click', () => details.hide());
+    details.addEventListener('ltc-after-show', () => details.querySelector('input').focus());
+  </script>

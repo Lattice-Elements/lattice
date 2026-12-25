@@ -1,0 +1,9 @@
+name: Summary Slot
+description: |-
+  For a summary with markup, put the content in an element with `data-slot="summary"`.
+  The slot takes precedence over the `summary` attribute.
+source: |-
+  <ltc-details>
+    <span data-slot="summary"><strong>Card text</strong> &middot; 3 abilities</span>
+    Flying, first strike, and lifelink.
+  </ltc-details>

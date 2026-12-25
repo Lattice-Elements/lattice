@@ -163,4 +163,69 @@ describe('ltc-details', () => {
         expect(typeof el.blur).toBe('function');
         expect(typeof el.click).toBe('function');
     });
+    function summaryOf(el) {
+        return controlOf(el).querySelector(':scope > summary');
+    }
+
+    function nextEvent(el, type) {
+        return new Promise(resolve => {
+            el.addEventListener(type, resolve, { once: true });
+        });
+    }
+
+    it('shows summary attribute text when no summary slot is given', () => {
+        const el = mount('ltc-details', 'Body', { summary: 'Toggle me' });
+
+        expect(summaryOf(el).textContent).toBe('Toggle me');
+        el.summary = 'Renamed';
+        expect(el.getAttribute('summary')).toBe('Renamed');
+        expect(summaryOf(el).textContent).toBe('Renamed');
+        expect(summaryOf(el).querySelector('.ltc-icon')).not.toBeNull();
+    });
+
+    it('prefers a summary slot over the summary attribute', () => {
+        const markup = '<strong data-slot="summary">Slotted</strong>Body';
+        const el = mount('ltc-details', markup, { summary: 'Attribute' });
+
+        expect(summaryOf(el).textContent).toBe('Slotted');
+    });
+
+    it('opens and closes through show and hide, announcing each change', async () => {
+        const el = mount('ltc-details', 'Body', { summary: 'Toggle' });
+        const events = [];
+        for (const type of ['ltc-show', 'ltc-after-show', 'ltc-hide', 'ltc-after-hide'])
+            el.addEventListener(type, () => events.push(type));
+
+        const shown = nextEvent(el, 'ltc-after-show');
+        el.show();
+        expect(el.open).toBeTrue();
+        await shown;
+        const hidden = nextEvent(el, 'ltc-after-hide');
+        el.hide();
+        expect(el.open).toBeFalse();
+        await hidden;
+        expect(events).toEqual(['ltc-show', 'ltc-after-show', 'ltc-hide', 'ltc-after-hide']);
+    });
+
+    it('announces changes made by clicking the summary', () => {
+        const el = mount('ltc-details', 'Body', { summary: 'Toggle' });
+        const shown = jasmine.createSpy('ltc-show');
+        el.addEventListener('ltc-show', shown);
+
+        summaryOf(el).click();
+        expect(el.open).toBeTrue();
+        expect(shown).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not announce an initial open state', () => {
+        const el = document.createElement('ltc-details');
+        el.setAttribute('open', '');
+        const shown = jasmine.createSpy('ltc-show');
+        el.addEventListener('ltc-show', shown);
+        document.body.append(el);
+        hosts.push(el);
+
+        expect(el.open).toBeTrue();
+        expect(shown).not.toHaveBeenCalled();
+    });
 });

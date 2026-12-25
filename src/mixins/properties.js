@@ -137,6 +137,7 @@ export const SnapThreshold = Attribute(
 export const SplitPanelPosition = Attribute('position', percentValue(50));
 export const SplitPanelPrimary = Attribute('primary');
 export const Step = ControlAttribute('step');
+export const Summary = Attribute('summary');
 export const Sync = Attribute('sync');
 export const TabsPlacement = Attribute('placement', fallback('top'));
 export const TagColor = Attribute('color', fallback('neutral'));

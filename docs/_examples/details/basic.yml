@@ -1,9 +1,9 @@
 name: Basic
-description: Click the summary to toggle expansion.
+description: |-
+  Set the `summary` attribute for a plain-text summary, and click it to toggle the details.
 source: |-
-  <ltc-details>
-    <div data-slot="summary">Lorem Ipsum</div>
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor 
-    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+  <ltc-details summary="Toggle me">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
     exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
   </ltc-details>
