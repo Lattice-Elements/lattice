@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { uniqueId, writeAttribute } from '../../core/shared.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import {
     Checked,
@@ -8,6 +9,7 @@ import {
     Name,
     Required,
     Size,
+    Variant,
 } from '../../mixins/properties.js';
 import styles from './checkbox.css';
 
@@ -19,6 +21,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     Name,
     Required,
     Size,
+    Variant,
     ControlValue,
 ) {
     static styles = styles;
@@ -54,6 +57,11 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
             this.updateCheckIcon();
         });
 
+        this.watch('variant', () => {
+            writeAttribute(this.control, 'role', this.isSwitch ? 'switch' : null);
+            this.updateCheckIcon();
+        });
+
         this.control.addEventListener('change', () => {
             this.changed('indeterminate');
             this.changed('checked');
@@ -67,7 +75,16 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         };
     }
 
+    get isSwitch() {
+        return this.variant === 'switch';
+    }
+
+    get helpText() {
+        return this.host.querySelector(':scope > [data-slot="help-text"]');
+    }
+
     updateCheckIcon() {
+        if (this.isSwitch) return this.checkIcon.remove();
         if (this.checked || this.indeterminate)
             return this.box.append(this.checkIcon);
         this.checkIcon.remove();
@@ -84,6 +101,14 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         if (this.state.built) return;
         super.build();
         this.body.prepend(this.box, this.control);
+        this.describeWithHelpText();
+    }
+
+    describeWithHelpText() {
+        const helpText = this.helpText;
+        if (!helpText) return;
+        helpText.id ||= uniqueId(this.host.ownerDocument, 'ltc-checkbox-help-text');
+        this.control.setAttribute('aria-describedby', helpText.id);
     }
 
     connected() {

@@ -204,6 +204,47 @@ describe('CheckboxPresenter', () => {
         expect(el.hasAttribute('checked')).toBeTrue();
         expect(el.presenter.checkIcon.isConnected).toBeTrue();
     });
+
+    it('describes its control with help text', () => {
+        const el = document.createElement(tag);
+        el.innerHTML = 'Accept <span data-slot="help-text">Required to continue.</span>';
+        document.body.append(el);
+        hosts.push(el);
+
+        const help = document.getElementById(controlOf(el).getAttribute('aria-describedby'));
+        expect(help.textContent).toBe('Required to continue.');
+    });
+
+    it('presents a switch without a check icon', () => {
+        const el = mount({ variant: 'switch', checked: '' });
+        const control = controlOf(el);
+
+        expect(control.getAttribute('role')).toBe('switch');
+        expect(el.checked).toBeTrue();
+        expect(el.presenter.checkIcon.isConnected).toBeFalse();
+
+        el.variant = null;
+        expect(control.hasAttribute('role')).toBeFalse();
+        expect(el.presenter.checkIcon.isConnected).toBeTrue();
+
+        el.variant = 'switch';
+        expect(control.getAttribute('role')).toBe('switch');
+        expect(el.presenter.checkIcon.isConnected).toBeFalse();
+    });
+
+    it('toggles a switch natively and submits it like a checkbox', () => {
+        const form = document.createElement('form');
+        form.innerHTML = '<ltc-checkbox variant="switch" name="alerts">Alerts</ltc-checkbox>';
+        document.body.append(form);
+        hosts.push(form);
+        const el = form.firstElementChild;
+
+        controlOf(el).click();
+
+        expect(el.checked).toBeTrue();
+        expect(el.hasAttribute('checked')).toBeTrue();
+        expect(new FormData(form).get('alerts')).toBe('on');
+    });
 });
 
 describe('Checkbox layout', () => {
@@ -272,5 +313,21 @@ describe('Checkbox layout', () => {
         el.checked = true;
 
         expect(positions()).toEqual(uncheckedPositions);
+    });
+
+    it('slides the switch thumb without moving the switch', async () => {
+        const el = mount();
+        el.variant = 'switch';
+        el.style.setProperty('--ltc-transition-fast', '0s');
+        const box = el.querySelector('.ltc-checkbox-box');
+        const boxTop = box.getBoundingClientRect().top;
+        const off = getComputedStyle(box, '::before').translate;
+
+        el.checked = true;
+
+        expect(getComputedStyle(box, '::before').translate).not.toBe(off);
+        expect(box.getBoundingClientRect().top).toBe(boxTop);
+        expect(box.getBoundingClientRect().width).toBeCloseTo(
+            box.getBoundingClientRect().height * 2, 0);
     });
 });
