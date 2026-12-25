@@ -704,6 +704,12 @@ export const fixtures = {
             update: element => { element.value = ['review', 'approved']; }
         }
     },
+    progress: {
+        lattice: {
+            markup: '<ltc-progress-bar value="35" label="Project completion"></ltc-progress-bar>',
+            update: element => { element.value = 72; }
+        }
+    },
     radio: {
         lattice: {
             markup: '<ltc-radio value="daily">Daily summary</ltc-radio>',
