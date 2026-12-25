@@ -1,7 +1,7 @@
 name: Closable
 description: Add the `closable` attribute to show a close button that will hide the alert.
 source: |-
-  <ltc-alert color="primary" active closable class="alert-closable">
+  <ltc-alert color="primary" open closable class="alert-closable">
     <ltc-icon data-slot="icon" name="info-circle"></ltc-icon>
     You can close this alert any time!
   </ltc-alert>
@@ -9,6 +9,6 @@ source: |-
   <script>
     const alert = document.querySelector('.alert-closable');
     alert.addEventListener('ltc-after-hide', () => {
-      setTimeout(() => (alert.active = true), 2000);
+      setTimeout(() => (alert.open = true), 2000);
     });
   </script>

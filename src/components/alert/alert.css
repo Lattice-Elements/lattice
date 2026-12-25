@@ -42,7 +42,7 @@
     }
 
     /* states */
-    &:not([active]) {
+    &:not([open]) {
         display: none;
         opacity: 0;
         scale: 0.8;
@@ -76,7 +76,7 @@
 }
 
 @starting-style {
-    .ltc-alert[active] {
+    .ltc-alert[open] {
         opacity: 0;
         scale: 0.8;
     }

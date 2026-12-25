@@ -4,8 +4,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
 /*
  * @name Alert
  * @tag ltc-alert
- * @description Alerts are used to display important messages inline or as toast
- * notifications.
+ * @description Alerts display important messages inline.
  *
  * @default-slot body - The alert's content.
  * @slot icon - An icon to show in the alert. Works best with `<ltc-icon>`.

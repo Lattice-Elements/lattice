@@ -2,32 +2,32 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Closable from '../../mixins/Closable.js';
 import Localized from '../../mixins/Localized.js';
 import {
-    Active,
     Color,
     Countdown,
     Duration,
+    ReflectedOpen,
 } from '../../mixins/properties.js';
 import styles from './alert.css';
 
 export default class AlertPresenter extends ComponentPresenter.with(
-    Active,
     Closable,
     Color,
     Countdown,
     Duration,
     Localized,
+    ReflectedOpen,
 ) {
     static styles = styles;
 
     static get methods() {
-        return ['show', 'hide', 'toast'];
+        return ['show', 'hide'];
     }
 
     constructor(host) {
         super(host);
 
-        this.watch('active', () => {
-            return this.active
+        this.watch('open', () => {
+            return this.open
                 ? this.onShow()
                 : this.onHide();
         });
@@ -69,7 +69,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
 
     restartAutoHide() {
         this.stopAutoHide();
-        if (!this.active || this.duration === Infinity) return;
+        if (!this.open || this.duration === Infinity) return;
         this.state.remainingTime = this.duration;
         this.startAutoHide();
     }
@@ -84,6 +84,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
         super.build();
         if (this.state.closeButton)
             this.body.after(this.state.closeButton);
+        this.restartAutoHide();
     }
 
     async animationsFinished() {
@@ -107,10 +108,10 @@ export default class AlertPresenter extends ComponentPresenter.with(
     }
 
     async show() {
-        if (!this.active) this.active = true;
+        if (!this.open) this.open = true;
     }
 
     async hide() {
-        if (this.active) this.active = false;
+        if (this.open) this.open = false;
     }
 };

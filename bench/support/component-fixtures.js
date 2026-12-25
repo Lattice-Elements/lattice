@@ -108,7 +108,7 @@ export const fixtures = {
     },
     alert: {
         lattice: {
-            markup: `<ltc-alert open variant="primary">
+            markup: `<ltc-alert open color="primary">
                 <strong>Changes saved</strong>
                 Your project is up to date.
             </ltc-alert>`,
