@@ -1,0 +1,33 @@
+name: Colors and Variants
+description: |-
+  Set each button's `color` and `variant` to theme a group.
+source: |-
+  <ltc-button-group label="Alignment">
+    <ltc-button color="primary">Left</ltc-button>
+    <ltc-button color="primary">Center</ltc-button>
+    <ltc-button color="primary">Right</ltc-button>
+  </ltc-button-group>
+  <br><br>
+  <ltc-button-group label="Alignment">
+    <ltc-button color="success">Left</ltc-button>
+    <ltc-button color="success">Center</ltc-button>
+    <ltc-button color="success">Right</ltc-button>
+  </ltc-button-group>
+  <br><br>
+  <ltc-button-group label="Alignment">
+    <ltc-button color="neutral">Left</ltc-button>
+    <ltc-button color="neutral">Center</ltc-button>
+    <ltc-button color="neutral">Right</ltc-button>
+  </ltc-button-group>
+  <br><br>
+  <ltc-button-group label="Alignment">
+    <ltc-button color="warning">Left</ltc-button>
+    <ltc-button color="warning">Center</ltc-button>
+    <ltc-button color="warning">Right</ltc-button>
+  </ltc-button-group>
+  <br><br>
+  <ltc-button-group label="Alignment">
+    <ltc-button color="danger" variant="outline">Left</ltc-button>
+    <ltc-button color="danger" variant="outline">Center</ltc-button>
+    <ltc-button color="danger" variant="outline">Right</ltc-button>
+  </ltc-button-group>

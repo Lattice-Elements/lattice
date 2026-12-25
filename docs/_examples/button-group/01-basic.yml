@@ -1,0 +1,10 @@
+name: Basic
+description: |-
+  Wrap related buttons in a button group to join them. Give the group a `label` so assistive
+  technology announces what the buttons do together.
+source: |-
+  <ltc-button-group label="Alignment">
+    <ltc-button>Left</ltc-button>
+    <ltc-button>Center</ltc-button>
+    <ltc-button>Right</ltc-button>
+  </ltc-button-group>

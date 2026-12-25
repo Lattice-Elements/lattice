@@ -1,0 +1,21 @@
+name: Button Sizes
+description: |-
+  Every button size works in a group. Keep the buttons in one group the same size.
+source: |-
+  <ltc-button-group label="Alignment">
+    <ltc-button size="small">Left</ltc-button>
+    <ltc-button size="small">Center</ltc-button>
+    <ltc-button size="small">Right</ltc-button>
+  </ltc-button-group>
+  <br><br>
+  <ltc-button-group label="Alignment">
+    <ltc-button size="medium">Left</ltc-button>
+    <ltc-button size="medium">Center</ltc-button>
+    <ltc-button size="medium">Right</ltc-button>
+  </ltc-button-group>
+  <br><br>
+  <ltc-button-group label="Alignment">
+    <ltc-button size="large">Left</ltc-button>
+    <ltc-button size="large">Center</ltc-button>
+    <ltc-button size="large">Right</ltc-button>
+  </ltc-button-group>

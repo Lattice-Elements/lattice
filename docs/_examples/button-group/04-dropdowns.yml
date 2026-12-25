@@ -1,0 +1,16 @@
+name: Dropdowns in Button Groups
+description: |-
+  A dropdown whose trigger is a button joins the group like any other button.
+source: |-
+  <ltc-button-group label="Example Button Group">
+    <ltc-button>Button</ltc-button>
+    <ltc-button>Button</ltc-button>
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger" caret>Dropdown</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item>Item 1</ltc-menu-item>
+        <ltc-menu-item>Item 2</ltc-menu-item>
+        <ltc-menu-item>Item 3</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+  </ltc-button-group>

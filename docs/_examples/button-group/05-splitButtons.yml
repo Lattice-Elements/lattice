@@ -1,0 +1,15 @@
+name: Split Buttons
+description: |-
+  Pair a button with a caret-only dropdown to make a split button.
+source: |-
+  <ltc-button-group label="Save options">
+    <ltc-button color="primary">Save</ltc-button>
+    <ltc-dropdown placement="bottom-end">
+      <ltc-button data-slot="trigger" color="primary" caret aria-label="More save options"></ltc-button>
+      <ltc-menu>
+        <ltc-menu-item>Save</ltc-menu-item>
+        <ltc-menu-item>Save as&hellip;</ltc-menu-item>
+        <ltc-menu-item>Save all</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+  </ltc-button-group>

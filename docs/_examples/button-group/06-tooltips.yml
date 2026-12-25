@@ -1,0 +1,15 @@
+name: Tooltips in Button Groups
+description: |-
+  Buttons wrapped in tooltips still join the group.
+source: |-
+  <ltc-button-group label="Alignment">
+    <ltc-tooltip content="I'm on the left">
+      <ltc-button>Left</ltc-button>
+    </ltc-tooltip>
+    <ltc-tooltip content="I'm in the middle">
+      <ltc-button>Center</ltc-button>
+    </ltc-tooltip>
+    <ltc-tooltip content="I'm on the right">
+      <ltc-button>Right</ltc-button>
+    </ltc-tooltip>
+  </ltc-button-group>
