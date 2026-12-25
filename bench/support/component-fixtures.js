@@ -700,6 +700,15 @@ export const fixtures = {
             update: element => { element.value = 'weekly'; }
         }
     },
+    switch: {
+        lattice: {
+            markup: `<ltc-checkbox variant="switch">
+                Email notifications
+                <span data-slot="help-text">Receive account activity updates</span>
+            </ltc-checkbox>`,
+            update: element => { element.checked = true; }
+        }
+    },
     tab: {
         lattice: {
             markup: '<ltc-tab value="activity">Activity</ltc-tab>',
