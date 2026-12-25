@@ -1,0 +1,6 @@
+name: Switch Sizes
+description: Switches scale with the `size` attribute.
+source: |-
+  <ltc-checkbox variant="switch" size="small" checked>Small</ltc-checkbox><br>
+  <ltc-checkbox variant="switch" size="medium" checked>Medium</ltc-checkbox><br>
+  <ltc-checkbox variant="switch" size="large" checked>Large</ltc-checkbox>

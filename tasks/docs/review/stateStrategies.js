@@ -40,9 +40,25 @@ class SelectStates extends StateStrategy {
     }
 }
 
+class LatticeCheckboxStates extends StateStrategy {
+    static label = 'checkbox';
+    static selector = 'ltc-checkbox:not([disabled]) > label';
+
+    async states() {
+        return [{ label: `${this.name} toggled`, apply: () => this.control.click() }];
+    }
+
+    async reset() {
+        await this.control.click();
+    }
+}
+
 class CheckboxStates extends StateStrategy {
     static label = 'checkbox';
-    static selector = 'input[type="checkbox"], input[type="radio"]:not(.ltc-radio *)';
+    static selector = [
+        'input[type="checkbox"]:not(.ltc-checkbox *)',
+        'input[type="radio"]:not(.ltc-radio *)',
+    ].join(', ');
 
     async states() {
         return [{ label: `${this.name} toggled`, apply: () => this.control.click() }];
@@ -268,6 +284,7 @@ function isScrollContainer(element) {
 
 export const stateStrategies = [
     SelectStates,
+    LatticeCheckboxStates,
     CheckboxStates,
     RadioStates,
     RangeStates,

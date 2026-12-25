@@ -1,0 +1,14 @@
+name: Switch
+description: |-
+  Set `variant="switch"` to draw a checkbox as an on/off switch. Switches keep every
+  checkbox property, event, and form behavior; only the presentation changes.
+source: |-
+  <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+    <ltc-checkbox variant="switch">Show card borders</ltc-checkbox>
+    <ltc-checkbox variant="switch" checked>Auto-save</ltc-checkbox>
+    <ltc-checkbox variant="switch" disabled>Sync to cloud</ltc-checkbox>
+    <ltc-checkbox variant="switch">
+      Compact layout
+      <div data-slot="help-text">Fits more cards on screen.</div>
+    </ltc-checkbox>
+  </div>

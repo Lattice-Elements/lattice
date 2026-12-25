@@ -1,5 +1,5 @@
 name: Help Text
-description: Add descriptive help text to a switch with the `help-text` slot.
+description: Add descriptive help text to a checkbox with the `help-text` slot.
 source: |-
   <ltc-checkbox>
     Label
