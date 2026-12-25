@@ -139,6 +139,22 @@
         }
     }
 
+    &[multiple][tags] > .ltc-select-combobox {
+        height: auto;
+        min-height: var(--ltc-select-height);
+        padding-block: var(--ltc-spacing-3x-small);
+
+        > .ltc-select-display:not([data-placeholder]) {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            align-self: center;
+            gap: var(--ltc-spacing-3x-small);
+            height: auto;
+            white-space: normal;
+        }
+    }
+
     > [data-slot="help-text"] {
         grid-area: help-text;
         float: inline-start;

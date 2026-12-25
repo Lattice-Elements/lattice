@@ -183,6 +183,46 @@ describe('ltc-select', () => {
                 .getAttribute('aria-multiselectable')).toBe('true');
         });
 
+        it('shows selected labels as removable tags and summarizes hidden ones', () => {
+            const select = mount(
+                'multiple tags size="small" max-options-visible="2" value="gold silver iron"'
+            );
+            const tags = [...select.querySelectorAll('.ltc-select-display > ltc-tag')];
+
+            expect(tags.map(tag => tag.textContent.trim())).toEqual(['Gold', 'Silver', '+1']);
+            expect(tags.map(tag => tag.removable)).toEqual([true, true, false]);
+            expect(tags.every(tag => tag.size === 'small')).toBeTrue();
+        });
+
+        it('removes a value from its tag without opening the list', () => {
+            const select = mount('multiple tags value="gold iron"');
+            const events = recordEvents(select);
+            const [gold] = select.querySelectorAll('.ltc-select-display > ltc-tag');
+
+            gold.querySelector('[data-slot="remove"]').click();
+
+            expect(select.value).toEqual(['iron']);
+            expect(select.open).toBeFalse();
+            expect(events).toEqual(['input', 'change']);
+            expect(document.activeElement).toBe(combobox(select));
+            expect(displayText(select).trim()).toBe('Iron');
+        });
+
+        it('keeps tags fixed while disabled and shows text without tags', () => {
+            const select = mount('multiple tags disabled value="gold iron"');
+            const tags = () => [...select.querySelectorAll('.ltc-select-display > ltc-tag')];
+
+            expect(tags().map(tag => tag.removable)).toEqual([false, false]);
+            select.disabled = false;
+            expect(tags().map(tag => tag.removable)).toEqual([true, true]);
+            select.tags = false;
+            expect(tags()).toEqual([]);
+            expect(displayText(select)).toBe('Gold, Iron');
+            select.tags = true;
+            select.multiple = false;
+            expect(displayText(select)).toBe('Gold');
+        });
+
         it('clears its value from the clear button', () => {
             const select = mount('clearable value="gold"');
             const events = recordEvents(select);

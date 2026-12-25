@@ -140,6 +140,7 @@ export const Step = ControlAttribute('step');
 export const Sync = Attribute('sync');
 export const TabsPlacement = Attribute('placement', fallback('top'));
 export const TagColor = Attribute('color', fallback('neutral'));
+export const Tags = Attribute('tags', attributePresence);
 export const TagVariant = Attribute('variant', fallback('filled-outline'));
 export const TooltipDistance = Attribute('distance', numberValue(8));
 export const TooltipFormatter = StateProperty('tooltipFormatter', fallback(String));

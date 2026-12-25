@@ -5,14 +5,17 @@ import FieldLabel from '../../mixins/FieldLabel.js';
 import Localized from '../../mixins/Localized.js';
 import {
     Label, LabelPosition, MaxOptionsVisible, Multiple, ReflectedName,
-    ReflectedRequired, SelectPlaceholder, Size,
+    ReflectedRequired, SelectPlaceholder, Size, Tags,
 } from '../../mixins/properties.js';
 import PanelPresenter from '../dropdown/PanelPresenter.js';
+import { displayNodes } from './selectDisplay.js';
 import SelectForm from './SelectForm.js';
 import { selectModeFor, selectModeForItems } from './selectModes.js';
 import SelectValue from './SelectValue.js';
 import { sameValues, toggled } from './selectValues.js';
 import styles from './select.css';
+
+const TAG_REMOVE_SELECTOR = '.ltc-tag > [data-slot="remove"]';
 
 export default class SelectPresenter extends PanelPresenter.with(
     Clearable,
@@ -27,6 +30,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     SelectPlaceholder,
     SelectValue,
     Size,
+    Tags,
 ) {
     static styles = styles;
 
@@ -47,7 +51,10 @@ export default class SelectPresenter extends PanelPresenter.with(
         Object.assign(this.state, { values: [], defaultValues: [], helpText: [] });
         this.state.form = new SelectForm(this, host.attachInternals());
         this.createTrigger();
-        this.watch(['placeholder', 'maxOptionsVisible'], () => this.updateDisplay());
+        this.watch(
+            ['placeholder', 'maxOptionsVisible', 'tags', 'size', 'disabled'],
+            () => this.updateDisplay()
+        );
         this.watch(['name', 'required'], () => this.updateForm());
         this.watch(['clearable', 'disabled'], () => this.updateControls());
         this.watch('multiple', () => this.updateMultiple());
@@ -221,6 +228,12 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.focusTrigger();
     }
 
+    removeChoice(choice) {
+        const value = choice.value ?? '';
+        this.commitValues(this.state.values.filter(selected => selected !== value));
+        this.focusTrigger();
+    }
+
     clear() {
         this.commitValues([]);
         this.emit('ltc-clear');
@@ -235,6 +248,7 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.state.formDisabled = disabled;
         this.updateDisabled();
         this.updateControls();
+        this.updateDisplay();
     }
 
     focus(options) {
@@ -257,16 +271,6 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.state.form.setCustomValidity(message);
     }
 
-    displayText() {
-        const labels = this.mode.selectedChoices.map(choice => this.mode.labelOf(choice));
-        if (!labels.length) return null;
-        if (!this.multiple) return labels[0];
-        const limit = this.maxOptionsVisible > 0 ? this.maxOptionsVisible : labels.length;
-        const shown = labels.slice(0, limit).join(', ');
-        const hidden = labels.length - limit;
-        return hidden > 0 ? `${shown} +${hidden}` : shown;
-    }
-
     updateLabel() {
         super.updateLabel();
         this.linkLabels();
@@ -284,10 +288,10 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     updateDisplay() {
         if (!this.built) return;
-        const text = this.displayText();
+        const choices = this.mode.selectedChoices;
         const { display } = this.state;
-        display.textContent = text ?? this.placeholder ?? '';
-        display.toggleAttribute('data-placeholder', text == null);
+        display.replaceChildren(...displayNodes(this, choices));
+        display.toggleAttribute('data-placeholder', !choices.length);
     }
 
     updateControls() {
@@ -319,6 +323,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     handleClick(event) {
         const { clear, label, trigger } = this.state;
         if (clear.contains(event.target)) return this.clear();
+        if (event.target.closest(TAG_REMOVE_SELECTOR)) return;
         if (event.target === this.host) return this.focusTrigger();
         if (label.contains(event.target)) return this.focusTrigger();
         if (trigger.contains(event.target)) this.toggleFromPointer(event);

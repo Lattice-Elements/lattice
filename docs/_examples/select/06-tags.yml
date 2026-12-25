@@ -1,0 +1,14 @@
+name: Tags
+description: |-
+  Add `tags` to a multiple select to show the chosen labels as removable `ltc-tag`
+  elements. Tags wrap onto more lines, and labels past `max-options-visible` collapse
+  into a "+N" tag.
+source: |-
+  <ltc-select label="Frames" value="gold silver bronze iron" multiple tags clearable
+    max-options-visible="3" style="max-width: 320px;">
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+    <ltc-option value="bronze">Bronze</ltc-option>
+    <ltc-option value="iron">Iron</ltc-option>
+    <ltc-option value="copper">Copper</ltc-option>
+  </ltc-select>

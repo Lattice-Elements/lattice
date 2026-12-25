@@ -3,6 +3,7 @@ import LatticeDivider from '../divider/LatticeDivider.js';
 import LatticeMenu from '../menu/LatticeMenu.js';
 import LatticeOption from '../option/LatticeOption.js';
 import LatticePopup from '../popup/LatticePopup.js';
+import LatticeTag from '../tag/LatticeTag.js';
 import SelectPresenter from './SelectPresenter.js';
 
 /*
@@ -31,6 +32,8 @@ import SelectPresenter from './SelectPresenter.js';
  * @prop {boolean} [multiple=false] - Allows more than one value to be selected.
  * @prop {number} [maxOptionsVisible=3] - The number of selected labels shown before
  * the rest are summarized as "+N". Use 0 to show all of them.
+ * @prop {boolean} [tags=false] - With `multiple`, shows the selected labels as
+ * removable `ltc-tag` elements that wrap onto more lines.
  * @prop {boolean} [clearable=false] - Adds a button that clears the value.
  * @prop {boolean} [disabled=false] - Disables the select.
  * @prop {boolean} [required=false] - Requires a value before the form can be submitted.
@@ -55,7 +58,9 @@ import SelectPresenter from './SelectPresenter.js';
 class LatticeSelect extends LatticeComponent.present(SelectPresenter) {
     static defaultTagName = 'ltc-select';
     static formAssociated = true;
-    static dependencies = [LatticeDivider, LatticeMenu, LatticeOption, LatticePopup];
+    static dependencies = [
+        LatticeDivider, LatticeMenu, LatticeOption, LatticePopup, LatticeTag,
+    ];
 
     formResetCallback() {
         this.presenter.resetValues();
