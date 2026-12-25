@@ -742,6 +742,13 @@ export const fixtures = {
             update: element => { element.size = 'large'; }
         }
     },
+    textarea: {
+        lattice: {
+            markup: `<ltc-textarea label="Project notes" name="notes" rows="3"
+                value="Initial project requirements."></ltc-textarea>`,
+            update: element => { element.value = 'Requirements reviewed and approved.'; }
+        }
+    },
     tooltip: {
         lattice: {
             markup: `<ltc-tooltip content="View project details" placement="top">
