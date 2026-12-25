@@ -41,6 +41,17 @@ describe('ltc-icon', () => {
         expect(el.innerHTML).toContain('<svg');
     });
 
+    it('gives each icon its own copy of a shared SVG', async () => {
+        const first = mount('ltc-icon', { library: 'core', name: 'check' });
+        const second = mount('ltc-icon', { library: 'core', name: 'check' });
+        await flush();
+        const [firstSvg, secondSvg] = [first, second].map(el => el.querySelector('svg'));
+        expect(firstSvg).not.toBeNull();
+        expect(firstSvg).not.toBe(secondSvg);
+        expect(firstSvg.outerHTML).toBe(secondSvg.outerHTML);
+        expect(firstSvg.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    });
+
     it('defaults to the default library placeholder when no library is given', async () => {
         const el = document.createElement('ltc-icon');
         const failed = new Promise(resolve => { el.addEventListener('ltc-error', resolve, { once: true }); });

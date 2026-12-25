@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { resolveLibrary } from '../../core/iconLibraryRegistry.js';
 import { IconName, Library } from '../../mixins/properties.js';
+import { iconContent } from './iconTemplates.js';
 import styles from './icon.css';
 
 export default class IconPresenter extends ComponentPresenter.with(
@@ -16,7 +17,7 @@ export default class IconPresenter extends ComponentPresenter.with(
             const svg = await library.resolveIconSVG(this.name);
             if (svg == null)
                 throw new Error(`Icon ${this.name} does not exist`);
-            this.host.innerHTML = svg;
+            this.host.replaceChildren(iconContent(svg));
             this.emit('ltc-load');
         } catch (error) {
             this.emit('ltc-error', { error });
