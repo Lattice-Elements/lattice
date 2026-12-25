@@ -1,0 +1,14 @@
+name: Customizing the Divider
+description: |-
+  Put content such as a handle icon in the `divider` slot. Set
+  `--ltc-split-panel-divider-width`, `--ltc-split-panel-divider-hit-area`, and
+  `--ltc-split-panel-divider-color` to restyle the divider.
+source: |-
+  <ltc-split-panel style="height: 200px; --ltc-split-panel-divider-width: 2px;
+    --ltc-split-panel-divider-hit-area: 24px; --ltc-split-panel-divider-color: var(--ltc-color-primary-400);">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <ltc-icon data-slot="divider" name="grip-vertical" style="flex: none; padding: 0.5rem 0.125rem;
+      border-radius: var(--ltc-border-radius-small); background: var(--ltc-color-primary-400);
+      color: var(--ltc-color-neutral-1000);"></ltc-icon>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">End</div>
+  </ltc-split-panel>

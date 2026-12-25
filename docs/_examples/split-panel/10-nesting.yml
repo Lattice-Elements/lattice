@@ -1,0 +1,10 @@
+name: Nested Split Panels
+description: Place a split panel inside another panel to create more complex layouts.
+source: |-
+  <ltc-split-panel style="height: 300px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <ltc-split-panel data-slot="end" vertical>
+      <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Top</div>
+      <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Bottom</div>
+    </ltc-split-panel>
+  </ltc-split-panel>

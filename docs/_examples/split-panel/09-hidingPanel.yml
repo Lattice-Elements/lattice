@@ -1,0 +1,21 @@
+name: Hiding a Panel
+description: |-
+  Add the `hidden` attribute to a panel to let the other panel fill the split panel. The
+  divider is hidden too, and the panel returns at its previous size when you show it
+  again.
+source: |-
+  <ltc-split-panel vertical position="65" style="height: 300px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">
+      <ltc-button class="split-panel-hiding-toggle" aria-expanded="true">Toggle Problems</ltc-button>
+    </div>
+    <div data-slot="end" class="split-panel-hiding-problems" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Problems</div>
+  </ltc-split-panel>
+
+  <script>
+    const hidingToggle = document.querySelector('.split-panel-hiding-toggle');
+    hidingToggle.addEventListener('click', () => {
+      const problems = document.querySelector('.split-panel-hiding-problems');
+      problems.hidden = !problems.hidden;
+      hidingToggle.setAttribute('aria-expanded', String(!problems.hidden));
+    });
+  </script>

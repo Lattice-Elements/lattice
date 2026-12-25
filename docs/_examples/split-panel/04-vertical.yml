@@ -1,0 +1,8 @@
+name: Vertical
+description: |-
+  Add the `vertical` attribute to stack the panels.
+source: |-
+  <ltc-split-panel vertical style="height: 400px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">End</div>
+  </ltc-split-panel>

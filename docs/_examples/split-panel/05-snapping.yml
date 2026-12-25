@@ -1,0 +1,10 @@
+name: Snapping
+description: |-
+  Set `snap` to positions the divider snaps to while it is dragged, in pixels or
+  percentages, with `repeat()` for repeating intervals. `snap-threshold` sets how close,
+  in pixels, the divider must be before it snaps. It defaults to 12.
+source: |-
+  <ltc-split-panel snap="100px 50% repeat(25%)" style="height: 200px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">End</div>
+  </ltc-split-panel>

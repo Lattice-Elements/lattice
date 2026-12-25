@@ -1,0 +1,8 @@
+name: Disabled
+description: |-
+  Add the `disabled` attribute to stop the user from resizing the panels.
+source: |-
+  <ltc-split-panel disabled style="height: 200px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">End</div>
+  </ltc-split-panel>

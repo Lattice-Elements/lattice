@@ -1,0 +1,9 @@
+name: Basic Split Panel
+description: |-
+  Put one element in the `start` slot and one in the `end` slot. Drag the divider to
+  resize them, or focus it and use the arrow keys. Hold Shift to move it further.
+source: |-
+  <ltc-split-panel style="height: 200px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">End</div>
+  </ltc-split-panel>

@@ -1,0 +1,9 @@
+name: Initial Position
+description: |-
+  Set `position` to the divider's distance from the start, as a percentage from 0 to
+  100. It defaults to 50.
+source: |-
+  <ltc-split-panel position="75" style="height: 200px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">End</div>
+  </ltc-split-panel>

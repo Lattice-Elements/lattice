@@ -1,0 +1,9 @@
+name: Minimum and Maximum
+description: |-
+  Set `--ltc-split-panel-min` and `--ltc-split-panel-max` to limit the primary panel's
+  size. The divider stops at the limits, and `position` reports where it stopped.
+source: |-
+  <ltc-split-panel style="height: 200px; --ltc-split-panel-min: 150px; --ltc-split-panel-max: calc(100% - 150px);">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">End</div>
+  </ltc-split-panel>

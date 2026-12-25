@@ -1,0 +1,10 @@
+name: Primary Panel
+description: |-
+  By default, both panels resize proportionally when the split panel changes size. Set
+  `primary` to `start` or `end` to keep that panel's size instead, and to measure
+  `position` from its edge. Resize the window to see the end panel keep its width.
+source: |-
+  <ltc-split-panel primary="end" position="30" style="height: 200px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Primary</div>
+  </ltc-split-panel>

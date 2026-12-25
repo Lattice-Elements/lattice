@@ -1,0 +1,8 @@
+name: Initial Position in Pixels
+description: |-
+  Set `position-in-pixels` to place the divider a number of pixels from the start.
+source: |-
+  <ltc-split-panel position-in-pixels="150" style="height: 200px;">
+    <div data-slot="start" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">Start</div>
+    <div data-slot="end" style="display: flex; align-items: center; justify-content: center; background: var(--ltc-color-neutral-50);">End</div>
+  </ltc-split-panel>
