@@ -21,9 +21,10 @@ Caret.attachCaret = function() {
 };
 
 Caret.afterBuild = function() {
-    if (this.caret && !this.state.caret?.isConnected)
+    const hasCaret = this.caret;
+    if (hasCaret && !this.state.caret?.isConnected)
         this.attachCaret();
-    if (!this.caret && this.state.caret?.isConnected)
+    if (!hasCaret && this.state.caret?.isConnected)
         this.state.caret.remove();
 };
 

@@ -14,14 +14,55 @@ function attributeEntries(mixin) {
     });
 }
 
+const EMPTY_NODES = [];
+
+function addMixinProperties(map, mixin) {
+    for (const prop of mixin.props || [])
+        if (!map.has(prop)) map.set(prop, mixin);
+}
+
+function indexMixinsByProperty(mixins) {
+    const map = new Map();
+    for (const mixin of mixins) addMixinProperties(map, mixin);
+    return map;
+}
+
+function appendNodes(target, nodes) {
+    for (const node of nodes) target.appendChild(node);
+}
+
 export default class ComponentPresenter {
+    static mixins = [];
+    static properties = [];
+    static attributeProperties = new Map();
+    static reflectedProperties = [];
+    static initMixins = [];
+    static afterBuildMixins = [];
+    static mixinsByProperty = new Map();
+
     static with(...mixins) {
         const allMixins = [...(this.mixins || []), ...mixins];
+        const properties = allMixins.flatMap(mixin => mixin.props || []);
+        const attributeProperties = new Map(allMixins.flatMap(attributeEntries));
+        const reflectedProperties = allMixins.flatMap(
+            mixin => mixin.reflectedProps || []
+        );
+        const initMixins = allMixins.filter(
+            mixin => typeof mixin.init === 'function'
+        );
+        const afterBuildMixins = allMixins.filter(
+            mixin => typeof mixin.afterBuild === 'function'
+        );
+        const mixinsByProperty = indexMixinsByProperty(allMixins);
 
         class Mixed extends this {
-            static get mixins() {
-                return allMixins;
-            }
+            static mixins = allMixins;
+            static properties = properties;
+            static attributeProperties = attributeProperties;
+            static reflectedProperties = reflectedProperties;
+            static initMixins = initMixins;
+            static afterBuildMixins = afterBuildMixins;
+            static mixinsByProperty = mixinsByProperty;
         }
 
         const owner = new Map();
@@ -63,24 +104,9 @@ export default class ComponentPresenter {
         return Proxied;
     }
 
-    static get properties() {
-        const mixins = this.mixins || [];
-        return mixins.flatMap(mixin => mixin.props || []);
-    }
-
-    static get attributeProperties() {
-        const mixins = this.mixins || [];
-        return new Map(mixins.flatMap(attributeEntries));
-    }
-
-    static get reflectedProperties() {
-        const mixins = this.mixins || [];
-        return mixins.flatMap(mixin => mixin.reflectedProps || []);
-    }
-
     #watchers = {};
 
-    constructor(host, initial = {}) {
+    constructor(host, initial) {
         this.host = host;
         this.state = buildState(this, host, initial);
     }
@@ -110,9 +136,7 @@ export default class ComponentPresenter {
     }
 
     attributeChanged(prop, value) {
-        const mixin = (this.constructor.mixins || []).find(candidate =>
-            candidate.props?.includes(prop)
-        );
+        const mixin = this.constructor.mixinsByProperty.get(prop);
         if (mixin?.attributeChanged)
             return mixin.attributeChanged.call(this, value);
         this[prop] = value;
@@ -143,10 +167,10 @@ export default class ComponentPresenter {
         return {};
     }
 
-    getSlotKey(node) {
+    getSlotKey(node, slots = this.slots) {
         if (node.nodeType !== Node.ELEMENT_NODE) return 'body';
-        const slot = node.dataset?.slot;
-        return Object.hasOwn(this.slots, slot) ? slot : 'body';
+        const slot = node.getAttribute('data-slot');
+        return slot !== null && Object.hasOwn(slots, slot) ? slot : 'body';
     }
 
     appendToHost(...nodes) {
@@ -167,30 +191,34 @@ export default class ComponentPresenter {
     createSlot(key, create, nodes) {
         if (!create) return this.attach(key, ...nodes);
         const groupNode = create.call(this);
-        groupNode.append(...nodes);
+        appendNodes(groupNode, nodes);
         this.attach(key, groupNode);
     }
 
-    groupChildNodes(nodes) {
-        return Map.groupBy(nodes, node => this.getSlotKey(node));
+    groupChildNodes(nodes, slots = this.slots) {
+        return Map.groupBy(nodes, node => this.getSlotKey(node, slots));
     }
 
     get managedChildNodes() {
-        return this.body ? [this.body] : [];
+        return this.body ? [this.body] : EMPTY_NODES;
     }
 
     buildSlots() {
-        const slotKeys = Object.keys(this.slots);
+        const slots = this.slots;
+        const slotKeys = Object.keys(slots);
         if (!slotKeys.length) return;
-        const groupedChildNodes = this.groupChildNodes(
-            [...this.host.childNodes].filter(node => {
-                return !this.managedChildNodes.includes(node);
-            })
-        );
+        const managed = this.managedChildNodes;
+        const hasManaged = managed.length > 0;
+        const children = [];
+        for (let node = this.host.firstChild; node; node = node.nextSibling) {
+            if (hasManaged && managed.includes(node)) continue;
+            children.push(node);
+        }
+        const groupedChildNodes = this.groupChildNodes(children, slots);
 
-        for (const [key, create] of Object.entries(this.slots)) {
-            const nodes = groupedChildNodes.get(key) || [];
-            this.createSlot(key, create, nodes);
+        for (const key of slotKeys) {
+            const nodes = groupedChildNodes.get(key) || EMPTY_NODES;
+            this.createSlot(key, slots[key], nodes);
         }
     }
 
@@ -198,7 +226,7 @@ export default class ComponentPresenter {
         if (this.state.built) return;
         this.state.built = true;
         this.buildSlots();
-        for (const mixin of this.constructor.mixins || [])
-            mixin.afterBuild?.call(this);
+        for (const mixin of this.constructor.afterBuildMixins)
+            mixin.afterBuild.call(this);
     }
 }

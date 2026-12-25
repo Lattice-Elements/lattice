@@ -9,7 +9,6 @@ const Spinner = {
             if (!this.loading && spinner?.isConnected)
                 spinner.remove();
         });
-        return {};
     },
 
     createSpinner() {

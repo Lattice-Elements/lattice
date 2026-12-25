@@ -66,8 +66,6 @@
     font-weight: 400;
     line-height: var(--ltc-line-height-normal, 1.5);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     user-select: none;
     -webkit-user-select: none;
 }

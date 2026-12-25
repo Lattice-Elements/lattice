@@ -1,5 +1,6 @@
 .ltc-button-group {
     .ltc-button {
+        position: relative;
         border-radius: 0;
         margin-inline-start: -1px;
 

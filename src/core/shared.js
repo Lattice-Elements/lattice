@@ -29,12 +29,13 @@ function removeAttribute(element, name) {
 
 export function buildState(instance, host, initial) {
     const state = { built: false };
-    const mixins = instance.constructor.mixins || [];
+    const mixins = instance.constructor.initMixins || [];
     for (const mixin of mixins) {
-        if (typeof mixin.init === 'function')
-            Object.assign(state, mixin.init.call(instance, host) || {});
+        const patch = mixin.init.call(instance, host);
+        if (patch) Object.assign(state, patch);
     }
-    return Object.assign(state, initial);
+    if (initial) Object.assign(state, initial);
+    return state;
 }
 
 export function applyProperty(owner, mixin, key) {

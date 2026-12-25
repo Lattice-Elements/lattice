@@ -1,6 +1,5 @@
 .ltc-button {
     display: inline-flex;
-    position: relative;
     width: auto;
     cursor: pointer;
 
@@ -123,6 +122,7 @@
 
     /* LOADING */
     &[loading] {
+        position: relative;
         cursor: wait;
 
         > button > [data-slot="body"] {

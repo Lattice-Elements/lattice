@@ -16,6 +16,12 @@ import {
 import surfaceStyles from './buttonSurface.css';
 import styles from './button.css';
 
+const BUTTON_SLOTS = {
+    prefix: null,
+    body() { return this.createBodySlot('span'); },
+    suffix: null
+};
+
 export default class ButtonPresenter extends ComponentPresenter.with(
     AriaDescribedBy,
     AriaExpanded,
@@ -44,15 +50,11 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     }
 
     get slots() {
-        return {
-            prefix: null,
-            body: () => this.createBodySlot('span'),
-            suffix: null
-        };
+        return BUTTON_SLOTS;
     }
 
     attach(key, ...nodes) {
-        this.control.append(...nodes);
+        for (const node of nodes) this.control.appendChild(node);
     }
 
     attachSpinner() {
@@ -63,6 +65,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     build() {
         if (this.state.built) return;
         super.build();
-        this.host.append(this.control);
+        this.host.appendChild(this.control);
     }
 };

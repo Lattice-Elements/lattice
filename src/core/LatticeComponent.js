@@ -4,15 +4,23 @@ import { queueBuild } from './queueBuild.js';
 
 export default class LatticeComponent extends HTMLElement {
     static dependencies = [];
+    static properties = [];
     static attributeProperties = new Map();
+    static reflectedProperties = new Set();
 
     static present(Presenter) {
+        const properties = Presenter.properties;
+        const attributeProperties = Presenter.attributeProperties;
+        const reflectedProperties = new Set(Presenter.reflectedProperties);
+
         class Component extends LatticeComponent {
             static Presenter = Presenter;
-            static attributeProperties = Presenter.attributeProperties;
+            static properties = properties;
+            static attributeProperties = attributeProperties;
+            static reflectedProperties = reflectedProperties;
 
             static get observedAttributes() {
-                return [...this.attributeProperties.keys()];
+                return [...attributeProperties.keys()];
             }
 
             constructor() {
@@ -44,7 +52,7 @@ export default class LatticeComponent extends HTMLElement {
         this.classList.add(this.constructor.defaultTagName);
         if (!this.presenter) return;
         if (!this.presenter.built) {
-            this.presenter.replay(this.presenter.constructor.properties);
+            this.presenter.replay(this.constructor.properties);
             queueBuild(this.presenter);
         }
         this.presenter.connected?.();
@@ -65,7 +73,7 @@ export default class LatticeComponent extends HTMLElement {
         if (oldValue === newValue) return;
         if (!this.presenter) return;
         const prop = this.constructor.attributeProperties.get(name);
-        if (this.presenter.constructor.reflectedProperties.includes(prop)) {
+        if (this.constructor.reflectedProperties.has(prop)) {
             this.presenter.changed(prop);
             return;
         }

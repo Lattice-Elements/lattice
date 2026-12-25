@@ -1,5 +1,6 @@
 import Attribute from './factories/Attribute.js';
 import { attributePresence } from '../core/propertyValues.js';
+import { writeAttribute } from '../core/shared.js';
 
 const Loading = Attribute('loading', attributePresence);
 
@@ -8,8 +9,7 @@ Loading.init = function() {
 };
 
 Loading.afterBuild = function() {
-    if (this.loading) this.host.setAttribute('aria-busy', 'true');
-    if (!this.loading) this.host.removeAttribute('aria-busy');
+    writeAttribute(this.host, 'aria-busy', this.loading ? 'true' : null);
 };
 
 export default Loading;
