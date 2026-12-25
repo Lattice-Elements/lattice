@@ -9,7 +9,7 @@ import {
     Value,
 } from '../../mixins/properties.js';
 import surfaceStyles from '../button/buttonSurface.css';
-import { closestRadio, isRadio, radioValue } from './radioItems.js';
+import { closestRadio, radiosIn, radioValue } from './radioItems.js';
 import styles from './radioGroup.css';
 
 let generatedNames = 0;
@@ -50,7 +50,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
 
     get radios() {
         if (!this.body) return [];
-        return [...this.body.children].filter(isRadio);
+        return radiosIn(this.body);
     }
 
     get helpText() {
@@ -119,7 +119,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
 
     handleInput(event) {
         const radio = closestRadio(event.target);
-        if (!radio || radio.parentElement !== this.body) return;
+        if (!radio || !this.body.contains(radio)) return;
         this.value = radioValue(radio);
     }
 

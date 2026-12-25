@@ -122,6 +122,18 @@ describe('ltc-radio-group', () => {
         expect(seen).toEqual([['input', 'medium'], ['change', 'medium']]);
     });
 
+    it('manages radios wrapped in layout elements', () => {
+        mount('name="size" value="medium"', `<div>${RADIOS}</div>`, 'form');
+        expect(input('small').name).toBe('size');
+        expect(input('medium').checked).toBeTrue();
+
+        group.value = 'small';
+        expect(input('small').checked).toBeTrue();
+
+        input('medium').click();
+        expect(group.value).toBe('medium');
+    });
+
     it('disables radios on their own or all at once', () => {
         mount();
         expect(input('large').disabled).toBeTrue();
