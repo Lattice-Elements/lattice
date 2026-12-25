@@ -4,14 +4,14 @@ const STEP_KEYS = {
 };
 
 const KEY_ACTIONS = {
-    'Home': tabs => tabs.focusTab(tabs.enabledTabs[0]),
-    'End': tabs => tabs.focusTab(tabs.enabledTabs.at(-1)),
+    'Home': tabs => tabs.focusFirstItem(),
+    'End': tabs => tabs.focusLastItem(),
     'Enter': (tabs, tab) => tabs.chooseTab(tab),
     ' ': (tabs, tab) => tabs.chooseTab(tab),
 };
 
 function stepAction(step) {
-    return (tabs, tab) => tabs.focusTab(tabs.enabledTabNear(tab, step));
+    return (tabs, tab) => tabs.focusItemNear(tab, step);
 }
 
 export function tabKeyAction(key, orientation, flipped) {

@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { publishSelection, subscribersOf } from '../../core/selectionPublishing.js';
 import { writeAttribute } from '../../core/shared.js';
+import RovingFocus from '../../mixins/RovingFocus.js';
 import { Activation, TabsPlacement, Value } from '../../mixins/properties.js';
 import { closestTab, isEnabledTab, tabsOf, tabValue } from './tabItems.js';
 import { linkTabPanels } from './tabPanels.js';
@@ -16,6 +17,7 @@ const ORIENTATIONS = {
 
 export default class TabsPresenter extends ComponentPresenter.with(
     Activation,
+    RovingFocus,
     TabsPlacement,
     Value,
 ) {
@@ -37,8 +39,12 @@ export default class TabsPresenter extends ComponentPresenter.with(
         return tabsOf(this.host);
     }
 
-    get enabledTabs() {
-        return this.tabs.filter(isEnabledTab);
+    get rovingItems() {
+        return this.tabs;
+    }
+
+    canFocusItem(tab) {
+        return isEnabledTab(tab);
     }
 
     get selection() {
@@ -55,7 +61,7 @@ export default class TabsPresenter extends ComponentPresenter.with(
 
     get initialValue() {
         const active = this.tabs.find(tab => tab.hasAttribute('active'));
-        return this.value ?? tabValue(active ?? this.enabledTabs[0]);
+        return this.value ?? tabValue(active ?? this.focusableItems[0]);
     }
 
     tabFor(value) {
@@ -86,12 +92,7 @@ export default class TabsPresenter extends ComponentPresenter.with(
         const active = this.tabFor(this.value);
         for (const tab of this.tabs)
             writeAttribute(tab, 'active', tab === active ? '' : null);
-        this.setRovingTab(active ?? this.enabledTabs[0]);
-    }
-
-    setRovingTab(current) {
-        for (const tab of this.tabs)
-            tab.setAttribute('tabindex', tab === current ? '0' : '-1');
+        this.setCurrentItem(active ?? this.focusableItems[0]);
     }
 
     publish() {
@@ -114,21 +115,9 @@ export default class TabsPresenter extends ComponentPresenter.with(
         this.emit('ltc-selection-change', { selection: this.selection });
     }
 
-    focusTab(tab) {
-        if (!tab) return;
-        this.setRovingTab(tab);
-        tab.focus();
-        if (this.activation === 'auto') this.chooseTab(tab);
-    }
-
-    enabledTabNear(tab, step) {
-        const tabs = this.tabs;
-        const start = tabs.indexOf(tab);
-        for (let offset = 1; offset <= tabs.length; offset++) {
-            const candidate = tabs.at((start + step * offset) % tabs.length);
-            if (isEnabledTab(candidate)) return candidate;
-        }
-        return null;
+    focusItem(tab) {
+        super.focusItem(tab);
+        if (tab && this.activation === 'auto') this.chooseTab(tab);
     }
 
     handleClick(event) {

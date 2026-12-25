@@ -1,16 +1,17 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { closestMenuItem, menuItemsOf } from './menuItems.js';
 import { provisionNodes } from '../../core/provision.js';
+import RovingFocus from '../../mixins/RovingFocus.js';
 import Typeahead from './Typeahead.js';
 import styles from './menu.css';
 
 const KEY_ACTIONS = {
     'Enter': menu => menu.activateCurrentItem(),
     ' ': menu => menu.activateCurrentItem(),
-    'ArrowDown': menu => menu.focusItemAt(menu.currentIndex + 1),
-    'ArrowUp': menu => menu.focusItemAt(menu.currentIndex - 1),
-    'Home': menu => menu.focusItemAt(0),
-    'End': menu => menu.focusItemAt(-1),
+    'ArrowDown': menu => menu.focusItemNear(menu.currentItem, 1),
+    'ArrowUp': menu => menu.focusItemNear(menu.currentItem, -1),
+    'Home': menu => menu.focusFirstItem(),
+    'End': menu => menu.focusLastItem(),
     'ArrowRight': menu => menu.enterSubmenu(menu.currentItem),
     'ArrowLeft': menu => menu.leaveSubmenu(),
 };
@@ -19,7 +20,7 @@ function typeahead(menu, event) {
     menu.focusMatchingItem(event.key);
 }
 
-export default class MenuPresenter extends ComponentPresenter {
+export default class MenuPresenter extends ComponentPresenter.with(RovingFocus) {
     static styles = styles;
 
     static get methods() {
@@ -38,8 +39,8 @@ export default class MenuPresenter extends ComponentPresenter {
         return menuItemsOf(this.host);
     }
 
-    get currentItem() {
-        return this.items.find(item => item.getAttribute('tabindex') === '0') ?? null;
+    get rovingItems() {
+        return this.items;
     }
 
     get currentIndex() {
@@ -64,24 +65,6 @@ export default class MenuPresenter extends ComponentPresenter {
             ...provisionNodes(document, provision, 'ltc-menu-item', nest)
         );
         if (this.built) this.setCurrentItem(this.items[0]);
-    }
-
-    setCurrentItem(current) {
-        if (!current) return;
-        for (const item of this.items)
-            item.setAttribute('tabindex', item === current ? '0' : '-1');
-    }
-
-    focusItem(item) {
-        if (!item) return;
-        this.setCurrentItem(item);
-        item.focus();
-    }
-
-    focusItemAt(index) {
-        const items = this.items;
-        if (!items.length) return;
-        this.focusItem(items.at(index % items.length));
     }
 
     focusMatchingItem(key) {
