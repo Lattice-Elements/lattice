@@ -1,8 +1,14 @@
 const styleCollections = new WeakMap();
+const LAYER_ORDER = '@layer lattice.components, lattice.states;';
+
+function hiddenRule(marker) {
+    return `@layer lattice.states {\n.${marker}[hidden] { display: none; }\n}`;
+}
 
 function createStyleCollection(element, root) {
     const styleElement = element.ownerDocument.createElement('style');
     styleElement.dataset.lattice = '';
+    styleElement.append(LAYER_ORDER);
     const target = root === element.ownerDocument ? root.head : root;
     target.prepend(styleElement);
     const styleEntry = { styleElement, styles: new Set() };
@@ -16,12 +22,9 @@ function stylesForElement(element) {
         || createStyleCollection(element, root);
 }
 
-function appendStyles(element, styleCollection, styles) {
+function appendStyles(styleCollection, styles) {
     if (styleCollection.styles.has(styles)) return;
-    const cssText = element.ownerDocument.createTextNode(
-        `@layer lattice {\n${styles}\n}`
-    );
-    styleCollection.styleElement.append(cssText);
+    styleCollection.styleElement.append(`@layer lattice.components {\n${styles}\n}`);
     styleCollection.styles.add(styles);
 }
 
@@ -33,6 +36,7 @@ export function registerStyles(element) {
     if (styleCollection.styles.has(styles)) return;
 
     for (const part of [].concat(styles))
-        appendStyles(element, styleCollection, part);
+        appendStyles(styleCollection, part);
+    styleCollection.styleElement.append(hiddenRule(element.constructor.defaultTagName));
     styleCollection.styles.add(styles);
 }

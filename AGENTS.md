@@ -130,7 +130,7 @@ Before completing a code-changing task:
 
 **8.1.** CSS is welcome when it materially improves layout, hierarchy, readability, or consistency. Avoid both speculative styling and overcorrecting toward an under-designed result.
 
-**8.2.** Scope every rule under the component class, `.ltc-<slug>`, which `LatticeComponent` adds on connect. Use nested CSS and `>` direct-child selectors throughout so nested components never inherit each other's internal styles. Target `[data-slot]` children, native controls, and attributes rather than adding bespoke classes. Styles are wrapped in `@layer lattice` automatically.
+**8.2.** Scope every rule under the component class, `.ltc-<slug>`, which `LatticeComponent` adds on connect. Use nested CSS and `>` direct-child selectors throughout so nested components never inherit each other's internal styles. Target `[data-slot]` children, native controls, and attributes rather than adding bespoke classes. Styles are wrapped in `@layer lattice.components` automatically; a later `lattice.states` layer hides components that have the `hidden` attribute, so component `display` rules need no `[hidden]` override.
 
 **8.3.** Express variants and states with attribute selectors such as `&[size="small"]` and `&:not([size])`, setting component-scoped custom properties named `--ltc-<component>-*` that the base rules consume.
 

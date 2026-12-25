@@ -162,13 +162,35 @@ describe('component style manager', () => {
             .toBe(frame.contentDocument.head);
     });
 
-    it('wraps component styles in the lattice layer', () => {
+    it('wraps component styles in the lattice components layer', () => {
         const root = createShadowRoot();
         mount(root);
-        const rules = [...styleElements(root)[0].sheet.cssRules];
+        const rules = [...styleElements(root)[0].sheet.cssRules].map(rule => rule.cssText);
 
-        expect(rules.length).toBe(1);
-        expect(rules[0].cssText.startsWith('@layer lattice')).toBeTrue();
+        expect(rules[0]).toBe('@layer lattice.components, lattice.states;');
+        expect(rules.filter(rule => rule.includes('--ltc-test-style-probe')).length).toBe(1);
+        expect(rules.find(rule => rule.includes('--ltc-test-style-probe')))
+            .toMatch(/^@layer lattice\.components/);
+    });
+
+    it('hides components with the hidden attribute despite their display rules', () => {
+        const root = createShadowRoot();
+        const element = mount(root);
+        expect(getComputedStyle(element).display).toBe('block');
+
+        element.hidden = true;
+        expect(getComputedStyle(element).display).toBe('none');
+    });
+
+    it('lets consumer styles show a hidden component', () => {
+        const root = createShadowRoot();
+        const element = mount(root);
+        element.hidden = true;
+        const override = document.createElement('style');
+        override.textContent = '.ltc-test-style-probe[hidden] { display: flex; }';
+        root.append(override);
+
+        expect(getComputedStyle(element).display).toBe('flex');
     });
 
     it('allows unlayered consumer styles to override component styles', () => {
