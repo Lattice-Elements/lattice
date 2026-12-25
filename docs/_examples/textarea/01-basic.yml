@@ -1,0 +1,4 @@
+name: Basic Textarea
+description: Textareas collect multi-line text. Give them a label with the `label` attribute.
+source: |-
+  <ltc-textarea label="Comments"></ltc-textarea>

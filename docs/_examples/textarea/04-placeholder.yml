@@ -1,0 +1,4 @@
+name: Placeholder
+description: Use the `placeholder` attribute to add a placeholder.
+source: |-
+  <ltc-textarea label="Message" placeholder="Type something"></ltc-textarea>

@@ -1,0 +1,8 @@
+name: Disabled and Read-only
+description: |-
+  Use the `disabled` attribute to disable a textarea. Use `readonly` to keep its text
+  selectable and submitted with the form while preventing edits.
+source: |-
+  <ltc-textarea label="Disabled" placeholder="Unavailable" disabled></ltc-textarea>
+  <br>
+  <ltc-textarea label="Read-only" value="This text can be selected but not changed." readonly></ltc-textarea>

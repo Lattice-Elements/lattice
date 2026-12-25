@@ -1,0 +1,6 @@
+name: Label Slot
+description: Use the `label` slot instead of the `label` attribute when the label needs markup.
+source: |-
+  <ltc-textarea>
+    <span data-slot="label">Biography <em>(optional)</em></span>
+  </ltc-textarea>

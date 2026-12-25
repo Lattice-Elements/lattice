@@ -1,0 +1,6 @@
+name: Rows
+description: Use the `rows` attribute to change the number of text rows that show. The default is 4.
+source: |-
+  <ltc-textarea label="Two rows" rows="2"></ltc-textarea>
+  <br>
+  <ltc-textarea label="Six rows" rows="6"></ltc-textarea>

@@ -1,0 +1,7 @@
+name: Expand with Content
+description: |-
+  Set `resize="auto"` to grow the textarea as the user types. `rows` sets its minimum
+  height. Browsers without CSS `field-sizing` fall back to vertical resizing.
+source: |-
+  <ltc-textarea label="Grows with its text" resize="auto" rows="2"
+    value="Keep typing&#10;and this textarea&#10;grows to fit&#10;every line."></ltc-textarea>

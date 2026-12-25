@@ -1,0 +1,10 @@
+name: Resize Modes
+description: |-
+  Textareas resize vertically by default. Set `resize` to `none`, `horizontal`, or
+  `both` to change which handles the user can drag.
+source: |-
+  <ltc-textarea label="No resizing" resize="none" rows="2"></ltc-textarea>
+  <br>
+  <ltc-textarea label="Vertical (default)" rows="2"></ltc-textarea>
+  <br>
+  <ltc-textarea label="Both directions" resize="both" rows="2"></ltc-textarea>

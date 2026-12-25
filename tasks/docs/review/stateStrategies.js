@@ -53,6 +53,28 @@ class LatticeCheckboxStates extends StateStrategy {
     }
 }
 
+class TextareaStates extends StateStrategy {
+    static label = 'textarea';
+    static selector = 'ltc-textarea > textarea:not([disabled], [readonly])';
+
+    async states() {
+        this.original = await this.control.inputValue();
+        const label = `${this.name} focused after typing a line`;
+        return [{ label, apply: () => this.type() }];
+    }
+
+    async type() {
+        await this.control.focus();
+        await this.control.press('Control+End');
+        await this.control.pressSequentially('\nA typed line');
+    }
+
+    async reset() {
+        await this.control.fill(this.original);
+        await this.control.blur();
+    }
+}
+
 class CheckboxStates extends StateStrategy {
     static label = 'checkbox';
     static selector = [
@@ -286,6 +308,7 @@ export const stateStrategies = [
     SelectStates,
     LatticeCheckboxStates,
     CheckboxStates,
+    TextareaStates,
     RadioStates,
     RangeStates,
     ButtonStates,

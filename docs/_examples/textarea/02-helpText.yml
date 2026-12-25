@@ -1,0 +1,8 @@
+name: Help Text
+description: |-
+  Add descriptive help text with the `help-text` slot. The textarea is described by it,
+  so screen readers announce it on focus.
+source: |-
+  <ltc-textarea label="Feedback">
+    <span data-slot="help-text">Please tell us what you think. Links are not allowed.</span>
+  </ltc-textarea>

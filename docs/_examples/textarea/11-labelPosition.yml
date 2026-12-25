@@ -1,0 +1,8 @@
+name: Label Position
+description: |-
+  Set `label-position="start"` to place the label beside the textarea, lined up with its
+  first line of text.
+source: |-
+  <ltc-textarea label="Notes" label-position="start" rows="3">
+    <span data-slot="help-text">Shown to everyone on the team.</span>
+  </ltc-textarea>

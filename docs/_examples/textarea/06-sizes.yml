@@ -1,0 +1,8 @@
+name: Sizes
+description: Use the `size` attribute to change a textarea's size.
+source: |-
+  <ltc-textarea label="Small" size="small" rows="2"></ltc-textarea>
+  <br>
+  <ltc-textarea label="Medium" size="medium" rows="2"></ltc-textarea>
+  <br>
+  <ltc-textarea label="Large" size="large" rows="2"></ltc-textarea>

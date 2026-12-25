@@ -1,0 +1,4 @@
+name: Filled Textareas
+description: Set `variant="filled"` to draw a filled textarea.
+source: |-
+  <ltc-textarea label="Notes" variant="filled" placeholder="Type something"></ltc-textarea>

@@ -1,0 +1,19 @@
+name: Forms
+description: |-
+  The field is a native textarea, so `name` submits with the form and `required`,
+  `minlength`, and `maxlength` validate it. The `value` attribute sets the default
+  value, which resetting the form restores.
+source: |-
+  <form class="textarea-form">
+    <ltc-textarea label="Card text" name="text" value="Flying" minlength="3" required></ltc-textarea>
+    <br>
+    <ltc-button type="submit" color="primary">Submit</ltc-button>
+    <ltc-button type="reset">Reset</ltc-button>
+  </form>
+
+  <script>
+    document.querySelector('.textarea-form').addEventListener('submit', event => {
+      event.preventDefault();
+      alert(`text = ${new FormData(event.target).get('text')}`);
+    });
+  </script>
