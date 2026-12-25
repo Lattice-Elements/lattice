@@ -1,5 +1,4 @@
 import { element } from './capacity-dom.js';
-import { unitLabel } from './capacity-description.js';
 import { handleHeatmapKeys } from './capacity-heatmap-keys.js';
 import { logScale } from './capacity-log-scale.js';
 import {
@@ -21,10 +20,10 @@ const SHAPES = {
     lion: 'ring',
 };
 
-export function renderDotPlot(root, model, unit, selectedComponent, onSelect) {
-    const rows = plotRows(model, unit);
+export function renderDotPlot(root, model, selectedComponent, onSelect) {
+    const rows = plotRows(model);
     const scale = logScale(rows.flatMap((row) => row.points.map((point) => point.value)));
-    const context = { model, unit, scale, onSelect, buttons: [] };
+    const context = { model, scale, onSelect, buttons: [] };
     const plot = element('div', { className: 'capacity-dots' });
     plot.append(dotLegend(model), dotAxis(scale), dotRows(context, rows));
     for (const button of context.buttons) {
@@ -43,22 +42,22 @@ export function updateDotPlotSelection(root, selectedComponent) {
     }
 }
 
-function plotRows(model, unit) {
+function plotRows(model) {
     const [primary] = model.implementations;
     return model.components
         .map((component) => ({
             component,
-            points: componentPoints(model, component, unit),
+            points: componentPoints(model, component),
         }))
         .filter((row) => row.points.length)
         .sort((a, b) => leadValue(b, primary) - leadValue(a, primary));
 }
 
-function componentPoints(model, component, unit) {
+function componentPoints(model, component) {
     const points = [];
     for (const implementation of model.implementations) {
         const result = model.result(component, implementation);
-        const value = capacityValue(result, unit);
+        const value = capacityValue(result);
         if (value === null) continue;
         points.push({ implementation, result, value });
     }
@@ -136,7 +135,7 @@ function gridlines(scale) {
 }
 
 function dotRow(context, row, index) {
-    const description = rowDescription(row, context.unit);
+    const description = rowDescription(row);
     const button = element('button', {
         className: 'capacity-dots-row',
         attributes: {
@@ -182,15 +181,14 @@ function pointMarks(point, left) {
     return [mark, capped];
 }
 
-function rowDescription(row, unit) {
+function rowDescription(row) {
     const lines = [...row.points]
         .sort((a, b) => b.value - a.value)
-        .map((point) => pointDescription(point, unit));
-    const heading = `${label(row.component)}, ${unitLabel(unit)} `
-        + 'rendered in under one second.';
+        .map(pointDescription);
+    const heading = `${label(row.component)}, components rendered in under one second.`;
     return [heading, ...lines].join('\n');
 }
 
-function pointDescription(point, unit) {
-    return `${label(point.implementation)}: ${formatCapacity(point.result, unit)}`;
+function pointDescription(point) {
+    return `${label(point.implementation)}: ${formatCapacity(point.result)}`;
 }

@@ -923,49 +923,6 @@ main article:has(.capacity-dashboard) {
     font-size: var(--ltc-font-size-small);
 }
 
-.capacity-controls {
-    position: sticky;
-    top: var(--ltc-spacing-small);
-    z-index: 5;
-    display: flex;
-    align-items: end;
-    gap: var(--ltc-spacing-large);
-    width: fit-content;
-    margin: var(--ltc-spacing-large) auto;
-    padding: var(--ltc-spacing-small) var(--ltc-spacing-medium);
-    border: var(--capacity-border);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--docs-panel-background) 92%, transparent);
-    box-shadow: 0 0.5rem 2rem color-mix(in srgb, var(--ltc-color-neutral-1000) 10%, transparent);
-    backdrop-filter: blur(14px);
-}
-
-.capacity-controls > label,
-.capacity-controls fieldset {
-    display: flex;
-    align-items: center;
-    gap: var(--ltc-spacing-x-small);
-    margin: 0;
-    padding: 0;
-    border: 0;
-    color: var(--ltc-color-neutral-600);
-    font-size: var(--ltc-font-size-small);
-}
-
-.capacity-controls legend {
-    float: left;
-    margin-right: var(--ltc-spacing-x-small);
-}
-
-.capacity-controls select {
-    padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
-    border: var(--capacity-border);
-    border-radius: var(--ltc-border-radius-small);
-    background: var(--docs-panel-background);
-    color: inherit;
-    font: inherit;
-}
-
 .capacity-panel {
     min-width: 0;
     margin-top: var(--ltc-spacing-large);
@@ -1112,26 +1069,7 @@ main article:has(.capacity-dashboard) {
 }
 
 .capacity-view-toggle {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--ltc-spacing-x-small);
-    margin: var(--ltc-spacing-medium) 0 0;
-    padding: 0;
-    border: 0;
-    color: var(--ltc-color-neutral-600);
-    font-size: var(--ltc-font-size-small);
-}
-
-.capacity-view-toggle legend {
-    float: left;
-    margin-right: var(--ltc-spacing-x-small);
-}
-
-.capacity-view-toggle label {
-    display: flex;
-    align-items: center;
-    gap: var(--ltc-spacing-2x-small);
+    margin-top: var(--ltc-spacing-medium);
 }
 
 .capacity-dots {
@@ -1619,13 +1557,6 @@ ltc-playground {
 
     .page-pagination .next-page {
         text-align: left;
-    }
-
-    .capacity-controls,
-    .capacity-controls fieldset {
-        align-items: flex-start;
-        flex-direction: column;
-        border-radius: var(--ltc-border-radius-large);
     }
 
     .capacity-detail-grid {

@@ -46,13 +46,12 @@ function compareImplementations(a, b) {
     return aIndex - bIndex;
 }
 
-export function capacityValue(result, unit = 'fixtures') {
-    if (!result?.passing) return null;
-    return unit === 'dom' ? result.passing.counts.domElements : result.passing.count;
+export function capacityValue(result) {
+    return result?.passing?.count ?? null;
 }
 
-export function formatCapacity(result, unit = 'fixtures') {
-    const value = capacityValue(result, unit);
+export function formatCapacity(result) {
+    const value = capacityValue(result);
     if (value === null) return 'Unsupported';
     return `${result.status === 'capped' ? '≥' : ''}${NUMBER.format(value)}`;
 }
@@ -87,13 +86,13 @@ export function createCapacityModel(report) {
         forComponent(component) {
             return results.filter((result) => result.component === component);
         },
-        best(component, unit = 'fixtures') {
+        best(component) {
             return Math.max(0, ...this.forComponent(component)
-                .map((result) => capacityValue(result, unit) ?? 0));
+                .map((result) => capacityValue(result) ?? 0));
         },
-        relative(result, unit = 'fixtures') {
-            const value = capacityValue(result, unit);
-            const best = this.best(result.component, unit);
+        relative(result) {
+            const value = capacityValue(result);
+            const best = this.best(result.component);
             return value === null || best === 0 ? null : value / best * 100;
         },
     };

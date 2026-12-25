@@ -25,7 +25,7 @@ describe('capacity model', () => {
         const lattice = { component: 'button', implementation: 'lattice', status: 'bounded', passing };
         const other = {
             component: 'button', implementation: 'shoelace', status: 'bounded',
-            passing: { ...passing, count: 50, counts: { ...passing.counts, domElements: 700 } },
+            passing: { ...passing, count: 50 },
         };
         const model = createCapacityModel(report([lattice, other]));
 
@@ -33,7 +33,6 @@ describe('capacity model', () => {
         expect(model.implementations).toEqual(['lattice', 'shoelace']);
         expect(model.result('button', 'lattice')).toBe(lattice);
         expect(model.relative(other)).toBe(50);
-        expect(model.relative(lattice, 'dom')).toBe(50);
     });
 
     it('orders implementations for the comparison table', () => {
@@ -47,11 +46,11 @@ describe('capacity model', () => {
         ]);
     });
 
-    it('formats capped, unsupported, and DOM-element values distinctly', () => {
+    it('formats capped and unsupported values distinctly', () => {
         const capped = { component: 'divider', implementation: 'lattice', status: 'capped', passing };
         const unsupported = { component: 'menu', implementation: 'ui5', status: 'unsupported', passing: null };
 
-        expect(capacityValue(capped, 'dom')).toBe(350);
+        expect(capacityValue(capped)).toBe(100);
         expect(formatCapacity(capped)).toBe('≥100');
         expect(formatCapacity(unsupported)).toBe('Unsupported');
         expect(label('button-group')).toBe('Button Group');

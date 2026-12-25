@@ -36,24 +36,20 @@ function renderSummary(root, model) {
 }
 
 function mountDashboard(dashboard, model) {
-    const select = dashboard.querySelector('#capacity-component');
     const map = dashboard.querySelector('#capacity-map');
     const race = dashboard.querySelector('#capacity-race');
     const cost = dashboard.querySelector('#capacity-cost');
+    const viewToggle = dashboard.querySelector('#capacity-view');
     let selectedComponent = model.components[0];
-    let unit = 'fixtures';
     let overview = OVERVIEWS.dots;
 
-    select.replaceChildren(...model.components.map((component) =>
-        element('option', { text: label(component), attributes: { value: component } })));
     renderSummary(dashboard.querySelector('#capacity-summary'), model);
 
     function selectComponent(component, scroll = false) {
         selectedComponent = component;
-        select.value = component;
         overview.select(map, component);
         const componentResults = model.forComponent(component);
-        renderCapacityBars(race, componentResults, unit);
+        renderCapacityBars(race, componentResults);
         renderPhaseBars(cost, componentResults);
         const heading = dashboard.querySelector('#capacity-race-component');
         heading.textContent = label(component);
@@ -64,23 +60,14 @@ function mountDashboard(dashboard, model) {
     }
 
     function renderAll() {
-        overview.render(map, model, unit, selectedComponent, (component) =>
+        overview.render(map, model, selectedComponent, (component) =>
             selectComponent(component, true));
         selectComponent(selectedComponent);
     }
 
-    select.addEventListener('change', () => selectComponent(select.value));
-    dashboard.querySelectorAll('input[name="capacity-unit"]').forEach((input) => {
-        input.addEventListener('change', () => {
-            unit = input.value;
-            renderAll();
-        });
-    });
-    dashboard.querySelectorAll('input[name="capacity-view"]').forEach((input) => {
-        input.addEventListener('change', () => {
-            overview = OVERVIEWS[input.value];
-            renderAll();
-        });
+    viewToggle.addEventListener('change', () => {
+        overview = OVERVIEWS[viewToggle.value];
+        renderAll();
     });
     renderAll();
 }
@@ -96,7 +83,7 @@ function mountEmbed(embed, model) {
         }));
         return;
     }
-    renderCapacityBars(chart, results, 'fixtures', { compact: true, detailed: false });
+    renderCapacityBars(chart, results, { compact: true, detailed: false });
 }
 
 async function init() {

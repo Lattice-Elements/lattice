@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 
 const TRANSPARENT_COLOR_PATTERN = /rgba\([^)]*,\s*0\)/;
-const DOM_ELEMENTS_PATTERN = /DOM elements/;
 const NOT_BENCHMARKED_PATTERN = /has not been benchmarked yet/;
 
 async function checkCapacityDotPlot(page) {
@@ -16,7 +15,7 @@ async function checkCapacityDotPlot(page) {
 }
 
 async function checkCapacityHeatmap(page) {
-    await page.locator('input[name="capacity-view"][value="heatmap"]').check();
+    await page.locator('#capacity-view ltc-radio[value="heatmap"]').click();
     await page.locator('.capacity-heatmap').waitFor();
     assert.ok(await page.locator('.capacity-heatmap-cell').count());
     const selectRow = page.locator('tr[data-component="select"]');
@@ -39,9 +38,6 @@ async function checkCapacityInteraction(page) {
         return getComputedStyle(element).backgroundColor;
     });
     assert.doesNotMatch(background, TRANSPARENT_COLOR_PATTERN);
-    await page.locator('input[name="capacity-unit"][value="dom"]').check();
-    const firstBar = page.locator('#capacity-race .capacity-bar-row').first();
-    assert.match(await firstBar.getAttribute('aria-label'), DOM_ELEMENTS_PATTERN);
 }
 
 async function capacityScriptCount(page) {

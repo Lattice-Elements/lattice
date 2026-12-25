@@ -1,5 +1,5 @@
 import { element } from './capacity-dom.js';
-import { resultDescription, unitLabel } from './capacity-description.js';
+import { resultDescription } from './capacity-description.js';
 import { handleHeatmapKeys } from './capacity-heatmap-keys.js';
 import { isVariant, label } from './capacity-model.js';
 import { describeWithTooltip } from './capacity-tooltip.js';
@@ -11,10 +11,10 @@ const LEVELS = [
     { minimum: -Infinity, name: 'low', bright: false },
 ];
 
-export function renderHeatmap(root, model, unit, selectedComponent, onSelect) {
-    const context = { model, unit, selectedComponent, onSelect, buttons: [] };
+export function renderHeatmap(root, model, selectedComponent, onSelect) {
+    const context = { model, selectedComponent, onSelect, buttons: [] };
     const table = element('table', { className: 'capacity-heatmap' });
-    table.append(heatmapCaption(unit), heatmapHead(model), heatmapBody(context));
+    table.append(heatmapCaption(), heatmapHead(model), heatmapBody(context));
     for (const button of context.buttons) {
         button.addEventListener('keydown', (event) =>
             handleHeatmapKeys(event, context.buttons));
@@ -32,10 +32,10 @@ export function updateHeatmapSelection(root, selectedComponent) {
     }
 }
 
-function heatmapCaption(unit) {
+function heatmapCaption() {
     return element('caption', {
         className: 'visually-hidden',
-        text: `Library comparison by component, shown as ${unitLabel(unit)}`,
+        text: 'Library comparison by component',
     });
 }
 
@@ -101,8 +101,8 @@ function resultCell(context, results, row) {
 }
 
 function resultButton(context, result, row) {
-    const relative = context.model.relative(result, context.unit);
-    const description = resultDescription(result, context.unit, relative);
+    const relative = context.model.relative(result);
+    const description = resultDescription(result, relative);
     const button = element('button', {
         className: cellClassName(relative),
         text: cellText(result, relative),

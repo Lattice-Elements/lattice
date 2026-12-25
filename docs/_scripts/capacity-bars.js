@@ -1,5 +1,5 @@
 import { element } from './capacity-dom.js';
-import { resultDescription, unitLabel } from './capacity-description.js';
+import { resultDescription } from './capacity-description.js';
 import {
     capacityValue,
     formatCapacity,
@@ -8,25 +8,25 @@ import {
 } from './capacity-model.js';
 import { describeFocusableRow } from './capacity-tooltip.js';
 
-export function renderCapacityBars(root, results, unit, options = {}) {
+export function renderCapacityBars(root, results, options = {}) {
     const { compact = false, detailed = true } = options;
-    const sorted = [...results].sort((a, b) => sortValue(b, unit) - sortValue(a, unit));
-    const max = Math.max(0, ...sorted.map((result) => capacityValue(result, unit) ?? 0));
+    const sorted = [...results].sort((a, b) => sortValue(b) - sortValue(a));
+    const max = Math.max(0, ...sorted.map((result) => capacityValue(result) ?? 0));
     const list = element('ol', {
         className: compact ? 'capacity-bars capacity-bars-compact' : 'capacity-bars',
-        attributes: { 'aria-label': `Results shown as ${unitLabel(unit)}` },
+        attributes: { 'aria-label': 'Components rendered in under one second' },
     });
     for (const result of sorted)
-        list.append(capacityBarRow(result, { unit, max, detailed }));
+        list.append(capacityBarRow(result, { max, detailed }));
     root.replaceChildren(list);
 }
 
-function sortValue(result, unit) {
-    return capacityValue(result, unit) ?? -1;
+function sortValue(result) {
+    return capacityValue(result) ?? -1;
 }
 
-function capacityBarRow(result, { unit, max, detailed }) {
-    const value = capacityValue(result, unit);
+function capacityBarRow(result, { max, detailed }) {
+    const value = capacityValue(result);
     const row = element('li', { className: 'capacity-bar-row' });
     row.append(
         element('span', {
@@ -36,10 +36,10 @@ function capacityBarRow(result, { unit, max, detailed }) {
         capacityBarTrack(result, barWidth(value, max)),
         element('strong', {
             className: 'capacity-bar-value',
-            text: capacityBarText(result, unit, value),
+            text: capacityBarText(result, value),
         }),
     );
-    describeFocusableRow(row, resultDescription(result, unit, null, detailed));
+    describeFocusableRow(row, resultDescription(result, null, detailed));
     return row;
 }
 
@@ -59,8 +59,8 @@ function capacityBarTrack(result, width) {
     return track;
 }
 
-function capacityBarText(result, unit, value) {
+function capacityBarText(result, value) {
     if (value === null) return 'N/A';
     const capped = result.status === 'capped' ? ' →' : '';
-    return `${formatCapacity(result, unit)}${capped}`;
+    return `${formatCapacity(result)}${capped}`;
 }
