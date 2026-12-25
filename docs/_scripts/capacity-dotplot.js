@@ -11,6 +11,16 @@ import {
 } from './capacity-model.js';
 import { describeWithTooltip } from './capacity-tooltip.js';
 
+const SHAPES = {
+    lattice: 'circle',
+    'lattice-provisioned': 'star',
+    shoelace: 'square',
+    'web-awesome': 'diamond',
+    spectrum: 'triangle',
+    ui5: 'triangle-down',
+    lion: 'ring',
+};
+
 export function renderDotPlot(root, model, unit, selectedComponent, onSelect) {
     const rows = plotRows(model, unit);
     const scale = logScale(rows.flatMap((row) => row.points.map((point) => point.value)));
@@ -46,11 +56,11 @@ function plotRows(model, unit) {
 
 function componentPoints(model, component, unit) {
     const points = [];
-    for (const [shape, implementation] of model.implementations.entries()) {
+    for (const implementation of model.implementations) {
         const result = model.result(component, implementation);
         const value = capacityValue(result, unit);
         if (value === null) continue;
-        points.push({ implementation, result, value, shape });
+        points.push({ implementation, result, value });
     }
     return points;
 }
@@ -65,18 +75,21 @@ function dotLegend(model) {
         className: 'capacity-dots-legend',
         attributes: { 'aria-label': 'Libraries' },
     });
-    for (const [shape, implementation] of model.implementations.entries()) {
+    for (const implementation of model.implementations) {
         const item = element('li');
-        item.append(dotMark(implementation, shape), label(implementation));
+        item.append(dotMark(implementation), label(implementation));
         legend.append(item);
     }
     return legend;
 }
 
-function dotMark(implementation, shape) {
+function dotMark(implementation) {
     const mark = element('span', {
         className: 'capacity-dot',
-        attributes: { 'data-shape': shape, 'aria-hidden': 'true' },
+        attributes: {
+            'data-shape': SHAPES[implementation] ?? 'circle',
+            'aria-hidden': 'true',
+        },
     });
     mark.style.setProperty('--capacity-dot-color', implementationColor(implementation));
     return mark;
@@ -161,7 +174,7 @@ function dotTrack(row, scale) {
 }
 
 function pointMarks(point, left) {
-    const mark = dotMark(point.implementation, point.shape);
+    const mark = dotMark(point.implementation);
     mark.style.left = `${left}%`;
     if (point.result.status !== 'capped') return [mark];
     const capped = positioned('span', '→', left);

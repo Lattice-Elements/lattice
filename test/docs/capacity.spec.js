@@ -57,6 +57,21 @@ describe('capacity model', () => {
         expect(label('button-group')).toBe('Button Group');
     });
 
+    it('folds provisioned fixtures into a variant of their library', () => {
+        const nested = { component: 'nested-menu', implementation: 'lattice', status: 'bounded', passing };
+        const provisioned = {
+            component: 'nested-menu-provisioned', implementation: 'lattice', status: 'bounded', passing,
+        };
+        const model = createCapacityModel(report([provisioned, nested]));
+
+        expect(model.components).toEqual(['nested-menu']);
+        expect(model.implementations).toEqual(['lattice', 'lattice-provisioned']);
+        expect(model.columns).toEqual(['lattice']);
+        expect(model.variants('lattice')).toEqual(['lattice-provisioned']);
+        expect(model.result('nested-menu', 'lattice-provisioned').passing).toBe(passing);
+        expect(model.forComponent('nested-menu').length).toBe(2);
+    });
+
     it('rejects data that is not a compact capacity report', () => {
         expect(() => createCapacityModel({ results: [] })).toThrowError('Unrecognized capacity report');
     });

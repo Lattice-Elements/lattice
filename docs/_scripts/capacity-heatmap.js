@@ -1,7 +1,7 @@
 import { element } from './capacity-dom.js';
 import { resultDescription, unitLabel } from './capacity-description.js';
 import { handleHeatmapKeys } from './capacity-heatmap-keys.js';
-import { label } from './capacity-model.js';
+import { isVariant, label } from './capacity-model.js';
 import { describeWithTooltip } from './capacity-tooltip.js';
 
 const LEVELS = [
@@ -19,7 +19,7 @@ export function renderHeatmap(root, model, unit, selectedComponent, onSelect) {
         button.addEventListener('keydown', (event) =>
             handleHeatmapKeys(event, context.buttons));
     }
-    root.replaceChildren(table, heatmapLegend());
+    root.replaceChildren(table, heatmapLegend(model));
     updateHeatmapSelection(root, selectedComponent);
 }
 
@@ -43,7 +43,7 @@ function heatmapHead(model) {
     const head = element('thead');
     const row = element('tr');
     row.append(element('th', { attributes: { scope: 'col' } }));
-    for (const implementation of model.implementations) {
+    for (const implementation of model.columns) {
         row.append(element('th', {
             text: label(implementation),
             attributes: { scope: 'col' },
@@ -63,14 +63,20 @@ function heatmapBody(context) {
 function heatmapRow(context, component, rowIndex) {
     const row = element('tr', { attributes: { 'data-component': component } });
     row.append(element('th', { text: label(component), attributes: { scope: 'row' } }));
-    for (const [columnIndex, implementation] of context.model.implementations.entries()) {
-        const result = context.model.result(component, implementation);
-        const cell = result
-            ? resultCell(context, result, [rowIndex, columnIndex])
+    for (const implementation of context.model.columns) {
+        const results = columnResults(context.model, component, implementation);
+        const cell = results.length
+            ? resultCell(context, results, rowIndex)
             : missingCell(implementation);
         row.append(cell);
     }
     return row;
+}
+
+function columnResults(model, component, implementation) {
+    return [implementation, ...model.variants(implementation)]
+        .map((candidate) => model.result(component, candidate))
+        .filter(Boolean);
 }
 
 function missingCell(implementation) {
@@ -81,7 +87,20 @@ function missingCell(implementation) {
     });
 }
 
-function resultCell(context, result, [row, column]) {
+function resultCell(context, results, row) {
+    const buttons = results.map((result) => resultButton(context, result, row));
+    const cell = element('td');
+    if (buttons.length === 1) {
+        cell.append(...buttons);
+        return cell;
+    }
+    const pair = element('div', { className: 'capacity-heatmap-pair' });
+    pair.append(...buttons);
+    cell.append(pair);
+    return cell;
+}
+
+function resultButton(context, result, row) {
     const relative = context.model.relative(result, context.unit);
     const description = resultDescription(result, context.unit, relative);
     const button = element('button', {
@@ -92,16 +111,14 @@ function resultCell(context, result, [row, column]) {
             'aria-label': description,
             'aria-pressed': String(result.component === context.selectedComponent),
             'data-row': row,
-            'data-column': column,
+            'data-column': context.model.implementations.indexOf(result.implementation),
         },
     });
     button.tabIndex = context.buttons.length ? -1 : 0;
     button.addEventListener('click', () => context.onSelect(result.component));
     describeWithTooltip(button, description);
     context.buttons.push(button);
-    const cell = element('td');
-    cell.append(button);
-    return cell;
+    return button;
 }
 
 function cellClassName(relative) {
@@ -114,10 +131,11 @@ function cellClassName(relative) {
 function cellText(result, relative) {
     if (relative === null) return 'N/A';
     const capped = result.status === 'capped' ? '↑' : '';
-    return `${Math.round(relative)}%${capped}`;
+    const variant = isVariant(result.implementation) ? '★ ' : '';
+    return `${variant}${Math.round(relative)}%${capped}`;
 }
 
-function heatmapLegend() {
+function heatmapLegend(model) {
     const legend = element('div', {
         className: 'capacity-heatmap-legend',
         attributes: { 'aria-hidden': 'true' },
@@ -127,5 +145,7 @@ function heatmapLegend() {
         element('i'),
         element('span', { text: 'Best observed' }),
     );
+    if (model.implementations.some(isVariant))
+        legend.append(element('span', { text: '★ Lattice provisioned' }));
     return legend;
 }

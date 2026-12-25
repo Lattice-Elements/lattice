@@ -24,7 +24,7 @@ function loadCapacityReport() {
 function renderSummary(root, model) {
     const values = [
         [model.components.length, 'components'],
-        [model.implementations.length, 'libraries'],
+        [model.columns.length, 'libraries'],
         [model.results.length, 'comparisons'],
         [model.metadata.config.validationSamples, 'runs per result'],
     ];

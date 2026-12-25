@@ -11,6 +11,7 @@
 :root {
     --docs-sidebar-width: 320px;
     --capacity-color-lattice: #257de0;
+    --capacity-color-lattice-provisioned: #5b9ff0;
     --capacity-color-shoelace: #f47230;
     --capacity-color-web-awesome: #00b894;
     --capacity-color-spectrum: #f2a600;
@@ -20,6 +21,7 @@
 
 :root.ltc-theme-dark {
     --capacity-color-lattice: #338ced;
+    --capacity-color-lattice-provisioned: #8cbdf6;
     --capacity-color-shoelace: #e76624;
     --capacity-color-web-awesome: #00a888;
     --capacity-color-spectrum: #d28e05;
@@ -520,6 +522,17 @@ main {
     color: var(--ltc-color-neutral-500);
 }
 
+.capacity-heatmap-pair {
+    display: flex;
+    gap: 0.2rem;
+    height: 100%;
+}
+
+.capacity-heatmap-pair > .capacity-heatmap-cell {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
 .capacity-heatmap-cell:hover,
 .capacity-heatmap-cell:focus-visible {
     outline: none;
@@ -703,35 +716,43 @@ main {
     translate: -50% -50%;
 }
 
-.capacity-dot[data-shape="0"] {
+.capacity-dot[data-shape="circle"] {
     width: 0.85rem;
     height: 0.85rem;
 }
 
-.capacity-dot[data-shape="1"] {
+.capacity-dot[data-shape="star"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 0;
+    box-shadow: none;
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.capacity-dot[data-shape="square"] {
     border-radius: 2px;
 }
 
-.capacity-dot[data-shape="2"] {
+.capacity-dot[data-shape="diamond"] {
     width: 0.6rem;
     height: 0.6rem;
     border-radius: 1px;
     rotate: 45deg;
 }
 
-.capacity-dot[data-shape="3"] {
+.capacity-dot[data-shape="triangle"] {
     border-radius: 0;
     box-shadow: none;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-.capacity-dot[data-shape="4"] {
+.capacity-dot[data-shape="triangle-down"] {
     border-radius: 0;
     box-shadow: none;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
-.capacity-dot[data-shape="5"] {
+.capacity-dot[data-shape="ring"] {
     border: 2px solid var(--capacity-dot-color);
     background: var(--ltc-color-neutral-0);
 }
