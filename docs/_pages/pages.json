@@ -13,6 +13,12 @@
     "group": "Guide"
   },
   {
+    "slug": "migration-card-magician",
+    "title": "Card Magician migration",
+    "description": "Card Magician-specific migration guide from Shoelace 2.x to Lattice.",
+    "group": "Guide"
+  },
+  {
     "slug": "capacity",
     "title": "Capacity benchmark",
     "description": "Interactive comparisons of component capacity across web component libraries.",
