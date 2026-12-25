@@ -1,0 +1,4 @@
+name: Disable the Tooltip
+description: Set `tooltip="none"` when the value is shown elsewhere or doesn't need to be read.
+source: |-
+  <ltc-range label="Thumbnail size" min="96" max="384" step="32" value="160" tooltip="none"></ltc-range>

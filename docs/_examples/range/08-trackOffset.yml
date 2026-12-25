@@ -1,0 +1,5 @@
+name: Custom Track Offset
+description: Set `--ltc-range-track-active-offset` to change where the filled part of the track starts, such as the middle of a range that spans zero.
+source: |-
+  <ltc-range label="Balance" min="-100" max="100" value="40"
+    style="--ltc-range-track-active-offset: 50%;"></ltc-range>

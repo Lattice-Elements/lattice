@@ -1,0 +1,6 @@
+name: Help Text
+description: Add descriptive help text with the `help-text` slot. The slider is described by it, so screen readers announce it on focus.
+source: |-
+  <ltc-range label="Volume" value="35">
+    <span data-slot="help-text">Controls the output level of every speaker.</span>
+  </ltc-range>

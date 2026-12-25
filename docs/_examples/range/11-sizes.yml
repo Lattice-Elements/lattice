@@ -1,0 +1,8 @@
+name: Sizes
+description: Use the `size` attribute to change a range's size.
+source: |-
+  <ltc-range label="Small" size="small" value="25"></ltc-range>
+  <br>
+  <ltc-range label="Medium" size="medium" value="50"></ltc-range>
+  <br>
+  <ltc-range label="Large" size="large" value="75"></ltc-range>

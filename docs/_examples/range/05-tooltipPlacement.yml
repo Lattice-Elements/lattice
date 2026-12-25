@@ -1,0 +1,6 @@
+name: Tooltip Placement
+description: |-
+  The value appears in a tooltip while the slider is dragged or focused with the keyboard.
+  Set `tooltip="bottom"` to show it below the slider.
+source: |-
+  <ltc-range label="Volume" value="35" tooltip="bottom"></ltc-range>

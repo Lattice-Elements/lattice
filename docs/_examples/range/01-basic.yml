@@ -1,0 +1,4 @@
+name: Basic Range
+description: Ranges select a single number from a span of values. Give them a label with the `label` attribute.
+source: |-
+  <ltc-range label="Volume" value="35"></ltc-range>

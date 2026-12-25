@@ -111,19 +111,26 @@ class RadioStates extends StateStrategy {
 
 class RangeStates extends StateStrategy {
     static label = 'range';
-    static selector = 'input[type="range"]';
+    static selector = 'input[type="range"]:not(:disabled)';
 
     async states() {
         this.original = await this.control.inputValue();
-        const bounds = await this.control.evaluate(input => [input.min, input.max]);
-        return bounds.map(value => ({
+        const bounds = await this.control.evaluate(input => [
+            input.min || '0', input.max || '100',
+        ]);
+        const keyboard = {
+            label: `${this.name} nudged with the keyboard`,
+            apply: () => this.control.press('ArrowRight'),
+        };
+        return [...bounds.map(value => ({
             label: `${this.name} = ${value}`,
             apply: () => this.control.fill(value),
-        }));
+        })), keyboard];
     }
 
     async reset() {
         await this.control.fill(this.original);
+        await this.control.blur();
     }
 }
 

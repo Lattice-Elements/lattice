@@ -1,0 +1,6 @@
+name: Label Position
+description: Set `label-position="start"` to place the label beside the slider.
+source: |-
+  <ltc-range label="Volume" label-position="start" value="35">
+    <span data-slot="help-text">Controls the output level of every speaker.</span>
+  </ltc-range>

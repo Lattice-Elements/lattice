@@ -1,0 +1,7 @@
+name: Custom Track Colors
+description: Set `--ltc-range-track-color-active` and `--ltc-range-track-color-inactive` to change the track's colors.
+source: |-
+  <ltc-range label="Health" value="70" style="
+    --ltc-range-track-color-active: var(--ltc-color-success-600);
+    --ltc-range-track-color-inactive: var(--ltc-color-danger-300);
+  "></ltc-range>

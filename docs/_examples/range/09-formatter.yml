@@ -1,0 +1,8 @@
+name: Custom Tooltip Formatter
+description: Assign a function to the `tooltipFormatter` property to change the tooltip's text. It receives the value and returns a string.
+source: |-
+  <ltc-range class="range-formatter-demo" label="Discount" value="25" step="5"></ltc-range>
+
+  <script>
+    document.querySelector('.range-formatter-demo').tooltipFormatter = value => `${value}% off`;
+  </script>

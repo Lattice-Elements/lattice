@@ -1,0 +1,4 @@
+name: Min, Max, and Step
+description: Use `min` and `max` to set the range's bounds and `step` to set the interval between values.
+source: |-
+  <ltc-range label="Thumbnail size" min="96" max="384" step="32" value="160"></ltc-range>

@@ -1,0 +1,4 @@
+name: Disabled
+description: Use the `disabled` attribute to disable a range.
+source: |-
+  <ltc-range label="Volume" value="35" disabled></ltc-range>

@@ -1,0 +1,18 @@
+name: Forms
+description: |-
+  The slider is a native range input, so `name` submits its value with the form. The
+  `value` attribute sets the default value, which resetting the form restores.
+source: |-
+  <form class="range-form">
+    <ltc-range label="Volume" name="volume" value="35"></ltc-range>
+    <br>
+    <ltc-button type="submit" color="primary">Submit</ltc-button>
+    <ltc-button type="reset">Reset</ltc-button>
+  </form>
+
+  <script>
+    document.querySelector('.range-form').addEventListener('submit', event => {
+      event.preventDefault();
+      alert(`volume = ${new FormData(event.target).get('volume')}`);
+    });
+  </script>

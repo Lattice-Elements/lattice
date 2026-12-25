@@ -1,0 +1,8 @@
+name: Reference Labels
+description: Add elements to the `reference` slot to label points along the slider. They spread evenly from start to end.
+source: |-
+  <ltc-range label="Thumbnail size" min="96" max="384" step="32" value="160">
+    <span data-slot="reference">Small</span>
+    <span data-slot="reference">Medium</span>
+    <span data-slot="reference">Large</span>
+  </ltc-range>
