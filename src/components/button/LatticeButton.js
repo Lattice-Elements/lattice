@@ -8,6 +8,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @description Buttons represent actions that are available to the user.
  *
  * @default-slot body - The button's label.
+ * @slot prefix - Content shown before the label, such as an icon.
+ * @slot suffix - Content shown after the label, such as an icon.
  *
  * @prop {string} [variant=solid] - The button's style variant.
  * @values variant: solid, outline, text, icon
