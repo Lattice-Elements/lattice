@@ -113,6 +113,22 @@ describe('ltc-dialog', () => {
         expect(closed - opened).toBeGreaterThan(150);
     });
 
+    it('keeps its column layout while the close transition runs', async () => {
+        const transitions = document.createElement('style');
+        transitions.textContent = transitionStyles;
+        document.head.append(transitions);
+        const el = mount('<ltc-dialog label="Notice"></ltc-dialog>');
+        await el.show();
+
+        const hidden = el.hide();
+        const layout = getComputedStyle(dialogOf(el));
+        const closing = [layout.display, layout.flexDirection];
+        await hidden;
+        transitions.remove();
+
+        expect(closing).toEqual(['flex', 'column']);
+    });
+
     it('opens when the open attribute is present at upgrade', () => {
         const el = mount('<ltc-dialog label="Notice" open></ltc-dialog>');
 

@@ -8,6 +8,7 @@
     > dialog {
         --ltc-dialog-margin: var(--ltc-spacing-large);
         box-sizing: border-box;
+        flex-direction: column;
         inline-size: var(--ltc-dialog-width, 31rem);
         max-inline-size: calc(100% - 2 * var(--ltc-dialog-margin));
         max-block-size: calc(100% - 2 * var(--ltc-dialog-margin));
@@ -29,7 +30,6 @@
 
         &[open] {
             display: flex;
-            flex-direction: column;
             opacity: 1;
             scale: 1;
 
