@@ -20,6 +20,7 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {boolean} [loading=false] - Draws the button in a loading state.
  * @prop {string} [type=button] - The type of the underlying native button.
  * @values type: button, submit, reset
+ * @prop {string} ariaLabel - Names the native button. Give icon buttons one.
  *
  * @method click() - Simulates a click on the button.
  * @method focus(options) - Sets focus on the button.

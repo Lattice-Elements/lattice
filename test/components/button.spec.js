@@ -19,6 +19,15 @@ describe('ltc-button', () => {
         for (const host of hosts.splice(0)) host.remove();
     });
 
+    it('names its native button with aria-label', () => {
+        const button = mount('<ltc-button variant="icon" aria-label="Remove">x</ltc-button>');
+        const control = button.querySelector('button');
+        expect(control.getAttribute('aria-label')).toBe('Remove');
+
+        button.setAttribute('aria-label', 'Delete');
+        expect(control.getAttribute('aria-label')).toBe('Delete');
+    });
+
     it('forwards popup ARIA attributes to the native button', () => {
         const button = mount('<ltc-button aria-haspopup="menu">Edit</ltc-button>');
 

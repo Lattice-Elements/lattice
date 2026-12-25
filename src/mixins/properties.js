@@ -19,6 +19,7 @@ export const AriaDescribedBy = ControlAttribute(
 );
 export const AriaExpanded = ControlAttribute('ariaExpanded', identity, 'aria-expanded');
 export const AriaHasPopup = ControlAttribute('ariaHasPopup', identity, 'aria-haspopup');
+export const AriaLabel = ControlAttribute('ariaLabel', identity, 'aria-label');
 export const ArrowPadding = Attribute('arrowPadding', numberValue(10), 'arrow-padding');
 export const ArrowPlacement = Attribute(
     'arrowPlacement',
