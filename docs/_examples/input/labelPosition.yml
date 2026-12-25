@@ -1,11 +1,9 @@
 name: Label Position
 description: Use the `label-position` attribute to position the label above or before the input.
 source: |-
-  <ltc-input placeholder="email@example.com">
-    Email address
+  <ltc-input label="Email address" placeholder="email@example.com">
     <span data-slot="help-text">We only send you emails related to your account.</span>
   </ltc-input><br>
-  <ltc-input label-position="start" placeholder="email@example.com">
-    Email address
+  <ltc-input label="Email address" label-position="start" placeholder="email@example.com">
     <span data-slot="help-text">We only send you emails related to your account.</span>
   </ltc-input>

@@ -5,6 +5,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @name Range
  * @tag ltc-range
  * @description Ranges let the user select a single value within a range using a slider.
+ * To build a label from other elements, wrap the range in a native label element;
+ * keep buttons and links outside it.
  *
  * @slot label - The range's label. Use the label attribute for plain text.
  * @slot reference - Reference labels to show below the slider, spread evenly from start

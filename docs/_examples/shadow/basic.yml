@@ -9,7 +9,7 @@ source: |-
             This card is protected from global styles by ltc-shadow.
           </div>
           <ltc-button>Button</ltc-button>
-          <ltc-input placeholder="value">An Input</ltc-input>
+          <ltc-input label="An Input" placeholder="value"></ltc-input>
         </ltc-card>
       </template>
     </ltc-shadow>
@@ -19,7 +19,7 @@ source: |-
         This card is not protected from global styles.
       </div>
       <ltc-button>Button</ltc-button>
-      <ltc-input placeholder="value">An Input</ltc-input>
+      <ltc-input label="An Input" placeholder="value"></ltc-input>
     </ltc-card>
   </div>
   

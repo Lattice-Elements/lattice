@@ -5,7 +5,7 @@ description: |-
 source: |-
   <ltc-dialog class="dialog-form" label="New set">
     <form method="dialog" style="display: grid; gap: var(--ltc-spacing-medium);">
-      <ltc-input name="name" required>Set name</ltc-input>
+      <ltc-input label="Set name" name="name" required></ltc-input>
       <ltc-button type="submit" color="primary" style="justify-self: end;">Create</ltc-button>
     </form>
   </ltc-dialog>

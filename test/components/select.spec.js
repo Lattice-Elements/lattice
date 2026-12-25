@@ -64,9 +64,22 @@ describe('ltc-select', () => {
             expect(trigger.getAttribute('aria-haspopup')).toBe('listbox');
             expect(trigger.getAttribute('aria-expanded')).toBe('false');
             expect(trigger.getAttribute('aria-controls')).toBe(listbox.id);
-            expect(trigger.getAttribute('aria-labelledby')).toBe(label.id);
+            expect(trigger.ariaLabelledByElements).toEqual([label]);
             expect(label.textContent).toBe('Frame');
             expect(options(select).every(option => listbox.contains(option))).toBeTrue();
+        });
+
+        it('is named and focused by a native label wrapped around it', () => {
+            const label = document.createElement('label');
+            label.innerHTML = `Rarity <ltc-select>${frameOptions()}</ltc-select>`;
+            document.body.append(label);
+            hosts.push(label);
+            const select = label.querySelector('ltc-select');
+
+            expect(select.querySelector(':scope > label')).toBeNull();
+            expect(combobox(select).ariaLabelledByElements).toEqual([label]);
+            label.click();
+            expect(document.activeElement).toBe(combobox(select));
         });
 
         it('shows the placeholder until a value is selected', () => {

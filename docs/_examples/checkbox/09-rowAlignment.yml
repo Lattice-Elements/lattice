@@ -6,11 +6,10 @@ description: |-
   text inside them.
 source: |-
   <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: last baseline;">
-    <ltc-input placeholder="Lightning Bolt">
-      Card name
+    <ltc-input label="Card name" placeholder="Lightning Bolt">
       <span data-slot="help-text">As printed on the card.</span>
     </ltc-input>
-    <ltc-input type="number" value="4" style="width: 6rem;">Copies</ltc-input>
+    <ltc-input label="Copies" type="number" value="4" style="width: 6rem;"></ltc-input>
     <ltc-select label="Rarity" value="common" style="width: 10rem;">
       <ltc-option value="common">Common</ltc-option>
       <ltc-option value="rare">Rare</ltc-option>

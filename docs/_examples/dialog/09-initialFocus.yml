@@ -5,7 +5,7 @@ description: |-
   focused before the dialog opened when it closes.
 source: |-
   <ltc-dialog class="dialog-focus" label="Rename card">
-    <ltc-input autofocus value="Lightning Bolt">Card name</ltc-input>
+    <ltc-input label="Card name" autofocus value="Lightning Bolt"></ltc-input>
     <ltc-button data-slot="footer" data-dialog="close">Cancel</ltc-button>
     <ltc-button data-slot="footer" color="primary" data-dialog="close">Rename</ltc-button>
   </ltc-dialog>

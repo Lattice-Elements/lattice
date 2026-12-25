@@ -1,0 +1,11 @@
+name: Native Label
+description: |-
+  For a label built from other elements, wrap the input in a native `label` element.
+  The label names the input and focuses it when clicked. Keep buttons and links outside
+  the label, since a label's content becomes the input's name. Textareas, ranges, and
+  selects work the same way.
+source: |-
+  <label>
+    <strong>Display name</strong> <ltc-badge pill>Public</ltc-badge>
+    <ltc-input placeholder="How other players see you"></ltc-input>
+  </label>

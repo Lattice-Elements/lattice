@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
+import FieldLabel from '../../mixins/FieldLabel.js';
 import {
     ControlDisabled, Label, LabelPosition, Name, RangeMax, RangeMin, RangeStep,
     RangeTooltip, Size, TooltipFormatter,
@@ -9,6 +10,7 @@ import styles from './range.css';
 
 export default class RangePresenter extends ComponentPresenter.with(
     ControlDisabled,
+    FieldLabel,
     Label,
     LabelPosition,
     Name,
@@ -29,9 +31,7 @@ export default class RangePresenter extends ComponentPresenter.with(
     constructor(host) {
         super(host);
         this.createControl();
-        this.createLabel();
         this.handleReset = () => queueMicrotask(() => this.changed('value'));
-        this.watch('label', () => this.updateLabel());
         this.watch(['value', 'min', 'max'], () => this.updateValue());
         this.watch('tooltipFormatter', () => this.updateTooltip());
     }
@@ -78,14 +78,6 @@ export default class RangePresenter extends ComponentPresenter.with(
         this.state.box = box;
     }
 
-    createLabel() {
-        const label = this.host.ownerDocument.createElement('label');
-        label.setAttribute('data-slot', 'label');
-        const labelText = this.host.ownerDocument.createTextNode('');
-        label.append(labelText);
-        Object.assign(this.state, { label, labelText });
-    }
-
     createTooltip() {
         if (this.state.tooltip || this.tooltip === 'none') return;
         const tooltip = this.host.ownerDocument.createElement('output');
@@ -110,7 +102,7 @@ export default class RangePresenter extends ComponentPresenter.with(
         this.control.id = uniqueId(this.host.ownerDocument, idBase);
         this.state.label.htmlFor = this.control.id;
         super.build();
-        this.state.label.after(this.state.box);
+        this.host.prepend(this.state.box);
         this.updateLabel();
         this.describeWithHelpText();
         this.updateValue();
@@ -154,12 +146,6 @@ export default class RangePresenter extends ComponentPresenter.with(
         const { tooltip } = this.state;
         if (!tooltip) return;
         tooltip.textContent = this.tooltipFormatter(this.value);
-    }
-
-    updateLabel() {
-        const { label, labelText } = this.state;
-        labelText.data = this.label ?? '';
-        label.hidden = !label.textContent.trim();
     }
 
     describeWithHelpText() {

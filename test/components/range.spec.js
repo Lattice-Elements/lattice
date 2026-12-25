@@ -73,11 +73,11 @@ describe('ltc-range', () => {
         expect(control.getAttribute('aria-describedby')).toBe(help.id);
     });
 
-    it('omits the reference row and hides an empty label', () => {
+    it('omits the reference row and an empty label', () => {
         const el = mount('<ltc-range></ltc-range>');
 
         expect(el.querySelector('.ltc-range-references')).toBeNull();
-        expect(el.querySelector(':scope > label').hidden).toBeTrue();
+        expect(el.querySelector(':scope > label')).toBeNull();
     });
 
     it('defaults to 0 within 0 to 100 in steps of 1 with a top tooltip', () => {

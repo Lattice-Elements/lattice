@@ -5,12 +5,15 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @name Input
  * @tag ltc-input
  * @description Inputs collect data from the user.
+ * To build a label from other elements, wrap the input in a native label element;
+ * keep buttons and links outside it.
  *
- * @default-slot body - The input's label.
+ * @slot label - The input's label. Use the label attribute for plain text.
  * @slot prefix - Content to display inside the input before the editable area.
  * @slot suffix - Content to display inside the input after the editable area.
  * @slot help-text - The input's help text.
  *
+ * @prop {string} label - The input's label text.
  * @prop {string} [variant=standard] - The input's style variant.
  * @values variant: standard, filled
  * @prop {string} [size=medium] - The input's size.

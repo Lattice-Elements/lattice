@@ -11,8 +11,10 @@ import SelectPresenter from './SelectPresenter.js';
  * @description Selects let users choose one or more values from a list of options.
  * With `ltc-option` children the select is a listbox; with `ltc-menu-item` children,
  * whose submenus nest choices, it opens a menu and shows the chosen item's path.
+ * To build a label from other elements, wrap the select in a native label element;
+ * keep buttons and links outside it.
  *
- * @slot label - The select's label. Alternatively, use the `label` attribute.
+ * @slot label - The select's label. Use the label attribute for plain text.
  * @slot prefix - Content displayed inside the select before its value.
  * @slot suffix - Content displayed inside the select after its value.
  * @slot help-text - Text that describes how to use the select.

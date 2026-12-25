@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
+import FieldLabel from '../../mixins/FieldLabel.js';
 import {
     Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
     Enterkeyhint, Inputmode, InputVariant, Label, LabelPosition, Maxlength, Minlength,
@@ -15,6 +16,7 @@ export default class TextareaPresenter extends ComponentPresenter.with(
     Autofocus,
     ControlDisabled,
     Enterkeyhint,
+    FieldLabel,
     Inputmode,
     InputVariant,
     Label,
@@ -39,8 +41,6 @@ export default class TextareaPresenter extends ComponentPresenter.with(
         super(host);
         this.control = host.ownerDocument.createElement('textarea');
         this.control.rows = 4;
-        this.createLabel();
-        this.watch('label', () => this.updateLabel());
         this.watch('rows', () => this.updateRows());
     }
 
@@ -59,29 +59,15 @@ export default class TextareaPresenter extends ComponentPresenter.with(
         return this.host.querySelector(':scope > [data-slot="help-text"]');
     }
 
-    createLabel() {
-        const label = this.host.ownerDocument.createElement('label');
-        label.setAttribute('data-slot', 'label');
-        const labelText = this.host.ownerDocument.createTextNode('');
-        label.append(labelText);
-        Object.assign(this.state, { label, labelText });
-    }
-
     build() {
         if (this.state.built) return;
         const idBase = `${this.host.id || 'ltc-textarea'}-control`;
         this.control.id = uniqueId(this.host.ownerDocument, idBase);
         this.state.label.htmlFor = this.control.id;
         super.build();
-        this.state.label.after(this.control);
+        this.host.prepend(this.control);
         this.updateLabel();
         this.describeWithHelpText();
-    }
-
-    updateLabel() {
-        const { label, labelText } = this.state;
-        labelText.data = this.label ?? '';
-        label.hidden = !label.textContent.trim();
     }
 
     updateRows() {

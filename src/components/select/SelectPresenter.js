@@ -1,6 +1,7 @@
 import { resolveItems } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
+import FieldLabel from '../../mixins/FieldLabel.js';
 import Localized from '../../mixins/Localized.js';
 import {
     Label, LabelPosition, MaxOptionsVisible, Multiple, ReflectedName,
@@ -15,6 +16,7 @@ import styles from './select.css';
 
 export default class SelectPresenter extends PanelPresenter.with(
     Clearable,
+    FieldLabel,
     Label,
     LabelPosition,
     Localized,
@@ -45,7 +47,6 @@ export default class SelectPresenter extends PanelPresenter.with(
         Object.assign(this.state, { values: [], defaultValues: [], helpText: [] });
         this.state.form = new SelectForm(this, host.attachInternals());
         this.createTrigger();
-        this.watch('label', () => this.updateLabel());
         this.watch(['placeholder', 'maxOptionsVisible'], () => this.updateDisplay());
         this.watch(['name', 'required'], () => this.updateForm());
         this.watch(['clearable', 'disabled'], () => this.updateControls());
@@ -118,14 +119,9 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     createTrigger() {
         const document = this.host.ownerDocument;
-        const label = document.createElement('label');
-        label.id = uniqueId(document, 'ltc-select-label');
-        this.state.labelText = document.createTextNode('');
-        label.append(this.state.labelText);
-
+        this.state.label.id = uniqueId(document, 'ltc-select-label');
         const trigger = document.createElement('div');
         trigger.className = 'ltc-select-combobox';
-        trigger.setAttribute('aria-labelledby', label.id);
         const display = document.createElement('span');
         display.className = 'ltc-select-display';
         const clear = document.createElement('button');
@@ -133,7 +129,7 @@ export default class SelectPresenter extends PanelPresenter.with(
         clear.className = 'ltc-select-clear';
         clear.tabIndex = -1;
         trigger.append(display, clear);
-        Object.assign(this.state, { label, trigger, display, clear });
+        Object.assign(this.state, { trigger, display, clear });
     }
 
     build() {
@@ -151,6 +147,11 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.applyValue();
         this.updateControls();
         if (this.state.provision) this.applyProvision();
+    }
+
+    connected() {
+        super.connected();
+        if (this.state.built) this.linkLabels();
     }
 
     provision(provision) {
@@ -267,9 +268,14 @@ export default class SelectPresenter extends PanelPresenter.with(
     }
 
     updateLabel() {
-        const { label, labelText } = this.state;
-        labelText.data = this.label ?? '';
-        label.hidden = !label.textContent.trim();
+        super.updateLabel();
+        this.linkLabels();
+    }
+
+    linkLabels() {
+        const { label, form } = this.state;
+        const own = label.parentNode === this.host ? [label] : [];
+        this.trigger.ariaLabelledByElements = [...own, ...form.internals.labels];
     }
 
     updateForm() {
@@ -313,6 +319,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     handleClick(event) {
         const { clear, label, trigger } = this.state;
         if (clear.contains(event.target)) return this.clear();
+        if (event.target === this.host) return this.focusTrigger();
         if (label.contains(event.target)) return this.focusTrigger();
         if (trigger.contains(event.target)) this.toggleFromPointer(event);
     }

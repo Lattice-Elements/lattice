@@ -55,7 +55,7 @@ describe('ltc-textarea', () => {
         expect(control.labels[0]).toBe(label);
     });
 
-    it('accepts slotted label content and hides an empty label', () => {
+    it('accepts slotted label content and leaves out an empty label', () => {
         const el = mount(`<ltc-textarea>
             <span data-slot="label">Bio <em>(optional)</em></span>
         </ltc-textarea>`);
@@ -63,11 +63,13 @@ describe('ltc-textarea', () => {
         const empty = mount('<ltc-textarea></ltc-textarea>');
 
         expect(label.textContent.trim()).toBe('Bio (optional)');
-        expect(label.hidden).toBeFalse();
-        expect(labelOf(empty).hidden).toBeTrue();
+        expect(labelOf(empty)).toBeNull();
         empty.label = 'Summary';
-        expect(labelOf(empty).hidden).toBeFalse();
+        expect(labelOf(empty).textContent).toBe('Summary');
+        expect(empty.firstElementChild).toBe(labelOf(empty));
         expect(empty.getAttribute('label')).toBe('Summary');
+        empty.label = '';
+        expect(labelOf(empty)).toBeNull();
     });
 
     it('defaults to four rows, vertical resizing, and the standard variant', () => {

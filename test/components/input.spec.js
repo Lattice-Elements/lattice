@@ -29,7 +29,7 @@ describe('ltc-input', () => {
     it('builds separate associated label, control, and help-text items', () => {
         const el = document.createElement('ltc-input');
         el.id = 'account-email';
-        el.append('Email address');
+        el.label = 'Email address';
         const prefix = document.createElement('span');
         prefix.dataset.slot = 'prefix';
         prefix.textContent = '@';
@@ -52,11 +52,36 @@ describe('ltc-input', () => {
         expect([...box.children]).toEqual([prefix, control, suffix]);
         expect(control.id).toBe('account-email-control');
         expect(label.htmlFor).toBe(control.id);
+        expect(el.getAttribute('label')).toBe('Email address');
+    });
+
+    it('accepts slotted label content and leaves out an empty label', () => {
+        const el = mount();
+        const rich = document.createElement('ltc-input');
+        rich.innerHTML = '<span data-slot="label">Email <em>(work)</em></span>';
+        document.body.append(rich);
+        hosts.push(rich);
+
+        expect(el.querySelector(':scope > label')).toBeNull();
+        expect(rich.firstElementChild.localName).toBe('label');
+        expect(rich.firstElementChild.textContent).toBe('Email (work)');
+        el.label = 'Name';
+        expect(el.firstElementChild.textContent).toBe('Name');
+    });
+
+    it('is named by a native label wrapped around it', () => {
+        const label = document.createElement('label');
+        label.append('Nickname ', document.createElement('ltc-input'));
+        document.body.append(label);
+        hosts.push(label);
+
+        expect(label.querySelectorAll('label')).toHaveSize(0);
+        expect(label.control).toBe(controlOf(label));
     });
 
     it('generates unique control IDs when the host has no ID', () => {
-        const first = mount();
-        const second = mount();
+        const first = mount({ label: 'First' });
+        const second = mount({ label: 'Second' });
         const firstControl = controlOf(first);
         const secondControl = controlOf(second);
 
@@ -86,7 +111,7 @@ describe('ltc-input', () => {
         expect(el.type).toBe('text');
         expect(control.type).toBe('text');
         expect(el.variant).toBe('standard');
-        expect(el.presenter.state).toEqual({ built: true });
+        expect(Object.keys(el.presenter.state).sort()).toEqual(['built', 'label', 'labelText']);
         el.size = 'large';
         expect(el.getAttribute('size')).toBe('large');
         expect(control.hasAttribute('size')).toBeFalse();

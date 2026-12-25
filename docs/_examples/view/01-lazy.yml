@@ -11,7 +11,7 @@ source: |-
     <ltc-view value="summary">The summary renders right away.</ltc-view>
     <ltc-view value="details">
       <template>
-        <ltc-input>Rendered on first visit</ltc-input>
+        <ltc-input label="Rendered on first visit"></ltc-input>
       </template>
     </ltc-view>
   </ltc-router>

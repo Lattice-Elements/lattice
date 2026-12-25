@@ -1,4 +1,4 @@
 name: Basic
 description: A text input with a label.
 source: |-
-  <ltc-input>What is your name?</ltc-input>
+  <ltc-input label="What is your name?"></ltc-input>

@@ -1,11 +1,12 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
+import FieldLabel from '../../mixins/FieldLabel.js';
 import Type from '../../mixins/Type.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import {
     Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
-    Enterkeyhint, Inputmode, LabelPosition, Max, Maxlength, Min, Minlength, Name,
+    Enterkeyhint, Inputmode, Label, LabelPosition, Max, Maxlength, Min, Minlength, Name,
     Pattern, Placeholder, Readonly, Required, Size, Step, InputVariant,
 } from '../../mixins/properties.js';
 import styles from './input.css';
@@ -18,8 +19,10 @@ export default class InputPresenter extends ComponentPresenter.with(
     Clearable,
     ControlDisabled,
     Enterkeyhint,
+    FieldLabel,
     Inputmode,
     InputVariant,
+    Label,
     LabelPosition,
     Max,
     Maxlength,
@@ -52,12 +55,7 @@ export default class InputPresenter extends ComponentPresenter.with(
 
     get slots() {
         return {
-            label: () => {
-                this.label ||= this.host.ownerDocument.createElement('label');
-                this.label.setAttribute('data-slot', 'label');
-                this.label.htmlFor = this.control.id;
-                return this.label;
-            },
+            label: () => this.state.label,
             prefix: null,
             suffix: null,
             'help-text': null,
@@ -65,12 +63,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     }
 
     get managedChildNodes() {
-        return [this.label, this.box];
-    }
-
-    getSlotKey(node) {
-        const key = super.getSlotKey(node);
-        return key === 'body' ? 'label' : key;
+        return [this.state.label, this.box];
     }
 
     attach(key, ...nodes) {
@@ -92,9 +85,10 @@ export default class InputPresenter extends ComponentPresenter.with(
         if (this.state.built) return;
         const idBase = `${this.host.id || 'ltc-input'}-control`;
         this.control.id = uniqueId(this.host.ownerDocument, idBase);
-
+        this.state.label.htmlFor = this.control.id;
         this.box.append(this.control);
         this.host.append(this.box);
         super.build();
+        this.updateLabel();
     }
 };
