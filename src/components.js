@@ -25,6 +25,7 @@ export { default as LatticeShadow } from './components/shadow/LatticeShadow.js';
 export { default as LatticeTab } from './components/tab/LatticeTab.js';
 export { default as LatticeTabs } from './components/tabs/LatticeTabs.js';
 export { default as LatticeTag } from './components/tag/LatticeTag.js';
+export { default as LatticeTextarea } from './components/textarea/LatticeTextarea.js';
 export { default as LatticeTooltip } from './components/tooltip/LatticeTooltip.js';
 export { default as LatticeTree } from './components/tree/LatticeTree.js';
 export { default as LatticeTreeItem } from './components/tree-item/LatticeTreeItem.js';

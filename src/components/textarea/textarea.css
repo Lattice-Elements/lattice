@@ -1,0 +1,155 @@
+.ltc-textarea {
+    display: flow-root;
+
+    /* SIZE */
+    &[size="small"] {
+        --ltc-textarea-spacing: var(--ltc-spacing-small);
+        --ltc-textarea-border-radius: var(--ltc-border-radius-small);
+        --ltc-textarea-font-size: var(--ltc-font-size-small);
+        --ltc-textarea-help-text-font-size: var(--ltc-font-size-x-small);
+        --ltc-textarea-label-font-size: var(--ltc-font-size-small);
+    }
+
+    &[size="medium"],
+    &:not([size]) {
+        --ltc-textarea-spacing: var(--ltc-spacing-medium);
+        --ltc-textarea-border-radius: var(--ltc-border-radius-medium);
+        --ltc-textarea-font-size: var(--ltc-font-size-medium);
+        --ltc-textarea-help-text-font-size: var(--ltc-font-size-small);
+        --ltc-textarea-label-font-size: var(--ltc-font-size-medium);
+    }
+
+    &[size="large"] {
+        --ltc-textarea-spacing: var(--ltc-spacing-large);
+        --ltc-textarea-border-radius: var(--ltc-border-radius-large);
+        --ltc-textarea-font-size: var(--ltc-font-size-large);
+        --ltc-textarea-help-text-font-size: var(--ltc-font-size-medium);
+        --ltc-textarea-label-font-size: var(--ltc-font-size-large);
+    }
+
+    /* VARIANT */
+    &[variant="standard"],
+    &:not([variant]) {
+        > textarea {
+            background-color: var(--ltc-color-neutral-0);
+            border-color: var(--ltc-color-neutral-400);
+        }
+    }
+
+    &[variant="filled"] {
+        > textarea {
+            background-color: var(--ltc-color-neutral-100);
+            border-color: transparent;
+        }
+    }
+
+    /* RESIZE */
+    &[resize="none"] > textarea {
+        resize: none;
+    }
+
+    &[resize="horizontal"] > textarea {
+        resize: horizontal;
+    }
+
+    &[resize="both"] > textarea {
+        resize: both;
+    }
+
+    &[resize="auto"] > textarea {
+        @supports (field-sizing: content) {
+            field-sizing: content;
+            resize: none;
+            min-block-size: calc(
+                var(--ltc-textarea-rows, 4) * 1lh + 2 * var(--ltc-textarea-padding-block) + 2px
+            );
+        }
+    }
+
+    &[label-position="start"] {
+        display: grid;
+        grid-template-columns:
+            var(--ltc-textarea-label-width, max-content) minmax(0, 1fr);
+        grid-template-areas:
+            "label control"
+            ". help-text";
+        column-gap: var(--ltc-spacing-medium);
+
+        > label {
+            align-self: first baseline;
+            margin-block-end: 0;
+        }
+
+        > textarea {
+            align-self: first baseline;
+        }
+    }
+
+    /* children */
+    > label {
+        grid-area: label;
+        display: block;
+        margin-block-end: var(--ltc-spacing-3x-small);
+        color: inherit;
+        font-size: var(--ltc-textarea-label-font-size);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    > textarea {
+        --ltc-textarea-padding-block: 0.5em;
+        grid-area: control;
+        display: block;
+        box-sizing: border-box;
+        inline-size: 100%;
+        max-inline-size: 100%;
+        min-inline-size: 0;
+        margin: 0;
+        padding: var(--ltc-textarea-padding-block) var(--ltc-textarea-spacing);
+        border: solid 1px;
+        border-radius: var(--ltc-textarea-border-radius);
+        box-shadow: none;
+        color: var(--ltc-color-neutral-700);
+        font-family: var(--ltc-font-sans);
+        font-size: var(--ltc-textarea-font-size);
+        font-weight: var(--ltc-font-weight-normal);
+        letter-spacing: var(--ltc-letter-spacing-normal);
+        line-height: var(--ltc-line-height-dense);
+        resize: vertical;
+        appearance: none;
+        transition:
+                var(--ltc-transition-fast) color,
+                var(--ltc-transition-fast) border,
+                var(--ltc-transition-fast) box-shadow,
+                var(--ltc-transition-fast) background-color;
+
+        &:focus {
+            border-color: var(--ltc-color-primary-600);
+            box-shadow: var(--ltc-focus-shadow);
+            outline: none;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    > [data-slot="help-text"] {
+        grid-area: help-text;
+        float: inline-start;
+        inline-size: 100%;
+        contain: inline-size;
+        margin-block-start: var(--ltc-spacing-3x-small);
+        color: var(--ltc-color-neutral-600);
+        font-size: var(--ltc-textarea-help-text-font-size);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        > textarea {
+            transition: none;
+        }
+    }
+}
