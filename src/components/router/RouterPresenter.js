@@ -12,7 +12,7 @@ class RouterPresenter extends ComponentPresenter.with(
     static styles = styles;
 
     static get methods() {
-        return ['onSelectionChange'];
+        return ['onSelectionChange', 'onRemoval'];
     }
 
     constructor(host) {
@@ -37,6 +37,11 @@ class RouterPresenter extends ComponentPresenter.with(
     onSelectionChange(selection) {
         if (!selection.length) return;
         this.value = selection.at(-1);
+    }
+
+    onRemoval(values) {
+        for (const view of this.views)
+            if (values.includes(viewValue(view))) view.remove();
     }
 
     viewFor(value) {

@@ -15,6 +15,7 @@ import TabPresenter from './TabPresenter.js';
  * @prop {boolean} [disabled=false] - Disables the tab and skips it during keyboard
  * navigation.
  * @prop {string} value - The value the tabs take when this tab is chosen.
+ * @prop {boolean} [closable=false] - Adds a button that closes the tab.
  */
 class LatticeTab extends LatticeComponent.present(TabPresenter) {
     static defaultTagName = 'ltc-tab';

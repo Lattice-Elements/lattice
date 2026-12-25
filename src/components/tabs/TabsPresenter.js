@@ -1,10 +1,15 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import { publishSelection, subscribersOf } from '../../core/selectionPublishing.js';
+import {
+    publishRemoval, publishSelection, subscribersOf,
+} from '../../core/selectionPublishing.js';
 import { writeAttribute } from '../../core/shared.js';
 import RovingFocus from '../../mixins/RovingFocus.js';
 import { Activation, TabsPlacement, Value } from '../../mixins/properties.js';
-import { closestTab, isEnabledTab, tabsOf, tabValue } from './tabItems.js';
+import {
+    closestTab, isCloseButton, isEnabledTab, tabsOf, tabValue,
+} from './tabItems.js';
 import { linkTabPanels } from './tabPanels.js';
+import ScrollControls from './ScrollControls.js';
 import { tabKeyAction } from './tabsKeyboard.js';
 import styles from './tabs.css';
 
@@ -18,6 +23,7 @@ const ORIENTATIONS = {
 export default class TabsPresenter extends ComponentPresenter.with(
     Activation,
     RovingFocus,
+    ScrollControls,
     TabsPlacement,
     Value,
 ) {
@@ -130,13 +136,42 @@ export default class TabsPresenter extends ComponentPresenter.with(
         this.changeValue(tabValue(tab), source);
     }
 
+    closeTab(tab, source) {
+        if (!tab.closable || !isEnabledTab(tab)) return;
+        const close = tab.presenter.emit('ltc-close', { source }, { cancelable: true });
+        if (!close.defaultPrevented) this.removeTab(tab, source);
+    }
+
+    removeTab(tab, source) {
+        const hadFocus = tab.matches(':focus-within');
+        const value = tabValue(tab);
+        if (value === this.value) this.chooseSuccessor(tab, source);
+        tab.remove();
+        this.syncTabs();
+        publishRemoval(this.host, [value]);
+        if (hadFocus) this.currentItem?.focus();
+    }
+
+    chooseSuccessor(tab, source) {
+        this.changeValue(tabValue(this.successorOf(tab)), source);
+    }
+
+    successorOf(tab) {
+        const candidates = this.tabs.filter(item => item === tab || isEnabledTab(item));
+        const index = candidates.indexOf(tab);
+        return candidates[index + 1] ?? candidates[index - 1] ?? null;
+    }
+
     focusItem(tab) {
         super.focusItem(tab);
         if (tab && this.activation === 'auto') this.chooseTab(tab, 'keyboard');
     }
 
     handleClick(event) {
-        this.chooseTab(closestTab(this.host, event.target), 'pointer');
+        const tab = closestTab(this.host, event.target);
+        if (!tab) return this.scrollFromButton(event.target);
+        if (isCloseButton(tab, event.target)) return this.closeTab(tab, 'pointer');
+        this.chooseTab(tab, 'pointer');
     }
 
     handleKeyDown(event) {

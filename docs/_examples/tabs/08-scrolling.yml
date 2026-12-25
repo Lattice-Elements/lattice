@@ -1,0 +1,18 @@
+name: Scrolling Tabs
+description: |-
+  A tab bar that overflows scrolls. Once a pointer enters it, buttons appear at
+  whichever edges have more tabs past them. Add `no-scroll-controls` to keep native
+  scrolling only.
+source: |-
+  <ltc-tabs style="max-width: 420px;">
+    <ltc-tab value="1">Tab 1</ltc-tab>
+    <ltc-tab value="2">Tab 2</ltc-tab>
+    <ltc-tab value="3">Tab 3</ltc-tab>
+    <ltc-tab value="4">Tab 4</ltc-tab>
+    <ltc-tab value="5">Tab 5</ltc-tab>
+    <ltc-tab value="6">Tab 6</ltc-tab>
+    <ltc-tab value="7">Tab 7</ltc-tab>
+    <ltc-tab value="8">Tab 8</ltc-tab>
+    <ltc-tab value="9">Tab 9</ltc-tab>
+    <ltc-tab value="10">Tab 10</ltc-tab>
+  </ltc-tabs>

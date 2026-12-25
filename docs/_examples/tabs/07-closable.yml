@@ -1,0 +1,18 @@
+name: Closable Tabs
+description: |-
+  Add `closable` to show a close button. Closing a tab, from its button or with Delete,
+  emits a cancelable `ltc-close` on the tab. Unless a listener cancels it, the tabs
+  remove the tab, choose its neighbor, and the router removes the matching view.
+source: |-
+  <ltc-tabs publish="closable-tabs" value="draft">
+    <ltc-tab value="notes" closable>Notes</ltc-tab>
+    <ltc-tab value="draft" closable>Draft</ltc-tab>
+    <ltc-tab value="archive" closable>Archive</ltc-tab>
+    <ltc-tab value="pinned">Pinned</ltc-tab>
+  </ltc-tabs>
+  <ltc-router subscribe="closable-tabs" style="padding: 1rem 0;">
+    <ltc-view value="notes">Meeting notes.</ltc-view>
+    <ltc-view value="draft">An unsent draft.</ltc-view>
+    <ltc-view value="archive">Last year's files.</ltc-view>
+    <ltc-view value="pinned">Pinned tabs have no close button.</ltc-view>
+  </ltc-router>

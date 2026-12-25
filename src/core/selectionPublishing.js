@@ -35,6 +35,15 @@ export function publishSelection(
         subscriber.onSelectionChange?.(selection, publisher);
 }
 
+export function publishRemoval(
+    publisher,
+    values,
+    subscribers = subscribersOf(publisher)
+) {
+    for (const subscriber of subscribers)
+        subscriber.onRemoval?.(values, publisher);
+}
+
 export function publishedSelection(subscriber) {
     const keys = subscribedKeys(subscriber);
     if (!keys.length) return [];

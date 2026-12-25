@@ -18,6 +18,8 @@ import RouterPresenter from './RouterPresenter.js';
  *
  * @method onSelectionChange(selection) - Shows the view matching the last value of a
  * published selection.
+ * @method onRemoval(values) - Removes the views matching published values, such as
+ * those of closed tabs.
  */
 class LatticeRouter extends LatticeComponent.present(RouterPresenter) {
     static defaultTagName = 'ltc-router';

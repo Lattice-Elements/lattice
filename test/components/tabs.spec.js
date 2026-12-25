@@ -27,7 +27,7 @@ describe('ltc-tabs', () => {
     }
 
     function tabIndexes() {
-        return [...tabs.children].map(item => item.getAttribute('tabindex'));
+        return [...tabs.querySelectorAll('ltc-tab')].map(item => item.getAttribute('tabindex'));
     }
 
     const ROUTER = `
@@ -175,5 +175,146 @@ describe('ltc-tabs', () => {
 
         expect(change).toHaveBeenCalledTimes(1);
         expect(tabs.querySelectorAll('ltc-tab').length).toBe(4);
+    });
+});
+
+describe('ltc-tabs closing and scroll controls', () => {
+    let container;
+    let tabs;
+
+    function mount(attributes = '') {
+        container = document.createElement('div');
+        container.innerHTML = `
+            <ltc-tabs publish="files" ${attributes}>
+                <ltc-tab value="a" closable>A</ltc-tab>
+                <ltc-tab value="b" closable>B</ltc-tab>
+                <ltc-tab value="c" disabled closable>C</ltc-tab>
+                <ltc-tab value="d" closable>D</ltc-tab>
+            </ltc-tabs>
+            <ltc-router subscribe="files">
+                <ltc-view value="a">A view</ltc-view>
+                <ltc-view value="b">B view</ltc-view>
+                <ltc-view value="c">C view</ltc-view>
+                <ltc-view value="d">D view</ltc-view>
+            </ltc-router>`;
+        document.body.append(container);
+        tabs = container.querySelector('ltc-tabs');
+        return tabs;
+    }
+
+    function tab(value) {
+        return tabs.querySelector(`ltc-tab[value="${value}"]`);
+    }
+
+    function closeButton(value) {
+        return tab(value).querySelector(':scope > [data-slot="close"]');
+    }
+
+    function values(selector) {
+        return [...container.querySelectorAll(selector)].map(node => node.getAttribute('value'));
+    }
+
+    function record(type) {
+        const details = [];
+        container.addEventListener(type, event => details.push(event.detail));
+        return details;
+    }
+
+    afterEach(() => container?.remove());
+
+    it('gives closable tabs a labelled close button outside the tab order', () => {
+        mount();
+        const button = closeButton('a');
+
+        expect(button.localName).toBe('button');
+        expect(button.tabIndex).toBe(-1);
+        expect(button.getAttribute('aria-label')).toBe('Close');
+
+        tab('a').closable = false;
+        expect(closeButton('a')).toBeNull();
+        tab('a').closable = true;
+        expect(closeButton('a')).toBe(button);
+    });
+
+    it('closes a tab from its close button and moves to the next enabled tab', () => {
+        mount('value="b"');
+        const closes = record('ltc-close');
+        const changes = record('ltc-selection-change');
+
+        closeButton('b').click();
+
+        expect(values('ltc-tab')).toEqual(['a', 'c', 'd']);
+        expect(tabs.value).toBe('d');
+        expect(closes).toEqual([{ source: 'pointer' }]);
+        expect(changes).toEqual([{ selection: ['d'], source: 'pointer' }]);
+        expect(values('ltc-view')).toEqual(['a', 'c', 'd']);
+        expect(container.querySelector('ltc-view[active]').getAttribute('value')).toBe('d');
+    });
+
+    it('keeps a tab whose ltc-close is canceled', () => {
+        mount('value="a"');
+        container.addEventListener('ltc-close', event => event.preventDefault());
+
+        closeButton('a').click();
+
+        expect(values('ltc-tab')).toEqual(['a', 'b', 'c', 'd']);
+        expect(values('ltc-view')).toEqual(['a', 'b', 'c', 'd']);
+        expect(tabs.value).toBe('a');
+    });
+
+    it('closes the focused tab with Delete and focuses the one that replaces it', () => {
+        mount('value="d"');
+        const closes = record('ltc-close');
+        tab('d').focus();
+
+        tab('d').dispatchEvent(new KeyboardEvent('keydown', {
+            key: 'Delete', bubbles: true, cancelable: true,
+        }));
+
+        expect(closes).toEqual([{ source: 'keyboard' }]);
+        expect(tabs.value).toBe('b');
+        expect(document.activeElement).toBe(tab('b'));
+        expect(tab('b').getAttribute('tabindex')).toBe('0');
+    });
+
+    it('closes an inactive tab without changing the value or ignores a disabled one', () => {
+        mount('value="a"');
+        const changes = record('ltc-selection-change');
+
+        closeButton('d').click();
+        closeButton('c').click();
+
+        expect(values('ltc-tab')).toEqual(['a', 'b', 'c']);
+        expect(tabs.value).toBe('a');
+        expect(changes).toEqual([]);
+    });
+
+    it('adds hidden scroll buttons once a pointer enters unless no-scroll-controls is set', () => {
+        mount();
+        const buttons = () => [...tabs.querySelectorAll(':scope > [data-slot^="scroll-"]')];
+
+        expect(buttons()).toEqual([]);
+        tabs.dispatchEvent(new PointerEvent('pointerenter'));
+
+        expect(buttons().map(button => button.dataset.slot)).toEqual(['scroll-start', 'scroll-end']);
+        expect(buttons().every(button => button.ariaHidden === 'true' && button.tabIndex === -1))
+            .toBeTrue();
+
+        tabs.noScrollControls = true;
+        expect(tabs.getAttribute('no-scroll-controls')).toBe('');
+        expect(buttons()).toEqual([]);
+        tabs.removeAttribute('no-scroll-controls');
+        expect(buttons().length).toBe(2);
+    });
+
+    it('scrolls the tab bar by its width from the scroll buttons', () => {
+        mount('style="width: 60px; scroll-behavior: auto"');
+        tabs.dispatchEvent(new PointerEvent('pointerenter'));
+        const [start, end] = tabs.querySelectorAll(':scope > [data-slot^="scroll-"]');
+
+        end.click();
+        expect(tabs.scrollLeft).toBe(Math.min(60, tabs.scrollWidth - tabs.clientWidth));
+        start.click();
+        expect(tabs.scrollLeft).toBe(0);
     });
 });

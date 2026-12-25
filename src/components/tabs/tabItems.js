@@ -19,3 +19,7 @@ export function closestTab(host, node) {
         if (element.parentElement === host && isTab(element)) return element;
     return null;
 }
+
+export function isCloseButton(tab, node) {
+    return node.closest('[data-slot="close"]')?.parentElement === tab;
+}

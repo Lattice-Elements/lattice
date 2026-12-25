@@ -8,6 +8,7 @@ const KEY_ACTIONS = {
     'End': tabs => tabs.focusLastItem(),
     'Enter': (tabs, tab) => tabs.chooseTab(tab, 'keyboard'),
     ' ': (tabs, tab) => tabs.chooseTab(tab, 'keyboard'),
+    'Delete': (tabs, tab) => tabs.closeTab(tab, 'keyboard'),
 };
 
 function stepAction(step) {

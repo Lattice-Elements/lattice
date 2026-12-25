@@ -1,10 +1,14 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import Closable from '../../mixins/Closable.js';
+import Localized from '../../mixins/Localized.js';
 import { Active, Disabled, Value } from '../../mixins/properties.js';
 import styles from './tab.css';
 
 export default class TabPresenter extends ComponentPresenter.with(
     Active,
+    Closable,
     Disabled,
+    Localized,
     Value,
 ) {
     static styles = styles;
@@ -21,6 +25,15 @@ export default class TabPresenter extends ComponentPresenter.with(
         this.host.setAttribute('role', 'tab');
         this.updateAriaSelected();
         this.updateAriaDisabled();
+    }
+
+    createCloseButton() {
+        const button = this.host.ownerDocument.createElement('button');
+        button.type = 'button';
+        button.tabIndex = -1;
+        button.dataset.slot = 'close';
+        this.localize(button, 'close');
+        return button;
     }
 
     updateAriaSelected() {
