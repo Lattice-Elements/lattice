@@ -732,6 +732,15 @@ export const fixtures = {
             update: element => { element.value = 'weekly'; }
         }
     },
+    'split-panel': {
+        lattice: {
+            markup: `<ltc-split-panel position="40">
+                <section data-slot="start">Project files</section>
+                <section data-slot="end">File preview</section>
+            </ltc-split-panel>`,
+            update: element => { element.position = 60; }
+        }
+    },
     switch: {
         lattice: {
             markup: `<ltc-checkbox variant="switch">
