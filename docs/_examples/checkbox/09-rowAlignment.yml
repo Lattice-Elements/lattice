@@ -1,11 +1,16 @@
 name: Aligning With Labelled Fields
 description: |-
-  In a row with labelled inputs, align the row's items on their last baseline so
-  checkbox and switch labels line up with the text inside the inputs.
+  In a row with labelled fields, align the row's items on their last baseline. Inputs
+  and selects take their baseline from their text, so their boxes line up with each
+  other and checkbox and switch labels line up with the text inside them.
 source: |-
   <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: last baseline;">
     <ltc-input placeholder="Lightning Bolt">Card name</ltc-input>
-    <ltc-input placeholder="Alpha">Set</ltc-input>
+    <ltc-input type="number" value="4" style="width: 6rem;">Copies</ltc-input>
+    <ltc-select label="Rarity" value="common" style="width: 10rem;">
+      <ltc-option value="common">Common</ltc-option>
+      <ltc-option value="rare">Rare</ltc-option>
+    </ltc-select>
     <ltc-checkbox variant="switch" checked>Foil</ltc-checkbox>
     <ltc-checkbox>Promo</ltc-checkbox>
   </div>

@@ -114,11 +114,12 @@
 
         > input {
             flex: 1 1 auto;
+            align-self: last baseline;
+            height: 100%;
             font-family: inherit;
             font-size: inherit;
             font-weight: inherit;
             min-width: 0;
-            height: calc(var(--ltc-input-height) - 2px);
             color: var(--ltc-color-neutral-700);
             border-width: medium;
             border-style: none;
@@ -133,6 +134,10 @@
 
             &:focus-visible, &:active, &:focus {
                 outline: none;
+            }
+
+            &::-webkit-textfield-decoration-container {
+                align-items: baseline;
             }
         }
     }

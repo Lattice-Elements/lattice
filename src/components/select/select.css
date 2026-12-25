@@ -104,7 +104,11 @@
 
         > .ltc-select-display {
             flex: 1 1 auto;
+            align-self: last baseline;
+            align-content: center;
             min-width: 0;
+            height: 100%;
+            line-height: normal;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
