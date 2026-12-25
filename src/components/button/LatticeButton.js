@@ -27,6 +27,11 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @method click() - Simulates a click on the button.
  * @method focus(options) - Sets focus on the button.
  * @method blur() - Removes focus from the button.
+ * @method checkValidity() - Returns whether the button satisfies its constraints.
+ * @method reportValidity() - Checks the button's constraints and reports a problem
+ * to the user.
+ * @method setCustomValidity(message) - Sets a custom validation message; an empty
+ * string clears it.
  */
 class LatticeButton extends LatticeComponent.present(ButtonPresenter) {
     static defaultTagName = 'ltc-button';

@@ -21,7 +21,10 @@ export default class RangePresenter extends ComponentPresenter.with(
     Size,
     TooltipFormatter,
     RangeValue,
-).proxy('focus', 'blur') {
+).proxy(
+    'focus', 'blur',
+    'checkValidity', 'reportValidity', 'setCustomValidity',
+) {
     static styles = styles;
 
     static get methods() {

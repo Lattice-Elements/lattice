@@ -59,6 +59,11 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @method stepDown() - Decrements the value of a numeric input type by the value of the
  * step attribute.
  * @method showPicker() - Displays the browser picker for an input element if supported.
+ * @method checkValidity() - Returns whether the input satisfies its constraints.
+ * @method reportValidity() - Checks the input's constraints and reports a problem
+ * to the user.
+ * @method setCustomValidity(message) - Sets a custom validation message; an empty
+ * string clears it.
  */
 class LatticeInput extends LatticeComponent.present(InputPresenter) {
     static defaultTagName = 'ltc-input';

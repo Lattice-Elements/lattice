@@ -50,6 +50,11 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @method setSelectionRange() - Sets the start and end positions of the text selection
  * (0-based).
  * @method setRangeText() - Replaces a range of text with a new string.
+ * @method checkValidity() - Returns whether the textarea satisfies its constraints.
+ * @method reportValidity() - Checks the textarea's constraints and reports a problem
+ * to the user.
+ * @method setCustomValidity(message) - Sets a custom validation message; an empty
+ * string clears it.
  */
 class LatticeTextarea extends LatticeComponent.present(TextareaPresenter) {
     static defaultTagName = 'ltc-textarea';
