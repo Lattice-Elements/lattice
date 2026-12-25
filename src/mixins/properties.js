@@ -5,7 +5,7 @@ import StateProperty from './factories/StateProperty.js';
 import {
     attributePresence,
     booleanValue,
-    fallback, identity, numberValue, optionalNumber,
+    fallback, identity, numberValue, optionalNumber, percentValue,
     replaceNullish,
     wordList,
 } from '../core/propertyValues.js';
@@ -99,11 +99,14 @@ export const Placeholder = ControlAttribute('placeholder');
 export const Placement = Attribute('placement', fallback('bottom-start'));
 export const PopupAnchor = StateProperty('anchor');
 export const PopupPlacement = Attribute('placement', fallback('top'));
+export const ProgressColor = Attribute('color', fallback('primary'));
+export const ProgressValue = Attribute('value', percentValue);
 export const Readonly = ControlAttribute('readonly', attributePresence);
 export const RangeMax = ControlAttribute('max', optionalNumber(100));
 export const RangeMin = ControlAttribute('min', optionalNumber(0));
 export const RangeStep = ControlAttribute('step', optionalNumber(1));
 export const RangeTooltip = Attribute('tooltip', fallback('top'));
+export const ReflectedIndeterminate = Attribute('indeterminate', attributePresence);
 export const ReflectedName = Attribute('name');
 export const ReflectedOpen = Attribute('open', attributePresence);
 export const ReflectedRequired = Attribute('required', attributePresence);

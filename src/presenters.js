@@ -20,6 +20,9 @@ export {
 } from './components/menu-item/MenuItemPresenter.js';
 export { default as OptionPresenter } from './components/option/OptionPresenter.js';
 export { default as PopupPresenter } from './components/popup/PopupPresenter.js';
+export {
+    default as ProgressBarPresenter
+} from './components/progress-bar/ProgressBarPresenter.js';
 export { default as RadioPresenter } from './components/radio/RadioPresenter.js';
 export {
     default as RadioGroupPresenter

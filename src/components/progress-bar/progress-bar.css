@@ -1,0 +1,112 @@
+.ltc-progress-bar {
+    --ltc-progress-bar-direction: 1;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    block-size: var(--ltc-progress-bar-height, 1rem);
+    overflow: hidden;
+    border-radius: var(--ltc-border-radius-pill);
+    background-color: var(--ltc-progress-bar-track-color, var(--ltc-color-neutral-200));
+    color: var(--ltc-progress-bar-label-color, var(--ltc-color-neutral-1000));
+    font-family: var(--ltc-font-sans);
+    font-size: var(--ltc-font-size-x-small);
+    font-weight: var(--ltc-font-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+
+    &:dir(rtl) {
+        --ltc-progress-bar-direction: -1;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(
+            --ltc-progress-bar-indicator-color,
+            var(--ltc-progress-bar-color)
+        );
+        transform-origin: left;
+        scale: var(--ltc-progress-bar-fraction, 0) 1;
+        transition: scale var(--ltc-transition-medium) ease;
+    }
+
+    &:dir(rtl)::before {
+        transform-origin: right;
+    }
+
+    &[color="primary"],
+    &:not([color]) {
+        --ltc-progress-bar-color: var(--ltc-color-primary-400);
+    }
+
+    &[color="success"] {
+        --ltc-progress-bar-color: var(--ltc-color-success-400);
+    }
+
+    &[color="neutral"] {
+        --ltc-progress-bar-color: var(--ltc-color-neutral-400);
+    }
+
+    &[color="warning"] {
+        --ltc-progress-bar-color: var(--ltc-color-warning-400);
+    }
+
+    &[color="danger"] {
+        --ltc-progress-bar-color: var(--ltc-color-danger-400);
+    }
+
+    &[indeterminate] {
+        color: transparent;
+
+        &::before {
+            inset-inline-end: auto;
+            inline-size: 50%;
+            scale: none;
+            transition: none;
+            animation: ltc-progress-bar-indeterminate 2.5s infinite
+                cubic-bezier(0.37, 0, 0.63, 1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before {
+            transition: none;
+        }
+
+        &[indeterminate]::before {
+            inline-size: 100%;
+            animation-name: ltc-progress-bar-pulse;
+        }
+    }
+
+    @media (forced-colors: active) {
+        outline: solid 1px CanvasText;
+
+        &::before {
+            background-color: Highlight;
+        }
+    }
+}
+
+@keyframes ltc-progress-bar-indeterminate {
+    from {
+        translate: calc(-100% * var(--ltc-progress-bar-direction)) 0;
+    }
+
+    75%,
+    to {
+        translate: calc(200% * var(--ltc-progress-bar-direction)) 0;
+    }
+}
+
+@keyframes ltc-progress-bar-pulse {
+    50% {
+        opacity: 0.4;
+    }
+}

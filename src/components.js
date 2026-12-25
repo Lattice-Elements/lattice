@@ -17,6 +17,9 @@ export { default as LatticeMenu } from './components/menu/LatticeMenu.js';
 export { default as LatticeMenuItem } from './components/menu-item/LatticeMenuItem.js';
 export { default as LatticeOption } from './components/option/LatticeOption.js';
 export { default as LatticePopup } from './components/popup/LatticePopup.js';
+export {
+    default as LatticeProgressBar
+} from './components/progress-bar/LatticeProgressBar.js';
 export { default as LatticeRadio } from './components/radio/LatticeRadio.js';
 export {
     default as LatticeRadioGroup

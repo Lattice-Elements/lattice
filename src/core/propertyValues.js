@@ -87,3 +87,19 @@ export const wordList = {
         return value == null ? null : [].concat(value).join(' ');
     },
 };
+
+function toPercent(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return 0;
+    return Math.min(100, Math.max(0, number));
+}
+
+export const percentValue = {
+    read(value) {
+        return toPercent(value);
+    },
+
+    write(value) {
+        return toPercent(value);
+    },
+};
