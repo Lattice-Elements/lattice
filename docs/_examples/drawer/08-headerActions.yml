@@ -1,0 +1,21 @@
+name: Header Actions
+description: The `header-actions` slot adds buttons to the header, before the close button.
+source: |-
+  <ltc-drawer class="drawer-header-actions" label="Drawer">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    <ltc-button data-slot="header-actions" variant="icon" aria-label="Open in new window"
+      class="drawer-header-actions-popout">
+      <ltc-icon name="box-arrow-up-right"></ltc-icon>
+    </ltc-button>
+    <ltc-button data-slot="footer" color="primary" data-drawer="close">Close</ltc-button>
+  </ltc-drawer>
+  <ltc-button class="drawer-header-actions-open">Open Drawer</ltc-button>
+
+  <script>
+    document.querySelector('.drawer-header-actions-open').addEventListener('click', () => {
+      document.querySelector('.drawer-header-actions').show();
+    });
+    document.querySelector('.drawer-header-actions-popout').addEventListener('click', () => {
+      window.open(location.href);
+    });
+  </script>

@@ -1,0 +1,18 @@
+name: Scrolling
+description: |-
+  When the content is taller than the drawer, the body scrolls while the header and
+  footer stay in place. The page behind the drawer doesn't scroll while it is open.
+source: |-
+  <ltc-drawer class="drawer-scrolling" label="Drawer">
+    <div style="height: 150vh; border: dashed 2px var(--ltc-color-neutral-200); padding: 0 1rem;">
+      <p>Scroll down and give it a try! 👇</p>
+    </div>
+    <ltc-button data-slot="footer" color="primary" data-drawer="close">Close</ltc-button>
+  </ltc-drawer>
+  <ltc-button class="drawer-scrolling-open">Open Drawer</ltc-button>
+
+  <script>
+    document.querySelector('.drawer-scrolling-open').addEventListener('click', () => {
+      document.querySelector('.drawer-scrolling').show();
+    });
+  </script>

@@ -1,0 +1,19 @@
+name: Basic Drawer
+description: |-
+  Open a drawer with its `show()` method or the `open` attribute. It slides in from the
+  end of the page. Give it a label with the `label` attribute, and put its actions in
+  the `footer` slot. Any element with `data-drawer="close"` closes the drawer when
+  clicked.
+source: |-
+  <ltc-drawer class="drawer-basic" label="Drawer">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua.
+    <ltc-button data-slot="footer" color="primary" data-drawer="close">Close</ltc-button>
+  </ltc-drawer>
+  <ltc-button class="drawer-basic-open">Open Drawer</ltc-button>
+
+  <script>
+    document.querySelector('.drawer-basic-open').addEventListener('click', () => {
+      document.querySelector('.drawer-basic').show();
+    });
+  </script>

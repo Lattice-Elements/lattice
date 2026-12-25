@@ -1,0 +1,21 @@
+name: Preventing the Drawer from Closing
+description: |-
+  The close button, Escape, and light-dismiss clicks emit a cancelable
+  `ltc-request-close` whose `detail.source` is `close-button`, `keyboard`, or `overlay`.
+  Call `preventDefault()` to keep the drawer open; it pulses to show the request was
+  refused. Only do this when closing would lose the user's work.
+source: |-
+  <ltc-drawer class="drawer-prevent-close" label="Unsaved changes">
+    This drawer can only be closed with the buttons in its footer.
+    <ltc-button data-slot="footer" data-drawer="close">Discard</ltc-button>
+    <ltc-button data-slot="footer" color="primary" data-drawer="close">Save</ltc-button>
+  </ltc-drawer>
+  <ltc-button class="drawer-prevent-close-open">Open Drawer</ltc-button>
+
+  <script>
+    const preventCloseDrawer = document.querySelector('.drawer-prevent-close');
+    preventCloseDrawer.addEventListener('ltc-request-close', event => event.preventDefault());
+    document.querySelector('.drawer-prevent-close-open').addEventListener('click', () => {
+      preventCloseDrawer.show();
+    });
+  </script>

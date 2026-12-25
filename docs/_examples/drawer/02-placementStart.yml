@@ -1,0 +1,17 @@
+name: Slide in From Start
+description: |-
+  Set `placement` to `start` to slide the drawer in from the start of the page, which is
+  the right side in right-to-left text.
+source: |-
+  <ltc-drawer class="drawer-start" label="Drawer" placement="start">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua.
+    <ltc-button data-slot="footer" color="primary" data-drawer="close">Close</ltc-button>
+  </ltc-drawer>
+  <ltc-button class="drawer-start-open">Open Drawer</ltc-button>
+
+  <script>
+    document.querySelector('.drawer-start-open').addEventListener('click', () => {
+      document.querySelector('.drawer-start').show();
+    });
+  </script>

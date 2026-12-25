@@ -1,0 +1,15 @@
+name: Light Dismiss
+description: |-
+  Clicking outside a drawer doesn't close it; the drawer pulses instead. Add the
+  `light-dismiss` attribute to close it on outside clicks.
+source: |-
+  <ltc-drawer class="drawer-light-dismiss" label="Drawer" light-dismiss>
+    Click outside this drawer to close it.
+  </ltc-drawer>
+  <ltc-button class="drawer-light-dismiss-open">Open Drawer</ltc-button>
+
+  <script>
+    document.querySelector('.drawer-light-dismiss-open').addEventListener('click', () => {
+      document.querySelector('.drawer-light-dismiss').show();
+    });
+  </script>

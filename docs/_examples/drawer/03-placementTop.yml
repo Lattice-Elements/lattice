@@ -1,0 +1,17 @@
+name: Slide in From Top
+description: |-
+  Set `placement` to `top` to slide the drawer in from the top of the page. It spans the
+  page's width, and `--ltc-drawer-size` sets its height.
+source: |-
+  <ltc-drawer class="drawer-top" label="Drawer" placement="top">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua.
+    <ltc-button data-slot="footer" color="primary" data-drawer="close">Close</ltc-button>
+  </ltc-drawer>
+  <ltc-button class="drawer-top-open">Open Drawer</ltc-button>
+
+  <script>
+    document.querySelector('.drawer-top-open').addEventListener('click', () => {
+      document.querySelector('.drawer-top').show();
+    });
+  </script>

@@ -1,0 +1,16 @@
+name: Custom Size
+description: |-
+  Set `--ltc-drawer-size` to change the drawer's width, or its height when it slides in
+  from the top or bottom. It never grows larger than the screen.
+source: |-
+  <ltc-drawer class="drawer-size" label="Drawer" style="--ltc-drawer-size: 50vw;">
+    This drawer is half the width of the screen.
+    <ltc-button data-slot="footer" color="primary" data-drawer="close">Close</ltc-button>
+  </ltc-drawer>
+  <ltc-button class="drawer-size-open">Open Drawer</ltc-button>
+
+  <script>
+    document.querySelector('.drawer-size-open').addEventListener('click', () => {
+      document.querySelector('.drawer-size').show();
+    });
+  </script>

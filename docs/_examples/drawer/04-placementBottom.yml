@@ -1,0 +1,17 @@
+name: Slide in From Bottom
+description: |-
+  Set `placement` to `bottom` to slide the drawer in from the bottom of the page. It
+  spans the page's width, and `--ltc-drawer-size` sets its height.
+source: |-
+  <ltc-drawer class="drawer-bottom" label="Drawer" placement="bottom">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua.
+    <ltc-button data-slot="footer" color="primary" data-drawer="close">Close</ltc-button>
+  </ltc-drawer>
+  <ltc-button class="drawer-bottom-open">Open Drawer</ltc-button>
+
+  <script>
+    document.querySelector('.drawer-bottom-open').addEventListener('click', () => {
+      document.querySelector('.drawer-bottom').show();
+    });
+  </script>

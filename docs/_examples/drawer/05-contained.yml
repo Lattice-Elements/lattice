@@ -1,0 +1,23 @@
+name: Contained to an Element
+description: |-
+  Add the `contained` attribute to open the drawer inside its nearest positioned
+  ancestor instead of above the page. A contained drawer has no backdrop and leaves the
+  rest of the page usable. Escape closes it while focus is inside it, and with
+  `light-dismiss`, a click anywhere outside it closes it too.
+source: |-
+  <div style="position: relative; height: 300px; overflow: hidden; padding: var(--ltc-spacing-large);
+    border: solid 1px var(--ltc-color-neutral-200); border-radius: var(--ltc-border-radius-medium);">
+    <ltc-button class="drawer-contained-toggle">Toggle Drawer</ltc-button>
+    <ltc-drawer class="drawer-contained" label="Drawer" contained>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+      incididunt ut labore et dolore magna aliqua.
+      <ltc-button data-slot="footer" color="primary" data-drawer="close">Close</ltc-button>
+    </ltc-drawer>
+  </div>
+
+  <script>
+    document.querySelector('.drawer-contained-toggle').addEventListener('click', () => {
+      const drawer = document.querySelector('.drawer-contained');
+      drawer.open = !drawer.open;
+    });
+  </script>
