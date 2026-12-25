@@ -347,6 +347,15 @@ export const fixtures = {
             updateReady: element => element.querySelector('sp-accordion-item').updateComplete
         }
     },
+    dialog: {
+        lattice: {
+            markup: `<ltc-dialog label="Edit profile">
+                <p>Update your account details.</p>
+                <ltc-button data-slot="footer" color="primary">Save changes</ltc-button>
+            </ltc-dialog>`,
+            update: element => { element.label = 'Edit account profile'; }
+        }
+    },
     divider: {
         lattice: {
             markup: '<ltc-divider></ltc-divider>',
