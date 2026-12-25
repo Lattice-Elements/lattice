@@ -28,9 +28,32 @@ describe('findCapacity', () => {
         expect(result.status).toBe('bounded');
         expect(result.passingCountLowerBound).toBe(100);
         expect(result.failingCountUpperBound).toBe(101);
-        expect(result.passing.samples).toBe(5);
-        expect(result.failing.samples).toBe(5);
+        expect(result.passing.samples).toBe(3);
+        expect(result.failing.samples).toBe(3);
         expect(result.passing.p95).toBe(100);
+    });
+
+    it('keeps sampling a count until its median side is settled', async () => {
+        const timings = new Map([[100, [90, 110, 95, 120, 98]], [101, [130, 140, 150]]]);
+        const measuredCounts = [];
+        const result = await findCapacity({
+            measure: async count => {
+                measuredCounts.push(count);
+                return measurement(1, timings.get(count)?.shift() ?? count);
+            },
+            thresholdMs: 100,
+            initialPassingCount: 100,
+            initialFailingCount: 101,
+            maxCount: 200,
+            searchSamples: 1,
+            validationSamples: 5,
+            tolerance: 0.01
+        });
+
+        expect(result.passingCountLowerBound).toBe(100);
+        expect(result.passing.samples).toBe(5);
+        expect(result.failing.samples).toBe(3);
+        expect(measuredCounts.filter(count => count === 101).length).toBe(3);
     });
 
     it('reuses and revalidates a previous bracket', async () => {

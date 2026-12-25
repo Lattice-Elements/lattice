@@ -71,9 +71,15 @@ class CapacitySearch {
     async sample(count, sampleCount = this.searchSamples) {
         const samples = this.measurements.get(count) ?? [];
         this.measurements.set(count, samples);
-        while (samples.length < sampleCount)
+        while (samples.length < sampleCount && !this.isSettled(samples, sampleCount))
             samples.push(await this.measureOnce(count));
         return summarizeSamples(count, samples);
+    }
+
+    isSettled(samples, sampleCount) {
+        const majority = Math.floor(sampleCount / 2) + 1;
+        const passing = samples.filter(sample => sample.totalMs <= this.thresholdMs).length;
+        return passing >= majority || samples.length - passing >= majority;
     }
 
     async measureOnce(count) {
