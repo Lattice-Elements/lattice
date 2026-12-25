@@ -658,6 +658,14 @@ export const fixtures = {
             update: element => { element.disabled = true; }
         }
     },
+    range: {
+        lattice: {
+            markup: `<ltc-range label="Volume" min="0" max="100" value="35">
+                <span data-slot="help-text">Output level</span>
+            </ltc-range>`,
+            update: element => { element.value = 70; }
+        }
+    },
     select: {
         lattice: {
             markup: `<ltc-select label="Project status" value="draft" clearable>
