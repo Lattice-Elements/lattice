@@ -736,6 +736,12 @@ export const fixtures = {
             update: element => { element.active = true; }
         }
     },
+    tag: {
+        lattice: {
+            markup: '<ltc-tag color="primary" removable>Design system</ltc-tag>',
+            update: element => { element.size = 'large'; }
+        }
+    },
     tooltip: {
         lattice: {
             markup: `<ltc-tooltip content="View project details" placement="top">
