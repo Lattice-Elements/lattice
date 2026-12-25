@@ -31,6 +31,9 @@ export { default as RangePresenter } from './components/range/RangePresenter.js'
 export {
     default as SelectPresenter
 } from './components/select/SelectPresenter.js';
+export {
+    default as SplitPanelPresenter
+} from './components/split-panel/SplitPanelPresenter.js';
 export { default as TabPresenter } from './components/tab/TabPresenter.js';
 export { default as TabsPresenter } from './components/tabs/TabsPresenter.js';
 export { default as TagPresenter } from './components/tag/TagPresenter.js';

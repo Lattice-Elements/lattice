@@ -1,0 +1,118 @@
+.ltc-split-panel {
+    --ltc-split-panel-divider: var(--ltc-split-panel-divider-width, 4px);
+    --ltc-split-panel-primary-track: clamp(
+        0%,
+        clamp(
+            var(--ltc-split-panel-min, 0%),
+            var(--ltc-split-panel-position, 50%) - var(--ltc-split-panel-divider) / 2,
+            var(--ltc-split-panel-max, 100%)
+        ),
+        100% - var(--ltc-split-panel-divider)
+    );
+    --ltc-split-panel-start-track: var(--ltc-split-panel-primary-track);
+    --ltc-split-panel-end-track: minmax(0, 1fr);
+    display: grid;
+    grid-template-areas: "start divider end";
+    grid-template-columns:
+        var(--ltc-split-panel-start-track)
+        var(--ltc-split-panel-divider)
+        var(--ltc-split-panel-end-track);
+    grid-template-rows: minmax(0, 1fr);
+
+    &[primary="end"] {
+        --ltc-split-panel-start-track: minmax(0, 1fr);
+        --ltc-split-panel-end-track: var(--ltc-split-panel-primary-track);
+    }
+
+    &[vertical] {
+        grid-template-areas: "start" "divider" "end";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows:
+            var(--ltc-split-panel-start-track)
+            var(--ltc-split-panel-divider)
+            var(--ltc-split-panel-end-track);
+    }
+
+    &:has(> [data-slot="end"][hidden]) {
+        --ltc-split-panel-divider: 0px;
+        --ltc-split-panel-start-track: minmax(0, 1fr);
+        --ltc-split-panel-end-track: 0px;
+    }
+
+    &:has(> [data-slot="start"][hidden]) {
+        --ltc-split-panel-divider: 0px;
+        --ltc-split-panel-start-track: 0px;
+        --ltc-split-panel-end-track: minmax(0, 1fr);
+    }
+
+    > [data-slot="start"] {
+        grid-area: start;
+        overflow: hidden;
+    }
+
+    > [data-slot="end"] {
+        grid-area: end;
+        overflow: hidden;
+    }
+
+    > [role="separator"] {
+        grid-area: divider;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--ltc-split-panel-divider-color, var(--ltc-color-neutral-200));
+        color: var(--ltc-color-neutral-900);
+        cursor: col-resize;
+        touch-action: none;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: calc(
+                var(--ltc-split-panel-divider) / 2
+                - var(--ltc-split-panel-divider-hit-area, 12px) / 2
+            );
+            inline-size: var(--ltc-split-panel-divider-hit-area, 12px);
+        }
+
+        &:focus {
+            outline: none;
+        }
+
+        &:focus-visible {
+            background-color: var(--ltc-color-primary-600);
+            color: var(--ltc-color-neutral-0);
+        }
+    }
+
+    &[vertical] > [role="separator"] {
+        cursor: row-resize;
+
+        &::after {
+            inset-inline: 0;
+            inset-block-start: calc(
+                var(--ltc-split-panel-divider) / 2
+                - var(--ltc-split-panel-divider-hit-area, 12px) / 2
+            );
+            inline-size: auto;
+            block-size: var(--ltc-split-panel-divider-hit-area, 12px);
+        }
+    }
+
+    &:has(> [data-slot][hidden]) > [role="separator"] {
+        display: none;
+    }
+
+    &[disabled] > [role="separator"] {
+        cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+        > [role="separator"] {
+            outline: solid 1px transparent;
+        }
+    }
+}

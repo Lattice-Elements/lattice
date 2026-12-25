@@ -100,7 +100,7 @@ export const Placement = Attribute('placement', fallback('bottom-start'));
 export const PopupAnchor = StateProperty('anchor');
 export const PopupPlacement = Attribute('placement', fallback('top'));
 export const ProgressColor = Attribute('color', fallback('primary'));
-export const ProgressValue = Attribute('value', percentValue);
+export const ProgressValue = Attribute('value', percentValue(0));
 export const Readonly = ControlAttribute('readonly', attributePresence);
 export const RangeMax = ControlAttribute('max', optionalNumber(100));
 export const RangeMin = ControlAttribute('min', optionalNumber(0));
@@ -129,6 +129,13 @@ export const StayOpenOnSelect = Attribute(
     attributePresence,
     'stay-open-on-select'
 );
+export const SnapThreshold = Attribute(
+    'snapThreshold',
+    numberValue(12),
+    'snap-threshold'
+);
+export const SplitPanelPosition = Attribute('position', percentValue(50));
+export const SplitPanelPrimary = Attribute('primary');
 export const Step = ControlAttribute('step');
 export const Sync = Attribute('sync');
 export const TabsPlacement = Attribute('placement', fallback('top'));

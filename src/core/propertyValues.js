@@ -94,12 +94,14 @@ function toPercent(value) {
     return Math.min(100, Math.max(0, number));
 }
 
-export const percentValue = {
-    read(value) {
-        return toPercent(value);
-    },
+export function percentValue(defaultValue = 0) {
+    return {
+        read(value) {
+            return value == null ? defaultValue : toPercent(value);
+        },
 
-    write(value) {
-        return toPercent(value);
-    },
-};
+        write(value) {
+            return value == null ? null : toPercent(value);
+        },
+    };
+}
