@@ -1,7 +1,270 @@
-<h2 id="overview">Overview</h2>
-<p>TODO: introduction content.</p>
+<section class="docs-hero">
+    <p class="docs-eyebrow">Web Component Library</p>
+    <h1>Fast, light-DOM web components.</h1>
+    <p class="docs-lead">
+        Lattice is a library of 34 browser-native custom elements with a
+        Shoelace-compatible API. Components render directly in light DOM with no
+        shadow DOM or rendering framework, so pages stay fast at scale and style
+        with ordinary CSS.
+    </p>
+    <div class="docs-actions">
+        <a class="docs-primary-link" href="#quick-start">Quick Start</a>
+        <a class="docs-secondary-link" href="./capacity.html">Capacity benchmark</a>
+        <a class="docs-secondary-link" href="#components">Browse components</a>
+    </div>
+    <div class="docs-pillars">
+        <div>
+            <span class="docs-pillar-label">Light DOM</span>
+            <h3>Standard CSS and native controls</h3>
+            <p>
+                Styles sit in a cascade layer and read
+                <code class="nowrap">--ltc-*</code> tokens, so overrides use
+                ordinary CSS without <code class="nowrap">::part()</code>.
+            </p>
+        </div>
+        <div>
+            <span class="docs-pillar-label">Performance</span>
+            <h3>Built for dense interfaces</h3>
+            <p>
+                Leads or ties in 34 of 36 components in the
+                <a href="./capacity.html">capacity benchmark</a> across six web
+                component libraries.
+            </p>
+        </div>
+        <div>
+            <span class="docs-pillar-label">Architecture</span>
+            <h3>Familiar API, easy to extend</h3>
+            <p>
+                Mirrors Shoelace attributes, slots, and events while separating
+                element facades, presenters, and reusable mixins.
+            </p>
+        </div>
+    </div>
+</section>
 
-<h3 id="next-steps">Next steps</h3>
-<p>TODO: links to component pages.</p>
+<section>
+    <h2 id="quick-start">Quick Start</h2>
+    <p>
+        Install the package from npm:
+    </p>
+    <pre><code class="language-bash">npm install lattice</code></pre>
+    <p>
+        Import a theme stylesheet and register only the components your page
+        uses. Component modules are side-effect-free, and <code>register()</code>
+        automatically registers each component's dependencies:
+    </p>
+    <pre><code class="language-javascript">import 'lattice/theme/lattice-dark.css';
+import { register, LatticeButton, LatticeInput, LatticeSelect } from 'lattice';
 
-<pre><code class="language-html">&lt;p&gt;Placeholder snippet&lt;/p&gt;</code></pre>
+register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
+    <p>
+        To register every component at once, import <code>lattice/all</code> or
+        load the bundled <code>lattice/lattice.min.js</code> script. Add the
+        matching theme class (<code>ltc-theme-dark</code> or
+        <code>ltc-theme-light</code> with <code>lattice/theme/lattice-light.css</code>)
+        to <code>&lt;html&gt;</code>, then use elements directly in HTML:
+    </p>
+    <pre><code class="language-html">&lt;html lang="en" class="ltc-theme-dark"&gt;
+  &lt;body&gt;
+    &lt;ltc-input label="Name" placeholder="Ada Lovelace" clearable&gt;&lt;/ltc-input&gt;
+    &lt;ltc-button color="primary"&gt;Continue&lt;/ltc-button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p>
+        Try a few components below, switch between light and dark themes in the
+        sidebar, or open <strong>Source</strong> to edit the markup live:
+    </p>
+    <ltc-playground class="example" data-playground="select" id="index-live-demo">
+        <pre><code class="language-html">&lt;div class="docs-demo-form"&gt;
+    &lt;ltc-input label="Project name" placeholder="lattice-app" clearable&gt;
+        &lt;ltc-icon data-slot="prefix" name="code-slash"&gt;&lt;/ltc-icon&gt;
+    &lt;/ltc-input&gt;
+    &lt;ltc-select label="Theme" value="dark"&gt;
+        &lt;ltc-option value="dark"&gt;Dark&lt;/ltc-option&gt;
+        &lt;ltc-option value="light"&gt;Light&lt;/ltc-option&gt;
+        &lt;ltc-option value="custom"&gt;Custom tokens&lt;/ltc-option&gt;
+    &lt;/ltc-select&gt;
+    &lt;div class="docs-demo-actions"&gt;
+        &lt;ltc-checkbox variant="switch" checked&gt;Tree-shake imports&lt;/ltc-checkbox&gt;
+        &lt;ltc-button color="primary"&gt;Create&lt;/ltc-button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </ltc-playground>
+</section>
+
+<section>
+    <h2 id="why-lattice">Why Lattice</h2>
+    <p>
+        Most web component libraries wrap every control in a shadow root and a
+        reactive templating layer. That overhead adds up quickly on data-heavy
+        screens and makes styling harder than it needs to be. Lattice takes a
+        direct path on top of the browser DOM.
+    </p>
+    <div class="docs-feature-grid">
+        <div class="docs-feature-card">
+            <h3>Light DOM by default</h3>
+            <p>
+                Controls render ordinary native elements in the document tree.
+                Forms, labels, dev tools, and stylesheets work as expected.
+                Component styles sit in <code>@layer lattice.components</code>,
+                so unlayered rules override them cleanly. When encapsulation is
+                wanted, <a href="./shadow.html"><code>ltc-shadow</code></a> is
+                available on demand.
+            </p>
+        </div>
+        <div class="docs-feature-card">
+            <h3>Themeable with CSS variables</h3>
+            <p>
+                Light and dark themes define semantic
+                <code class="nowrap">--ltc-*</code>
+                tokens for color, spacing, radii, and typography. Override the
+                <code class="nowrap">--ltc-color-primary-*</code> scale to
+                rebrand every component at once—this documentation site
+                overrides only those primary variables to apply its sage-mint
+                accent.
+            </p>
+        </div>
+        <div class="docs-feature-card">
+            <h3>Tree-shakable, one dependency</h3>
+            <p>
+                Importing a component class has no side effects until you pass
+                it to <code>register()</code>. Unused components drop out of
+                production bundles, and <code>@floating-ui/dom</code> is the
+                library's only runtime dependency.
+            </p>
+        </div>
+        <div class="docs-feature-card">
+            <h3>Composable presenters and mixins</h3>
+            <p>
+                Each custom element is a thin facade generated from a presenter
+                and focused behavior mixins. Attributes convert cleanly to typed
+                properties, and shared behaviors can be reused or overridden in
+                your own elements.
+            </p>
+        </div>
+    </div>
+    <p>
+        In the <a href="./capacity.html">capacity benchmark</a>—which measures
+        how many components render and present in under one second across
+        Lattice, Shoelace, Web Awesome, Spectrum, UI5, and Lion—Lattice leads or
+        ties in <strong>34 of 36 benchmarked components</strong>, with roughly
+        3&times; higher median capacity than Shoelace and 20&times; to 49&times;
+        more capacity on composite menus, dropdowns, and lazily provisioned
+        nested menus.
+    </p>
+    <div class="component-performance" data-capacity-embed data-capacity-component="select">
+        <p>
+            <strong>Select capacity</strong> — how many <code>select</code>
+            components each library renders in under one second.
+            <a href="./capacity.html">Explore all 36 components</a>.
+        </p>
+        <div class="component-capacity-chart" data-capacity-chart>
+            <p>Loading Select benchmark results&#8230;</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 id="components">Components</h2>
+    <p>
+        Lattice ships 34 components covering form controls, overlays, navigation,
+        layout, and feedback. Use the sidebar filter (press <kbd>/</kbd>) or
+        jump directly to a category below.
+    </p>
+    <div class="docs-catalog">
+        <div class="docs-catalog-group">
+            <h3>Actions &amp; Form Controls</h3>
+            <div class="docs-catalog-links">
+                <a href="./button.html">Button</a>
+                <a href="./button-group.html">Button group</a>
+                <a href="./checkbox.html">Checkbox</a>
+                <a href="./input.html">Input</a>
+                <a href="./menu-item.html#option">Option</a>
+                <a href="./radio-group.html#radio">Radio</a>
+                <a href="./radio-group.html">Radio Group</a>
+                <a href="./range.html">Range</a>
+                <a href="./select.html">Select</a>
+                <a href="./textarea.html">Textarea</a>
+            </div>
+        </div>
+        <div class="docs-catalog-group">
+            <h3>Menus &amp; Overlays</h3>
+            <div class="docs-catalog-links">
+                <a href="./dialog.html">Dialog</a>
+                <a href="./drawer.html">Drawer</a>
+                <a href="./dropdown.html">Dropdown</a>
+                <a href="./menu.html">Menu</a>
+                <a href="./menu-item.html">Menu item</a>
+                <a href="./popup.html">Popup</a>
+                <a href="./tooltip.html">Tooltip</a>
+            </div>
+        </div>
+        <div class="docs-catalog-group">
+            <h3>Layout &amp; Navigation</h3>
+            <div class="docs-catalog-links">
+                <a href="./card.html">Card</a>
+                <a href="./details.html">Details</a>
+                <a href="./divider.html">Divider</a>
+                <a href="./router.html">Router</a>
+                <a href="./split-panel.html">Split Panel</a>
+                <a href="./tabs.html#tab">Tab</a>
+                <a href="./tabs.html">Tabs</a>
+                <a href="./tree.html">Tree</a>
+                <a href="./tree-item.html">Tree Item</a>
+                <a href="./view.html">View</a>
+            </div>
+        </div>
+        <div class="docs-catalog-group">
+            <h3>Feedback &amp; Utilities</h3>
+            <div class="docs-catalog-links">
+                <a href="./alert.html">Alert</a>
+                <a href="./badge.html">Badge</a>
+                <a href="./icon.html">Icon</a>
+                <a href="./progress-bar.html">Progress Bar</a>
+                <a href="./shadow.html">Shadow</a>
+                <a href="./tag.html">Tag</a>
+                <a href="./visually-hidden.html">Visually Hidden</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 id="browser-support">Browser Support</h2>
+    <p>
+        Lattice targets modern evergreen browsers (Chrome, Edge, Firefox, and
+        Safari) with support for ES2022 JavaScript, Custom Elements v1, CSS
+        custom properties, CSS cascade layers (<code>@layer</code>), and native
+        CSS nesting.
+    </p>
+</section>
+
+<section>
+    <h2 id="license-and-attribution">License and Attribution</h2>
+    <p>
+        Lattice is released under the MIT license.
+    </p>
+    <ul>
+        <li>
+            <strong>Shoelace</strong> — Lattice's public API is modeled on
+            <a href="https://shoelace.style/">Shoelace</a>, and the light and
+            dark theme palettes are derived from Shoelace's MIT-licensed themes
+            (Copyright &copy; 2020 A Beautiful Site, LLC).
+        </li>
+        <li>
+            <strong>Floating UI</strong> — Positioning for popups, dropdowns,
+            selects, and tooltips uses
+            <a href="https://floating-ui.com/"><code>@floating-ui/dom</code></a>.
+        </li>
+        <li>
+            <strong>Bootstrap Icons</strong> — Documentation examples render
+            icons from <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>.
+        </li>
+        <li>
+            <strong>highlight.js &amp; CodeJar</strong> — Documentation syntax
+            highlighting and live editors use
+            <a href="https://highlightjs.org/">highlight.js</a> and
+            <a href="https://medv.io/codejar/">CodeJar</a>.
+        </li>
+    </ul>
+</section>

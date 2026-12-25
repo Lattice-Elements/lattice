@@ -61,7 +61,8 @@ async function checkCapacityEmbeds({ page, base }) {
     assert.match(await unavailable.textContent(), NOT_BENCHMARKED_PATTERN);
 
     await page.goto(`${base}/lattice/index.html`);
-    assert.equal(await capacityScriptCount(page), 0);
+    await page.locator('.component-capacity-chart .capacity-bars').waitFor();
+    assert.equal(await capacityScriptCount(page), 1);
 }
 
 export async function checkCapacityCharts(ctx) {

@@ -2,8 +2,9 @@
   {
     "slug": "index",
     "title": "Introduction",
-    "description": "Placeholder overview page for the Lattice docs skeleton.",
-    "group": "Guide"
+    "description": "Fast, light-DOM web components with a Shoelace-compatible API.",
+    "group": "Guide",
+    "scripts": ["capacity"]
   },
   {
     "slug": "capacity",
