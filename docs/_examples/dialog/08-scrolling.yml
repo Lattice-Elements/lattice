@@ -1,0 +1,18 @@
+name: Scrolling
+description: |-
+  When the content is taller than the screen, the body scrolls while the header and
+  footer stay in place. The page behind the dialog doesn't scroll while it is open.
+source: |-
+  <ltc-dialog class="dialog-scrolling" label="Dialog">
+    <div style="height: 150vh; border: dashed 2px var(--ltc-color-neutral-200); padding: 0 1rem;">
+      <p>Scroll down and give it a try! 👇</p>
+    </div>
+    <ltc-button data-slot="footer" color="primary" data-dialog="close">Close</ltc-button>
+  </ltc-dialog>
+  <ltc-button class="dialog-scrolling-open">Open Dialog</ltc-button>
+
+  <script>
+    document.querySelector('.dialog-scrolling-open').addEventListener('click', () => {
+      document.querySelector('.dialog-scrolling').show();
+    });
+  </script>

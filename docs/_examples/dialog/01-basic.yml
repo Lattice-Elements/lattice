@@ -1,0 +1,18 @@
+name: Basic Dialog
+description: |-
+  Open a dialog with its `show()` method or the `open` attribute. Give it a label with
+  the `label` attribute, and put its actions in the `footer` slot. Any element with
+  `data-dialog="close"` closes the dialog when clicked.
+source: |-
+  <ltc-dialog class="dialog-basic" label="Dialog">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua.
+    <ltc-button data-slot="footer" color="primary" data-dialog="close">Close</ltc-button>
+  </ltc-dialog>
+  <ltc-button class="dialog-basic-open">Open Dialog</ltc-button>
+
+  <script>
+    document.querySelector('.dialog-basic-open').addEventListener('click', () => {
+      document.querySelector('.dialog-basic').show();
+    });
+  </script>

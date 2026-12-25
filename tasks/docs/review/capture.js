@@ -24,10 +24,14 @@ function measureExample(example, insetSource) {
         .filter(popover => popover.matches(':popover-open'))
         .filter(popover => getComputedStyle(popover).visibility !== 'hidden')
         .map(visibleRect);
+    const modals = [...example.querySelectorAll('dialog')]
+        .filter(dialog => dialog.matches(':modal'))
+        .map(dialog => toRect(dialog.getBoundingClientRect()));
     return {
         preview: toRect(preview.getBoundingClientRect()),
         stage: toRect(stage.getBoundingClientRect()),
         popovers,
+        modals,
         overflowX: stage.scrollWidth - stage.clientWidth,
         viewport: { width: innerWidth, height: innerHeight },
     };
@@ -43,7 +47,9 @@ function union(rects) {
 }
 
 function clipFor(measurement) {
-    const area = union([measurement.preview, ...measurement.popovers]);
+    const area = union([
+        measurement.preview, ...measurement.popovers, ...measurement.modals,
+    ]);
     const { width, height } = measurement.viewport;
     const x = Math.max(0, area.left - CAPTURE_PADDING);
     const y = Math.max(0, area.top - CAPTURE_PADDING);

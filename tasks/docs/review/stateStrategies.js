@@ -137,8 +137,8 @@ class RangeStates extends StateStrategy {
 class ButtonStates extends StateStrategy {
     static label = 'button';
     static selector = [
-        'ltc-button:not([data-slot])',
-        'button:not([data-slot], ltc-button *, .ltc-select-clear)',
+        'ltc-button:not([data-slot], dialog *)',
+        'button:not([data-slot], ltc-button *, .ltc-select-clear, dialog *)',
     ].join(', ');
 
     async states() {
@@ -146,7 +146,20 @@ class ButtonStates extends StateStrategy {
     }
 
     async reset() {
+        if (await this.closeModals()) return;
         await this.control.click();
+    }
+
+    async closeModals() {
+        return this.control.evaluate(async control => {
+            const modals = [...control.ownerDocument.querySelectorAll('dialog')]
+                .filter(dialog => dialog.matches(':modal'));
+            for (const modal of modals) modal.close();
+            await new Promise(resolve => {
+                setTimeout(resolve, 300);
+            });
+            return modals.length > 0;
+        });
     }
 }
 

@@ -1,0 +1,18 @@
+name: Initial Focus
+description: |-
+  When the dialog opens, the element with `autofocus` receives focus. Without one, the
+  browser focuses the first focusable element. Focus returns to the element that was
+  focused before the dialog opened when it closes.
+source: |-
+  <ltc-dialog class="dialog-focus" label="Rename card">
+    <ltc-input autofocus value="Lightning Bolt">Card name</ltc-input>
+    <ltc-button data-slot="footer" data-dialog="close">Cancel</ltc-button>
+    <ltc-button data-slot="footer" color="primary" data-dialog="close">Rename</ltc-button>
+  </ltc-dialog>
+  <ltc-button class="dialog-focus-open">Rename card</ltc-button>
+
+  <script>
+    document.querySelector('.dialog-focus-open').addEventListener('click', () => {
+      document.querySelector('.dialog-focus').show();
+    });
+  </script>

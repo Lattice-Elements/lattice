@@ -1,0 +1,14 @@
+name: Custom Width
+description: Set `--ltc-dialog-width` to change the dialog's width. It still shrinks to fit small screens.
+source: |-
+  <ltc-dialog class="dialog-width" label="Dialog" style="--ltc-dialog-width: 50vw;">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    <ltc-button data-slot="footer" color="primary" data-dialog="close">Close</ltc-button>
+  </ltc-dialog>
+  <ltc-button class="dialog-width-open">Open Dialog</ltc-button>
+
+  <script>
+    document.querySelector('.dialog-width-open').addEventListener('click', () => {
+      document.querySelector('.dialog-width').show();
+    });
+  </script>

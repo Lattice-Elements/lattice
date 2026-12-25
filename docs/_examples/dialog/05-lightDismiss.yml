@@ -1,0 +1,15 @@
+name: Light Dismiss
+description: |-
+  Clicking outside a dialog doesn't close it; the dialog pulses instead. Add the
+  `light-dismiss` attribute to close it on outside clicks.
+source: |-
+  <ltc-dialog class="dialog-light-dismiss" label="Dialog" light-dismiss>
+    Click outside this dialog to close it.
+  </ltc-dialog>
+  <ltc-button class="dialog-light-dismiss-open">Open Dialog</ltc-button>
+
+  <script>
+    document.querySelector('.dialog-light-dismiss-open').addEventListener('click', () => {
+      document.querySelector('.dialog-light-dismiss').show();
+    });
+  </script>

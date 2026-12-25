@@ -1,0 +1,21 @@
+name: Preventing the Dialog from Closing
+description: |-
+  The close button, Escape, and light-dismiss clicks emit a cancelable
+  `ltc-request-close` whose `detail.source` is `close-button`, `keyboard`, or `overlay`.
+  Call `preventDefault()` to keep the dialog open; it pulses to show the request was
+  refused. Only do this when closing would lose the user's work.
+source: |-
+  <ltc-dialog class="dialog-prevent-close" label="Unsaved changes">
+    This dialog can only be closed with the buttons in its footer.
+    <ltc-button data-slot="footer" data-dialog="close">Discard</ltc-button>
+    <ltc-button data-slot="footer" color="primary" data-dialog="close">Save</ltc-button>
+  </ltc-dialog>
+  <ltc-button class="dialog-prevent-close-open">Open Dialog</ltc-button>
+
+  <script>
+    const preventCloseDialog = document.querySelector('.dialog-prevent-close');
+    preventCloseDialog.addEventListener('ltc-request-close', event => event.preventDefault());
+    document.querySelector('.dialog-prevent-close-open').addEventListener('click', () => {
+      preventCloseDialog.show();
+    });
+  </script>

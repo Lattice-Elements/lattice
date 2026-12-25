@@ -64,7 +64,8 @@ async function centerExample(page, example) {
 
 async function focusExample(page, example) {
     await example.scrollIntoViewIfNeeded();
-    await example.locator('.preview-stage > *').first().waitFor();
+    const children = example.locator('.preview-stage > *');
+    await children.filter({ visible: true }).first().waitFor();
 }
 
 function captureName(context, index) {

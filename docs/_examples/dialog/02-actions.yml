@@ -1,0 +1,21 @@
+name: Footer Actions
+description: |-
+  Place several buttons in the footer. They line up at the end of the dialog. Call
+  `hide()` after an action completes; it returns a promise that resolves once the
+  dialog has closed.
+source: |-
+  <ltc-dialog class="dialog-actions" label="Delete card">
+    Delete “Lightning Bolt” from this set? This can't be undone.
+    <ltc-button data-slot="footer" data-dialog="close">Cancel</ltc-button>
+    <ltc-button data-slot="footer" color="danger" class="dialog-actions-delete">Delete</ltc-button>
+  </ltc-dialog>
+  <ltc-button class="dialog-actions-open">Delete card</ltc-button>
+
+  <script>
+    document.querySelector('.dialog-actions-open').addEventListener('click', () => {
+      document.querySelector('.dialog-actions').show();
+    });
+    document.querySelector('.dialog-actions-delete').addEventListener('click', async () => {
+      await document.querySelector('.dialog-actions').hide();
+    });
+  </script>

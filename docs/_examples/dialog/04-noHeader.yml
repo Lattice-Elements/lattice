@@ -1,0 +1,17 @@
+name: Without a Header
+description: |-
+  Add the `no-header` attribute to hide the header, including its close button. Keep
+  the `label` so assistive technology can name the dialog, and give users another way
+  to close it. Escape still closes it.
+source: |-
+  <ltc-dialog class="dialog-no-header" label="Dialog" no-header>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+    <ltc-button data-slot="footer" color="primary" data-dialog="close">Close</ltc-button>
+  </ltc-dialog>
+  <ltc-button class="dialog-no-header-open">Open Dialog</ltc-button>
+
+  <script>
+    document.querySelector('.dialog-no-header-open').addEventListener('click', () => {
+      document.querySelector('.dialog-no-header').show();
+    });
+  </script>
