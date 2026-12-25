@@ -88,6 +88,6 @@ function overflowWarnings(measurement) {
 
 export async function captureState(page, example, path) {
     const measurement = await example.evaluate(measureExample, INSET_PATTERN.source);
-    await page.screenshot({ path, clip: clipFor(measurement) });
+    await page.screenshot({ path, clip: clipFor(measurement), animations: 'disabled' });
     return [...escapeWarnings(measurement), ...overflowWarnings(measurement)];
 }

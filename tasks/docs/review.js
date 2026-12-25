@@ -56,7 +56,9 @@ async function openPage(browser, url, config, theme) {
 }
 
 async function centerExample(page, example) {
-    await example.evaluate(node => node.scrollIntoView({ block: 'center' }));
+    await example.evaluate(node => {
+        node.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
     await settle(page);
 }
 
