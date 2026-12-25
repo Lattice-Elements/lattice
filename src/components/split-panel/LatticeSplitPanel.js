@@ -8,8 +8,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * dragging the divider between them, or by focusing it and using the arrow keys, Home,
  * End, and Enter to collapse or restore the primary panel. Each panel is a single child
  * element. Hide a panel with the hidden attribute to let the other fill the split panel;
- * the divider position is kept for when it returns. Resizing by the user emits
- * ltc-reposition.
+ * the divider position is kept for when it returns. Every change to the position emits
+ * ltc-reposition whose detail.source is pointer, keyboard, resize, or api.
  *
  * @slot start - The start panel. Use one element.
  * @slot end - The end panel. Use one element.

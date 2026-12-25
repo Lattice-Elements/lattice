@@ -118,7 +118,7 @@ Before completing a code-changing task:
 
 **7.10.** List every Lattice element a component creates in its `dependencies`, such as `LatticeIcon` for a component that creates `ltc-icon`.
 
-**7.11.** Prefer small event-based contracts between components. Emit completed user actions with `this.emit('ltc-<action>', detail)`. Cross-component wiring that is not parent-child goes through keyed `publish`/`subscribe` attributes (`src/core/selectionPublishing.js`), not direct references between components.
+**7.11.** Prefer small event-based contracts between components. Emit state changes with `this.emit('ltc-<action>', detail)` whatever caused them, and say what caused one in `detail.source` when listeners may need to tell user changes from programmatic ones, as `ltc-reposition` does. Emitting only for user changes is the exception, kept for native-style `input` and `change` events and for requests such as `ltc-request-close`. Do not emit while a component applies its initial state during build. Cross-component wiring that is not parent-child goes through keyed `publish`/`subscribe` attributes (`src/core/selectionPublishing.js`), not direct references between components.
 
 **7.12.** Put component DOM lookups in named getters, as `RouterPresenter.views` does. Do not scatter `querySelector` results throughout presenter methods.
 

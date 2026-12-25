@@ -17,8 +17,8 @@ const KEY_DIRECTIONS = {
     vertical: { ArrowUp: -1, ArrowDown: 1 },
 };
 const KEY_ACTIONS = {
-    Home: presenter => presenter.reposition(0),
-    End: presenter => presenter.reposition(100),
+    Home: presenter => presenter.reposition(0, 'keyboard'),
+    End: presenter => presenter.reposition(100, 'keyboard'),
     Enter: presenter => presenter.toggleCollapse(),
 };
 
@@ -41,6 +41,7 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
         super(host);
         this.state.divider = this.createDivider();
         this.watch('position', () => this.updatePosition());
+        this.watch('position', () => this.announcePosition());
         this.watch('primary', () => this.updatePrimary());
         this.watch('vertical', () => this.updateOrientation());
         this.watch('disabled', () => this.updateDisabled());
@@ -145,6 +146,20 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
         this.rememberPixels();
     }
 
+    announcePosition() {
+        if (!this.state.built || this.state.changingPosition) return;
+        this.emit('ltc-reposition', { source: 'api' });
+    }
+
+    changePosition(source, change) {
+        const before = this.position;
+        this.state.changingPosition = true;
+        change();
+        this.state.changingPosition = false;
+        if (!source || this.position === before) return;
+        this.emit('ltc-reposition', { source });
+    }
+
     updatePrimary() {
         if (!this.state.built) return;
         this.linkPrimaryPanel();
@@ -196,14 +211,14 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
     applyPendingPixels() {
         const pixels = this.state.pendingPixels;
         if (pixels == null) return;
-        this.applyPixels(pixels);
+        this.changePosition(this.state.pendingSource, () => this.applyPixels(pixels));
         this.updateObservation();
     }
 
     keepPrimaryPixels(size) {
         const pixels = this.state.primaryPixels;
         if (!this.primary || !size || pixels == null) return;
-        this.position = pixels / size * 100;
+        this.changePosition('resize', () => { this.position = pixels / size * 100; });
         this.state.primaryPixels = pixels;
     }
 
@@ -211,6 +226,7 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
         const size = this.host.isConnected ? this.size : 0;
         if (!size) {
             this.state.pendingPixels = pixels;
+            this.state.pendingSource = this.state.built ? 'api' : null;
             this.updateObservation();
             return;
         }
@@ -230,7 +246,7 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
             isRtl: this.isRtl,
             vertical: this.vertical,
         });
-        this.reposition(snapped / size * 100);
+        this.reposition(snapped / size * 100, 'pointer');
     }
 
     offsetOf(clientX, clientY) {
@@ -253,23 +269,23 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
         event.preventDefault();
         const step = event.shiftKey ? LARGE_STEP : 1;
         const visual = this.visualPosition + direction * step;
-        this.reposition(this.reversed ? 100 - visual : visual);
+        this.reposition(this.reversed ? 100 - visual : visual, 'keyboard');
     }
 
     toggleCollapse() {
         const restore = this.state.collapsedFrom;
-        if (restore != null) return this.reposition(restore);
+        if (restore != null) return this.reposition(restore, 'keyboard');
         const from = this.position;
-        this.reposition(0);
+        this.reposition(0, 'keyboard');
         this.state.collapsedFrom = from;
     }
 
-    reposition(position) {
-        const before = this.position;
+    reposition(position, source) {
         this.state.collapsedFrom = null;
-        this.position = roundPercent(position);
-        this.fitToLayout();
-        if (this.position !== before) this.emit('ltc-reposition');
+        this.changePosition(source, () => {
+            this.position = roundPercent(position);
+            this.fitToLayout();
+        });
     }
 
     fitToLayout() {

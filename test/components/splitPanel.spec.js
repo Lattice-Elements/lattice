@@ -172,16 +172,35 @@ describe('ltc-split-panel', () => {
         expect(el.position).toBe(10.33);
     });
 
-    it('emits ltc-reposition only for changes the user makes', () => {
+    it('emits ltc-reposition for every change with its source', () => {
         const el = mount('position="40"');
-        const positions = record(el);
+        const sources = [];
+        el.addEventListener('ltc-reposition', event => {
+            sources.push([event.detail.source, el.position]);
+        });
 
         el.position = 60;
         el.positionInPixels = 120;
+        press(el, 'Enter');
+        press(el, 'Enter');
         press(el, 'Home');
         press(el, 'Home');
+        drag(el, el.getBoundingClientRect().left + 300);
 
-        expect(positions).toEqual([0]);
+        expect(sources).toEqual([
+            ['api', 60], ['api', 20], ['keyboard', 0], ['keyboard', 20], ['keyboard', 0],
+            ['pointer', 50],
+        ]);
+    });
+
+    it('does not emit ltc-reposition while it builds', () => {
+        const events = [];
+        const listener = event => events.push(event);
+        document.addEventListener('ltc-reposition', listener);
+        mount('position="30" position-in-pixels="120"');
+        document.removeEventListener('ltc-reposition', listener);
+
+        expect(events).toEqual([]);
     });
 
     it('follows the pointer while the divider is dragged', () => {
@@ -275,10 +294,14 @@ describe('ltc-split-panel', () => {
 
     it('keeps the primary panel size when the split panel resizes', async () => {
         const el = mount('position="50" primary="start"');
+        await nextFrame();
+        const sources = [];
+        el.addEventListener('ltc-reposition', event => sources.push(event.detail.source));
 
         el.style.width = '800px';
         await nextFrame();
         expect(el.position).toBe(37.5);
+        expect(sources).toEqual(['resize']);
         expect(panel(el, 'start').width).toBe(298);
         el.primary = null;
         el.style.width = '600px';
