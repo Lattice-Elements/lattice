@@ -1,11 +1,5 @@
 .ltc-input {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        "label"
-        "control"
-        "help-text";
-    row-gap: var(--ltc-spacing-3x-small);
+    display: flow-root;
 
     /* SIZE */
     &[size="small"] {
@@ -63,6 +57,7 @@
     }
 
     &[label-position="start"] {
+        display: grid;
         grid-template-columns:
             var(--ltc-input-label-width, max-content) minmax(0, 1fr);
         grid-template-areas:
@@ -72,21 +67,27 @@
 
         > label {
             align-self: center;
+            margin-block-end: 0;
         }
     }
 
     /* children */
     > label {
         grid-area: label;
-        align-self: end;
+        display: block;
+        margin-block-end: var(--ltc-spacing-3x-small);
         color: inherit;
         font-size: var(--ltc-input-label-font-size);
+
+        &[hidden] {
+            display: none;
+        }
     }
 
     > .ltc-input-box {
         grid-area: control;
         min-width: 0;
-        display: inline-flex;
+        display: flex;
         align-items: stretch;
         justify-content: start;
         position: relative;
@@ -144,7 +145,9 @@
 
     > [data-slot="help-text"] {
         grid-area: help-text;
-        display: block;
+        float: inline-start;
+        inline-size: 100%;
+        margin-block-start: var(--ltc-spacing-3x-small);
         color: var(--ltc-color-neutral-600);
         font-size: var(--ltc-input-help-text-font-size);
     }

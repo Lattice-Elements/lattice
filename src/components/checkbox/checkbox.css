@@ -136,7 +136,8 @@
     }
 
     > [data-slot="help-text"] {
-        display: block;
+        float: inline-start;
+        inline-size: 100%;
         color: var(--ltc-color-neutral-600);
         font-size: var(--ltc-checkbox-help-text-font-size);
         margin-top: var(--ltc-spacing-3x-small);

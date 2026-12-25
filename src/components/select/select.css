@@ -2,13 +2,7 @@
     --ltc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E");
     --ltc-select-clear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16'/%3E%3Cpath d='M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708'/%3E%3C/svg%3E");
 
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-        "label"
-        "control"
-        "help-text";
-    row-gap: var(--ltc-spacing-3x-small);
+    display: flow-root;
 
     /* SIZE */
     &[size="small"] {
@@ -37,6 +31,7 @@
     }
 
     &[label-position="start"] {
+        display: grid;
         grid-template-columns: var(--ltc-select-label-width, max-content) minmax(0, 1fr);
         grid-template-areas:
             "label control"
@@ -45,14 +40,20 @@
 
         > label {
             align-self: center;
+            margin-block-end: 0;
         }
     }
 
     /* children */
     > label {
         grid-area: label;
-        align-self: end;
+        display: block;
+        margin-block-end: var(--ltc-spacing-3x-small);
         font-size: var(--ltc-select-font-size);
+
+        &[hidden] {
+            display: none;
+        }
     }
 
     > .ltc-select-combobox {
@@ -140,7 +141,9 @@
 
     > [data-slot="help-text"] {
         grid-area: help-text;
-        display: block;
+        float: inline-start;
+        inline-size: 100%;
+        margin-block-start: var(--ltc-spacing-3x-small);
         color: var(--ltc-color-neutral-600);
         font-size: var(--ltc-select-help-text-font-size);
     }
