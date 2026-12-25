@@ -14,4 +14,10 @@ export default class ButtonGroupPresenter extends ComponentPresenter.with(
             writeAttribute(this.host, 'aria-label', this.label);
         });
     }
+
+    build() {
+        if (this.state.built) return;
+        super.build();
+        this.host.setAttribute('role', 'group');
+    }
 };

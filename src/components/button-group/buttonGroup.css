@@ -1,25 +1,32 @@
 .ltc-button-group {
-    .ltc-button {
+    display: inline-flex;
+    flex-wrap: nowrap;
+
+    > .ltc-button,
+    > * > .ltc-button {
         position: relative;
-        border-radius: 0;
-        margin-inline-start: -1px;
 
         &:hover,
-        &:focus-visible {
+        &:has(> button:focus-visible) {
             z-index: 1;
         }
     }
 
-    > :first-child:is(.ltc-button),
-    > :first-child .ltc-button {
-        border-start-start-radius: inherit;
-        border-end-start-radius: inherit;
-        margin-inline-start: 0;
+    > .ltc-button:not(:first-child),
+    > :not(:first-child) > .ltc-button {
+        margin-inline-start: -1px;
+
+        > button {
+            border-start-start-radius: 0;
+            border-end-start-radius: 0;
+        }
     }
 
-    > :last-child:is(.ltc-button),
-    > :last-child .ltc-button {
-        border-start-end-radius: inherit;
-        border-end-end-radius: inherit;
+    > .ltc-button:not(:last-child),
+    > :not(:last-child) > .ltc-button {
+        > button {
+            border-start-end-radius: 0;
+            border-end-end-radius: 0;
+        }
     }
 }
