@@ -574,6 +574,15 @@ export const fixtures = {
             update: element => { element.placement = 'bottom'; }
         }
     },
+    drawer: {
+        lattice: {
+            markup: `<ltc-drawer label="Project navigation">
+                <nav><a href="#overview">Overview</a> <a href="#activity">Activity</a></nav>
+                <ltc-button data-slot="footer">Close</ltc-button>
+            </ltc-drawer>`,
+            update: element => { element.placement = 'start'; }
+        }
+    },
     dropdown: {
         lattice: {
             markup: `<ltc-dropdown placement="bottom-start">
