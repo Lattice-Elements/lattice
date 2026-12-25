@@ -25,6 +25,10 @@ export default class RadioPresenter extends ComponentPresenter.with(
 ) {
     static styles = [surfaceStyles, styles];
 
+    static get getters() {
+        return ['control'];
+    }
+
     constructor(host) {
         super(host);
         const document = host.ownerDocument;

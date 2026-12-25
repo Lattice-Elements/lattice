@@ -24,14 +24,11 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {string} [value=on] - The value submitted when the checkbox is checked.
  * @prop {string} variant - Draws the checkbox as a switch instead of a box.
  * @values variant: switch
+ * @prop {HTMLInputElement} control - The native checkbox input element, read-only.
+ * Use it for native APIs such as checkValidity(), reportValidity(), and form.
  * @method click() - Simulates a click on the checkbox.
  * @method focus(options) - Sets focus on the checkbox.
  * @method blur() - Removes focus from the checkbox.
- * @method checkValidity() - Returns whether the checkbox satisfies its constraints.
- * @method reportValidity() - Checks the checkbox's constraints and reports a problem
- * to the user.
- * @method setCustomValidity(message) - Sets a custom validation message; an empty
- * string clears it.
  */
 class LatticeCheckbox extends LatticeComponent.present(CheckboxPresenter) {
     static defaultTagName = 'ltc-checkbox';

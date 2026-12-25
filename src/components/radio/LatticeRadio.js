@@ -27,6 +27,8 @@ import RadioPresenter from './RadioPresenter.js';
  * @prop {string} name - The native input's name. Groups set it for their radios.
  * @prop {boolean} [required=false] - Marks the native input as required. Groups set
  * it for their radios.
+ * @prop {HTMLInputElement} control - The native radio input element, read-only.
+ * Use it for native APIs such as checkValidity(), reportValidity(), and form.
  */
 class LatticeRadio extends LatticeComponent.present(RadioPresenter) {
     static defaultTagName = 'ltc-radio';

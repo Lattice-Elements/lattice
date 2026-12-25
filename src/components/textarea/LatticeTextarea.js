@@ -44,17 +44,14 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} value - The current value of the textarea. The value attribute sets
  * the default value that a form reset restores.
  *
+ * @prop {HTMLTextAreaElement} control - The native textarea element, read-only.
+ * Use it for native APIs such as checkValidity(), reportValidity(), and form.
  * @method focus(options) - Sets focus on the textarea.
  * @method blur() - Removes focus from the textarea.
  * @method select() - Selects all the text in the textarea.
  * @method setSelectionRange() - Sets the start and end positions of the text selection
  * (0-based).
  * @method setRangeText() - Replaces a range of text with a new string.
- * @method checkValidity() - Returns whether the textarea satisfies its constraints.
- * @method reportValidity() - Checks the textarea's constraints and reports a problem
- * to the user.
- * @method setCustomValidity(message) - Sets a custom validation message; an empty
- * string clears it.
  */
 class LatticeTextarea extends LatticeComponent.present(TextareaPresenter) {
     static defaultTagName = 'ltc-textarea';

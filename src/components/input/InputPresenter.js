@@ -45,9 +45,12 @@ export default class InputPresenter extends ComponentPresenter.with(
     'select', 'setSelectionRange', 'setRangeText',
     'stepUp', 'stepDown',
     'showPicker',
-    'checkValidity', 'reportValidity', 'setCustomValidity',
 ) {
     static styles = styles;
+
+    static get getters() {
+        return ['control'];
+    }
 
     constructor(host) {
         super(host);

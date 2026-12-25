@@ -23,11 +23,12 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     Size,
     Variant,
     ControlValue,
-).proxy(
-    'focus', 'blur', 'click',
-    'checkValidity', 'reportValidity', 'setCustomValidity',
-) {
+).proxy('focus', 'blur', 'click') {
     static styles = styles;
+
+    static get getters() {
+        return ['control'];
+    }
 
     constructor(host) {
         super(host);

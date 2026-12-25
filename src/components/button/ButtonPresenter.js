@@ -41,11 +41,12 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     ButtonType,
     Variant,
     ControlValue,
-).proxy(
-    'focus', 'blur', 'click',
-    'checkValidity', 'reportValidity', 'setCustomValidity',
-) {
+).proxy('focus', 'blur', 'click') {
     static styles = [surfaceStyles, styles];
+
+    static get getters() {
+        return ['control'];
+    }
 
     constructor(host) {
         super(host);

@@ -31,15 +31,12 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} [labelPosition=top] - The label's position relative to the range.
  * @values labelPosition: top, start
  *
+ * @prop {HTMLInputElement} control - The native range input element, read-only.
+ * Use it for native APIs such as checkValidity(), reportValidity(), and form.
  * @method focus(options) - Sets focus on the range.
  * @method blur() - Removes focus from the range.
  * @method stepUp() - Increases the value by the step.
  * @method stepDown() - Decreases the value by the step.
- * @method checkValidity() - Returns whether the range satisfies its constraints.
- * @method reportValidity() - Checks the range's constraints and reports a problem
- * to the user.
- * @method setCustomValidity(message) - Sets a custom validation message; an empty
- * string clears it.
  */
 class LatticeRange extends LatticeComponent.present(RangePresenter) {
     static defaultTagName = 'ltc-range';

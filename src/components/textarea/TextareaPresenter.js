@@ -34,9 +34,12 @@ export default class TextareaPresenter extends ComponentPresenter.with(
 ).proxy(
     'focus', 'blur',
     'select', 'setSelectionRange', 'setRangeText',
-    'checkValidity', 'reportValidity', 'setCustomValidity',
 ) {
     static styles = styles;
+
+    static get getters() {
+        return ['control'];
+    }
 
     constructor(host) {
         super(host);
