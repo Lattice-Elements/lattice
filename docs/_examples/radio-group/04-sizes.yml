@@ -1,0 +1,17 @@
+name: Sizes
+description: The group's `size` applies to its label and every radio.
+source: |-
+  <div style="display: flex; gap: 3rem; align-items: start;">
+    <ltc-radio-group label="Small" size="small" value="1">
+      <ltc-radio value="1">Option 1</ltc-radio>
+      <ltc-radio value="2">Option 2</ltc-radio>
+    </ltc-radio-group>
+    <ltc-radio-group label="Medium" value="1">
+      <ltc-radio value="1">Option 1</ltc-radio>
+      <ltc-radio value="2">Option 2</ltc-radio>
+    </ltc-radio-group>
+    <ltc-radio-group label="Large" size="large" value="1">
+      <ltc-radio value="1">Option 1</ltc-radio>
+      <ltc-radio value="2">Option 2</ltc-radio>
+    </ltc-radio-group>
+  </div>

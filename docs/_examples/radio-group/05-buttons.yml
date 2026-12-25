@@ -1,0 +1,16 @@
+name: Radio Buttons
+description: |-
+  Set `variant="button"` on the radios to draw them as buttons. Adjacent button
+  radios join into a segmented row, and the checked one uses the primary color.
+source: |-
+  <ltc-radio-group label="Select an option" value="1">
+    <ltc-radio variant="button" value="1">Option 1</ltc-radio>
+    <ltc-radio variant="button" value="2">Option 2</ltc-radio>
+    <ltc-radio variant="button" value="3">Option 3</ltc-radio>
+  </ltc-radio-group>
+  <br>
+  <ltc-radio-group label="Small, with a disabled option" size="small" value="list">
+    <ltc-radio variant="button" value="list">List</ltc-radio>
+    <ltc-radio variant="button" value="grid">Grid</ltc-radio>
+    <ltc-radio variant="button" value="table" disabled>Table</ltc-radio>
+  </ltc-radio-group>

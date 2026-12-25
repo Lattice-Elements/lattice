@@ -42,7 +42,7 @@ class SelectStates extends StateStrategy {
 
 class CheckboxStates extends StateStrategy {
     static label = 'checkbox';
-    static selector = 'input[type="checkbox"], input[type="radio"]';
+    static selector = 'input[type="checkbox"], input[type="radio"]:not(.ltc-radio *)';
 
     async states() {
         return [{ label: `${this.name} toggled`, apply: () => this.control.click() }];
@@ -50,6 +50,24 @@ class CheckboxStates extends StateStrategy {
 
     async reset() {
         await this.control.click();
+    }
+}
+
+class RadioStates extends StateStrategy {
+    static label = 'radio';
+    static selector = 'ltc-radio-group ltc-radio:not([disabled])';
+
+    async states() {
+        this.original = await this.control.evaluate(radio => {
+            return radio.closest('ltc-radio-group').value;
+        });
+        return [{ label: `${this.name} checked`, apply: () => this.control.click() }];
+    }
+
+    async reset() {
+        await this.control.evaluate((radio, value) => {
+            radio.closest('ltc-radio-group').value = value;
+        }, this.original);
     }
 }
 
@@ -251,6 +269,7 @@ function isScrollContainer(element) {
 export const stateStrategies = [
     SelectStates,
     CheckboxStates,
+    RadioStates,
     RangeStates,
     ButtonStates,
     TriggerStates,

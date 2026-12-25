@@ -1,0 +1,22 @@
+name: Forms and Validation
+description: |-
+  The radios are native inputs, so the group's `name` submits with the form,
+  `required` blocks submission until a radio is checked, and resetting the form
+  restores the starting value.
+source: |-
+  <form class="radio-form">
+    <ltc-radio-group label="Delivery" name="delivery" required>
+      <ltc-radio value="standard">Standard</ltc-radio>
+      <ltc-radio value="express">Express</ltc-radio>
+    </ltc-radio-group>
+    <br>
+    <ltc-button type="submit" color="primary">Submit</ltc-button>
+    <ltc-button type="reset">Reset</ltc-button>
+  </form>
+
+  <script>
+    document.querySelector('.radio-form').addEventListener('submit', event => {
+      event.preventDefault();
+      alert(`delivery = ${new FormData(event.target).get('delivery')}`);
+    });
+  </script>

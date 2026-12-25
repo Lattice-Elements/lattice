@@ -1,0 +1,19 @@
+name: Radio Buttons With Icons
+description: |-
+  Button radios accept `prefix` and `suffix` slots, and `pill` rounds the ends of the
+  row.
+source: |-
+  <ltc-radio-group label="Alignment" value="left">
+    <ltc-radio variant="button" pill value="left">
+      <ltc-icon data-slot="prefix" name="text-left"></ltc-icon>
+      Left
+    </ltc-radio>
+    <ltc-radio variant="button" pill value="center">
+      <ltc-icon data-slot="prefix" name="text-center"></ltc-icon>
+      Center
+    </ltc-radio>
+    <ltc-radio variant="button" pill value="right">
+      <ltc-icon data-slot="prefix" name="text-right"></ltc-icon>
+      Right
+    </ltc-radio>
+  </ltc-radio-group>

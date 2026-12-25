@@ -1,0 +1,15 @@
+name: Disabling Options
+description: |-
+  Disable a single radio with its `disabled` attribute, or every radio with the
+  group's.
+source: |-
+  <ltc-radio-group label="Select an option" value="1">
+    <ltc-radio value="1">Option 1</ltc-radio>
+    <ltc-radio value="2" disabled>Option 2</ltc-radio>
+    <ltc-radio value="3">Option 3</ltc-radio>
+  </ltc-radio-group>
+  <br>
+  <ltc-radio-group label="Disabled group" value="1" disabled>
+    <ltc-radio value="1">Option 1</ltc-radio>
+    <ltc-radio value="2">Option 2</ltc-radio>
+  </ltc-radio-group>

@@ -1,0 +1,10 @@
+name: Basic
+description: |-
+  Put `ltc-radio` choices inside a group and label it with `label`. The group's
+  `value` is the value of the checked radio.
+source: |-
+  <ltc-radio-group label="Select an option" name="basic" value="1">
+    <ltc-radio value="1">Option 1</ltc-radio>
+    <ltc-radio value="2">Option 2</ltc-radio>
+    <ltc-radio value="3">Option 3</ltc-radio>
+  </ltc-radio-group>
