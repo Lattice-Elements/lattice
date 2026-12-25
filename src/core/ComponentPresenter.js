@@ -128,13 +128,15 @@ export default class ComponentPresenter {
         return this;
     }
 
-    emit(type, detail = null) {
+    emit(type, detail = null, { cancelable = false } = {}) {
         const event = new CustomEvent(type, {
             bubbles: true,
+            cancelable,
             composed: true,
             detail
         });
         this.host.dispatchEvent(event);
+        return event;
     }
 
     get slots() {
