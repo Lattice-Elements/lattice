@@ -224,7 +224,7 @@ body[data-appearance-theme][data-appearance-scheme] :is(
                 <td>
                     <code>sl-spinner</code> &rarr; <code>&lt;ltc-icon library="core" name="spinner"&gt;</code>;
                     <code>sl-color-picker</code> &rarr; native <code>&lt;input type="color"&gt;</code>
-                    (planned for a later Lattice release); <code>sl-qr-code</code> &rarr;
+                    (planned in Lattice); <code>sl-qr-code</code> &rarr;
                     <code>lean-qr</code> onto a <code>&lt;canvas&gt;</code>.
                 </td>
             </tr>
@@ -592,24 +592,20 @@ const clear = input.querySelector(':scope &gt; .ltc-input-box &gt; .ltc-input-cl
 
 <h2 id="gaps-and-open-questions">Gaps and open questions</h2>
 <p>
-    Items below track where Card Magician uses a Shoelace feature that is planned for a later
-    commit or release, unsupported, or handled with an app-side adjustment. (Clearable
-    <code>ltc-input</code> with <code>ltc-clear</code>, <code>ltc-alert open</code>,
-    <code>ltc-details summary</code> / <code>show()</code> / <code>hide()</code> / toggle events,
-    <code>pill</code> on buttons and inputs, submit button <code>name</code>/<code>value</code>,
-    and constraint validation proxies are already in Lattice.)
+    Items below track where Card Magician uses a Shoelace feature that is a planned gap in
+    Lattice, unsupported, or handled with an app-side adjustment.
 </p>
 
 <h3 id="gaps-planned">Planned</h3>
 <ul>
-    <li><strong><code>help-text</code> attribute on form controls:</strong> Not landed yet (still planned). For now, pass help text via a <code>&lt;span data-slot="help-text"&gt;</code> child in <code>src/ui/components/fieldComponents/RadioField.js</code> and the two <code>sl-input help-text="..."</code> call sites.</li>
-    <li><strong><code>sl-color-picker</code> (planned for a later release):</strong> Used once in <code>src/ui/components/fieldComponents/ColorField.js</code> (and styled in <code>extensions/games/magic/src/ui/editCustomManaSymbol/editCustomManaSymbol.css</code>). Until a Lattice color picker lands, use a native <code>&lt;input type="color"&gt;</code> in <code>ColorField.js</code>.</li>
+    <li><strong><code>help-text</code> attribute on form controls:</strong> Lattice supports help text through the <code>data-slot="help-text"</code> slot (attribute form planned). Rewrite <code>src/ui/components/fieldComponents/RadioField.js</code> and the two <code>sl-input help-text="..."</code> call sites to pass a <code>&lt;span data-slot="help-text"&gt;</code> child.</li>
+    <li><strong><code>sl-color-picker</code>:</strong> A Lattice color picker is planned. Used once in <code>src/ui/components/fieldComponents/ColorField.js</code> (and styled in <code>extensions/games/magic/src/ui/editCustomManaSymbol/editCustomManaSymbol.css</code>); replace with a native <code>&lt;input type="color"&gt;</code> in <code>ColorField.js</code>.</li>
 </ul>
 
 <h3 id="gaps-unsupported">Unsupported components</h3>
 <ul>
-    <li><strong><code>sl-spinner</code> (unsupported as a component):</strong> Replace the three usages in <code>FloatingStatus.js</code>, <code>ArtBrowser.js</code>, and <code>ArtDiscover.js</code> with <code>&lt;ltc-icon library="core" name="spinner"&gt;&lt;/ltc-icon&gt;</code>, which renders the same spinner.</li>
-    <li><strong><code>sl-qr-code</code> (out of scope for Lattice's initial release):</strong> Used once in <code>src/ui/settings/remoteDesign/RemotePairingCard.js</code> (tested in <code>RemoteDesignSettings.tests.js</code>). Use <code>lean-qr</code> directly (MIT-licensed, zero dependencies, ~3.6 KB gzipped for a canvas render, versus ~4.9 KB for the unmaintained 2022 <code>qr-creator</code> library that <code>sl-qr-code</code> wraps):
+    <li><strong><code>sl-spinner</code> (no standalone component):</strong> Replace the three usages in <code>FloatingStatus.js</code>, <code>ArtBrowser.js</code>, and <code>ArtDiscover.js</code> with <code>&lt;ltc-icon library="core" name="spinner"&gt;&lt;/ltc-icon&gt;</code>, which renders the same spinner.</li>
+    <li><strong><code>sl-qr-code</code> (out of scope):</strong> Used once in <code>src/ui/settings/remoteDesign/RemotePairingCard.js</code> (tested in <code>RemoteDesignSettings.tests.js</code>). Use <code>lean-qr</code> directly (MIT-licensed, zero dependencies, ~3.6 KB gzipped for a canvas render, versus ~4.9 KB for the unmaintained 2022 <code>qr-creator</code> library that <code>sl-qr-code</code> wraps):
         <pre><code class="language-html">&lt;canvas role="img" aria-label="Scan to connect to Card Magician"&gt;&lt;/canvas&gt;</code></pre>
         <pre><code class="language-javascript">import { generate } from 'lean-qr';
 
