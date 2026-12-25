@@ -1,6 +1,6 @@
 import { provisionNodes } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
-import Typeahead from '../menu/Typeahead.js';
+import Typeahead from '../../core/Typeahead.js';
 import SelectMode from './SelectMode.js';
 
 const CLOSED_KEYS = {
@@ -130,10 +130,7 @@ export default class ListboxMode extends SelectMode {
     }
 
     typeahead(key) {
-        const enabled = this.enabledChoices;
-        const start = enabled.indexOf(this.current);
-        const ordered = [...enabled.slice(start + 1), ...enabled.slice(0, start + 1)];
-        const match = this.#typeahead.match(key, ordered);
+        const match = this.#typeahead.match(key, this.enabledChoices, this.current);
         if (!match) return;
         this.select.show();
         this.setCurrent(match);

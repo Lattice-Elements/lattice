@@ -2,7 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { closestMenuItem, menuItemsOf } from './menuItems.js';
 import { provisionNodes } from '../../core/provision.js';
 import RovingFocus from '../../mixins/RovingFocus.js';
-import Typeahead from './Typeahead.js';
+import Typeahead from '../../core/Typeahead.js';
 import styles from './menu.css';
 
 const KEY_ACTIONS = {
@@ -43,10 +43,6 @@ export default class MenuPresenter extends ComponentPresenter.with(RovingFocus) 
         return this.items;
     }
 
-    get currentIndex() {
-        return Math.max(0, this.items.indexOf(this.currentItem));
-    }
-
     get parentItem() {
         return closestMenuItem(this.host.parentElement);
     }
@@ -68,10 +64,7 @@ export default class MenuPresenter extends ComponentPresenter.with(RovingFocus) 
     }
 
     focusMatchingItem(key) {
-        const items = this.items;
-        const start = this.currentIndex;
-        const ordered = [...items.slice(start + 1), ...items.slice(0, start + 1)];
-        this.focusItem(this.state.typeahead.match(key, ordered));
+        this.focusItem(this.state.typeahead.match(key, this.items, this.currentItem));
     }
 
     activateCurrentItem() {

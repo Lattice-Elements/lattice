@@ -2,6 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { provisionNodes } from '../../core/provision.js';
 import { publishSelection } from '../../core/selectionPublishing.js';
 import { writeAttribute } from '../../core/shared.js';
+import Typeahead from '../../core/Typeahead.js';
 import RovingFocus from '../../mixins/RovingFocus.js';
 import { SelectionMode, Size } from '../../mixins/properties.js';
 import { treeKeyAction } from './treeKeyboard.js';
@@ -162,6 +163,12 @@ export default class TreePresenter extends ComponentPresenter.with(
         this.focusItem(this.parentItemOf(item));
     }
 
+    focusMatchingItem(key) {
+        this.state.typeahead ??= new Typeahead();
+        const items = this.focusableItems;
+        this.focusItem(this.state.typeahead.match(key, items, this.currentItem));
+    }
+
     parentItemOf(item) {
         const parent = item.parentElement.closest(ITEM_SELECTOR);
         return parent && this.host.contains(parent) ? parent : null;
@@ -181,10 +188,10 @@ export default class TreePresenter extends ComponentPresenter.with(
 
     handleKeyDown(event) {
         if (!this.ownsItem(event.target)) return;
-        const action = treeKeyAction(event.key, this.direction);
+        const action = treeKeyAction(event, this.direction);
         if (!action) return;
         event.preventDefault();
-        action(this, event.target);
+        action(this, event.target, event.key);
     }
 
     handleFocusIn(event) {

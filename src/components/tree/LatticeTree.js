@@ -8,7 +8,8 @@ import TreePresenter from './TreePresenter.js';
  * @description Trees provide a way to present hierarchical data or controls. The tree
  * is one tab stop: the up and down arrows move between visible items, the right arrow
  * expands an item or moves to its first child, the left arrow collapses an item or
- * moves to its parent, Home and End move to the first and last items, and Enter or
+ * moves to its parent, Home and End move to the first and last items, typing a
+ * label's first letters focuses the next visible item that matches, and Enter or
  * Space selects the focused item. The selection is the selected items in document
  * order, and every change to it emits ltc-selection-change whose detail.source is
  * pointer, keyboard, or api.

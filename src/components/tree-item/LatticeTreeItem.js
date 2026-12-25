@@ -14,6 +14,12 @@ import TreeItemPresenter from './TreeItemPresenter.js';
  * @prop {boolean} [expanded=false] - Expands the tree item.
  * @prop {boolean} [selected=false] - Draws the tree item in a selected state.
  * @prop {boolean} [disabled=false] - Disables the tree item.
+ * @prop {string} value - The value the tree reports when the item is selected.
+ * Defaults to the item's label text.
+ *
+ * @method select() - Selects the item.
+ * @method deselect() - Deselects the item.
+ * @method getTextLabel() - Returns the item's label text without its child items.
  */
 class LatticeTreeItem extends LatticeComponent.present(TreeItemPresenter) {
     static defaultTagName = 'ltc-tree-item';

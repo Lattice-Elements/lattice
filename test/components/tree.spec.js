@@ -357,6 +357,24 @@ describe('ltc-tree keyboard and ARIA', () => {
         expect(tree.selection).toEqual(['a', 'c']);
     });
 
+    it('focuses the next visible, enabled item whose label starts with the typed text', () => {
+        const tree = mount('', `
+            <ltc-tree-item value="apple">Apple
+                <ltc-tree-item value="avocado">Avocado</ltc-tree-item>
+            </ltc-tree-item>
+            <ltc-tree-item value="apricot" disabled>Apricot</ltc-tree-item>
+            <ltc-tree-item value="almond">Almond</ltc-tree-item>
+            <ltc-tree-item value="banana">Banana</ltc-tree-item>`);
+        item(tree, 'apple').focus();
+
+        expect(press('a')).toBe('almond');
+        expect(press('a')).toBe('apple');
+        item(tree, 'apple').expanded = true;
+        expect(press('a')).toBe('avocado');
+        expect(press('x')).toBe('avocado');
+        expect(tabStops(tree)).toEqual(['avocado']);
+    });
+
     it('moves focus to an item that collapses around the focused child', () => {
         const tree = mount('', DEFAULT_ITEMS.replace('value="a"', 'value="a" expanded'));
         const parent = item(tree, 'a');

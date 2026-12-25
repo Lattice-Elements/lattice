@@ -14,7 +14,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     static styles = styles;
 
     static get methods() {
-        return ['select', 'deselect', 'append', 'focus'];
+        return ['select', 'deselect', 'append', 'focus', 'getTextLabel'];
     }
 
     static get getters() {
@@ -97,7 +97,11 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     }
 
     get selectionValue() {
-        return this.value ?? this.body?.textContent.trim();
+        return this.value ?? this.getTextLabel();
+    }
+
+    getTextLabel() {
+        return this.body?.textContent.trim() ?? '';
     }
 
     get hasChildren() {

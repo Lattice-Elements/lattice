@@ -227,6 +227,22 @@ describe('ltc-menu', () => {
             expect(document.activeElement).toBe(blueberry);
             expect(cherry.tabIndex).toBe(-1);
         });
+
+        it('keeps the focused item while typed text still matches it', () => {
+            const menu = mount(`<ltc-menu>
+                <ltc-menu-item>Banana</ltc-menu-item>
+                <ltc-menu-item>Bamboo</ltc-menu-item>
+                <ltc-menu-item>Bay</ltc-menu-item>
+            </ltc-menu>`);
+            const [banana, bamboo] = items(menu);
+            banana.focus();
+
+            press(banana, 'b');
+            expect(document.activeElement).toBe(bamboo);
+            press(bamboo, 'a');
+            press(bamboo, 'm');
+            expect(document.activeElement).toBe(bamboo);
+        });
     });
 
     it('draws check marks without extra elements', () => {
