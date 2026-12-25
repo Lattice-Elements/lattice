@@ -128,8 +128,32 @@ th {
 }
 
 #navigation {
-    padding: var(--ltc-spacing-2x-large) var(--ltc-spacing-x-large);
+    padding: var(--ltc-spacing-large) var(--ltc-spacing-x-small);
     margin: 0;
+
+    > header {
+        margin-bottom: var(--ltc-spacing-medium);
+    }
+}
+
+.docs-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ltc-spacing-x-small);
+    color: inherit;
+    font-size: var(--ltc-font-size-large);
+    font-weight: var(--ltc-font-weight-semibold);
+    letter-spacing: var(--ltc-letter-spacing-loose);
+
+    > svg {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    &:hover {
+        text-decoration: none;
+    }
 }
 
 #sidebar {
@@ -151,7 +175,7 @@ th {
 #nav-search {
     flex: none;
     width: auto;
-    margin: var(--ltc-spacing-small) var(--ltc-spacing-small) 0;
+    margin: var(--ltc-spacing-small) var(--ltc-spacing-x-small) 0;
     padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
     border: var(--ltc-panel-border-width) solid var(--ltc-panel-border-color);
     border-radius: var(--ltc-border-radius-small);
@@ -169,7 +193,7 @@ th {
 
 #theme-toggle {
     flex: none;
-    margin: var(--ltc-spacing-small);
+    margin: var(--ltc-spacing-small) var(--ltc-spacing-x-small);
     padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
     border: var(--ltc-panel-border-width) solid var(--ltc-panel-border-color);
     border-radius: var(--ltc-border-radius-small);
@@ -238,6 +262,10 @@ main {
     border-radius: var(--ltc-border-radius-small);
     font-size: var(--ltc-font-size-small);
     color: inherit;
+
+    > code {
+        font-size: var(--ltc-font-size-x-small);
+    }
 
     &[aria-current='page'] {
         color: var(--ltc-color-primary-700);
