@@ -2,48 +2,42 @@
     display: block;
 
     > label {
-        position: relative;
         display: inline-flex;
         align-items: center;
         gap: 0.5em;
         font-size: var(--ltc-button-font-size);
         cursor: pointer;
         user-select: none;
-
-        > input {
-            position: absolute;
-            opacity: 0;
-            margin: 0;
-            padding: 0;
-            pointer-events: none;
-        }
     }
 
-    &:has(> label > input:disabled) > label {
+    > label:has(> input:disabled) {
         opacity: 0.5;
         cursor: not-allowed;
     }
 
-    &:not([variant="button"]) {
-        > label::before {
-            content: "";
+    &:not([variant="button"]) > label {
+        > input {
             flex: none;
             box-sizing: border-box;
             width: 1.125em;
             height: 1.125em;
+            margin: 0;
             border: 1px solid var(--ltc-color-neutral-400);
             border-radius: 50%;
             background-color: var(--ltc-color-neutral-0);
+            font-size: inherit;
+            cursor: inherit;
+            appearance: none;
             transition:
                 border-color var(--ltc-transition-fast),
                 background-color var(--ltc-transition-fast);
         }
 
-        &:not(:has(> label > input:checked, > label > input:disabled)) > label:hover::before {
+        &:hover > input:not(:checked, :disabled) {
             border-color: var(--ltc-color-primary-500);
         }
 
-        &:has(> label > input:checked) > label::before {
+        > input:checked {
             border-color: var(--ltc-color-primary-600);
             background: radial-gradient(
                 circle closest-side,
@@ -52,7 +46,7 @@
             );
         }
 
-        &:has(> label > input:focus-visible) > label::before {
+        > input:focus-visible {
             outline: var(--ltc-focus-ring);
             outline-offset: var(--ltc-focus-ring-offset);
         }
@@ -62,6 +56,7 @@
         display: inline-flex;
 
         > label {
+            position: relative;
             transition:
                 background-color var(--ltc-transition-fast),
                 border-color var(--ltc-transition-fast),
@@ -92,6 +87,14 @@
         &[pill] > label {
             border-radius: var(--ltc-border-radius-pill);
         }
+
+        > label > input {
+            position: absolute;
+            opacity: 0;
+            margin: 0;
+            padding: 0;
+            pointer-events: none;
+        }
     }
 }
 
@@ -111,7 +114,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .ltc-radio > label,
-    .ltc-radio > label::before {
+    .ltc-radio > label > input {
         transition: none;
     }
 }
