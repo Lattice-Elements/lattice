@@ -678,6 +678,28 @@ export const fixtures = {
             update: element => { element.value = ['review', 'approved']; }
         }
     },
+    radio: {
+        lattice: {
+            markup: '<ltc-radio value="daily">Daily summary</ltc-radio>',
+            update: element => { element.disabled = true; }
+        }
+    },
+    'radio-button': {
+        lattice: {
+            markup: '<ltc-radio variant="button" value="grid">Grid view</ltc-radio>',
+            update: element => { element.pill = true; }
+        }
+    },
+    'radio-group': {
+        lattice: {
+            markup: `<ltc-radio-group label="Notification frequency" name="frequency" value="daily">
+                <ltc-radio value="daily">Daily</ltc-radio>
+                <ltc-radio value="weekly">Weekly</ltc-radio>
+                <ltc-radio value="never">Never</ltc-radio>
+            </ltc-radio-group>`,
+            update: element => { element.value = 'weekly'; }
+        }
+    },
     tab: {
         lattice: {
             markup: '<ltc-tab value="activity">Activity</ltc-tab>',
