@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId, writeAttribute } from '../../core/shared.js';
+import Localized from '../../mixins/Localized.js';
 import {
     Disabled, SnapThreshold, SplitPanelPosition, SplitPanelPrimary, Vertical,
 } from '../../mixins/properties.js';
@@ -9,7 +10,6 @@ import SplitPanelSnap from './SplitPanelSnap.js';
 import { snapperFor } from './snappers.js';
 import styles from './split-panel.css';
 
-const DEFAULT_LABEL = 'Resize';
 const LARGE_STEP = 10;
 const MIN_TRACK_DIFFERENCE = 0.5;
 const KEY_DIRECTIONS = {
@@ -28,6 +28,7 @@ function roundPercent(value) {
 
 export default class SplitPanelPresenter extends ComponentPresenter.with(
     Disabled,
+    Localized,
     SnapThreshold,
     SplitPanelPosition,
     SplitPanelPrimary,
@@ -115,7 +116,6 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
         divider.setAttribute('role', 'separator');
         divider.setAttribute('aria-valuemin', '0');
         divider.setAttribute('aria-valuemax', '100');
-        divider.setAttribute('aria-label', DEFAULT_LABEL);
         divider.addEventListener('keydown', event => this.handleKeyDown(event));
         this.state.drag = new DividerDrag(this, divider);
         return divider;
@@ -124,6 +124,7 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
     build() {
         if (this.state.built) return;
         super.build();
+        this.localize(this.divider, 'resize');
         this.updatePosition();
         this.updatePrimary();
         this.updateOrientation();

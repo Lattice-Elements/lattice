@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import Localized from '../../mixins/Localized.js';
 import Removable from '../../mixins/Removable.js';
 import {
     Pill,
@@ -9,6 +10,7 @@ import {
 import styles from './tag.css';
 
 export default class TagPresenter extends ComponentPresenter.with(
+    Localized,
     Pill,
     Removable,
     Size,

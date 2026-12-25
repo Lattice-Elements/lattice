@@ -13,7 +13,7 @@ Removable.createRemoveButton = function() {
     const document = this.host.ownerDocument;
     const button = document.createElement('ltc-button');
     button.setAttribute('variant', 'icon');
-    button.setAttribute('aria-label', 'Remove');
+    this.localize(button, 'remove');
     button.dataset.slot = 'remove';
     const icon = document.createElement('ltc-icon');
     icon.setAttribute('library', 'core');

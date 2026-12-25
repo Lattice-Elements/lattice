@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId, writeAttribute } from '../../core/shared.js';
+import Localized from '../../mixins/Localized.js';
 import { Label, LightDismiss, NoHeader, ReflectedOpen } from '../../mixins/properties.js';
 import ModalMode from './ModalMode.js';
 
@@ -15,6 +16,7 @@ function isOutside(event, element) {
 export default class ModalPresenter extends ComponentPresenter.with(
     Label,
     LightDismiss,
+    Localized,
     NoHeader,
     ReflectedOpen,
 ) {
@@ -79,15 +81,16 @@ export default class ModalPresenter extends ComponentPresenter.with(
         const headerActions = this.createPart('div', 'header-actions');
         const body = this.createPart('div', 'body');
         const footer = this.createPart('div', 'footer');
+        const closeButton = this.createCloseButton();
         title.append(labelText);
-        header.append(title, headerActions, this.createCloseButton());
+        header.append(title, headerActions, closeButton);
         dialog.append(header, body, footer);
         dialog.addEventListener('cancel', event => this.handleCancel(event));
         dialog.addEventListener('close', () => this.handleClose());
         dialog.addEventListener('pointerdown', event => this.handlePointerDown(event));
         dialog.addEventListener('click', event => this.handleClick(event));
         Object.assign(this.state, {
-            dialog, title, labelText, headerActions, body, footer,
+            dialog, title, labelText, headerActions, body, footer, closeButton,
         });
     }
 
@@ -101,7 +104,6 @@ export default class ModalPresenter extends ComponentPresenter.with(
         const document = this.host.ownerDocument;
         const button = document.createElement('ltc-button');
         button.setAttribute('variant', 'icon');
-        button.setAttribute('aria-label', 'Close');
         button.dataset.slot = 'close';
         const icon = document.createElement('ltc-icon');
         icon.setAttribute('library', 'core');
@@ -117,6 +119,7 @@ export default class ModalPresenter extends ComponentPresenter.with(
         this.state.title.id = uniqueId(this.host.ownerDocument, labelPrefix);
         super.build();
         this.appendToHost(this.dialog);
+        this.localize(this.state.closeButton, 'close');
         this.updateLabel();
         this.updateLabelling();
         this.updateOpen();

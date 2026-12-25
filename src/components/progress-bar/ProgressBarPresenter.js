@@ -1,14 +1,14 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { writeAttribute } from '../../core/shared.js';
+import Localized from '../../mixins/Localized.js';
 import {
     Label, ProgressColor, ProgressValue, ReflectedIndeterminate,
 } from '../../mixins/properties.js';
 import styles from './progress-bar.css';
 
-const DEFAULT_LABEL = 'Progress';
-
 export default class ProgressBarPresenter extends ComponentPresenter.with(
     Label,
+    Localized,
     ProgressColor,
     ProgressValue,
     ReflectedIndeterminate,
@@ -41,8 +41,13 @@ export default class ProgressBarPresenter extends ComponentPresenter.with(
         writeAttribute(this.host, 'aria-valuenow', this.valueNow);
     }
 
+    applyTerms() {
+        super.applyTerms();
+        this.updateLabel();
+    }
+
     updateLabel() {
         if (!this.state.built) return;
-        this.host.setAttribute('aria-label', this.label || DEFAULT_LABEL);
+        this.host.setAttribute('aria-label', this.label || this.term('progress'));
     }
 };

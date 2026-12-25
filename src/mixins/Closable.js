@@ -11,6 +11,7 @@ Closable.createCloseButton = function() {
     const button = this.host.ownerDocument.createElement('ltc-button');
     button.setAttribute('variant', 'icon');
     button.dataset.slot = 'close';
+    this.localize(button, 'close');
     const icon = this.host.ownerDocument.createElement('ltc-icon');
     icon.setAttribute('library', 'core');
     icon.setAttribute('name', 'close');

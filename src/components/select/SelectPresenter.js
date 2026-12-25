@@ -1,6 +1,7 @@
 import { resolveItems } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
+import Localized from '../../mixins/Localized.js';
 import {
     Label, LabelPosition, MaxOptionsVisible, Multiple, ReflectedName,
     ReflectedRequired, SelectPlaceholder, Size,
@@ -16,6 +17,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     Clearable,
     Label,
     LabelPosition,
+    Localized,
     MaxOptionsVisible,
     Multiple,
     ReflectedName,
@@ -130,7 +132,6 @@ export default class SelectPresenter extends PanelPresenter.with(
         clear.type = 'button';
         clear.className = 'ltc-select-clear';
         clear.tabIndex = -1;
-        clear.ariaLabel = 'Clear';
         trigger.append(display, clear);
         Object.assign(this.state, { label, trigger, display, clear });
     }
@@ -141,6 +142,7 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.state.mode = new Mode(this);
         this.state.popup.append(this.mode.list);
         super.build();
+        this.localize(this.state.clear, 'clearEntry');
         this.state.popup.before(this.trigger, ...this.state.helpText);
         this.updateLabel();
         this.describeWithHelpText();
