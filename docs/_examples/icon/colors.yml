@@ -1,0 +1,9 @@
+name: Colors
+description: Icons inherit the current text color. Set `color` on the icon or a parent to change it.
+source: |-
+  <div style="display: flex; gap: 1rem; font-size: 2rem;">
+    <ltc-icon name="exclamation-triangle" style="color: var(--ltc-color-warning-600);"></ltc-icon>
+    <ltc-icon name="archive" style="color: var(--ltc-color-primary-600);"></ltc-icon>
+    <ltc-icon name="check-circle" style="color: var(--ltc-color-success-600);"></ltc-icon>
+    <ltc-icon name="x-octagon" style="color: var(--ltc-color-danger-600);"></ltc-icon>
+  </div>

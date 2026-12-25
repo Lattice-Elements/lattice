@@ -1,0 +1,25 @@
+name: Menus From Data
+description: |-
+  Call `provision()` to build a menu's items from data. Nested `items`, an array or a
+  function returning one, become submenus that are created when they first open.
+source: |-
+  <ltc-menu class="menu-provision" style="max-width: 200px;"></ltc-menu>
+
+  <script>
+    document.querySelector('.menu-provision').provision({
+      items: [
+        { label: 'Undo', value: 'undo' },
+        { label: 'Redo', value: 'redo' },
+        { isDivider: true },
+        { label: 'Arrange', items: () => [
+          { label: 'Bring to front', value: 'front' },
+          { label: 'Send to back', value: 'back' },
+        ] },
+      ],
+      render(element, item) {
+        element.value = item.value ?? '';
+        element.textContent = item.label;
+      },
+      isDivider: item => item.isDivider,
+    });
+  </script>

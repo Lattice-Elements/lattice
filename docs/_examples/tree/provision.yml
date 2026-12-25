@@ -1,0 +1,21 @@
+name: Trees From Data
+description: |-
+  Call a tree's `provision()` to build its items from data. Each item's `items` become its
+  child items, and `render` fills in each tree item.
+source: |-
+  <ltc-tree class="tree-provision"></ltc-tree>
+
+  <script>
+    document.querySelector('.tree-provision').provision({
+      items: [
+        { label: 'Core set', items: [
+          { label: 'Creatures', items: [{ label: 'Goblin Guide' }, { label: 'Llanowar Elves' }] },
+          { label: 'Spells', items: [{ label: 'Lightning Bolt' }] },
+        ] },
+        { label: 'Expansion', items: [{ label: 'Tokens' }] },
+      ],
+      render(element, item) {
+        element.textContent = item.label;
+      },
+    });
+  </script>

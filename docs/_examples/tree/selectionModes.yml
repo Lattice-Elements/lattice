@@ -1,0 +1,38 @@
+name: Selection Modes
+description: |-
+  Set `selection-mode` to choose how items are selected. `single` selects one item at a
+  time, `multiple` lets users select several items, and `leaf` selects only items without
+  children, so clicking a parent expands or collapses it instead.
+source: |-
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+    <div>
+      <p><code>single</code></p>
+      <ltc-tree selection-mode="single">
+        <ltc-tree-item expanded>Deck
+          <ltc-tree-item>Creatures</ltc-tree-item>
+          <ltc-tree-item>Spells</ltc-tree-item>
+        </ltc-tree-item>
+        <ltc-tree-item>Sideboard</ltc-tree-item>
+      </ltc-tree>
+    </div>
+    <div>
+      <p><code>multiple</code></p>
+      <ltc-tree selection-mode="multiple">
+        <ltc-tree-item expanded>Deck
+          <ltc-tree-item selected>Creatures</ltc-tree-item>
+          <ltc-tree-item selected>Spells</ltc-tree-item>
+        </ltc-tree-item>
+        <ltc-tree-item>Sideboard</ltc-tree-item>
+      </ltc-tree>
+    </div>
+    <div>
+      <p><code>leaf</code></p>
+      <ltc-tree selection-mode="leaf">
+        <ltc-tree-item expanded>Deck
+          <ltc-tree-item>Creatures</ltc-tree-item>
+          <ltc-tree-item>Spells</ltc-tree-item>
+        </ltc-tree-item>
+        <ltc-tree-item>Sideboard</ltc-tree-item>
+      </ltc-tree>
+    </div>
+  </div>
