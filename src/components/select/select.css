@@ -143,6 +143,7 @@
         grid-area: help-text;
         float: inline-start;
         inline-size: 100%;
+        contain: inline-size;
         margin-block-start: var(--ltc-spacing-3x-small);
         color: var(--ltc-color-neutral-600);
         font-size: var(--ltc-select-help-text-font-size);

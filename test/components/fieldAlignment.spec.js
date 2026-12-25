@@ -29,7 +29,7 @@ describe('field alignment on the last baseline', () => {
                 <ltc-option value="a">Alpha</ltc-option>
             </ltc-select>
             <ltc-input placeholder="Help">Help
-                <span data-slot="help-text">Help text that may wrap onto a second line</span>
+                <span data-slot="help-text">Help text long enough that it has to wrap onto a second line</span>
             </ltc-input>
             <ltc-select label="Select help" value="a">
                 <ltc-option value="a">Alpha</ltc-option>
@@ -57,4 +57,17 @@ describe('field alignment on the last baseline', () => {
             expect(checkboxes[1]).toBeCloseTo(checkboxes[0], 0);
         });
     }
+
+    it('wraps help text at the width of the control instead of widening the field', () => {
+        mountRow('border-box');
+        row.style.width = '4000px';
+        const plain = row.querySelector('ltc-input');
+        const field = row.querySelector('ltc-input:has([data-slot="help-text"])');
+        const help = field.querySelector('[data-slot="help-text"]');
+
+        expect(field.getBoundingClientRect().width).toBeCloseTo(
+            plain.getBoundingClientRect().width, 0);
+        expect(help.getBoundingClientRect().height).toBeGreaterThan(
+            parseFloat(getComputedStyle(help).fontSize) * 2);
+    });
 });
