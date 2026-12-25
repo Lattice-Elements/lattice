@@ -1,4 +1,6 @@
 name: Clearable
-description: Add the `clearable` attribute to add a clear button when the input has content.
+description: |-
+  Add the `clearable` attribute to show a clear button while the input has a value.
+  Clearing emits `ltc-clear`, followed by `input` and `change`.
 source: |-
-  <ltc-input clearable placeholder="Clearable"></ltc-input>
+  <ltc-input clearable label="Card name" value="Lightning Bolt"></ltc-input>

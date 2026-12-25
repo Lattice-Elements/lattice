@@ -138,7 +138,8 @@ class ButtonStates extends StateStrategy {
     static label = 'button';
     static selector = [
         'ltc-button:not([data-slot], dialog *)',
-        'button:not([data-slot], ltc-button *, .ltc-select-clear, dialog *)',
+        'button:not([data-slot], ltc-button *, dialog *,'
+            + ' .ltc-select-clear, .ltc-input-clear)',
     ].join(', ');
 
     async states() {

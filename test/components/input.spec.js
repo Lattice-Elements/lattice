@@ -301,4 +301,60 @@ describe('ltc-input', () => {
         expect(control.hasAttribute('readonly')).toBeTrue();
         expect(control.hasAttribute('required')).toBeTrue();
     });
+    describe('clear button', () => {
+        function clearOf(el) {
+            return el.querySelector('.ltc-input-clear');
+        }
+
+        it('creates no clear button unless clearable', () => {
+            const el = mount({ value: 'Bolt' });
+
+            expect(clearOf(el)).toBeNull();
+            el.clearable = true;
+            expect(clearOf(el).hidden).toBeFalse();
+            expect(clearOf(el).getAttribute('aria-label')).toBe('Clear entry');
+            expect(clearOf(el).previousElementSibling).toBe(controlOf(el));
+        });
+
+        it('shows only while there is a value to clear', () => {
+            const el = mount({ clearable: '' });
+
+            expect(clearOf(el).hidden).toBeTrue();
+            controlOf(el).value = 'Bolt';
+            controlOf(el).dispatchEvent(new Event('input', { bubbles: true }));
+            expect(clearOf(el).hidden).toBeFalse();
+            el.value = '';
+            expect(clearOf(el).hidden).toBeTrue();
+            el.value = 'Bolt';
+            el.disabled = true;
+            expect(clearOf(el).hidden).toBeTrue();
+            el.disabled = false;
+            el.setAttribute('readonly', '');
+            expect(clearOf(el).hidden).toBeTrue();
+        });
+
+        it('clears the value, emits ltc-clear, input, and change, and refocuses', () => {
+            const el = mount({ clearable: '', value: 'Bolt' });
+            const events = [];
+            for (const type of ['ltc-clear', 'input', 'change'])
+                el.addEventListener(type, () => events.push(type));
+
+            clearOf(el).click();
+
+            expect(el.value).toBe('');
+            expect(events).toEqual(['ltc-clear', 'input', 'change']);
+            expect(document.activeElement).toBe(controlOf(el));
+            expect(clearOf(el).hidden).toBeTrue();
+        });
+
+        it('keeps a single clear button across reconnects', () => {
+            const el = mount({ clearable: '', value: 'Bolt' });
+
+            el.remove();
+            document.body.append(el);
+            el.clearable = false;
+            el.clearable = true;
+            expect(el.querySelectorAll('.ltc-input-clear').length).toBe(1);
+        });
+    });
 });

@@ -2,6 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import Localized from '../../mixins/Localized.js';
 import Type from '../../mixins/Type.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import {
@@ -24,6 +25,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     InputVariant,
     Label,
     LabelPosition,
+    Localized,
     Max,
     Maxlength,
     Min,
@@ -51,6 +53,7 @@ export default class InputPresenter extends ComponentPresenter.with(
         this.control.setAttribute('type', 'text');
         this.box = this.host.ownerDocument.createElement('div');
         this.box.className = 'ltc-input-box';
+        this.watch('clearable', () => this.updateClearButton());
     }
 
     get slots() {
@@ -90,5 +93,39 @@ export default class InputPresenter extends ComponentPresenter.with(
         this.host.append(this.box);
         super.build();
         this.updateLabel();
+        this.updateClearButton();
+    }
+
+    updateClearButton() {
+        if (!this.state.built) return;
+        if (this.clearable) this.state.clear ??= this.createClearButton();
+        this.syncClearButton();
+    }
+
+    createClearButton() {
+        const clear = this.host.ownerDocument.createElement('button');
+        clear.type = 'button';
+        clear.className = 'ltc-input-clear';
+        clear.tabIndex = -1;
+        this.localize(clear, 'clearEntry');
+        clear.addEventListener('click', () => this.clearValue());
+        this.control.addEventListener('input', () => this.syncClearButton());
+        this.watch(['value', 'disabled', 'readonly'], () => this.syncClearButton());
+        this.control.after(clear);
+        return clear;
+    }
+
+    syncClearButton() {
+        const { clear } = this.state;
+        if (!clear) return;
+        clear.hidden = !this.clearable || this.disabled || this.readonly || !this.value;
+    }
+
+    clearValue() {
+        this.value = '';
+        this.emit('ltc-clear');
+        this.control.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+        this.control.dispatchEvent(new Event('change', { bubbles: true }));
+        this.control.focus();
     }
 };
