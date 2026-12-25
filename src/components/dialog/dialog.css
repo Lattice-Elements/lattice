@@ -1,0 +1,121 @@
+.ltc-dialog {
+    display: contents;
+
+    &[no-header] > dialog > header {
+        display: none;
+    }
+
+    > dialog {
+        --ltc-dialog-margin: var(--ltc-spacing-large);
+        box-sizing: border-box;
+        inline-size: var(--ltc-dialog-width, 31rem);
+        max-inline-size: calc(100% - 2 * var(--ltc-dialog-margin));
+        max-block-size: calc(100% - 2 * var(--ltc-dialog-margin));
+        padding: 0;
+        border: none;
+        border-radius: var(--ltc-border-radius-medium);
+        background-color: var(--ltc-dialog-background, var(--ltc-color-neutral-0));
+        box-shadow: var(--ltc-shadow-x-large);
+        color: inherit;
+        font-family: var(--ltc-font-sans);
+        font-size: var(--ltc-font-size-medium);
+        opacity: 0;
+        scale: 0.8;
+        transition:
+            opacity var(--ltc-transition-medium) ease,
+            scale var(--ltc-transition-medium) ease,
+            display var(--ltc-transition-medium) allow-discrete,
+            overlay var(--ltc-transition-medium) allow-discrete;
+
+        &[open] {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            scale: 1;
+
+            @starting-style {
+                opacity: 0;
+                scale: 0.8;
+            }
+        }
+
+        &:focus-visible {
+            outline: none;
+        }
+
+        &::backdrop {
+            background-color: transparent;
+            transition:
+                background-color var(--ltc-transition-medium) ease,
+                display var(--ltc-transition-medium) allow-discrete,
+                overlay var(--ltc-transition-medium) allow-discrete;
+        }
+
+        &[open]::backdrop {
+            background-color: var(--ltc-overlay-background-color);
+
+            @starting-style {
+                background-color: transparent;
+            }
+        }
+
+        > header {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: var(--ltc-spacing-2x-small);
+            padding:
+                var(--ltc-dialog-header-spacing, var(--ltc-spacing-large))
+                var(--ltc-dialog-header-spacing, var(--ltc-spacing-large))
+                0;
+
+            > [data-slot="label"] {
+                flex: 1 1 auto;
+                min-block-size: 1lh;
+                margin: 0;
+                font-size: var(--ltc-font-size-large);
+                font-weight: var(--ltc-font-weight-normal);
+                line-height: var(--ltc-line-height-dense);
+            }
+
+            > [data-slot="header-actions"] {
+                display: flex;
+                gap: var(--ltc-spacing-2x-small);
+
+                &:empty {
+                    display: none;
+                }
+            }
+        }
+
+        > [data-slot="body"] {
+            flex: 1 1 auto;
+            overflow: auto;
+            overscroll-behavior: contain;
+            padding: var(--ltc-dialog-body-spacing, var(--ltc-spacing-large));
+        }
+
+        > [data-slot="footer"] {
+            display: flex;
+            flex: 0 0 auto;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: var(--ltc-spacing-x-small);
+            padding:
+                0
+                var(--ltc-dialog-footer-spacing, var(--ltc-spacing-large))
+                var(--ltc-dialog-footer-spacing, var(--ltc-spacing-large));
+
+            &:empty {
+                display: none;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        > dialog,
+        > dialog::backdrop {
+            transition: none;
+        }
+    }
+}

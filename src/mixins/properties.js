@@ -74,6 +74,7 @@ export const LabelPosition = Attribute(
 );
 export const IconName = Attribute('name');
 export const Label = Attribute('label');
+export const LightDismiss = Attribute('lightDismiss', attributePresence, 'light-dismiss');
 export const Library = Attribute('library', fallback('default'));
 export const Max = ControlAttribute('max');
 export const Maxlength = ControlAttribute('maxlength');
@@ -88,6 +89,7 @@ export const Min = ControlAttribute('min');
 export const Minlength = ControlAttribute('minlength');
 export const Multiple = Attribute('multiple', attributePresence);
 export const Name = ControlAttribute('name');
+export const NoHeader = Attribute('noHeader', attributePresence, 'no-header');
 export const Open = ControlProperty('open', booleanValue);
 export const Pattern = ControlAttribute('pattern');
 export const Pill = Attribute('pill', attributePresence);
