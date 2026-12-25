@@ -1,0 +1,128 @@
+import '../../src/all.js';
+import geometryStyles from '../../src/theme/geometry.css';
+import transitionStyles from '../../src/theme/transitions.css';
+import typographyStyles from '../../src/theme/typography.css';
+
+describe('ltc-tag', () => {
+    let container;
+    let style;
+
+    beforeAll(() => {
+        style = document.createElement('style');
+        style.textContent = [geometryStyles, transitionStyles, typographyStyles].join('\n');
+        document.head.append(style);
+    });
+
+    afterAll(() => style.remove());
+
+    function mount(markup) {
+        container = document.createElement('div');
+        container.innerHTML = markup;
+        document.body.append(container);
+        return container.firstElementChild;
+    }
+
+    function removeButton(tag) {
+        return tag.querySelector(':scope > [data-slot="remove"]');
+    }
+
+    afterEach(() => container?.remove());
+
+    it('defaults to a neutral, medium, filled-outline tag', () => {
+        const tag = mount('<ltc-tag>Keyword</ltc-tag>');
+
+        expect(tag.color).toBe('neutral');
+        expect(tag.size).toBe('medium');
+        expect(tag.variant).toBe('filled-outline');
+        expect(tag.pill).toBeFalse();
+        expect(tag.removable).toBeFalse();
+    });
+
+    it('round-trips its attributes and properties', () => {
+        const tag = mount('<ltc-tag color="danger" variant="accent" pill>Keyword</ltc-tag>');
+        expect(tag.color).toBe('danger');
+        expect(tag.variant).toBe('accent');
+        expect(tag.pill).toBeTrue();
+
+        tag.color = 'success';
+        tag.size = 'small';
+        tag.pill = false;
+        expect(tag.getAttribute('color')).toBe('success');
+        expect(tag.getAttribute('size')).toBe('small');
+        expect(tag.hasAttribute('pill')).toBeFalse();
+    });
+
+    it('places a prefix before the label', () => {
+        const tag = mount(`<ltc-tag>
+            Keyword<ltc-icon data-slot="prefix" library="core" name="check"></ltc-icon>
+        </ltc-tag>`);
+
+        expect(tag.firstElementChild.dataset.slot).toBe('prefix');
+        expect(tag.querySelector('[data-slot="body"]').textContent.trim()).toBe('Keyword');
+    });
+
+    it('shows a labelled, focusable remove button that emits ltc-remove', () => {
+        const tag = mount('<ltc-tag removable>Keyword</ltc-tag>');
+        const button = removeButton(tag);
+        const removals = [];
+        container.addEventListener('ltc-remove', event => removals.push(event.target));
+
+        expect(button.querySelector('button').getAttribute('aria-label')).toBe('Remove');
+        button.querySelector('button').focus();
+        expect(document.activeElement).toBe(button.querySelector('button'));
+
+        button.querySelector('button').click();
+        expect(removals).toEqual([tag]);
+        expect(tag.isConnected).toBeTrue();
+    });
+
+    it('adds and removes the remove button with the removable property', () => {
+        const tag = mount('<ltc-tag>Keyword</ltc-tag>');
+        expect(removeButton(tag)).toBeNull();
+
+        tag.removable = true;
+        expect(removeButton(tag)).not.toBeNull();
+
+        tag.removable = false;
+        expect(removeButton(tag)).toBeNull();
+    });
+
+    it('takes a removable property set before upgrade', () => {
+        container = document.createElement('div');
+        const tag = document.createElement('ltc-tag');
+        tag.removable = true;
+        tag.textContent = 'Keyword';
+        container.append(tag);
+        document.body.append(container);
+
+        expect(removeButton(tag)).not.toBeNull();
+    });
+
+    it('keeps one remove button and one label across reconnects', () => {
+        const tag = mount('<ltc-tag removable>Keyword</ltc-tag>');
+
+        tag.remove();
+        container.append(tag);
+        tag.remove();
+        tag.removable = false;
+        tag.removable = true;
+        container.append(tag);
+
+        expect(tag.querySelectorAll(':scope > [data-slot="remove"]').length).toBe(1);
+        expect(tag.querySelectorAll(':scope > [data-slot="body"]').length).toBe(1);
+    });
+
+    it('fits its remove button inside the tag at every size', () => {
+        container = document.createElement('div');
+        container.innerHTML = ['small', 'medium', 'large']
+            .map(size => `<ltc-tag size="${size}" removable>Keyword</ltc-tag>`).join('');
+        document.body.append(container);
+
+        for (const tag of container.children) {
+            const button = removeButton(tag).querySelector('button').getBoundingClientRect();
+            const box = tag.getBoundingClientRect();
+            expect(button.top).toBeGreaterThanOrEqual(box.top);
+            expect(button.bottom).toBeLessThanOrEqual(box.bottom);
+        }
+    });
+});

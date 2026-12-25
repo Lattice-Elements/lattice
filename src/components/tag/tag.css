@@ -1,0 +1,143 @@
+.ltc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    box-sizing: border-box;
+    height: var(--ltc-tag-height);
+    padding: 0 var(--ltc-tag-spacing);
+    border: solid 1px var(--ltc-tag-border-color);
+    border-radius: var(--ltc-tag-border-radius);
+    background-color: var(--ltc-tag-background-color);
+    color: var(--ltc-tag-color);
+    font-family: var(--ltc-font-sans);
+    font-size: var(--ltc-tag-font-size);
+    font-weight: var(--ltc-font-weight-normal);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+
+    /* SIZE */
+    &[size="small"] {
+        --ltc-tag-height: 1.5rem;
+        --ltc-tag-spacing: var(--ltc-spacing-x-small);
+        --ltc-tag-font-size: var(--ltc-font-size-x-small);
+        --ltc-tag-border-radius: var(--ltc-border-radius-small);
+    }
+
+    &[size="medium"],
+    &:not([size]) {
+        --ltc-tag-height: 2rem;
+        --ltc-tag-spacing: var(--ltc-spacing-small);
+        --ltc-tag-font-size: var(--ltc-font-size-small);
+        --ltc-tag-border-radius: var(--ltc-border-radius-medium);
+    }
+
+    &[size="large"] {
+        --ltc-tag-height: 2.5rem;
+        --ltc-tag-spacing: var(--ltc-spacing-medium);
+        --ltc-tag-font-size: var(--ltc-font-size-medium);
+        --ltc-tag-border-radius: var(--ltc-border-radius-large);
+    }
+
+    &[pill] {
+        --ltc-tag-border-radius: var(--ltc-border-radius-pill);
+    }
+
+    /* COLOR */
+    &[color="neutral"],
+    &:not([color]) {
+        --ltc-tag-tint: var(--ltc-color-neutral-50);
+        --ltc-tag-edge: var(--ltc-color-neutral-200);
+        --ltc-tag-solid: var(--ltc-color-neutral-600);
+        --ltc-tag-ink: var(--ltc-color-neutral-800);
+    }
+
+    &[color="primary"] {
+        --ltc-tag-tint: var(--ltc-color-primary-50);
+        --ltc-tag-edge: var(--ltc-color-primary-200);
+        --ltc-tag-solid: var(--ltc-color-primary-600);
+        --ltc-tag-ink: var(--ltc-color-primary-800);
+    }
+
+    &[color="success"] {
+        --ltc-tag-tint: var(--ltc-color-success-50);
+        --ltc-tag-edge: var(--ltc-color-success-200);
+        --ltc-tag-solid: var(--ltc-color-success-600);
+        --ltc-tag-ink: var(--ltc-color-success-800);
+    }
+
+    &[color="warning"] {
+        --ltc-tag-tint: var(--ltc-color-warning-50);
+        --ltc-tag-edge: var(--ltc-color-warning-200);
+        --ltc-tag-solid: var(--ltc-color-warning-600);
+        --ltc-tag-ink: var(--ltc-color-warning-800);
+    }
+
+    &[color="danger"] {
+        --ltc-tag-tint: var(--ltc-color-danger-50);
+        --ltc-tag-edge: var(--ltc-color-danger-200);
+        --ltc-tag-solid: var(--ltc-color-danger-600);
+        --ltc-tag-ink: var(--ltc-color-danger-800);
+    }
+
+    /* VARIANT */
+    &[variant="filled-outline"],
+    &:not([variant]) {
+        --ltc-tag-background-color: var(--ltc-tag-tint);
+        --ltc-tag-border-color: var(--ltc-tag-edge);
+        --ltc-tag-color: var(--ltc-tag-ink);
+    }
+
+    &[variant="filled"] {
+        --ltc-tag-background-color: var(--ltc-tag-tint);
+        --ltc-tag-border-color: var(--ltc-tag-tint);
+        --ltc-tag-color: var(--ltc-tag-ink);
+    }
+
+    &[variant="outline"] {
+        --ltc-tag-background-color: transparent;
+        --ltc-tag-border-color: var(--ltc-tag-solid);
+        --ltc-tag-color: var(--ltc-tag-ink);
+    }
+
+    &[variant="accent"] {
+        --ltc-tag-background-color: var(--ltc-tag-solid);
+        --ltc-tag-border-color: var(--ltc-tag-solid);
+        --ltc-tag-color: var(--ltc-color-neutral-0);
+    }
+
+    /* children */
+    > [data-slot="prefix"] {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    > img[data-slot="prefix"] {
+        block-size: 1.25em;
+        inline-size: auto;
+        border-radius: var(--ltc-border-radius-small);
+        object-fit: cover;
+    }
+
+    > .ltc-button[variant="icon"] {
+        --ltc-button-height: auto;
+        --ltc-button-icon-padding: 0;
+        --ltc-button-icon-hover-color: currentColor;
+        flex: none;
+        opacity: 0.7;
+        transition: var(--ltc-transition-fast) opacity;
+
+        &:hover,
+        &:focus-within {
+            opacity: 1;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ltc-tag > .ltc-button[variant="icon"] {
+        transition: none;
+    }
+}

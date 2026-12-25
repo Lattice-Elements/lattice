@@ -27,6 +27,7 @@ export {
 } from './components/select/SelectPresenter.js';
 export { default as TabPresenter } from './components/tab/TabPresenter.js';
 export { default as TabsPresenter } from './components/tabs/TabsPresenter.js';
+export { default as TagPresenter } from './components/tag/TagPresenter.js';
 export {
     default as TooltipPresenter
 } from './components/tooltip/TooltipPresenter.js';
