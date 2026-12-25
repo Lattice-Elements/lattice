@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { writeAttribute } from '../../core/shared.js';
 import Chevron from '../../mixins/Chevron.js';
 import { Disabled, Expanded, Value, Selected } from '../../mixins/properties.js';
 import styles from './treeItem.css';
@@ -13,11 +14,18 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     static styles = styles;
 
     static get methods() {
-        return ['select', 'deselect', 'append'];
+        return ['select', 'deselect', 'append', 'focus'];
     }
 
     static get getters() {
         return ['selectionValue'];
+    }
+
+    constructor(host) {
+        super(host);
+        this.watch('expanded', () => this.updateExpanded());
+        this.watch('selected', () => this.updateSelected());
+        this.watch('disabled', () => this.updateDisabled());
     }
 
     connected() {
@@ -26,12 +34,23 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         this.parentTreeItem = owner?.nodes === branch ? owner : null;
         this.syncChevron();
         this.parentTreeItem?.syncChevron();
+        this.state.tree = this.findTree();
+        this.state.tree?.adoptItem(this.host);
+    }
+
+    findTree() {
+        if (this.parentTreeItem) return this.parentTreeItem.state.tree;
+        const parent = this.host.parentElement;
+        if (parent?.hasAttribute('data-tree-root')) return parent.presenter;
+        return this.host.closest('[data-tree-root]')?.presenter;
     }
 
     disconnected() {
         const previousParent = this.parentTreeItem;
         this.parentTreeItem = null;
         previousParent?.syncChevron();
+        this.state.tree?.releaseItem(this.host);
+        this.state.tree = null;
     }
 
     attachChevron() {
@@ -46,6 +65,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
 
     syncChevron() {
         if (!this.body) return;
+        this.updateAriaExpanded();
         if (this.hasChildren)
             return this.attachChevron();
         this.state.chevron?.remove();
@@ -86,8 +106,40 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     }
 
     build() {
+        if (this.state.built) return;
         super.build();
+        this.host.setAttribute('role', 'treeitem');
         if (this.hasChildren) this.attachChevron();
+        this.updateAriaExpanded();
+        if (this.selected) this.updateSelected();
+        if (this.disabled) this.updateDisabled();
+    }
+
+    updateExpanded() {
+        if (!this.state.built) return;
+        this.updateAriaExpanded();
+        this.emit(this.expanded ? 'ltc-expand' : 'ltc-collapse');
+    }
+
+    updateAriaExpanded() {
+        if (!this.hasChildren) return this.host.removeAttribute('aria-expanded');
+        this.nodes.setAttribute('role', 'group');
+        this.host.setAttribute('aria-expanded', String(this.expanded));
+    }
+
+    updateSelected() {
+        if (!this.state.built) return;
+        writeAttribute(this.host, 'aria-selected', this.selected ? 'true' : null);
+    }
+
+    updateDisabled() {
+        if (!this.state.built) return;
+        writeAttribute(this.host, 'aria-disabled', this.disabled ? 'true' : null);
+    }
+
+    focus(options) {
+        if (!this.host.hasAttribute('tabindex')) this.host.tabIndex = -1;
+        HTMLElement.prototype.focus.call(this.host, options);
     }
 
     toggle() {

@@ -172,3 +172,155 @@ describe('ltc-tree provision', () => {
         expect(sets.querySelectorAll('ltc-tree-item').length).toBe(0);
     });
 });
+
+describe('ltc-tree keyboard and ARIA', () => {
+    const containers = [];
+
+    afterEach(() => {
+        for (const container of containers.splice(0)) container.remove();
+    });
+
+    function mount(attributes = '', items = DEFAULT_ITEMS) {
+        const container = document.createElement('div');
+        container.innerHTML = `<ltc-tree ${attributes}>${items}</ltc-tree>`;
+        document.body.append(container);
+        containers.push(container);
+        return container.firstElementChild;
+    }
+
+    const DEFAULT_ITEMS = `
+        <ltc-tree-item value="a">A
+            <ltc-tree-item value="a1">A1</ltc-tree-item>
+            <ltc-tree-item value="a2">A2</ltc-tree-item>
+        </ltc-tree-item>
+        <ltc-tree-item value="b" disabled>B</ltc-tree-item>
+        <ltc-tree-item value="c">C</ltc-tree-item>`;
+
+    function item(tree, value) {
+        return tree.querySelector(`ltc-tree-item[value="${value}"]`);
+    }
+
+    function press(key) {
+        document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {
+            key, bubbles: true, cancelable: true,
+        }));
+        return document.activeElement.getAttribute('value');
+    }
+
+    function tabStops(tree) {
+        return [...tree.querySelectorAll('[tabindex="0"]')].map(node => node.getAttribute('value'));
+    }
+
+    it('exposes tree, treeitem, and group roles with their states', () => {
+        const tree = mount('selection-mode="multiple"');
+        const parent = item(tree, 'a');
+
+        expect(tree.getAttribute('role')).toBe('tree');
+        expect(tree.getAttribute('aria-multiselectable')).toBe('true');
+        expect(parent.getAttribute('role')).toBe('treeitem');
+        expect(parent.querySelector('[data-slot="nodes"]').getAttribute('role')).toBe('group');
+        expect(parent.getAttribute('aria-expanded')).toBe('false');
+        expect(item(tree, 'c').hasAttribute('aria-expanded')).toBeFalse();
+        expect(item(tree, 'b').getAttribute('aria-disabled')).toBe('true');
+        expect(item(tree, 'c').hasAttribute('aria-selected')).toBeFalse();
+
+        parent.expanded = true;
+        item(tree, 'c').click();
+        tree.selectionMode = 'single';
+
+        expect(parent.getAttribute('aria-expanded')).toBe('true');
+        expect(item(tree, 'c').getAttribute('aria-selected')).toBe('true');
+        expect(tree.hasAttribute('aria-multiselectable')).toBeFalse();
+    });
+
+    it('keeps one tab stop, preferring a visible selected item', () => {
+        expect(tabStops(mount())).toEqual(['a']);
+        expect(tabStops(mount('', DEFAULT_ITEMS.replace('value="c"', 'value="c" selected'))))
+            .toEqual(['c']);
+        expect(tabStops(mount('', DEFAULT_ITEMS.replace('value="a1"', 'value="a1" selected'))))
+            .toEqual(['a']);
+    });
+
+    it('moves through visible, enabled items without wrapping', () => {
+        const tree = mount();
+        item(tree, 'a').focus();
+
+        expect(press('ArrowDown')).toBe('c');
+        expect(press('ArrowDown')).toBe('c');
+        expect(press('Home')).toBe('a');
+        expect(press('ArrowUp')).toBe('a');
+        expect(press('End')).toBe('c');
+        expect(tabStops(tree)).toEqual(['c']);
+    });
+
+    it('expands and enters with the inward arrow and collapses and leaves with the outward one', () => {
+        const tree = mount();
+        const parent = item(tree, 'a');
+        parent.focus();
+
+        expect(press('ArrowRight')).toBe('a');
+        expect(parent.expanded).toBeTrue();
+        expect(press('ArrowRight')).toBe('a1');
+        expect(press('ArrowDown')).toBe('a2');
+        expect(press('ArrowRight')).toBe('a2');
+        expect(press('ArrowLeft')).toBe('a');
+        expect(press('ArrowLeft')).toBe('a');
+        expect(parent.expanded).toBeFalse();
+    });
+
+    it('flips the inward and outward arrows in right-to-left trees', () => {
+        const tree = mount('dir="rtl"');
+        item(tree, 'a').focus();
+
+        press('ArrowLeft');
+        expect(item(tree, 'a').expanded).toBeTrue();
+        expect(press('ArrowLeft')).toBe('a1');
+        expect(press('ArrowRight')).toBe('a');
+    });
+
+    it('selects the focused item with Enter and Space', () => {
+        const tree = mount('selection-mode="multiple"');
+        item(tree, 'a').focus();
+
+        press('Enter');
+        press('End');
+        press(' ');
+
+        expect(tree.selection).toEqual(['a', 'c']);
+    });
+
+    it('moves focus to an item that collapses around the focused child', () => {
+        const tree = mount('', DEFAULT_ITEMS.replace('value="a"', 'value="a" expanded'));
+        const parent = item(tree, 'a');
+        item(tree, 'a2').focus();
+
+        parent.expanded = false;
+
+        expect(document.activeElement).toBe(parent);
+        expect(tabStops(tree)).toEqual(['a']);
+    });
+
+    it('moves the tab stop to the first item when the current item is removed', () => {
+        const tree = mount();
+        item(tree, 'c').focus();
+
+        item(tree, 'c').remove();
+
+        expect(tabStops(tree)).toEqual(['a']);
+    });
+
+    it('emits ltc-expand and ltc-collapse for every change after it builds', () => {
+        const events = [];
+        const listener = event => events.push(`${event.type}:${event.target.value}`);
+        document.addEventListener('ltc-expand', listener);
+        document.addEventListener('ltc-collapse', listener);
+        const tree = mount('', DEFAULT_ITEMS.replace('value="a"', 'value="a" expanded'));
+
+        item(tree, 'a').expanded = false;
+        item(tree, 'a').expanded = true;
+        document.removeEventListener('ltc-expand', listener);
+        document.removeEventListener('ltc-collapse', listener);
+
+        expect(events).toEqual(['ltc-collapse:a', 'ltc-expand:a']);
+    });
+});

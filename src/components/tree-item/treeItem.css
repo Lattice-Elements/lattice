@@ -67,6 +67,15 @@
         }
     }
 
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible > [data-slot="body"] {
+        outline: var(--ltc-focus-ring);
+        outline-offset: calc(-1 * var(--ltc-focus-ring-width));
+    }
+
     &[selected] > [data-slot="body"] {
         border-inline-start-color: var(--ltc-color-primary-600);
         background: var(--ltc-color-neutral-100);

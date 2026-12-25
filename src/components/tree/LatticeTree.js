@@ -5,7 +5,11 @@ import TreePresenter from './TreePresenter.js';
 /*
  * @name Tree
  * @tag ltc-tree
- * @description Trees provide a way to present hierarchical data or controls.
+ * @description Trees provide a way to present hierarchical data or controls. The tree
+ * is one tab stop: the up and down arrows move between visible items, the right arrow
+ * expands an item or moves to its first child, the left arrow collapses an item or
+ * moves to its parent, Home and End move to the first and last items, and Enter or
+ * Space selects the focused item.
  *
  * @default-slot body - The tree's content.
  *
