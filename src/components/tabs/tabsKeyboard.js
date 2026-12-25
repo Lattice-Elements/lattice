@@ -6,8 +6,8 @@ const STEP_KEYS = {
 const KEY_ACTIONS = {
     'Home': tabs => tabs.focusFirstItem(),
     'End': tabs => tabs.focusLastItem(),
-    'Enter': (tabs, tab) => tabs.chooseTab(tab),
-    ' ': (tabs, tab) => tabs.chooseTab(tab),
+    'Enter': (tabs, tab) => tabs.chooseTab(tab, 'keyboard'),
+    ' ': (tabs, tab) => tabs.chooseTab(tab, 'keyboard'),
 };
 
 function stepAction(step) {

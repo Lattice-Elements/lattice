@@ -21,8 +21,6 @@ export default class TreePresenter extends ComponentPresenter.with(
         return ['provision'];
     }
 
-    #selection = [];
-
     constructor(host) {
         super(host);
         this.watch('selectionMode', () => this.updateMultiselectable());
@@ -68,8 +66,6 @@ export default class TreePresenter extends ComponentPresenter.with(
     }
 
     provision(provision) {
-        this.clear();
-        this.#selection = [];
         this.host.replaceChildren(...this.provisionItems(provision));
     }
 
@@ -78,37 +74,54 @@ export default class TreePresenter extends ComponentPresenter.with(
         return provisionNodes(this.host.ownerDocument, provision, 'ltc-tree-item', nest);
     }
 
+    get selectedItems() {
+        return this.rovingItems.filter(item => item.selected);
+    }
+
     get selection() {
-        return this.#selection.map(node => node.selectionValue);
+        return this.selectedItems.map(item => item.selectionValue);
     }
 
-    set selection(nodes) {
-        this.clear();
-        for (const node of nodes)
-            node.select();
-        this.#selection = nodes;
-        this.emit('ltc-selection-change', { selection: this.selection });
-        publishSelection(this.host, this.selection);
-    }
-
-    clear() {
-        if (!this.#selection) return;
-        for (const node of this.#selection)
-            node.deselect();
-    }
-
-    getNewSelection(node) {
-        if (this.selectionMode === 'single') return [node];
+    getNewSelection(item) {
+        if (this.selectionMode === 'single') return [item];
         if (this.selectionMode === 'leaf')
-            return node.isLeaf ? [node] : [];
-        const oldSelection = this.#selection;
-        return oldSelection.includes(node)
-            ? oldSelection.filter(n => n !== node)
-            : [...oldSelection, node];
+            return item.isLeaf ? [item] : [];
+        const selection = this.selectedItems;
+        return item.selected
+            ? selection.filter(selected => selected !== item)
+            : [...selection, item];
     }
 
-    chooseItem(item) {
-        this.selection = this.getNewSelection(item);
+    chooseItem(item, source) {
+        const selection = new Set(this.getNewSelection(item));
+        this.changeSelection(source, () => this.applySelection(selection));
+    }
+
+    applySelection(selection) {
+        for (const item of this.selectedItems)
+            if (!selection.has(item)) item.deselect();
+        for (const item of selection)
+            item.select();
+    }
+
+    changeSelection(source, change) {
+        this.state.changingSelection = true;
+        this.state.selectionChanged = false;
+        change();
+        this.state.changingSelection = false;
+        if (this.state.selectionChanged) this.announceSelection(source);
+    }
+
+    noteSelectionChange() {
+        if (!this.state.built) return;
+        this.state.selectionChanged = true;
+        if (!this.state.changingSelection) this.announceSelection('api');
+    }
+
+    announceSelection(source) {
+        const selection = this.selection;
+        this.emit('ltc-selection-change', { selection, source });
+        publishSelection(this.host, selection);
     }
 
     setCurrentItem(item) {
@@ -162,7 +175,7 @@ export default class TreePresenter extends ComponentPresenter.with(
     handleClick(event) {
         const node = event.target.closest(ITEM_SELECTOR);
         if (!node) return;
-        this.chooseItem(node);
+        this.chooseItem(node, 'pointer');
         if (this.canFocusItem(node)) this.focusItem(node);
     }
 

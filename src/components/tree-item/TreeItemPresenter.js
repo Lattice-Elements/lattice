@@ -111,7 +111,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         this.host.setAttribute('role', 'treeitem');
         if (this.hasChildren) this.attachChevron();
         this.updateAriaExpanded();
-        if (this.selected) this.updateSelected();
+        if (this.selected) this.updateAriaSelected();
         if (this.disabled) this.updateDisabled();
     }
 
@@ -129,6 +129,11 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
 
     updateSelected() {
         if (!this.state.built) return;
+        this.updateAriaSelected();
+        this.state.tree?.noteSelectionChange();
+    }
+
+    updateAriaSelected() {
         writeAttribute(this.host, 'aria-selected', this.selected ? 'true' : null);
     }
 

@@ -8,7 +8,9 @@ import TabsPresenter from './TabsPresenter.js';
  * @description Tabs choose one value from a row or column of `ltc-tab` elements.
  * Give them a `publish` key and list it in a router's `subscribe` to show the
  * matching `ltc-view`, wherever the router sits in the document. Tabs label the
- * views they control as tab panels for assistive technology.
+ * views they control as tab panels for assistive technology. Every change to the
+ * chosen tab emits ltc-selection-change whose detail.source is pointer, keyboard, or
+ * api.
  *
  * @default-slot body - The `ltc-tab` choices, plus any other content for the tab bar.
  *

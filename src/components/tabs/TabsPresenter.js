@@ -29,7 +29,8 @@ export default class TabsPresenter extends ComponentPresenter.with(
 
     constructor(host) {
         super(host);
-        this.watch('value', () => this.applyValue());
+        this.state.valueSource = 'api';
+        this.watch('value', () => this.updateValue());
         this.watch('placement', () => this.updateOrientation());
         host.addEventListener('click', event => this.handleClick(event));
         host.addEventListener('keydown', event => this.handleKeyDown(event));
@@ -79,13 +80,30 @@ export default class TabsPresenter extends ComponentPresenter.with(
     adoptInitialValue() {
         const value = this.initialValue;
         if (value === this.value) return this.applyValue();
+        this.changeValue(value, null);
+    }
+
+    changeValue(value, source) {
+        this.state.valueSource = source;
         this.value = value;
+        this.state.valueSource = 'api';
+    }
+
+    updateValue() {
+        if (!this.state.built) return;
+        this.applyValue();
+        this.announceValue();
     }
 
     applyValue() {
-        if (!this.state.built) return;
         this.syncTabs();
         this.publish();
+    }
+
+    announceValue() {
+        const source = this.state.valueSource;
+        if (!source) return;
+        this.emit('ltc-selection-change', { selection: this.selection, source });
     }
 
     syncTabs() {
@@ -107,21 +125,18 @@ export default class TabsPresenter extends ComponentPresenter.with(
         this.host.setAttribute('aria-orientation', this.orientation);
     }
 
-    chooseTab(tab) {
+    chooseTab(tab, source) {
         if (!tab || !isEnabledTab(tab)) return;
-        const value = tabValue(tab);
-        if (value === this.value) return;
-        this.value = value;
-        this.emit('ltc-selection-change', { selection: this.selection });
+        this.changeValue(tabValue(tab), source);
     }
 
     focusItem(tab) {
         super.focusItem(tab);
-        if (tab && this.activation === 'auto') this.chooseTab(tab);
+        if (tab && this.activation === 'auto') this.chooseTab(tab, 'keyboard');
     }
 
     handleClick(event) {
-        this.chooseTab(closestTab(this.host, event.target));
+        this.chooseTab(closestTab(this.host, event.target), 'pointer');
     }
 
     handleKeyDown(event) {

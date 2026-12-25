@@ -3,8 +3,8 @@ const KEY_ACTIONS = {
     'ArrowUp': (tree, item) => tree.focusItemNear(item, -1),
     'Home': tree => tree.focusFirstItem(),
     'End': tree => tree.focusLastItem(),
-    'Enter': (tree, item) => tree.chooseItem(item),
-    ' ': (tree, item) => tree.chooseItem(item),
+    'Enter': (tree, item) => tree.chooseItem(item, 'keyboard'),
+    ' ': (tree, item) => tree.chooseItem(item, 'keyboard'),
 };
 
 const INWARD = (tree, item) => tree.expandOrEnter(item);

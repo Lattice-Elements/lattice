@@ -143,6 +143,74 @@ describe('ltc-tree selection values', () => {
     });
 });
 
+describe('ltc-tree selection changes', () => {
+    let tree;
+    let changes;
+
+    function mount(attributes = '') {
+        tree = document.createElement('ltc-tree');
+        tree.innerHTML = `
+            <ltc-tree-item value="a" selected>A</ltc-tree-item>
+            <ltc-tree-item value="b">B</ltc-tree-item>
+            <ltc-tree-item value="c">C</ltc-tree-item>`;
+        for (const [name, value] of Object.entries(attributes))
+            tree.setAttribute(name, value);
+        changes = [];
+        tree.addEventListener('ltc-selection-change', event => changes.push(event.detail));
+        document.body.append(tree);
+        return tree;
+    }
+
+    function item(value) {
+        return tree.querySelector(`ltc-tree-item[value="${value}"]`);
+    }
+
+    afterEach(() => tree.remove());
+
+    it('derives the selection from declared selected items without reporting it', () => {
+        mount();
+        expect(tree.selection).toEqual(['a']);
+        expect(changes).toEqual([]);
+    });
+
+    it('reports one change for a click that moves a single selection', () => {
+        mount();
+        item('b').click();
+        item('b').click();
+        expect(changes).toEqual([{ selection: ['b'], source: 'pointer' }]);
+    });
+
+    it('reports keyboard choices with the keyboard source', () => {
+        mount({ 'selection-mode': 'multiple' });
+        item('c').dispatchEvent(new KeyboardEvent('keydown', {
+            key: 'Enter', bubbles: true, cancelable: true,
+        }));
+        expect(changes).toEqual([{ selection: ['a', 'c'], source: 'keyboard' }]);
+    });
+
+    it('reports items selected in code with the api source', () => {
+        mount({ 'selection-mode': 'multiple' });
+        item('c').select();
+        item('a').selected = false;
+        expect(changes).toEqual([
+            { selection: ['a', 'c'], source: 'api' },
+            { selection: ['c'], source: 'api' },
+        ]);
+        expect(tree.selection).toEqual(['c']);
+    });
+
+    it('publishes changes made in code to subscribers', () => {
+        mount({ publish: 'pages' });
+        const router = document.createElement('div');
+        router.setAttribute('subscribe', 'pages');
+        router.onSelectionChange = jasmine.createSpy('onSelectionChange');
+        document.body.append(router);
+        item('b').select();
+        router.remove();
+        expect(router.onSelectionChange).toHaveBeenCalledWith(['a', 'b'], tree);
+    });
+});
+
 describe('ltc-tree provision', () => {
     let tree;
 

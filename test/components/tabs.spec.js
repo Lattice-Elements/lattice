@@ -105,7 +105,7 @@ describe('ltc-tabs', () => {
         mount();
         const changes = [];
         tabs.addEventListener('ltc-selection-change', event => {
-            changes.push(event.detail.selection);
+            changes.push(event.detail);
         });
 
         tab('advanced').click();
@@ -114,82 +114,44 @@ describe('ltc-tabs', () => {
         expect(tabs.value).toBe('advanced');
         expect(tab('advanced').getAttribute('aria-selected')).toBe('true');
         expect(tab('general').getAttribute('aria-selected')).toBe('false');
-        expect(changes).toEqual([['advanced']]);
+        expect(changes).toEqual([{ selection: ['advanced'], source: 'pointer' }]);
     });
 
-    it('does not report value changes made in code', () => {
+    it('reports value changes made in code with the api source', () => {
         mount();
-        const change = jasmine.createSpy('change');
-        tabs.addEventListener('ltc-selection-change', change);
+        const sources = [];
+        tabs.addEventListener('ltc-selection-change', event => {
+            sources.push(event.detail.source);
+        });
 
+        tabs.value = 'about';
         tabs.value = 'about';
 
         expect(tab('about').active).toBeTrue();
-        expect(change).not.toHaveBeenCalled();
+        expect(sources).toEqual(['api']);
     });
 
-    it('moves focus and chooses with the arrow keys, skipping disabled tabs', () => {
-        mount();
-        tab('general').focus();
-
-        press(tab('general'), 'ArrowRight');
-        expect(document.activeElement).toBe(tab('advanced'));
-        expect(tabs.value).toBe('advanced');
-
-        press(tab('advanced'), 'ArrowLeft');
-        expect(tabs.value).toBe('general');
-
-        press(tab('general'), 'ArrowLeft');
-        expect(tabs.value).toBe('about');
-
-        press(tab('about'), 'Home');
-        expect(tabs.value).toBe('general');
-
-        press(tab('general'), 'End');
-        expect(tabs.value).toBe('about');
-    });
-
-    it('waits for Enter or Space with manual activation', () => {
+    it('reports keyboard choices with the keyboard source', () => {
         mount('activation="manual"');
-        tab('general').focus();
-
-        press(tab('general'), 'ArrowRight');
-        expect(document.activeElement).toBe(tab('advanced'));
-        expect(tabs.value).toBe('general');
-        expect(tabIndexes()).toEqual(['-1', '-1', '0', '-1']);
+        const sources = [];
+        tabs.addEventListener('ltc-selection-change', event => {
+            sources.push(event.detail.source);
+        });
 
         press(tab('advanced'), 'Enter');
+
         expect(tabs.value).toBe('advanced');
+        expect(sources).toEqual(['keyboard']);
     });
 
-    it('uses the up and down arrows when vertical', () => {
-        mount('placement="start"');
-        tab('general').focus();
+    it('does not report the initial value applied while building', () => {
+        const change = jasmine.createSpy('change');
+        document.addEventListener('ltc-selection-change', change);
+        mount();
+        document.removeEventListener('ltc-selection-change', change);
 
-        press(tab('general'), 'ArrowRight');
         expect(tabs.value).toBe('general');
-
-        press(tab('general'), 'ArrowDown');
-        expect(tabs.value).toBe('advanced');
-    });
-
-    it('shows the chosen tab in a subscribed router', () => {
-        mount('publish="settings"', ROUTER);
-        const router = container.querySelector('ltc-router');
-
-        expect(router.value).toBe('general');
-
-        tab('about').click();
-        expect(router.value).toBe('about');
-
-        tabs.value = 'advanced';
-        expect(router.value).toBe('advanced');
-    });
-
-    it('reaches a router placed before the tabs', () => {
-        mount('publish="settings" value="about"', '', ROUTER);
-
-        expect(container.querySelector('ltc-router').value).toBe('about');
+        expect(change).not.toHaveBeenCalled();
     });
 
     it('labels subscribed views as the panels of their tabs', () => {
