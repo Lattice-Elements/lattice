@@ -3,5 +3,5 @@ description: Add descriptive help text to an input with the help-text slot.
 source: |-
   <ltc-input>
     Nickname
-    <span data-slot="help-text">What would you like people to call you?</div>
+    <span data-slot="help-text">What would you like people to call you?</span>
   </ltc-input>
