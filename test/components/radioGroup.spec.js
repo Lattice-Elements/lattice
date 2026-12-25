@@ -195,6 +195,21 @@ describe('ltc-radio', () => {
         expect(label.textContent.replace(/\s+/g, '')).toBe('PLabelS');
     });
 
+    it('treats pill as a boolean attribute', () => {
+        container = document.createElement('div');
+        container.innerHTML = '<ltc-radio variant="button" value="a">A</ltc-radio>';
+        document.body.append(container);
+        const radio = container.firstElementChild;
+
+        radio.pill = true;
+        expect(radio.getAttribute('pill')).toBe('');
+        expect(radio.pill).toBeTrue();
+
+        radio.pill = false;
+        expect(radio.hasAttribute('pill')).toBeFalse();
+        expect(radio.pill).toBeFalse();
+    });
+
     it('groups natively with radios of the same name outside a group', () => {
         container = document.createElement('div');
         container.innerHTML = `
