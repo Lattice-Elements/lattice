@@ -50,18 +50,23 @@ describe('ltc-drawer', () => {
         target.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
     }
 
+    function clickOn(target, pressed = target) {
+        pointerDownOn(pressed);
+        target.dispatchEvent(new PointerEvent('click', { bubbles: true }));
+    }
+
     function mountContained(attributes = '') {
         const parent = mount(`<div style="position: relative; width: 600px; height: 300px">
             <button>Outside</button>
             <ltc-drawer label="Filters" contained ${attributes}>
-                <button>Apply</button>
+                <button name="apply">Apply</button>
             </ltc-drawer>
         </div>`);
         return {
             parent,
             el: parent.querySelector('ltc-drawer'),
             outside: parent.querySelector(':scope > button'),
-            inside: parent.querySelector('ltc-drawer button'),
+            inside: parent.querySelector('ltc-drawer button[name="apply"]'),
         };
     }
 
@@ -196,14 +201,32 @@ describe('ltc-drawer', () => {
         const sources = [];
         el.addEventListener('ltc-request-close', event => sources.push(event.detail.source));
 
-        pointerDownOn(outside);
+        clickOn(outside);
         expect(el.open).toBeTrue();
         el.lightDismiss = true;
-        pointerDownOn(inside);
+        clickOn(inside);
         expect(el.open).toBeTrue();
-        pointerDownOn(outside);
+        clickOn(outside);
         expect(el.open).toBeFalse();
         expect(sources).toEqual(['overlay']);
+    });
+
+    it('lets an outside toggle close a light-dismiss drawer without reopening it', () => {
+        const { el, outside } = mountContained('light-dismiss');
+        outside.addEventListener('click', () => { el.open = !el.open; });
+
+        clickOn(outside);
+        expect(el.open).toBeTrue();
+        clickOn(outside);
+        expect(el.open).toBeFalse();
+    });
+
+    it('keeps a light-dismiss drawer open when a press inside ends outside', () => {
+        const { parent, el, inside } = mountContained('open light-dismiss');
+
+        clickOn(parent, inside);
+
+        expect(el.open).toBeTrue();
     });
 
     it('stops listening outside a contained drawer once it closes', async () => {
@@ -213,11 +236,11 @@ describe('ltc-drawer', () => {
 
         await el.show();
         await el.hide();
-        pointerDownOn(outside);
+        clickOn(outside);
         escapeFrom(inside);
         el.open = true;
         el.remove();
-        pointerDownOn(outside);
+        clickOn(outside);
 
         expect(requests).toEqual([]);
     });
@@ -230,7 +253,7 @@ describe('ltc-drawer', () => {
         await el.show();
         await el.hide();
         el.addEventListener('ltc-request-close', event => requests.push(event));
-        pointerDownOn(outside);
+        clickOn(outside);
 
         expect(requests).toEqual([]);
     });
