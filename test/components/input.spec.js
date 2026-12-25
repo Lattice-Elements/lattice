@@ -1,6 +1,7 @@
 import LatticeComponent from '../../src/core/LatticeComponent.js';
 import InputPresenter from '../../src/components/input/InputPresenter.js';
 import '../../src/all.js';
+import geometryStyles from '../../src/theme/geometry.css';
 
 describe('ltc-input', () => {
     let hosts;
@@ -356,5 +357,18 @@ describe('ltc-input', () => {
             el.clearable = true;
             expect(el.querySelectorAll('.ltc-input-clear').length).toBe(1);
         });
+    });
+    it('rounds its box fully when pill is set', () => {
+        const style = document.createElement('style');
+        style.textContent = geometryStyles;
+        document.head.append(style);
+        const el = mount();
+        const box = el.querySelector('.ltc-input-box');
+        const squared = parseFloat(getComputedStyle(box).borderTopLeftRadius);
+
+        el.pill = true;
+        expect(el.hasAttribute('pill')).toBeTrue();
+        expect(parseFloat(getComputedStyle(box).borderTopLeftRadius)).toBeGreaterThan(squared);
+        style.remove();
     });
 });

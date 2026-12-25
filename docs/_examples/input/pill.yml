@@ -1,0 +1,8 @@
+name: Pill
+description: Add the `pill` attribute to draw an input with fully rounded ends.
+source: |-
+  <ltc-input pill size="small" placeholder="Small"></ltc-input>
+  <br>
+  <ltc-input pill size="medium" placeholder="Medium"></ltc-input>
+  <br>
+  <ltc-input pill size="large" placeholder="Large"></ltc-input>

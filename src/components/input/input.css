@@ -32,6 +32,10 @@
         --ltc-input-label-font-size: var(--ltc-font-size-large);
     }
 
+    &[pill] {
+        --ltc-input-border-radius: var(--ltc-border-radius-pill);
+    }
+
     /* VARIANT */
     &[variant="standard"],
     &:not([variant]) {

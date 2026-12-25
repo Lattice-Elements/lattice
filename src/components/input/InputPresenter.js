@@ -8,7 +8,7 @@ import ControlValue from '../../mixins/ControlValue.js';
 import {
     Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
     Enterkeyhint, Inputmode, Label, LabelPosition, Max, Maxlength, Min, Minlength, Name,
-    Pattern, Placeholder, Readonly, Required, Size, Step, InputVariant,
+    Pattern, Pill, Placeholder, Readonly, Required, Size, Step, InputVariant,
 } from '../../mixins/properties.js';
 import styles from './input.css';
 
@@ -32,6 +32,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     Minlength,
     Name,
     Pattern,
+    Pill,
     Placeholder,
     Readonly,
     Required,

@@ -17,11 +17,14 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @values size: small, medium, large
  * @prop {string} [color=default] - The button's color.
  * @values color: default, neutral, primary, success, warning, danger
+ * @prop {boolean} [pill=false] - Draws the button with fully rounded ends.
  * @prop {boolean} [caret=false] - Draws the button with a caret.
  * @prop {boolean} [disabled=false] - Disables the button.
  * @prop {boolean} [loading=false] - Draws the button in a loading state.
  * @prop {string} [type=button] - The type of the underlying native button.
  * @values type: button, submit, reset
+ * @prop {string} name - The name submitted with the form when this button submits it.
+ * @prop {string} value - The value submitted with the button's name.
  * @prop {string} ariaLabel - Names the native button. Give icon buttons one.
  *
  * @method click() - Simulates a click on the button.

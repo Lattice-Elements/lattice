@@ -3,6 +3,10 @@
     width: auto;
     cursor: pointer;
 
+    &[pill] {
+        --ltc-button-radius: var(--ltc-border-radius-pill);
+    }
+
     /* COLOR */
     &[color="default"], &:not([color]) {
         > button:hover:not(:disabled),

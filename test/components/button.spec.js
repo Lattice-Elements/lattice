@@ -1,4 +1,5 @@
 import '../../src/all.js';
+import geometryStyles from '../../src/theme/geometry.css';
 
 describe('ltc-button', () => {
     const hosts = [];
@@ -51,5 +52,37 @@ describe('ltc-button', () => {
 
         expect(controlOf(button).getAttribute('aria-haspopup')).toBe('true');
         expect(controlOf(button).getAttribute('aria-expanded')).toBe('false');
+    });
+    it('submits its name and value with the form', () => {
+        const form = document.createElement('form');
+        form.innerHTML = '<ltc-button type="submit" name="action" value="save">Save</ltc-button>';
+        document.body.append(form);
+        hosts.push(form);
+        const button = form.querySelector('ltc-button');
+        let submitted;
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            submitted = new FormData(form, event.submitter);
+        });
+
+        expect(controlOf(button).name).toBe('action');
+        button.value = 'publish';
+        expect(controlOf(button).value).toBe('publish');
+        controlOf(button).click();
+        expect(submitted.get('action')).toBe('publish');
+    });
+
+    it('rounds its ends fully when pill is set', () => {
+        const style = document.createElement('style');
+        style.textContent = geometryStyles;
+        document.head.append(style);
+        const button = mount('<ltc-button>Square</ltc-button>');
+        const squared = parseFloat(getComputedStyle(controlOf(button)).borderTopLeftRadius);
+
+        button.pill = true;
+        expect(button.hasAttribute('pill')).toBeTrue();
+        const rounded = parseFloat(getComputedStyle(controlOf(button)).borderTopLeftRadius);
+        expect(rounded).toBeGreaterThan(squared);
+        style.remove();
     });
 });

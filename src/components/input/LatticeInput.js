@@ -21,6 +21,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} [labelPosition=top] - The label's position relative to the input.
  * @values labelPosition: top, start
  * @prop {boolean} [disabled=false] - Disables the input.
+ * @prop {boolean} [pill=false] - Draws the input with fully rounded ends.
  * @prop {boolean} [clearable=false] - Adds a clear button when the input has content.
  * @prop {string} autocapitalize - Controls automatic capitalization while editing.
  * @values autocapitalize: none, sentences, words, characters

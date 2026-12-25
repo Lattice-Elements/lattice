@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Caret from '../../mixins/Caret.js';
+import ControlValue from '../../mixins/ControlValue.js';
 import Loading from '../../mixins/Loading.js';
 import Spinner from '../../mixins/Spinner.js';
 import {
@@ -10,6 +11,8 @@ import {
     Color,
     Disabled,
     ButtonType,
+    Name,
+    Pill,
     Size,
     Variant,
 } from '../../mixins/properties.js';
@@ -31,10 +34,13 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Color,
     Disabled,
     Loading,
+    Name,
+    Pill,
     Size,
     Spinner,
     ButtonType,
     Variant,
+    ControlValue,
 ).proxy(
     'focus', 'blur', 'click',
     'checkValidity', 'reportValidity', 'setCustomValidity',

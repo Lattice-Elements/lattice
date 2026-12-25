@@ -1,0 +1,6 @@
+name: Pill Buttons
+description: Add the `pill` attribute to draw a button with fully rounded ends.
+source: |-
+  <ltc-button size="small" pill>Small</ltc-button>
+  <ltc-button size="medium" pill>Medium</ltc-button>
+  <ltc-button size="large" pill>Large</ltc-button>
