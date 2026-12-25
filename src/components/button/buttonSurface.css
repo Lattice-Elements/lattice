@@ -1,6 +1,6 @@
 .ltc-button,
 .ltc-radio-group,
-.ltc-radio:not(.ltc-radio-group *) {
+.ltc-radio:not(:where(.ltc-radio-group *)) {
     &[size="small"] {
         --ltc-button-height: 1.875rem;
         --ltc-button-font-size: var(--ltc-font-size-small);

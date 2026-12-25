@@ -112,6 +112,19 @@ describe('ltc-tag', () => {
         expect(tag.querySelectorAll(':scope > [data-slot="body"]').length).toBe(1);
     });
 
+    it('fits its remove button when tag styles register before button styles', () => {
+        container = document.createElement('div');
+        document.body.append(container);
+        const root = container.attachShadow({ mode: 'open' });
+        root.innerHTML = '<ltc-tag removable>Keyword</ltc-tag>';
+        const tag = root.querySelector('ltc-tag');
+
+        const button = removeButton(tag).querySelector('button').getBoundingClientRect();
+        const box = tag.getBoundingClientRect();
+        expect(button.top).toBeGreaterThanOrEqual(box.top);
+        expect(button.bottom).toBeLessThanOrEqual(box.bottom);
+    });
+
     it('fits its remove button inside the tag at every size', () => {
         container = document.createElement('div');
         container.innerHTML = ['small', 'medium', 'large']
