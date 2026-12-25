@@ -1,0 +1,117 @@
+.ltc-radio {
+    display: block;
+
+    > label {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        font-size: var(--ltc-button-font-size);
+        cursor: pointer;
+        user-select: none;
+
+        > input {
+            position: absolute;
+            opacity: 0;
+            margin: 0;
+            padding: 0;
+            pointer-events: none;
+        }
+    }
+
+    &:has(> label > input:disabled) > label {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &:not([variant="button"]) {
+        > label::before {
+            content: "";
+            flex: none;
+            box-sizing: border-box;
+            width: 1.125em;
+            height: 1.125em;
+            border: 1px solid var(--ltc-color-neutral-400);
+            border-radius: 50%;
+            background-color: var(--ltc-color-neutral-0);
+            transition:
+                border-color var(--ltc-transition-fast),
+                background-color var(--ltc-transition-fast);
+        }
+
+        &:not(:has(> label > input:checked, > label > input:disabled)) > label:hover::before {
+            border-color: var(--ltc-color-primary-500);
+        }
+
+        &:has(> label > input:checked) > label::before {
+            border-color: var(--ltc-color-primary-600);
+            background: radial-gradient(
+                circle closest-side,
+                var(--ltc-color-neutral-0) 0 40%,
+                var(--ltc-color-primary-600) calc(40% + 0.5px)
+            );
+        }
+
+        &:has(> label > input:focus-visible) > label::before {
+            outline: var(--ltc-focus-ring);
+            outline-offset: var(--ltc-focus-ring-offset);
+        }
+    }
+
+    &[variant="button"] {
+        display: inline-flex;
+
+        > label {
+            transition:
+                background-color var(--ltc-transition-fast),
+                border-color var(--ltc-transition-fast),
+                color var(--ltc-transition-fast);
+        }
+
+        &:not(:has(> label > input:checked, > label > input:disabled)) > label:hover {
+            --ltc-button-border-hover-color: var(--ltc-color-primary-300);
+            --ltc-button-font-color: var(--ltc-color-primary-700);
+        }
+
+        &:not(:has(> label > input:disabled)) > label:hover {
+            background-color: var(--ltc-button-hover-color);
+            border-color: var(--ltc-button-border-hover-color, var(--ltc-button-hover-color));
+        }
+
+        &:has(> label > input:focus-visible) > label {
+            outline: var(--ltc-focus-ring-width, 2px) solid;
+            outline-color: var(--ltc-focus-ring-color, Highlight);
+            outline-offset: var(--ltc-focus-ring-offset, 1px);
+        }
+
+        &:is(:hover, :has(> label > input:checked, > label > input:focus-visible)) {
+            position: relative;
+            z-index: 1;
+        }
+
+        &[pill] > label {
+            border-radius: var(--ltc-border-radius-pill);
+        }
+    }
+}
+
+.ltc-radio[variant="button"] + .ltc-radio[variant="button"] {
+    margin-inline-start: -1px;
+
+    > label {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+}
+
+.ltc-radio[variant="button"]:has(+ .ltc-radio[variant="button"]) > label {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ltc-radio > label,
+    .ltc-radio > label::before {
+        transition: none;
+    }
+}

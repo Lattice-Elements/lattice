@@ -12,6 +12,7 @@ import {
     Size,
     Variant,
 } from '../../mixins/properties.js';
+import surfaceStyles from './buttonSurface.css';
 import styles from './button.css';
 
 export default class ButtonPresenter extends ComponentPresenter.with(
@@ -29,7 +30,7 @@ export default class ButtonPresenter extends ComponentPresenter.with(
 ).proxy(
     'focus', 'blur', 'click'
 ) {
-    static styles = styles;
+    static styles = [surfaceStyles, styles];
 
     constructor(host) {
         super(host);

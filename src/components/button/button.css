@@ -4,35 +4,8 @@
     width: auto;
     cursor: pointer;
 
-    /* SIZE */
-    &[size="small"] {
-        --ltc-button-height: 1.875rem;
-        --ltc-button-font-size: var(--ltc-font-size-small);
-        --ltc-button-spacing: var(--ltc-spacing-small);
-        --ltc-button-radius: var(--ltc-border-radius-medium);
-    }
-
-    &[size="medium"], &:not([size]) {
-        --ltc-button-height: 2.5rem;
-        --ltc-button-font-size: var(--ltc-font-size-medium);
-        --ltc-button-spacing: var(--ltc-spacing-medium);
-        --ltc-button-radius: var(--ltc-border-radius-medium);
-    }
-
-    &[size="large"] {
-        --ltc-button-height: 3.125rem;
-        --ltc-button-font-size: var(--ltc-font-size-large);
-        --ltc-button-spacing: var(--ltc-spacing-large);
-        --ltc-button-radius: var(--ltc-border-radius-medium);
-    }
-
     /* COLOR */
     &[color="default"], &:not([color]) {
-        --ltc-button-border-color: var(--ltc-color-neutral-300);
-        --ltc-button-background-color: var(--ltc-color-neutral-0);
-        --ltc-button-font-color: var(--ltc-color-neutral-700);
-        --ltc-button-hover-color: var(--ltc-color-primary-50);
-
         > button:hover:not(:disabled),
         > button[aria-expanded="true"] {
             --ltc-button-border-hover-color: var(--ltc-color-primary-300);
@@ -44,13 +17,6 @@
             --ltc-button-background-color: var(--ltc-color-primary-100);
             --ltc-button-border-color: var(--ltc-color-primary-400);
         }
-    }
-
-    &[color="primary"] {
-        --ltc-button-border-color: var(--ltc-color-primary-600);
-        --ltc-button-background-color: var(--ltc-color-primary-600);
-        --ltc-button-hover-color: var(--ltc-color-primary-500);
-        --ltc-button-font-color: var(--ltc-color-neutral-0);
     }
 
     &[color="success"] {
@@ -85,11 +51,6 @@
     /* VARIANT */
     &[variant="solid"] > button,
     &:not([variant]) > button {
-        background-color: var(--ltc-button-background-color);
-        color: var(--ltc-button-font-color);
-        border: 1px solid;
-        border-color: var(--ltc-button-border-color);
-
         &:hover:not(:disabled),
         &[aria-expanded="true"] {
             background-color: var(--ltc-button-hover-color);
@@ -175,28 +136,6 @@
 
     /* CONTROL */
     > button {
-        box-sizing: border-box;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--ltc-spacing-2x-small, 0.375rem);
-        min-width: 0;
-        max-width: 100%;
-        flex: 1;
-        min-height: var(--ltc-button-height);
-        margin: 0;
-        padding: 0 var(--ltc-button-spacing);
-        border-radius: var(--ltc-button-radius);
-        font-family: inherit;
-        font-size: var(--ltc-button-font-size);
-        font-weight: 400;
-        line-height: var(--ltc-line-height-normal, 1.5);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        user-select: none;
-        -webkit-user-select: none;
-
         &:focus-visible {
             outline: var(--ltc-focus-ring-width, 2px) solid;
             outline-color: var(--ltc-focus-ring-color, Highlight);

@@ -1,0 +1,180 @@
+import '../../src/all.js';
+
+describe('ltc-radio-group', () => {
+    let container;
+    let group;
+
+    const RADIOS = `
+        <ltc-radio value="small">Small</ltc-radio>
+        <ltc-radio value="medium">Medium</ltc-radio>
+        <ltc-radio value="large" disabled>Large</ltc-radio>`;
+
+    function mount(attributes = '', inner = RADIOS, wrapper = 'div') {
+        container = document.createElement(wrapper);
+        container.innerHTML = `<ltc-radio-group ${attributes}>${inner}</ltc-radio-group>`;
+        document.body.append(container);
+        group = container.querySelector('ltc-radio-group');
+        return group;
+    }
+
+    function radio(value) {
+        return group.querySelector(`ltc-radio[value="${value}"]`);
+    }
+
+    function input(value) {
+        return radio(value).querySelector('input[type="radio"]');
+    }
+
+    afterEach(() => container?.remove());
+
+    it('is a radio group labelled by its label attribute', () => {
+        mount('label="Size"');
+        const labelId = group.getAttribute('aria-labelledby');
+
+        expect(group.getAttribute('role')).toBe('radiogroup');
+        expect(document.getElementById(labelId).textContent.trim()).toBe('Size');
+
+        group.label = 'Shirt size';
+        expect(document.getElementById(labelId).textContent.trim()).toBe('Shirt size');
+    });
+
+    it('accepts a label slot and describes itself with help text', () => {
+        mount('', `<span data-slot="label">Size</span>${RADIOS}
+            <span data-slot="help-text">Pick one.</span>`);
+
+        const label = document.getElementById(group.getAttribute('aria-labelledby'));
+        const help = document.getElementById(group.getAttribute('aria-describedby'));
+        expect(label.textContent.trim()).toBe('Size');
+        expect(help.textContent).toBe('Pick one.');
+    });
+
+    it('leaves an unlabelled group without aria-labelledby', () => {
+        mount();
+
+        expect(group.hasAttribute('aria-labelledby')).toBeFalse();
+    });
+
+    it('gives its radios one name, generating a unique one when needed', () => {
+        mount('name="size"');
+        expect(input('small').name).toBe('size');
+        expect(input('medium').name).toBe('size');
+        container.remove();
+
+        mount();
+        const first = input('small').name;
+        container.remove();
+        mount();
+        expect(input('small').name).not.toBe(first);
+        expect(input('small').name).toBe(input('medium').name);
+    });
+
+    it('checks the radio matching its value', () => {
+        mount('value="medium"');
+        expect(input('medium').checked).toBeTrue();
+        expect(radio('medium').checked).toBeTrue();
+
+        group.value = 'small';
+        expect(input('small').checked).toBeTrue();
+        expect(input('medium').checked).toBeFalse();
+    });
+
+    it('starts from a value property set before connecting', () => {
+        container = document.createElement('div');
+        group = document.createElement('ltc-radio-group');
+        group.value = 'medium';
+        group.innerHTML = RADIOS;
+        container.append(group);
+        document.body.append(container);
+
+        expect(input('medium').checked).toBeTrue();
+    });
+
+    it('takes the value of a radio the user checks, before group listeners run', () => {
+        mount();
+        const seen = [];
+        group.addEventListener('input', () => seen.push(['input', group.value]));
+        group.addEventListener('change', () => seen.push(['change', group.value]));
+
+        input('medium').click();
+
+        expect(group.value).toBe('medium');
+        expect(group.getAttribute('value')).toBe('medium');
+        expect(seen).toEqual([['input', 'medium'], ['change', 'medium']]);
+    });
+
+    it('disables radios on their own or all at once', () => {
+        mount();
+        expect(input('large').disabled).toBeTrue();
+        expect(input('small').matches(':disabled')).toBeFalse();
+
+        group.disabled = true;
+        expect(input('small').matches(':disabled')).toBeTrue();
+
+        group.disabled = false;
+        expect(input('small').matches(':disabled')).toBeFalse();
+    });
+
+    it('submits, validates, and resets inside a form', async () => {
+        mount('name="size" value="small" required', RADIOS, 'form');
+        const form = container;
+
+        expect(new FormData(form).get('size')).toBe('small');
+
+        group.value = null;
+        expect(form.checkValidity()).toBeFalse();
+
+        input('medium').click();
+        expect(form.checkValidity()).toBeTrue();
+        expect(new FormData(form).get('size')).toBe('medium');
+
+        form.reset();
+        await Promise.resolve();
+        expect(group.value).toBe('small');
+        expect(input('small').checked).toBeTrue();
+    });
+
+    it('builds once across reconnects', () => {
+        mount('label="Size" value="small"');
+
+        group.remove();
+        container.append(group);
+
+        expect(group.querySelectorAll('fieldset').length).toBe(1);
+        expect(group.querySelectorAll('input').length).toBe(3);
+        expect(input('small').checked).toBeTrue();
+    });
+});
+
+describe('ltc-radio', () => {
+    let container;
+
+    afterEach(() => container.remove());
+
+    it('wraps a native radio inside its label, with prefix and suffix around the text', () => {
+        container = document.createElement('div');
+        container.innerHTML = `<ltc-radio value="a">
+            <span data-slot="suffix">S</span>Label<span data-slot="prefix">P</span>
+        </ltc-radio>`;
+        document.body.append(container);
+        const label = container.querySelector('ltc-radio > label');
+
+        expect(label.firstElementChild.type).toBe('radio');
+        expect(label.firstElementChild.value).toBe('a');
+        expect(label.textContent.replace(/\s+/g, '')).toBe('PLabelS');
+    });
+
+    it('groups natively with radios of the same name outside a group', () => {
+        container = document.createElement('div');
+        container.innerHTML = `
+            <ltc-radio name="loose" value="a">A</ltc-radio>
+            <ltc-radio name="loose" value="b">B</ltc-radio>`;
+        document.body.append(container);
+        const [a, b] = container.querySelectorAll('input');
+
+        a.click();
+        b.click();
+
+        expect(a.checked).toBeFalse();
+        expect(b.checked).toBeTrue();
+    });
+});

@@ -1,0 +1,32 @@
+import LatticeComponent from '../../core/LatticeComponent.js';
+import LatticeRadio from '../radio/LatticeRadio.js';
+import RadioGroupPresenter from './RadioGroupPresenter.js';
+
+/**
+ * @name Radio Group
+ * @tag ltc-radio-group
+ * @description Radio groups let users choose one value from a set of `ltc-radio`
+ * choices. The radios wrap native inputs that share the group's name, so arrow keys,
+ * form submission, validation, and the native `input` and `change` events work like
+ * native radios.
+ *
+ * @slot label - The group's label. Alternatively, use the `label` attribute.
+ * @default-slot body - The `ltc-radio` choices.
+ * @slot help-text - Text that describes how to use the group.
+ *
+ * @prop {string} label - The group's label.
+ * @prop {string} value - The value of the checked radio.
+ * @prop {string} name - The name used for form submission. Groups without one
+ * generate a unique name so their radios still group.
+ * @prop {boolean} [required=false] - Requires a radio to be checked before the form
+ * submits.
+ * @prop {boolean} [disabled=false] - Disables every radio in the group.
+ * @prop {string} [size=medium] - The size of the group's label and radios.
+ * @values size: small, medium, large
+ */
+class LatticeRadioGroup extends LatticeComponent.present(RadioGroupPresenter) {
+    static defaultTagName = 'ltc-radio-group';
+    static dependencies = [LatticeRadio];
+}
+
+export default LatticeRadioGroup;

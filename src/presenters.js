@@ -18,6 +18,10 @@ export {
 } from './components/menu-item/MenuItemPresenter.js';
 export { default as OptionPresenter } from './components/option/OptionPresenter.js';
 export { default as PopupPresenter } from './components/popup/PopupPresenter.js';
+export { default as RadioPresenter } from './components/radio/RadioPresenter.js';
+export {
+    default as RadioGroupPresenter
+} from './components/radio-group/RadioGroupPresenter.js';
 export {
     default as SelectPresenter
 } from './components/select/SelectPresenter.js';
