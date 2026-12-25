@@ -47,7 +47,7 @@ function renderCompanionHeader(component) {
 function renderExample({ id, component, name, description, source }, level) {
     const descriptionHtml = escapeHtml(description).replaceAll(
         INLINE_CODE_PATTERN,
-        (value, g1) => `<code>${escapeHtml(g1)}</code>`);
+        (value, g1) => `<code>${g1}</code>`);
     return (
         `${heading(level, `${id}-heading`, escapeHtml(name))}
         <p>${descriptionHtml}</p>
