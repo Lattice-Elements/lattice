@@ -9,6 +9,7 @@ export { default as LatticeCheckbox } from './components/checkbox/LatticeCheckbo
 export { default as LatticeDetails } from './components/details/LatticeDetails.js';
 export { default as LatticeDialog } from './components/dialog/LatticeDialog.js';
 export { default as LatticeDivider } from './components/divider/LatticeDivider.js';
+export { default as LatticeDrawer } from './components/drawer/LatticeDrawer.js';
 export { default as LatticeDropdown } from './components/dropdown/LatticeDropdown.js';
 export { default as LatticeIcon } from './components/icon/LatticeIcon.js';
 export { default as LatticeInput } from './components/input/LatticeInput.js';
