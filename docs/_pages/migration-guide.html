@@ -1,0 +1,1419 @@
+<h1>Migrating from Shoelace</h1>
+<p class="component-description">
+    Move an application from Shoelace 2.x (or Web Awesome 3.x) to Lattice. Lattice deliberately
+    mirrors Shoelace's public API where light DOM and native HTML elements allow it, and diverges
+    where shadow DOM, implicit observers, or synthetic form controls add overhead.
+</p>
+
+<h2 id="setup-and-themes">Setup and themes</h2>
+
+<h3 id="install-and-registration">Install and registration</h3>
+<p>
+    Install <code>lattice</code> (its only runtime dependency is <code>@floating-ui/dom</code>).
+    Unlike Shoelace's per-component side-effect imports, importing a Lattice component module never
+    registers it. Registration is always explicit through <code>register()</code> or the
+    all-components entry point.
+</p>
+
+<pre><code class="language-bash">npm install lattice</code></pre>
+
+<p>
+    For tree-shakable builds, import the component classes you use and pass them to
+    <code>register()</code>. It recursively registers each component's
+    <code>static dependencies</code> (for example, registering <code>LatticeDialog</code> also
+    registers <code>LatticeButton</code> and <code>LatticeIcon</code>).
+</p>
+
+<pre><code class="language-javascript">import {
+    LatticeButton,
+    LatticeDialog,
+    LatticeInput,
+    register,
+} from 'lattice';
+
+register(LatticeButton, LatticeDialog, LatticeInput);</code></pre>
+
+<p>
+    You can also import individual modules directly via
+    <code>lattice/components/&lt;slug&gt;/Lattice&lt;Name&gt;.js</code> and
+    <code>lattice/core/register.js</code>, register everything at once with
+    <code>import 'lattice/all';</code>, or load the prebuilt IIFE bundle
+    <code>lattice/lattice.min.js</code>. To register a component under a custom tag name, call
+    <code>LatticeButton.register('my-button')</code>.
+</p>
+
+<h3 id="icon-libraries">Icon libraries</h3>
+<p>
+    Shoelace resolves icons from a global base path (<code>setBasePath()</code> or
+    <code>data-shoelace</code>). Lattice keeps icon loading explicit and tree-shakable: only the
+    internal <code>core</code> library (used for chevrons, checkmarks, close buttons, and spinners)
+    is pre-registered. Register a <code>default</code> library during app startup so
+    <code>&lt;ltc-icon name="..."&gt;</code> knows where to fetch SVGs.
+</p>
+
+<pre><code class="language-javascript">import { registerIconLibrary, UrlIconLibrary } from 'lattice';
+
+registerIconLibrary(
+    'default',
+    new UrlIconLibrary(name =&gt; `/assets/icons/${name}.svg`)
+);</code></pre>
+
+<p>
+    <code>UrlIconLibrary</code> caches in-flight and resolved SVG requests by icon name, and
+    <code>ltc-icon</code> parses each SVG template once and clones it for subsequent instances.
+    For custom resolution logic, subclass <code>IconLibrary</code> and implement
+    <code>resolveIconSVG(name)</code>.
+</p>
+
+<h3 id="themes-and-cascade-layers">Themes and cascade layers</h3>
+<p>
+    Replace Shoelace's theme stylesheets and <code>.sl-theme-*</code> classes with Lattice's theme
+    exports and <code>.ltc-theme-*</code> classes:
+</p>
+
+<pre><code class="language-css">@import 'lattice/theme/lattice-light.css';
+@import 'lattice/theme/lattice-dark.css';</code></pre>
+
+<pre><code class="language-html">&lt;html lang="en" class="ltc-theme-dark"&gt;</code></pre>
+
+<p>
+    Each theme stylesheet bundles its color palette, geometry, transitions, typography, and role
+    tokens. Individual partials (<code>colors.css</code>, <code>colors-light.css</code>,
+    <code>geometry.css</code>, <code>transitions.css</code>, <code>typography.css</code>) are also
+    exported under <code>lattice/theme/</code>.
+</p>
+<p>
+    Component styles are injected lazily on first connect into a single
+    <code>&lt;style data-lattice&gt;</code> element per root, wrapped in CSS cascade layers:
+</p>
+
+<pre><code class="language-css">@layer lattice.components, lattice.states;</code></pre>
+
+<p>
+    Because every component rule lives inside <code>@layer lattice.components</code>, your
+    unlayered application CSS automatically takes precedence without <code>!important</code>.
+    One cascade-layer caveat: <code>@layer lattice.states</code> hides components with the
+    <code>hidden</code> attribute (<code>.ltc-&lt;slug&gt;[hidden] { display: none; }</code>).
+    If your unlayered stylesheet sets <code>display</code> on a component, guard it with
+    <code>:not([hidden])</code> or place your overrides in a layer declared before
+    <code>lattice.states</code> so <code>hidden</code> still works.
+</p>
+
+<h2 id="tag-and-component-mapping">Tag and component mapping</h2>
+
+<h3 id="shoelace-to-lattice-tags">Shoelace to Lattice tags</h3>
+<p>
+    Most components map directly from <code>sl-*</code> to <code>ltc-*</code>. Several Shoelace
+    companion tags are consolidated into variants or replaced by composable Lattice primitives.
+</p>
+
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Shoelace tag</th>
+                <th>Lattice equivalent</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>sl-alert</code></td>
+                <td><a href="./alert.html"><code>ltc-alert</code></a></td>
+                <td><code>variant</code> &rarr; <code>color</code>; no <code>toast()</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-badge</code></td>
+                <td><a href="./badge.html"><code>ltc-badge</code></a></td>
+                <td><code>variant</code> &rarr; <code>color</code>; no <code>pulse</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-button</code></td>
+                <td><a href="./button.html"><code>ltc-button</code></a></td>
+                <td>Separates <code>variant</code> and <code>color</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-icon-button</code></td>
+                <td><a href="./button.html"><code>ltc-button</code></a> (<code>variant="icon"</code>)</td>
+                <td>Consolidated; put <code>&lt;ltc-icon&gt;</code> inside and set <code>aria-label</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-button-group</code></td>
+                <td><a href="./button-group.html"><code>ltc-button-group</code></a></td>
+                <td>1:1 API (<code>label</code>, <code>role="group"</code>).</td>
+            </tr>
+            <tr>
+                <td><code>sl-card</code></td>
+                <td><a href="./card.html"><code>ltc-card</code></a></td>
+                <td>Adds <code>size</code> and <code>variant</code>; <code>image</code> slot &rarr; <code>data-slot="media"</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-checkbox</code></td>
+                <td><a href="./checkbox.html"><code>ltc-checkbox</code></a></td>
+                <td>Native checkbox events (<code>input</code>, <code>change</code>).</td>
+            </tr>
+            <tr>
+                <td><code>sl-switch</code></td>
+                <td><a href="./checkbox.html"><code>ltc-checkbox</code></a> (<code>variant="switch"</code>)</td>
+                <td>Consolidated; sets <code>role="switch"</code> on the native input.</td>
+            </tr>
+            <tr>
+                <td><code>sl-details</code></td>
+                <td><a href="./details.html"><code>ltc-details</code></a></td>
+                <td>Wraps native <code>&lt;details&gt;</code>; adds <code>name</code> for accordions.</td>
+            </tr>
+            <tr>
+                <td><code>sl-dialog</code></td>
+                <td><a href="./dialog.html"><code>ltc-dialog</code></a></td>
+                <td>Wraps native <code>&lt;dialog&gt;</code>; backdrop dismiss is opt-in via <code>light-dismiss</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-divider</code></td>
+                <td><a href="./divider.html"><code>ltc-divider</code></a></td>
+                <td>1:1 API (<code>vertical</code>).</td>
+            </tr>
+            <tr>
+                <td><code>sl-drawer</code></td>
+                <td><a href="./drawer.html"><code>ltc-drawer</code></a></td>
+                <td>Shares <code>ModalPresenter</code> with dialog; opt-in <code>light-dismiss</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-dropdown</code></td>
+                <td><a href="./dropdown.html"><code>ltc-dropdown</code></a></td>
+                <td>Always top-layer via Popover API (no <code>hoist</code>); <code>ltc-show</code>/<code>ltc-hide</code> only.</td>
+            </tr>
+            <tr>
+                <td><code>sl-icon</code></td>
+                <td><a href="./icon.html"><code>ltc-icon</code></a></td>
+                <td><code>name</code> and <code>library</code> only; explicit default library registration.</td>
+            </tr>
+            <tr>
+                <td><code>sl-input</code></td>
+                <td><a href="./input.html"><code>ltc-input</code></a></td>
+                <td><code>filled</code> &rarr; <code>variant="filled"</code>; native control events; adds <code>label-position</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-menu</code></td>
+                <td><a href="./menu.html"><code>ltc-menu</code></a></td>
+                <td>Adds <code>provision()</code>; no <code>getAllItems</code>, <code>getCurrentItem</code>, or <code>setCurrentItem</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-menu-item</code></td>
+                <td><a href="./menu-item.html"><code>ltc-menu-item</code></a></td>
+                <td>Adds <code>type="radio"</code>, <code>provision()</code>, and flat <code>data-slot="submenu"</code> items.</td>
+            </tr>
+            <tr>
+                <td><code>sl-option</code></td>
+                <td><a href="./menu-item.html#option"><code>ltc-option</code></a></td>
+                <td>Adds <code>selected</code> and <code>current</code> reflected state.</td>
+            </tr>
+            <tr>
+                <td><code>sl-popup</code></td>
+                <td><a href="./popup.html"><code>ltc-popup</code></a></td>
+                <td>Always top-layer via <code>popover="manual"</code>; <code>boundary</code> instead of per-middleware boundary props.</td>
+            </tr>
+            <tr>
+                <td><code>sl-progress-bar</code></td>
+                <td><a href="./progress-bar.html"><code>ltc-progress-bar</code></a></td>
+                <td>Adds <code>color</code> attribute.</td>
+            </tr>
+            <tr>
+                <td><code>sl-radio</code></td>
+                <td><a href="./radio-group.html#radio"><code>ltc-radio</code></a></td>
+                <td>Native radio events; adds <code>variant="button"</code>, <code>pill</code>, and <code>prefix</code>/<code>suffix</code> slots.</td>
+            </tr>
+            <tr>
+                <td><code>sl-radio-button</code></td>
+                <td><a href="./radio-group.html#radio"><code>ltc-radio</code></a> (<code>variant="button"</code>)</td>
+                <td>Consolidated; supports <code>pill</code>, <code>prefix</code>, and <code>suffix</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-radio-group</code></td>
+                <td><a href="./radio-group.html"><code>ltc-radio-group</code></a></td>
+                <td>Adds group-level <code>disabled</code>; native <code>input</code>/<code>change</code> events.</td>
+            </tr>
+            <tr>
+                <td><code>sl-range</code></td>
+                <td><a href="./range.html"><code>ltc-range</code></a></td>
+                <td>Adds <code>size</code>, <code>label-position</code>, and <code>data-slot="reference"</code>; native events.</td>
+            </tr>
+            <tr>
+                <td><code>sl-select</code></td>
+                <td><a href="./select.html"><code>ltc-select</code></a></td>
+                <td>Native <code>input</code>/<code>change</code>; <code>tags</code> opt-in with <code>multiple</code>; adds nested menu mode &amp; <code>provision()</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-split-panel</code></td>
+                <td><a href="./split-panel.html"><code>ltc-split-panel</code></a></td>
+                <td><code>ltc-reposition</code> includes <code>detail.source</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tab-group</code> + <code>sl-tab-panel</code></td>
+                <td><a href="./tabs.html"><code>ltc-tabs</code></a>, <a href="./router.html"><code>ltc-router</code></a>, <a href="./view.html"><code>ltc-view</code></a></td>
+                <td>Decoupled tablist and view switcher wired via <code>publish</code> / <code>subscribe</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tab</code></td>
+                <td><a href="./tabs.html#tab"><code>ltc-tab</code></a></td>
+                <td><code>panel</code> &rarr; <code>value</code>; no <code>slot="nav"</code> needed.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tag</code></td>
+                <td><a href="./tag.html"><code>ltc-tag</code></a></td>
+                <td>Separates <code>color</code> and <code>variant</code>; adds <code>data-slot="prefix"</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-textarea</code></td>
+                <td><a href="./textarea.html"><code>ltc-textarea</code></a></td>
+                <td><code>filled</code> &rarr; <code>variant="filled"</code>; native events; adds <code>label-position</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tooltip</code></td>
+                <td><a href="./tooltip.html"><code>ltc-tooltip</code></a></td>
+                <td>Always top-layer (no <code>hoist</code>); lazy popup creation; <code>ltc-show</code>/<code>ltc-hide</code> only.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tree</code></td>
+                <td><a href="./tree.html"><code>ltc-tree</code></a></td>
+                <td><code>selection</code> &rarr; <code>selection-mode</code>; emits value strings; adds <code>publish</code>, <code>size</code>, and <code>provision()</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tree-item</code></td>
+                <td><a href="./tree-item.html"><code>ltc-tree-item</code></a></td>
+                <td>Adds <code>value</code>, <code>select()</code>, <code>deselect()</code>, <code>append()</code>, <code>getTextLabel()</code>; no <code>lazy</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-visually-hidden</code></td>
+                <td><a href="./visually-hidden.html"><code>ltc-visually-hidden</code></a></td>
+                <td>1:1 API.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="components-without-counterpart">Components without a Lattice counterpart</h3>
+<p>
+    These Shoelace 2.x components have no direct Lattice element today:
+</p>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Shoelace components</th>
+                <th>Recommended replacement</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Not in initial release</td>
+                <td><code>sl-spinner</code>, <code>sl-color-picker</code>, <code>sl-qr-code</code></td>
+                <td>
+                    <code>sl-spinner</code> is unsupported as a standalone element — use
+                    <code>&lt;ltc-icon library="core" name="spinner"&gt;&lt;/ltc-icon&gt;</code>.
+                    A color picker is planned for a later release (use native
+                    <code>&lt;input type="color"&gt;</code> for now).
+                    <code>sl-qr-code</code> is out of scope for the initial release; render a
+                    <code>&lt;canvas role="img"&gt;</code> directly with a lightweight library such
+                    as <code>lean-qr</code>.
+                </td>
+            </tr>
+            <tr>
+                <td>Formatting utilities</td>
+                <td><code>sl-format-bytes</code>, <code>sl-format-date</code>, <code>sl-format-number</code>, <code>sl-relative-time</code></td>
+                <td>Use native <code>Intl.NumberFormat</code>, <code>Intl.DateTimeFormat</code>, and <code>Intl.RelativeTimeFormat</code>.</td>
+            </tr>
+            <tr>
+                <td>Observer wrappers</td>
+                <td><code>sl-mutation-observer</code>, <code>sl-resize-observer</code></td>
+                <td>Use the browser's <code>MutationObserver</code> and <code>ResizeObserver</code> APIs directly.</td>
+            </tr>
+            <tr>
+                <td>Media, display, and inputs</td>
+                <td>
+                    <code>sl-animated-image</code>, <code>sl-animation</code>, <code>sl-avatar</code>,
+                    <code>sl-breadcrumb</code>, <code>sl-breadcrumb-item</code>, <code>sl-carousel</code>,
+                    <code>sl-carousel-item</code>, <code>sl-copy-button</code>, <code>sl-image-comparer</code>,
+                    <code>sl-include</code>, <code>sl-menu-label</code>, <code>sl-progress-ring</code>,
+                    <code>sl-rating</code>, <code>sl-skeleton</code>
+                </td>
+                <td>Use native HTML/CSS (e.g. Web Animations API, <code>navigator.clipboard</code>, semantic headings in menus) or small app-specific components.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="lattice-only-components">Lattice-only components</h3>
+<ul>
+    <li><a href="./tabs.html"><code>ltc-tabs</code></a> — Standalone WAI-ARIA tablist (horizontal or vertical, auto or manual activation, overflow scroll controls, closable tabs) that publishes its active value via <code>publish</code>.</li>
+    <li><a href="./router.html"><code>ltc-router</code></a> — View switcher with optional <code>fade</code> and <code>carousel</code> transitions that reacts to any publisher via <code>subscribe</code> (tabs, trees, or custom publishers).</li>
+    <li><a href="./view.html"><code>ltc-view</code></a> — Individual keyed panel (<code>value</code>, <code>active</code>) inside an <code>ltc-router</code>.</li>
+    <li><a href="./shadow.html"><code>ltc-shadow</code></a> — Opt-in Shadow DOM boundary that clones a direct <code>&lt;template&gt;</code> child into an open shadow root when CSS encapsulation is genuinely needed.</li>
+</ul>
+
+<h3 id="web-awesome-differences">Differences from Web Awesome 3</h3>
+<p>
+    Web Awesome 3.x (Shoelace's successor) already shares several design choices with Lattice:
+    native <code>input</code>/<code>change</code>/<code>focus</code>/<code>blur</code> events on
+    form controls, <code>data-slot="media"</code> (Web Awesome's <code>slot="media"</code>) on
+    cards, native <code>name</code> grouping on details, and opt-in <code>light-dismiss</code> on
+    dialogs and drawers. Watch for these Web Awesome-specific differences when migrating to Lattice:
+</p>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Web Awesome 3</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>wa-callout</code>, <code>wa-slider</code>, <code>wa-dropdown-item</code></td>
+                <td><code>ltc-alert</code>, <code>ltc-range</code>, <code>ltc-menu-item</code> (keeps Shoelace names)</td>
+            </tr>
+            <tr>
+                <td><code>slot="start"</code> / <code>slot="end"</code></td>
+                <td><code>data-slot="prefix"</code> / <code>data-slot="suffix"</code></td>
+            </tr>
+            <tr>
+                <td><code>slot="hint"</code> and <code>hint="..."</code></td>
+                <td><code>data-slot="help-text"</code> and <code>help-text="..."</code> <em>(landing in release-prep)</em></td>
+            </tr>
+            <tr>
+                <td><code>appearance="outlined|plain|filled"</code> + <code>variant</code></td>
+                <td><code>variant</code> (visual style) + <code>color</code> (semantic hue)</td>
+            </tr>
+            <tr>
+                <td><code>--wa-*</code> tokens and <code>wa-*</code> events</td>
+                <td><code>--ltc-*</code> tokens (Shoelace-compatible naming) and <code>ltc-*</code> events</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="light-dom-instead-of-shadow-dom">Light DOM instead of Shadow DOM</h2>
+<p>
+    Every Lattice component except <a href="./shadow.html"><code>ltc-shadow</code></a> renders
+    directly into the document's light DOM. On connect, <code>LatticeComponent</code> adds its
+    canonical tag name as a class (for example <code>.ltc-button</code>) so component styles scope
+    strictly under that class using direct-child selectors.
+</p>
+
+<h3 id="slots-and-data-slot">Slots and data-slot</h3>
+<p>
+    Because there is no shadow root, the HTML <code>slot="..."</code> attribute has no effect.
+    Replace every <code>slot="name"</code> with <code>data-slot="name"</code>. Unslotted children
+    automatically collect into the component's default <code>body</code> slot when it builds.
+</p>
+
+<pre><code class="language-html">&lt;!-- Shoelace --&gt;
+&lt;sl-dropdown&gt;
+  &lt;sl-button slot="trigger" caret&gt;Actions&lt;/sl-button&gt;
+  &lt;sl-menu&gt;
+    &lt;sl-menu-item value="edit"&gt;
+      &lt;sl-icon slot="prefix" name="pencil"&gt;&lt;/sl-icon&gt;
+      Edit
+    &lt;/sl-menu-item&gt;
+  &lt;/sl-menu&gt;
+&lt;/sl-dropdown&gt;
+
+&lt;!-- Lattice --&gt;
+&lt;ltc-dropdown&gt;
+  &lt;ltc-button data-slot="trigger" caret&gt;Actions&lt;/ltc-button&gt;
+  &lt;ltc-menu&gt;
+    &lt;ltc-menu-item value="edit"&gt;
+      &lt;ltc-icon data-slot="prefix" name="pencil"&gt;&lt;/ltc-icon&gt;
+      Edit
+    &lt;/ltc-menu-item&gt;
+  &lt;/ltc-menu&gt;
+&lt;/ltc-dropdown&gt;</code></pre>
+
+<h3 id="styling-without-part">Styling without ::part()</h3>
+<p>
+    <code>::part()</code> and <code>exportparts</code> only apply across shadow boundaries and do
+    nothing in Lattice. Style the real light-DOM descendants directly, scoped under the host
+    element or <code>.ltc-&lt;slug&gt;</code> with direct-child (<code>&gt;</code>) selectors so
+    rules do not leak into nested components.
+</p>
+
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Shoelace selector</th>
+                <th>Lattice light-DOM selector</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>sl-button::part(base)</code></td>
+                <td><code>ltc-button &gt; button</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-button::part(label)</code></td>
+                <td><code>ltc-button &gt; button &gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-button::part(prefix)</code></td>
+                <td><code>ltc-button &gt; button &gt; [data-slot="prefix"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-icon-button::part(base)</code></td>
+                <td><code>ltc-button[variant="icon"] &gt; button</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-input::part(base)</code></td>
+                <td><code>ltc-input &gt; .ltc-input-box</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-input::part(input)</code></td>
+                <td><code>ltc-input &gt; .ltc-input-box &gt; input</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-input::part(form-control-label)</code></td>
+                <td><code>ltc-input &gt; label</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-textarea::part(textarea)</code></td>
+                <td><code>ltc-textarea &gt; textarea</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-checkbox::part(base)</code> / <code>::part(label)</code></td>
+                <td><code>ltc-checkbox &gt; label</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-checkbox::part(control)</code></td>
+                <td><code>ltc-checkbox &gt; label &gt; .ltc-checkbox-box</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-radio-group::part(form-control-label)</code></td>
+                <td><code>ltc-radio-group &gt; [data-slot="label"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-radio-button::part(button)</code></td>
+                <td><code>ltc-radio[variant="button"] &gt; label</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-select::part(combobox)</code></td>
+                <td><code>ltc-select &gt; .ltc-select-combobox</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-select::part(display-input)</code></td>
+                <td><code>ltc-select &gt; .ltc-select-combobox &gt; .ltc-select-display</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-select::part(listbox)</code></td>
+                <td><code>ltc-select &gt; .ltc-popup &gt; [popover] &gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-details::part(base)</code> / <code>::part(header)</code> / <code>::part(content)</code></td>
+                <td><code>ltc-details &gt; details</code> / <code>&gt; details &gt; summary</code> / <code>&gt; details &gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-dialog::part(panel)</code> / <code>::part(overlay)</code></td>
+                <td><code>ltc-dialog &gt; dialog</code> / <code>ltc-dialog &gt; dialog::backdrop</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-dialog::part(header)</code> / <code>::part(body)</code> / <code>::part(footer)</code></td>
+                <td><code>ltc-dialog &gt; dialog &gt; header</code> / <code>&gt; [data-slot="body"]</code> / <code>&gt; [data-slot="footer"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-popup::part(popup)</code></td>
+                <td><code>ltc-popup &gt; [popover]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-menu-item::part(base)</code> / <code>::part(label)</code></td>
+                <td><code>ltc-menu-item</code> / <code>ltc-menu-item &gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-tree-item::part(expand-button)</code> / <code>::part(label)</code></td>
+                <td><code>ltc-tree-item &gt; [data-slot="body"] &gt; .ltc-icon[name="chevron-right"]</code> / <code>&gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-tag::part(base)</code> / <code>::part(remove-button__base)</code></td>
+                <td><code>ltc-tag</code> / <code>ltc-tag &gt; [data-slot="remove"] &gt; button</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-split-panel::part(divider)</code></td>
+                <td><code>ltc-split-panel &gt; [role="separator"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-tab-group::part(tabs)</code> / <code>sl-tab::part(base)</code> / <code>sl-tab-panel::part(base)</code></td>
+                <td><code>ltc-tabs</code> / <code>ltc-tab</code> / <code>ltc-view</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="no-mutation-observer">No MutationObserver</h3>
+<p>
+    Lattice does not attach a <code>MutationObserver</code> to watch light-DOM child changes.
+    Each component groups its children into slots once during its queued <code>build()</code>
+    pass (scheduled on connect via <code>queueMicrotask</code>).
+</p>
+<ul>
+    <li><strong>Populate children before connecting</strong> whenever creating elements from JavaScript (set attributes and append children, then append the host to the document).</li>
+    <li><strong>Never overwrite <code>host.innerHTML</code> after build</strong> on components that create managed internal nodes (such as <code>ltc-alert</code>, <code>ltc-button</code>, <code>ltc-dialog</code>, or <code>ltc-input</code>) — doing so destroys the generated control, close button, or slot wrappers.</li>
+    <li><strong>Update the slot container directly</strong> when changing content after build (for example, append to <code>input.querySelector(':scope &gt; .ltc-input-box')</code> or update <code>alert.querySelector('[data-slot="body"]')</code>), or pre-render a hidden placeholder element before build.</li>
+    <li><strong>Use <code>provision()</code></strong> to populate or replace items in <code>ltc-menu</code>, <code>ltc-menu-item</code>, <code>ltc-select</code>, and <code>ltc-tree</code> (see <a href="#provisioning-dynamic-children">Provisioning dynamic children</a>).</li>
+</ul>
+
+<h3 id="native-event-targets">Native event targets</h3>
+<p>
+    Shoelace re-emits synthetic host events (<code>sl-input</code>, <code>sl-change</code>,
+    <code>sl-focus</code>, <code>sl-blur</code>) whose <code>event.target</code> is the
+    <code>sl-*</code> host element. Lattice wraps real native controls in light DOM
+    (<code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code>), so
+    native <code>input</code> and <code>change</code> events bubble out with
+    <code>event.target</code> set to the inner native control, not the <code>ltc-*</code> host.
+</p>
+<p>
+    Reading <code>event.target.value</code> or <code>event.target.checked</code> still works
+    unchanged. If your listener reads attributes, classes, or <code>dataset</code> from the
+    component host, resolve it with <code>closest()</code>:
+</p>
+
+<pre><code class="language-javascript">// Shoelace: event.target was &lt;sl-switch data-setting="auto-save"&gt;
+container.addEventListener('sl-change', event =&gt; {
+    saveSetting(event.target.dataset.setting, event.target.checked);
+});
+
+// Lattice: event.target is the inner &lt;input type="checkbox"&gt;
+container.addEventListener('change', event =&gt; {
+    const toggle = event.target.closest('ltc-checkbox');
+    if (!toggle) return;
+    saveSetting(toggle.dataset.setting, event.target.checked);
+});</code></pre>
+
+<p>
+    Also note that native <code>focus</code> and <code>blur</code> do not bubble — listen for
+    <code>focusin</code> and <code>focusout</code> on ancestor elements instead of
+    <code>sl-focus</code> / <code>sl-blur</code>. (For <code>ltc-select</code>, which has no
+    native <code>&lt;select&gt;</code>, <code>input</code> and <code>change</code> are emitted
+    directly from the <code>ltc-select</code> host.)
+</p>
+
+<h2 id="component-api-differences">Component API differences</h2>
+<p>
+    Only components whose public API differs from Shoelace 2.x are listed below.
+    <a href="./button-group.html"><code>ltc-button-group</code></a>,
+    <a href="./divider.html"><code>ltc-divider</code></a>, and
+    <a href="./visually-hidden.html"><code>ltc-visually-hidden</code></a> match Shoelace 1:1.
+    Items marked <em>(landing in release-prep)</em> are scheduled library fills being merged into
+    <code>release-prep</code>.
+</p>
+
+<h3 id="actions-and-navigation">Actions and navigation</h3>
+
+<h4><a href="./button.html"><code>ltc-button</code></a> (also replaces <code>sl-icon-button</code>)</h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Appearance &amp; color</td>
+                <td><code>variant</code> (<code>default</code>, <code>primary</code>, <code>success</code>, <code>neutral</code>, <code>warning</code>, <code>danger</code>, <code>text</code>) + <code>outline</code></td>
+                <td>Split into <code>variant</code> (<code>solid</code>, <code>outline</code>, <code>text</code>, <code>icon</code>) and <code>color</code> (<code>default</code>, <code>neutral</code>, <code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>).</td>
+            </tr>
+            <tr>
+                <td>Icon buttons</td>
+                <td><code>&lt;sl-icon-button name="gear" label="Settings"&gt;</code></td>
+                <td><code>&lt;ltc-button variant="icon" aria-label="Settings"&gt;</code> containing <code>&lt;ltc-icon name="gear"&gt;&lt;/ltc-icon&gt;</code>.</td>
+            </tr>
+            <tr>
+                <td>Attributes</td>
+                <td><code>pill</code>, <code>name</code>, <code>value</code>; <code>circle</code>; <code>href</code>, <code>target</code>, <code>rel</code>; <code>form</code>, <code>form*</code></td>
+                <td>
+                    <code>pill</code>, <code>name</code>, <code>value</code> supported <em>(landing in release-prep)</em>.
+                    <code>circle</code> unsupported (use <code>variant="icon"</code>).
+                    <code>form*</code> overrides unsupported (use a native form).
+                    <code>href</code> link mode is deliberately omitted (wrap with <code>&lt;a&gt;</code>; see below).
+                </td>
+            </tr>
+            <tr>
+                <td>ARIA attributes</td>
+                <td>Manual / host attributes</td>
+                <td>Forwards <code>aria-label</code>, <code>aria-describedby</code>, <code>aria-expanded</code>, <code>aria-haspopup</code> to the inner <code>&lt;button&gt;</code>.</td>
+            </tr>
+            <tr>
+                <td>Slots</td>
+                <td>default, <code>prefix</code>, <code>suffix</code></td>
+                <td>default (<code>body</code>), <code>data-slot="prefix"</code>, <code>data-slot="suffix"</code> <em>(doc block update landing in release-prep)</em>.</td>
+            </tr>
+            <tr>
+                <td>Events &amp; methods</td>
+                <td><code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code>, validity methods</td>
+                <td>Native <code>focus</code>/<code>blur</code>/<code>click</code> on the inner <code>&lt;button&gt;</code>; proxies <code>focus()</code>, <code>blur()</code>, <code>click()</code> (and validity methods <em>landing in release-prep</em>). No <code>getForm()</code> (read <code>el.querySelector('button').form</code>).</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>
+    <strong>Button-styled links:</strong> Because <code>ltc-button</code> omits <code>href</code>
+    deliberately, wrap the button in a real <code>&lt;a href="..."&gt;</code> so middle-click and
+    "open in new tab" keep working natively. Setting <code>tabindex="-1"</code> on
+    <code>&lt;ltc-button&gt;</code> does not reach its inner native <code>&lt;button&gt;</code>;
+    put <code>inert</code> on <code>&lt;ltc-button&gt;</code> so the link is the sole tab stop and
+    accessibility node (or, if you need the inner button's <code>:hover</code> style, set
+    <code>el.querySelector('button').tabIndex = -1</code> after build):
+</p>
+
+<pre><code class="language-html">&lt;a href="/settings" aria-label="Settings"&gt;
+  &lt;ltc-button inert&gt;Settings&lt;/ltc-button&gt;
+&lt;/a&gt;</code></pre>
+
+<p>
+    Caveat: nesting a <code>&lt;button&gt;</code> inside an <code>&lt;a&gt;</code> is technically
+    invalid HTML, so the link must carry the accessible name and remain the only focusable element.
+</p>
+
+<h4><a href="./dropdown.html"><code>ltc-dropdown</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes</td>
+                <td><code>hoist</code>, <code>sync</code> (default none)</td>
+                <td>No <code>hoist</code> (popup always uses top-layer Popover API). <code>sync</code> defaults to <code>min-width</code> and adds <code>min-width</code>, <code>min-height</code>, <code>min-both</code>, <code>none</code>.</td>
+            </tr>
+            <tr>
+                <td>Events</td>
+                <td><code>sl-show</code>, <code>sl-after-show</code>, <code>sl-hide</code>, <code>sl-after-hide</code></td>
+                <td><code>ltc-show</code>, <code>ltc-hide</code> only (no animated lifecycle to await; map <code>sl-after-show</code> &rarr; <code>ltc-show</code>).</td>
+            </tr>
+            <tr>
+                <td>Methods</td>
+                <td><code>show()</code>, <code>hide()</code>, <code>reposition()</code>, <code>focusOnTrigger()</code>, <code>getMenu()</code></td>
+                <td><code>show()</code>, <code>hide()</code>, <code>reposition()</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./menu.html"><code>ltc-menu</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Methods</td>
+                <td><code>getAllItems()</code>, <code>getCurrentItem()</code>, <code>setCurrentItem()</code></td>
+                <td><code>provision({ items, render, isDivider })</code> for data-driven menus (with lazy submenus). Query items with <code>menu.querySelectorAll(':scope &gt; ltc-menu-item')</code>.</td>
+            </tr>
+            <tr>
+                <td>Events</td>
+                <td><code>sl-select</code> (from <code>sl-menu</code>)</td>
+                <td><code>ltc-select</code> with <code>{ item }</code> emitted from the selected <code>ltc-menu-item</code> (bubbles through <code>ltc-menu</code>).</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./menu-item.html"><code>ltc-menu-item</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Types</td>
+                <td><code>type="normal|checkbox"</code></td>
+                <td><code>type="checkbox|radio"</code> (omit for normal items).</td>
+            </tr>
+            <tr>
+                <td>Submenus</td>
+                <td><code>&lt;sl-menu slot="submenu"&gt;&lt;sl-menu-item&gt;...</code></td>
+                <td>Place child <code>&lt;ltc-menu-item data-slot="submenu"&gt;</code> directly inside the parent item (Lattice lazily creates the nested <code>ltc-popup</code> and <code>ltc-menu</code> on first open), or call <code>item.provision(...)</code>.</td>
+            </tr>
+            <tr>
+                <td>Methods &amp; getters</td>
+                <td><code>getTextLabel()</code>, <code>isSubmenu()</code></td>
+                <td><code>getTextLabel()</code>, <code>showSubmenu()</code>, <code>hideSubmenu()</code>, <code>provision()</code>; getters <code>hasSubmenu</code>, <code>submenu</code>, <code>submenuOpen</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./tabs.html"><code>ltc-tabs</code></a> and <a href="./tabs.html#tab"><code>ltc-tab</code></a> (replaces <code>sl-tab-group</code>, <code>sl-tab</code>, <code>sl-tab-panel</code>)</h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Structure</td>
+                <td>Single <code>&lt;sl-tab-group&gt;</code> holding <code>&lt;sl-tab slot="nav" panel="a"&gt;</code> and <code>&lt;sl-tab-panel name="a"&gt;</code></td>
+                <td>Separate <code>&lt;ltc-tabs publish="key"&gt;</code> with <code>&lt;ltc-tab value="a"&gt;</code>, paired with <code>&lt;ltc-router subscribe="key"&gt;</code> and <code>&lt;ltc-view value="a"&gt;</code>.</td>
+            </tr>
+            <tr>
+                <td>Selection API</td>
+                <td><code>tabGroup.show('a')</code></td>
+                <td>Set <code>tabs.value = 'a'</code> (updates active tab and publishes to subscribed routers). Read <code>tabs.selection</code> (<code>string[]</code>).</td>
+            </tr>
+            <tr>
+                <td>Events</td>
+                <td><code>sl-tab-show</code> (<code>{ name }</code>), <code>sl-tab-hide</code>, <code>sl-close</code></td>
+                <td><code>ltc-selection-change</code> (<code>{ selection, source }</code>) on <code>ltc-tabs</code>; cancelable <code>ltc-close</code> (<code>{ source }</code>) on <code>ltc-tab</code>.</td>
+            </tr>
+            <tr>
+                <td>Attributes</td>
+                <td><code>fixed-scroll-controls</code> on <code>sl-tab-group</code></td>
+                <td><code>value</code>, <code>placement</code>, <code>activation</code>, <code>publish</code>, <code>no-scroll-controls</code> on <code>ltc-tabs</code>; <code>value</code>, <code>active</code>, <code>disabled</code>, <code>closable</code> on <code>ltc-tab</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="form-controls">Form controls</h3>
+
+<h4><a href="./checkbox.html"><code>ltc-checkbox</code></a> (also replaces <code>sl-switch</code>)</h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Switches</td>
+                <td><code>&lt;sl-switch&gt;</code></td>
+                <td><code>&lt;ltc-checkbox variant="switch"&gt;</code> (sets <code>role="switch"</code> on the native input).</td>
+            </tr>
+            <tr>
+                <td>Attributes</td>
+                <td><code>help-text</code>, <code>form</code>, <code>title</code></td>
+                <td><code>help-text</code> attribute <em>(landing in release-prep)</em> and <code>data-slot="help-text"</code>; adds <code>default-checked</code>.</td>
+            </tr>
+            <tr>
+                <td>Events &amp; methods</td>
+                <td><code>sl-change</code>, <code>sl-input</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code></td>
+                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code> on inner <code>&lt;input type="checkbox"&gt;</code>; <code>focus()</code>, <code>blur()</code>, <code>click()</code>, and validity methods <em>(landing in release-prep)</em>. No <code>getForm()</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./input.html"><code>ltc-input</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Appearance</td>
+                <td><code>filled</code> (boolean), <code>pill</code></td>
+                <td><code>variant="standard|filled"</code>; <code>pill</code> <em>(landing in release-prep)</em>; adds <code>label-position="top|start"</code>.</td>
+            </tr>
+            <tr>
+                <td>Attributes</td>
+                <td><code>help-text</code>, <code>clearable</code>, <code>password-toggle</code>, <code>password-visible</code>, <code>no-spin-buttons</code>, <code>form</code></td>
+                <td>
+                    <code>help-text</code> and functional <code>clearable</code> button <em>(landing in release-prep)</em>.
+                    <code>password-toggle</code>, <code>password-visible</code>, and <code>no-spin-buttons</code> are unsupported for now.
+                </td>
+            </tr>
+            <tr>
+                <td>Slots</td>
+                <td><code>label</code>, <code>prefix</code>, <code>suffix</code>, <code>help-text</code>, <code>clear-icon</code>, <code>show-password-icon</code>, <code>hide-password-icon</code></td>
+                <td><code>label</code>, <code>prefix</code>, <code>suffix</code>, <code>help-text</code>. Icon override slots are unsupported for now.</td>
+            </tr>
+            <tr>
+                <td>Events &amp; methods</td>
+                <td><code>sl-input</code>, <code>sl-change</code>, <code>sl-clear</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code></td>
+                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code>; <code>ltc-clear</code> and validity method proxies <em>(landing in release-prep)</em>. No <code>getForm()</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./menu-item.html#option"><code>ltc-option</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes &amp; events</td>
+                <td><code>value</code>, <code>disabled</code></td>
+                <td>Adds reflected <code>selected</code> and <code>current</code> attributes; emits <code>ltc-select</code> with <code>{ item }</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./radio-group.html"><code>ltc-radio-group</code></a> and <a href="./radio-group.html#radio"><code>ltc-radio</code></a> (also replaces <code>sl-radio-button</code>)</h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Radio buttons</td>
+                <td><code>&lt;sl-radio-button value="a"&gt;</code></td>
+                <td><code>&lt;ltc-radio variant="button" value="a"&gt;</code> (supports <code>pill</code>, <code>data-slot="prefix"</code>, <code>data-slot="suffix"</code>).</td>
+            </tr>
+            <tr>
+                <td>Group attributes</td>
+                <td><code>label</code>, <code>help-text</code>, <code>name</code>, <code>value</code>, <code>size</code>, <code>form</code>, <code>required</code></td>
+                <td>Adds group-level <code>disabled</code>; <code>help-text</code> attribute <em>(landing in release-prep)</em> and <code>data-slot="help-text"</code>.</td>
+            </tr>
+            <tr>
+                <td>Events &amp; methods</td>
+                <td><code>sl-change</code>, <code>sl-input</code>, <code>sl-invalid</code>; <code>getForm()</code></td>
+                <td>Native <code>input</code>/<code>change</code> bubble from the inner <code>&lt;input type="radio"&gt;</code>; validity proxies <em>(landing in release-prep)</em>. No <code>getForm()</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./range.html"><code>ltc-range</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes &amp; slots</td>
+                <td><code>help-text</code>, <code>form</code>; <code>label</code>, <code>help-text</code> slots</td>
+                <td>Adds <code>size</code>, <code>label-position="top|start"</code>, and <code>data-slot="reference"</code> (tick/label marks); <code>help-text</code> attribute <em>(landing in release-prep)</em>.</td>
+            </tr>
+            <tr>
+                <td>Events &amp; methods</td>
+                <td><code>sl-input</code>, <code>sl-change</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code>, <code>syncRange()</code></td>
+                <td>Native <code>input</code>/<code>change</code>; <code>focus()</code>, <code>blur()</code>, <code>stepUp()</code>, <code>stepDown()</code>, and validity proxies <em>(landing in release-prep)</em>. No <code>getForm()</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./select.html"><code>ltc-select</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Multiple display</td>
+                <td><code>multiple</code> renders removable tag chips automatically</td>
+                <td><code>multiple</code> renders a compact comma summary by default; add <code>tags</code> (<code>multiple tags</code>) for removable tag chips.</td>
+            </tr>
+            <tr>
+                <td>Attributes</td>
+                <td><code>hoist</code>, <code>filled</code>, <code>pill</code>, <code>getTag</code>, <code>help-text</code>, <code>form</code></td>
+                <td>
+                    Always top-layer (no <code>hoist</code>). Adds <code>label-position="top|start"</code> and <code>sync</code> (default <code>min-width</code>).
+                    <code>help-text</code> attribute <em>(landing in release-prep)</em>.
+                    <code>filled</code>, <code>pill</code>, <code>getTag</code>, and <code>clear-icon</code>/<code>expand-icon</code> slots are unsupported for now.
+                </td>
+            </tr>
+            <tr>
+                <td>Nested &amp; dynamic choices</td>
+                <td>Flat <code>sl-option</code> children only</td>
+                <td>Accepts nested <code>&lt;ltc-menu-item&gt;</code> children (automatically switches to menu mode and formats paths with <code> / </code>) and <code>provision({ items, render, isDivider })</code>.</td>
+            </tr>
+            <tr>
+                <td>Events &amp; methods</td>
+                <td><code>sl-input</code>, <code>sl-change</code>, <code>sl-clear</code>, <code>sl-show</code>, <code>sl-after-show</code>, <code>sl-hide</code>, <code>sl-after-hide</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>getForm()</code></td>
+                <td>Emits native-named <code>input</code> and <code>change</code>, plus <code>ltc-clear</code>, <code>ltc-show</code>, <code>ltc-hide</code> (no <code>after-*</code>). Exposes <code>show()</code>, <code>hide()</code>, <code>reposition()</code>, <code>focus()</code>, <code>blur()</code>, <code>provision()</code>, <code>checkValidity()</code>, <code>reportValidity()</code>, <code>setCustomValidity()</code>, and getters <code>form</code>, <code>validity</code>, <code>validationMessage</code>, <code>willValidate</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./textarea.html"><code>ltc-textarea</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes</td>
+                <td><code>filled</code> (boolean), <code>help-text</code>, <code>form</code></td>
+                <td><code>variant="standard|filled"</code>; adds <code>label-position="top|start"</code> and <code>resize="horizontal|both"</code>; <code>help-text</code> attribute <em>(landing in release-prep)</em>.</td>
+            </tr>
+            <tr>
+                <td>Events &amp; methods</td>
+                <td><code>sl-input</code>, <code>sl-change</code>, <code>sl-focus</code>, <code>sl-blur</code>, <code>sl-invalid</code>; <code>scrollPosition()</code>, <code>getForm()</code></td>
+                <td>Native <code>input</code>/<code>change</code>/<code>invalid</code>; proxies <code>focus()</code>, <code>blur()</code>, <code>select()</code>, <code>setSelectionRange()</code>, <code>setRangeText()</code> (and validity methods <em>landing in release-prep</em>). Read/write <code>textarea.scrollTop</code> on the inner <code>&lt;textarea&gt;</code> instead of <code>scrollPosition()</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="overlays-and-feedback">Overlays and feedback</h3>
+
+<h4><a href="./alert.html"><code>ltc-alert</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes</td>
+                <td><code>variant</code>, <code>open</code>, <code>closable</code>, <code>duration</code></td>
+                <td><code>color="neutral|primary|success|warning|danger"</code>; <code>open</code> <em>(landing in release-prep)</em>; adds <code>countdown="rtl|ltr"</code>.</td>
+            </tr>
+            <tr>
+                <td>Methods &amp; events</td>
+                <td><code>show()</code>, <code>hide()</code>, <code>toast()</code>; <code>sl-show</code>, <code>sl-after-show</code>, <code>sl-hide</code>, <code>sl-after-hide</code></td>
+                <td><code>show()</code>, <code>hide()</code>; <code>ltc-show</code>, <code>ltc-after-show</code>, <code>ltc-hide</code>, <code>ltc-after-hide</code>. <code>toast()</code> is unsupported — mount alerts inside a fixed stack container instead.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./badge.html"><code>ltc-badge</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes</td>
+                <td><code>variant</code>, <code>pill</code>, <code>pulse</code></td>
+                <td><code>color="neutral|primary|success|warning|danger"</code>, <code>pill</code> <em>(doc block update landing in release-prep)</em>. <code>pulse</code> is unsupported.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./details.html"><code>ltc-details</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Native wrapper</td>
+                <td>Custom disclosure in shadow DOM</td>
+                <td>Wraps native <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>, enabling native <code>name</code> exclusive accordions.</td>
+            </tr>
+            <tr>
+                <td>Attributes &amp; slots</td>
+                <td><code>summary</code>, <code>open</code>, <code>disabled</code>; <code>summary</code>, <code>expand-icon</code>, <code>collapse-icon</code> slots</td>
+                <td><code>summary</code> attribute <em>(landing in release-prep)</em>, <code>data-slot="summary"</code>, <code>open</code>, <code>disabled</code>, <code>name</code>. <code>expand-icon</code>/<code>collapse-icon</code> slots are unsupported (restyle <code>ltc-details &gt; details &gt; summary &gt; .ltc-icon</code> with CSS).</td>
+            </tr>
+            <tr>
+                <td>Methods &amp; events</td>
+                <td><code>show()</code>, <code>hide()</code>; <code>sl-show</code>, <code>sl-after-show</code>, <code>sl-hide</code>, <code>sl-after-hide</code></td>
+                <td><code>show()</code>, <code>hide()</code>, <code>ltc-show</code>, <code>ltc-after-show</code>, <code>ltc-hide</code>, <code>ltc-after-hide</code> <em>(landing in release-prep)</em>, plus proxied <code>focus()</code>, <code>blur()</code>, <code>click()</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./dialog.html"><code>ltc-dialog</code></a> and <a href="./drawer.html"><code>ltc-drawer</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Backdrop dismissal</td>
+                <td>Overlay click closes by default (cancel <code>sl-request-close</code> to block)</td>
+                <td><strong>Deliberate deviation:</strong> overlay click is denied by default (matching native modal <code>&lt;dialog&gt;</code> to prevent losing unsaved input). Add <code>light-dismiss</code> to allow backdrop clicks to close.</td>
+            </tr>
+            <tr>
+                <td>Initial focus</td>
+                <td><code>sl-initial-focus</code> event</td>
+                <td><strong>Deliberate deviation:</strong> use the native HTML <code>autofocus</code> attribute on the target element inside the dialog or drawer.</td>
+            </tr>
+            <tr>
+                <td>Events &amp; close markers</td>
+                <td><code>sl-show</code>, <code>sl-after-show</code>, <code>sl-hide</code>, <code>sl-after-hide</code>, <code>sl-request-close</code>; <code>[data-dialog="close"]</code> / <code>[data-drawer="close"]</code></td>
+                <td><code>ltc-show</code>, <code>ltc-after-show</code>, <code>ltc-hide</code>, <code>ltc-after-hide</code>, cancelable <code>ltc-request-close</code> (<code>{ source }</code>); <code>[data-dialog="close"]</code> and <code>[data-drawer="close"]</code> work the same.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./popup.html"><code>ltc-popup</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Top layer &amp; positioning</td>
+                <td><code>strategy="absolute|fixed"</code>; separate <code>flip-boundary</code>, <code>shift-boundary</code>, <code>auto-size-boundary</code></td>
+                <td>Always renders in the browser top layer via <code>popover="manual"</code> with fixed positioning (no <code>strategy</code>). Uses a single <code>boundary="viewport|scroll"</code> attribute.</td>
+            </tr>
+            <tr>
+                <td>Sizing &amp; events</td>
+                <td><code>sync="width|height|both"</code>; <code>sl-reposition</code></td>
+                <td>Adds <code>min-width</code>, <code>min-height</code>, <code>min-both</code> to <code>sync</code>; emits <code>ltc-reposition</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./progress-bar.html"><code>ltc-progress-bar</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes</td>
+                <td><code>value</code>, <code>indeterminate</code>, <code>label</code></td>
+                <td>Same, plus <code>color</code> (<code>neutral</code>, <code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>; default <code>primary</code>).</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./tag.html"><code>ltc-tag</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Appearance &amp; color</td>
+                <td><code>variant</code> (<code>primary</code>, <code>success</code>, <code>neutral</code>, <code>warning</code>, <code>danger</code>, <code>text</code>)</td>
+                <td>Split into <code>color</code> (<code>neutral</code>, <code>primary</code>, <code>success</code>, <code>warning</code>, <code>danger</code>) and <code>variant</code> (<code>filled-outline</code>, <code>filled</code>, <code>outline</code>, <code>accent</code>).</td>
+            </tr>
+            <tr>
+                <td>Slots &amp; events</td>
+                <td>default slot; <code>sl-remove</code></td>
+                <td>Adds <code>data-slot="prefix"</code>; emits <code>ltc-remove</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./tooltip.html"><code>ltc-tooltip</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes</td>
+                <td><code>hoist</code></td>
+                <td>No <code>hoist</code> (creates an internal top-layer <code>ltc-popup</code> lazily on first open).</td>
+            </tr>
+            <tr>
+                <td>Events</td>
+                <td><code>sl-show</code>, <code>sl-after-show</code>, <code>sl-hide</code>, <code>sl-after-hide</code></td>
+                <td><code>ltc-show</code>, <code>ltc-hide</code> only (no animated lifecycle to await).</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="layout-icons-and-trees">Layout, icons, and trees</h3>
+
+<h4><a href="./card.html"><code>ltc-card</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes &amp; slots</td>
+                <td>No attributes; slots default, <code>header</code>, <code>footer</code>, <code>image</code></td>
+                <td>Adds <code>size="small|medium|large"</code> and <code>variant="solid|accent|filled|outline|plain|text"</code>; <code>image</code> slot renamed to <code>data-slot="media"</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./icon.html"><code>ltc-icon</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Attributes</td>
+                <td><code>name</code>, <code>library</code>, <code>src</code>, <code>label</code></td>
+                <td><code>name</code> and <code>library</code> only. <code>src</code> is unsupported (register an <code>IconLibrary</code> or use <code>&lt;img&gt;</code>). <code>label</code> is unsupported as a property — put <code>aria-label</code> on the containing button or <code>role="img" aria-label="..."</code> on <code>ltc-icon</code> directly.</td>
+            </tr>
+            <tr>
+                <td>Events</td>
+                <td><code>sl-load</code>, <code>sl-error</code></td>
+                <td><code>ltc-load</code>, <code>ltc-error</code> (<code>{ error }</code>).</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./split-panel.html"><code>ltc-split-panel</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Events</td>
+                <td><code>sl-reposition</code> (no detail)</td>
+                <td><code>ltc-reposition</code> with <code>{ source: 'pointer' | 'keyboard' | 'resize' | 'api' }</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h4><a href="./tree.html"><code>ltc-tree</code></a> and <a href="./tree-item.html"><code>ltc-tree-item</code></a></h4>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Kind</th>
+                <th>Shoelace</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Selection mode &amp; payload</td>
+                <td><code>selection</code> (<code>single</code>, <code>multiple</code>, <code>leaf</code>); <code>sl-selection-change</code> emits <code>{ selection: SlTreeItem[] }</code></td>
+                <td><strong>Deliberate deviation:</strong> mode attribute is <code>selection-mode</code> (<code>single</code>, <code>multiple</code>, <code>leaf</code>); <code>tree.selection</code> is the read-only getter of selected values. <code>ltc-selection-change</code> emits <code>{ selection: string[], source }</code> so selections stay serializable and can be published via <code>publish</code>/<code>subscribe</code>. Give items a <code>value</code> (or fall back to text label) and look up elements with <code>tree.querySelector('[value="..."]')</code>.</td>
+            </tr>
+            <tr>
+                <td>Tree attributes &amp; methods</td>
+                <td><code>getFocusableItems()</code>; <code>expand-icon</code>/<code>collapse-icon</code> slots</td>
+                <td>Adds <code>publish</code>, <code>size="small|medium|large"</code>, and <code>provision({ items, render })</code>. Icon slots are unsupported (restyle the chevron with CSS).</td>
+            </tr>
+            <tr>
+                <td>Tree item structure &amp; API</td>
+                <td><code>lazy</code>, <code>getChildrenItems()</code>; <code>sl-expand</code>, <code>sl-after-expand</code>, <code>sl-collapse</code>, <code>sl-after-collapse</code>, <code>sl-lazy-load</code>, <code>sl-lazy-change</code></td>
+                <td>Child tree items are grouped into <code>&lt;div data-slot="nodes" role="group"&gt;</code> and labels into <code>&lt;div data-slot="body"&gt;</code>. Adds <code>value</code>, <code>selectionValue</code> getter, <code>select()</code>, <code>deselect()</code>, <code>append()</code>, <code>focus()</code>, <code>getTextLabel()</code>. Emits <code>ltc-expand</code>/<code>ltc-collapse</code> only. <code>lazy</code>/<code>ltc-lazy-load</code> are unsupported for now.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="design-tokens">Design tokens</h2>
+<p>
+    Core palette, typography, spacing, border-radius, shadow, transition, and focus-ring tokens map
+    by prefix swap from <code>--sl-*</code> to <code>--ltc-*</code>:
+</p>
+<ul>
+    <li><strong>Colors:</strong> <code>--sl-color-neutral-0..1000</code>, <code>--sl-color-primary|success|warning|danger-50..950</code>, and named palettes (<code>gray</code>, <code>sky</code>, <code>green</code>, <code>amber</code>, <code>red</code>, etc.) &rarr; <code>--ltc-color-*</code>.</li>
+    <li><strong>Geometry &amp; typography:</strong> <code>--sl-spacing-*</code>, <code>--sl-border-radius-*</code>, <code>--sl-font-*</code>, <code>--sl-line-height-*</code>, <code>--sl-letter-spacing-*</code> &rarr; <code>--ltc-*</code>.</li>
+    <li><strong>Motion, elevation &amp; focus:</strong> <code>--sl-transition-*</code>, <code>--sl-shadow-*</code>, <code>--sl-overlay-background-color</code>, <code>--sl-focus-ring-*</code> &rarr; <code>--ltc-*</code> (Lattice also adds <code>--ltc-focus-shadow</code>).</li>
+    <li><strong>Z-index:</strong> <code>--ltc-z-index-dropdown</code> and <code>--ltc-z-index-tooltip</code> are defined in <code>theme-roles.css</code>. (Dialogs, drawers, dropdowns, and tooltips render in the native top layer, so z-index tokens are rarely needed for them.)</li>
+</ul>
+
+<p>
+    <strong>No global component-role tokens (deliberate deviation):</strong> Shoelace exports
+    dozens of component-level global tokens (<code>--sl-input-*</code>, <code>--sl-panel-*</code>,
+    <code>--sl-button-font-size-*</code>, <code>--sl-toggle-size-*</code>,
+    <code>--sl-tooltip-*</code>, and <code>--sl-z-index-dialog|drawer|toast</code>) because
+    shadow roots block normal CSS styling. Lattice omits them deliberately: in light DOM, style
+    component appearance directly with regular CSS scoped under the component class (for example
+    <code>.ltc-input &gt; .ltc-input-box</code>), and dialogs/drawers render in the native top
+    layer so z-index tokens are unnecessary. Inside each component, Lattice still uses
+    component-scoped custom properties (such as <code>--ltc-input-height</code> and
+    <code>--ltc-input-spacing</code> inside <code>.ltc-input</code>) that you can override per
+    component or globally.
+</p>
+
+<h2 id="forms-focus-and-aria">Forms, focus, and ARIA</h2>
+<ul>
+    <li><strong>Native form participation by default:</strong> <code>ltc-button</code>, <code>ltc-checkbox</code>, <code>ltc-input</code>, <code>ltc-radio</code>, <code>ltc-range</code>, and <code>ltc-textarea</code> wrap real native form elements in light DOM. Native <code>&lt;form&gt;</code> submission, Enter-to-submit, <code>FormData</code>, form reset, and wrapping <code>&lt;label&gt;</code> association work natively without a polyfill or Shoelace's <code>FormControlController</code>.</li>
+    <li><strong>Form-associated select:</strong> <a href="./select.html"><code>ltc-select</code></a> is the one form-associated custom element (<code>static formAssociated = true</code> + <code>ElementInternals</code>) because it uses a custom button combobox rather than a native <code>&lt;select&gt;</code>. It participates in <code>FormData</code>, reset, disabled fieldsets, and constraint validation through <code>checkValidity()</code>, <code>reportValidity()</code>, <code>setCustomValidity()</code>, <code>form</code>, <code>validity</code>, <code>validationMessage</code>, and <code>willValidate</code>.</li>
+    <li><strong>No <code>getForm()</code>:</strong> For light-DOM native wrappers, access <code>.form</code> on the real control directly (for example <code>input.querySelector('input').form</code>). On <code>ltc-select</code>, use the <code>.form</code> getter.</li>
+    <li><strong>Focus &amp; roving <code>tabindex</code>:</strong> Because there is no shadow root, focus moves directly onto the real <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;button&gt;</code>, or composite widget item. <code>ltc-menu</code>, <code>ltc-tabs</code>, and <code>ltc-tree</code> implement WAI-ARIA APG roving <code>tabindex</code> and keyboard navigation automatically.</li>
+    <li><strong>Automatic ARIA wiring:</strong> Presenters generate unique IDs to link <code>&lt;label&gt;</code>, <code>[data-slot="help-text"]</code>, <code>role="tooltip"</code>, dialog titles, and tab/view pairs (<code>aria-controls</code> / <code>aria-labelledby</code>) automatically when built.</li>
+</ul>
+
+<h2 id="lattice-specific-patterns">Lattice-specific patterns</h2>
+
+<h3 id="provisioning-dynamic-children">Provisioning dynamic children</h3>
+<p>
+    Because Lattice has no <code>MutationObserver</code>, components with dynamic or hierarchical
+    item lists expose a <code>provision()</code> method:
+    <a href="./menu.html"><code>ltc-menu</code></a>,
+    <a href="./menu-item.html"><code>ltc-menu-item</code></a>,
+    <a href="./select.html"><code>ltc-select</code></a>, and
+    <a href="./tree.html"><code>ltc-tree</code></a>. Pass an object with <code>items</code>
+    (an array or a function returning one), <code>render(element, item)</code>, and an optional
+    <code>isDivider(item)</code> predicate.
+</p>
+
+<pre><code class="language-html">&lt;ltc-select id="background-select" label="Background" value="stone"&gt;&lt;/ltc-select&gt;</code></pre>
+
+<pre><code class="language-javascript">document.querySelector('#background-select').provision({
+    items: [
+        { id: 'plain', name: 'Plain' },
+        { separator: true },
+        {
+            id: 'texture',
+            name: 'Texture',
+            items: () =&gt; [
+                { id: 'parchment', name: 'Parchment' },
+                { id: 'stone', name: 'Stone' },
+            ],
+        },
+    ],
+    render(element, item) {
+        element.value = item.id;
+        element.textContent = item.name;
+        if (!item.items) element.type = 'radio';
+    },
+    isDivider: item =&gt; item.separator,
+});</code></pre>
+
+<p>
+    Calling <code>provision()</code> replaces existing items cleanly, updates roving focus or
+    selected display state, and for menus and selects creates nested submenus lazily — only when a
+    submenu opens or holds the current selection. Calling <code>provision()</code> again later is
+    the supported way to replace dynamic options after initial build.
+</p>
+
+<h3 id="keyed-publish-and-subscribe">Keyed publish and subscribe</h3>
+<p>
+    Instead of coupling a navigation widget to a content area with direct DOM references or manual
+    event glue, Lattice connects publishers and subscribers declaratively through keyed
+    <code>publish</code> and <code>subscribe</code> attributes
+    (<code>src/core/selectionPublishing.js</code>).
+</p>
+
+<pre><code class="language-html">&lt;section ltc-scope&gt;
+  &lt;ltc-tabs publish="workspace"&gt;
+    &lt;ltc-tab value="cards"&gt;Cards&lt;/ltc-tab&gt;
+    &lt;ltc-tab value="settings"&gt;Settings&lt;/ltc-tab&gt;
+  &lt;/ltc-tabs&gt;
+  &lt;ltc-router subscribe="workspace" transition="fade"&gt;
+    &lt;ltc-view value="cards"&gt;Cards workspace&lt;/ltc-view&gt;
+    &lt;ltc-view value="settings"&gt;Settings workspace&lt;/ltc-view&gt;
+  &lt;/ltc-router&gt;
+&lt;/section&gt;</code></pre>
+
+<ul>
+    <li><strong>Built-in publishers:</strong> <code>ltc-tabs</code> and <code>ltc-tree</code> publish their <code>selection</code> array (and <code>ltc-tabs</code> also publishes tab removals) whenever selection changes.</li>
+    <li><strong>Built-in subscriber:</strong> <code>ltc-router</code> accepts one or more space-separated keys in <code>subscribe</code>, adopts the latest published selection on build, switches active <code>ltc-view</code> elements on updates, and removes views whose tab was closed.</li>
+    <li><strong>Scoping with <code>ltc-scope</code>:</strong> By default, keys match across the root document (or enclosing shadow root). Add the boolean <code>ltc-scope</code> attribute to any container when a template repeats so keys stay local to that subtree.</li>
+    <li><strong>Custom subscribers:</strong> Any element with a matching <code>subscribe="key"</code> attribute receives <code>onSelectionChange(selection, publisher)</code> and <code>onRemoval(values, publisher)</code> calls automatically.</li>
+</ul>
+
+<h2 id="performance-notes">Performance notes</h2>
+<ul>
+    <li><strong>Assemble children before attaching:</strong> Build a component's markup or append its slotted children while detached, then insert the host into the DOM so <code>build()</code> runs once in a single microtask with all children present.</li>
+    <li><strong>Use <code>provision()</code> for large or nested collections:</strong> Provisioned menus and selects defer creating submenu DOM nodes until needed, avoiding thousands of eager custom element upgrades.</li>
+    <li><strong>Use <code>ltc-select multiple</code> without <code>tags</code> when chip styling isn't needed:</strong> Summary mode renders plain text instead of mounting an <code>ltc-tag</code> and remove button per selected item.</li>
+    <li><strong>Avoid unnecessary wrapper elements:</strong> Lattice components already render semantic light-DOM elements (<code>&lt;button&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>, <code>&lt;input&gt;</code>). Rely on built-in attributes such as <code>label-position="start"</code> instead of extra layout wrappers.</li>
+    <li><strong>Keep <code>ltc-tooltip</code> lightweight:</strong> Tooltips defer creating their internal <code>ltc-popup</code> until first open, so placing tooltips on many toolbar buttons has minimal startup cost.</li>
+    <li><strong>Reserve <code>ltc-shadow</code> for true isolation:</strong> Every shadow root carries style recalculation and encapsulation overhead. Use light DOM for normal application UI and <code>ltc-shadow</code> only where untrusted or independent stylesheets must be isolated.</li>
+</ul>

@@ -7,11 +7,19 @@
     "scripts": ["capacity"]
   },
   {
+    "slug": "migration-guide",
+    "title": "Migrating from Shoelace",
+    "description": "Move an application from Shoelace 2.x or Web Awesome 3.x to Lattice.",
+    "group": "Guide"
+  },
+  {
     "slug": "capacity",
     "title": "Capacity benchmark",
     "description": "Interactive comparisons of component capacity across web component libraries.",
     "group": "Benchmarks",
     "tag": "Data",
-    "scripts": ["capacity"]
+    "scripts": [
+      "capacity"
+    ]
   }
 ]
