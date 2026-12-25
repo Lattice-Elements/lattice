@@ -20,7 +20,7 @@ async function bundleRunner(source, plugins) {
         write: false,
         format: 'iife',
         banner: { js: '"use strict";' },
-        target: 'es2020',
+        target: 'es2022',
         loader: textAssetLoaders,
         plugins
     });

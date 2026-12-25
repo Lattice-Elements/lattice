@@ -25,7 +25,7 @@ async function verifyModuleContracts() {
         write: false,
         format: 'esm',
         metafile: true,
-        target: 'es2020',
+        target: 'es2022',
         loader: textAssetLoaders,
     });
     const output = Object.values(selectiveBundle.metafile.outputs)[0];

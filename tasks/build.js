@@ -25,7 +25,7 @@ async function buildIife({ minify, outdir, filename }) {
         sourcemap: true,
         sourcesContent: true,
         minify,
-        target: ['es2020'],
+        target: ['es2022'],
         loader: textAssetLoaders
     });
 }
@@ -41,7 +41,7 @@ async function buildEsm({ outdir }) {
         platform: 'browser',
         sourcemap: true,
         sourcesContent: true,
-        target: ['es2020'],
+        target: ['es2022'],
         loader: textAssetLoaders,
         plugins: [relativeJavaScriptPlugin]
     });

@@ -239,7 +239,7 @@ async function bundleHighlightScript() {
         bundle: true,
         format: 'iife',
         minify: true,
-        target: ['es2020'],
+        target: ['es2022'],
     });
 }
 
@@ -250,7 +250,7 @@ async function bundleDocsScript() {
         bundle: true,
         format: 'iife',
         minify: true,
-        target: ['es2020'],
+        target: ['es2022'],
     });
 }
 
@@ -261,7 +261,7 @@ async function bundleCapacityScript() {
         bundle: true,
         format: 'iife',
         minify: true,
-        target: ['es2020'],
+        target: ['es2022'],
     });
 }
 
@@ -272,7 +272,7 @@ async function bundleComponentsScript() {
         bundle: true,
         format: 'iife',
         sourcemap: true,
-        target: ['es2020'],
+        target: ['es2022'],
         loader: textAssetLoaders,
     });
 }
