@@ -27,11 +27,11 @@ function renderSubheader({ tag, className }) {
 
 function renderHeader(component) {
     return (
-        `<h1 id="root">${escapeHtml(component.name)}</h1>\n`
+        `<header class="page-heading">\n`
+        + `<h1 id="root">${escapeHtml(component.name)}</h1>\n`
         + `${renderSubheader(component)}\n`
-        + `<p class="component-description" `
-        + `style="font-size: var(--ltc-font-size-large, 1.25rem)">`
-        + `${escapeHtml(component.description)}</p>`
+        + `<p class="component-description">${escapeHtml(component.description)}</p>\n`
+        + `</header>`
     );
 }
 

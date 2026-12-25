@@ -1,11 +1,16 @@
-// Client-side entry point for docs live previews.
-// Registers `<ltc-playground>` (see ./playground.js) and wires copy
-// buttons on static code panels. Built pages are progressively enhanced:
-// without JavaScript the page shows the static highlighted snippet and
-// the preview div shows its initial static content.
-
 import './playground.js';
 import { copyText } from './clipboard.js';
+
+const COPY_FEEDBACK_MS = 1800;
+
+function showCopied(button) {
+    button.textContent = 'Copied';
+    window.clearTimeout(Number(button.dataset.copyTimer));
+    const timer = window.setTimeout(() => {
+        button.textContent = 'Copy';
+    }, COPY_FEEDBACK_MS);
+    button.dataset.copyTimer = String(timer);
+}
 
 function setupStaticCopy(scope) {
     for (const panel of scope.querySelectorAll('.code-panel')) {
@@ -13,8 +18,9 @@ function setupStaticCopy(scope) {
         const code = panel.querySelector('code');
         if (!button || !code || button.dataset.wired) continue;
         button.dataset.wired = 'true';
-        button.addEventListener('click', () => {
-            copyText(code.textContent);
+        button.addEventListener('click', async () => {
+            await copyText(code.textContent);
+            showCopied(button);
         });
     }
 }
@@ -29,4 +35,3 @@ function onReady(callback) {
 }
 
 onReady(setupDocs);
-

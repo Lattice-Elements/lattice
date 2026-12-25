@@ -5,50 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{description}}">
     <title>{{title}} | Lattice</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%238bd5bb' stroke-width='2.5'%3E%3Cpath d='m20 3 17 10v14L20 37 3 27V13Z'/%3E%3Cpath d='m3 13 17 10 17-10M20 23v14M20 3v13M3 27l17-11 17 11'/%3E%3C/g%3E%3C/svg%3E">
     <link rel="stylesheet" href="./assets/components/css/theme/lattice-dark.css">
     <link rel="stylesheet" href="./assets/components/css/theme/lattice-light.css">
     <link rel="stylesheet" href="./assets/highlightjs-github-dark.css" data-theme="dark">
     <link rel="stylesheet" href="./assets/highlightjs-github.css" data-theme="light" disabled>
     <link rel="stylesheet" href="./assets/docs.css">
 </head>
-<body>
-    <button id="menu-toggle"
-            type="button"
-            aria-controls="sidebar"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-    >Menu</button>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div id="sidebar">
-        <nav id="navigation" aria-label="Docs">
-            <header>
-                <a class="docs-logo" href="./index.html">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
-                        <g fill="none" stroke="#8bd5bb" stroke-width="2">
-                            <path d="m20 3 17 10v14L20 37 3 27V13Z" />
-                            <path d="m3 13 17 10 17-10M20 23v14M20 3v13M3 27l17-11 17 11" />
-                        </g>
-                    </svg>
-                    Lattice
-                </a>
-            </header>
+    <header class="mobile-header">
+        <a class="docs-logo mobile-logo" href="./index.html" aria-label="Lattice documentation home">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="m20 3 17 10v14L20 37 3 27V13Z" />
+                    <path d="m3 13 17 10 17-10M20 23v14M20 3v13M3 27l17-11 17 11" />
+                </g>
+            </svg>
+            <span class="docs-wordmark">lattice<span class="brand-dot">.</span></span>
+        </a>
+        <button id="menu-toggle"
+                type="button"
+                aria-controls="sidebar"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+        >Menu</button>
+    </header>
+
+    <aside id="sidebar" aria-label="Documentation navigation">
+        <header class="sidebar-header">
+            <a class="docs-logo" href="./index.html" aria-label="Lattice documentation home">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
+                    <g fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m20 3 17 10v14L20 37 3 27V13Z" />
+                        <path d="m3 13 17 10 17-10M20 23v14M20 3v13M3 27l17-11 17 11" />
+                    </g>
+                </svg>
+                <span class="docs-wordmark">lattice<span class="brand-dot">.</span></span>
+            </a>
+        </header>
+        <div class="search-box">
             <input id="nav-search"
                    type="search"
-                   placeholder="Filter components"
-                   aria-label="Filter navigation">
-
+                   placeholder="Filter pages"
+                   aria-label="Filter navigation"
+                   autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+        </div>
+        <p id="search-status" class="search-status" role="status"></p>
+        <nav id="navigation" aria-label="Docs">
             {{navigation}}
         </nav>
-        <button id="theme-toggle" type="button">Toggle theme</button>
-    </div>
+        <div class="sidebar-footer">
+            <button id="theme-toggle"
+                    type="button"
+                    aria-label="Switch to light theme"
+            >Light theme</button>
+        </div>
+    </aside>
 
-    <main>
+    <main id="main" tabindex="-1">
         <article>
             <nav class="toc" aria-label="On this page">
+                <span class="toc-title">On this page</span>
                 {{toc}}
             </nav>
             <div class="content-container">
                 {{content}}
+                {{pagination}}
+                <footer class="page-footer">
+                    <a class="footer-brand" href="./index.html">lattice<span class="brand-dot">.</span></a>
+                    <a href="#top">Back to top &#8593;</a>
+                </footer>
             </div>
         </article>
     </main>

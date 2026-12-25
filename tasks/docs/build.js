@@ -36,6 +36,9 @@ import {
     renderNavigationLink,
 } from './templates/navigation.js';
 import {
+    renderPagination,
+} from './templates/pagination.js';
+import {
     renderTableOfContents,
 } from './templates/tableOfContents.js';
 
@@ -196,7 +199,7 @@ function renderPageScripts(scripts = []) {
     }).join('\n    ');
 }
 
-async function buildPage(page, allPages, layoutHtml) {
+async function buildPage(page, allPages, neighbors, layoutHtml) {
     const rawContent = page.content
         ?? await readFile(PAGE_FRAGMENT_PATH(page.slug), 'utf8');
 
@@ -211,6 +214,7 @@ async function buildPage(page, allPages, layoutHtml) {
         navigation,
         content: withLiveExamples,
         toc: tableOfContents,
+        pagination: renderPagination(neighbors),
         pageScripts: renderPageScripts(page.scripts),
     };
 
@@ -226,8 +230,13 @@ async function buildAllPages() {
     const pages = [...staticPages, ...componentPages];
     const layoutHtml = await readFile(LAYOUT_PATH, 'utf8');
     const builtPages = pages.filter((page) => !page.href);
-    for (const page of builtPages)
-        await buildPage(page, pages, layoutHtml);
+    for (const [index, page] of builtPages.entries()) {
+        const neighbors = {
+            previousPage: builtPages[index - 1] ?? null,
+            nextPage: builtPages[index + 1] ?? null,
+        };
+        await buildPage(page, pages, neighbors, layoutHtml);
+    }
 
     return builtPages.length;
 }
