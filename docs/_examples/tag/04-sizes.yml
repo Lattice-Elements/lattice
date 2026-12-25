@@ -1,0 +1,6 @@
+name: Sizes
+description: Use the `size` attribute to change a tag's size.
+source: |-
+  <ltc-tag size="small">Small</ltc-tag>
+  <ltc-tag size="medium">Medium</ltc-tag>
+  <ltc-tag size="large">Large</ltc-tag>

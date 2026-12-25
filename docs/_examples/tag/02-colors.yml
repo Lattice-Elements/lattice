@@ -1,0 +1,8 @@
+name: Colors
+description: Use the `color` attribute to set a tag's color.
+source: |-
+  <ltc-tag color="neutral">Neutral</ltc-tag>
+  <ltc-tag color="primary">Primary</ltc-tag>
+  <ltc-tag color="success">Success</ltc-tag>
+  <ltc-tag color="warning">Warning</ltc-tag>
+  <ltc-tag color="danger">Danger</ltc-tag>

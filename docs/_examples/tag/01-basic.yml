@@ -1,0 +1,4 @@
+name: Basic
+description: Tags label items, such as keywords, categories, or selected values.
+source: |-
+  <ltc-tag>Instant</ltc-tag>

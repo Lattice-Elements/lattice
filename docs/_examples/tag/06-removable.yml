@@ -1,0 +1,18 @@
+name: Removable
+description: |-
+  Add the `removable` attribute to show a remove button. Clicking it emits
+  `ltc-remove`, which bubbles, so one listener can handle every tag in a list. The tag
+  stays in place until you remove it.
+source: |-
+  <div class="tag-removable-demo">
+    <ltc-tag size="small" removable>Flying</ltc-tag>
+    <ltc-tag size="small" removable>Haste</ltc-tag>
+    <ltc-tag size="small" removable>Trample</ltc-tag>
+    <ltc-tag size="small" removable>Vigilance</ltc-tag>
+  </div>
+
+  <script>
+    document.querySelector('.tag-removable-demo').addEventListener('ltc-remove', event => {
+      event.target.remove();
+    });
+  </script>

@@ -1,0 +1,20 @@
+name: Custom Colors
+description: |-
+  Set `--ltc-tag-background-color`, `--ltc-tag-border-color`, and `--ltc-tag-color` on
+  a tag to give it your own colors. Other styles, such as a dashed border, apply to the
+  tag directly.
+source: |-
+  <ltc-tag class="tag-custom-gold">Legendary</ltc-tag>
+  <ltc-tag class="tag-custom-gold tag-custom-partial">Partly legendary</ltc-tag>
+
+  <style>
+    .tag-custom-gold {
+      --ltc-tag-background-color: #3b2f0b;
+      --ltc-tag-border-color: #c9a227;
+      --ltc-tag-color: #f5d76e;
+    }
+
+    .tag-custom-partial {
+      border-style: dashed;
+    }
+  </style>

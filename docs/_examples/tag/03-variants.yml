@@ -1,0 +1,19 @@
+name: Variants
+description: |-
+  Use the `variant` attribute to set a tag's fill style: `filled-outline` (the
+  default), `filled`, `outline`, or `accent`.
+source: |-
+  <div style="display: grid; gap: 0.75rem;">
+    <div>
+      <ltc-tag color="primary">Filled outline</ltc-tag>
+      <ltc-tag color="primary" variant="filled">Filled</ltc-tag>
+      <ltc-tag color="primary" variant="outline">Outline</ltc-tag>
+      <ltc-tag color="primary" variant="accent">Accent</ltc-tag>
+    </div>
+    <div>
+      <ltc-tag color="neutral">Filled outline</ltc-tag>
+      <ltc-tag color="neutral" variant="filled">Filled</ltc-tag>
+      <ltc-tag color="neutral" variant="outline">Outline</ltc-tag>
+      <ltc-tag color="neutral" variant="accent">Accent</ltc-tag>
+    </div>
+  </div>

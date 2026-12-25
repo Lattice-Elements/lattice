@@ -1,0 +1,6 @@
+name: Pill
+description: Use the `pill` attribute to round a tag's ends.
+source: |-
+  <ltc-tag size="small" pill>Small</ltc-tag>
+  <ltc-tag size="medium" pill>Medium</ltc-tag>
+  <ltc-tag size="large" pill>Large</ltc-tag>
