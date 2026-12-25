@@ -1,0 +1,258 @@
+.ltc-range {
+    --ltc-range-active-color: var(--ltc-range-track-color-active, var(--ltc-color-primary-600));
+    --ltc-range-inactive-color:
+        var(--ltc-range-track-color-inactive, var(--ltc-color-neutral-200));
+    --ltc-range-active-offset: var(--ltc-range-track-active-offset, 0%);
+    --ltc-range-thumb-hover-color:
+        color-mix(in oklab, var(--ltc-range-active-color), var(--ltc-color-neutral-0) 15%);
+    --ltc-range-thumb: var(--ltc-range-thumb-size, var(--ltc-range-size-thumb));
+    --ltc-range-track: var(--ltc-range-track-height, var(--ltc-range-size-track));
+    --ltc-range-tooltip-gap: var(--ltc-range-tooltip-offset, var(--ltc-spacing-x-small));
+    display: flow-root;
+
+    /* SIZE */
+    &[size="small"] {
+        --ltc-range-size-thumb: 1rem;
+        --ltc-range-size-track: 0.25rem;
+        --ltc-range-help-text-font-size: var(--ltc-font-size-x-small);
+        --ltc-range-label-font-size: var(--ltc-font-size-small);
+    }
+
+    &[size="medium"],
+    &:not([size]) {
+        --ltc-range-size-thumb: 1.25rem;
+        --ltc-range-size-track: 0.375rem;
+        --ltc-range-help-text-font-size: var(--ltc-font-size-small);
+        --ltc-range-label-font-size: var(--ltc-font-size-medium);
+    }
+
+    &[size="large"] {
+        --ltc-range-size-thumb: 1.5rem;
+        --ltc-range-size-track: 0.5rem;
+        --ltc-range-help-text-font-size: var(--ltc-font-size-medium);
+        --ltc-range-label-font-size: var(--ltc-font-size-large);
+    }
+
+    /* TOOLTIP */
+    &[tooltip="none"] > .ltc-range-box > output {
+        display: none;
+    }
+
+    &[tooltip="bottom"] > .ltc-range-box > output {
+        top: calc(100% + var(--ltc-range-tooltip-gap));
+        bottom: auto;
+
+        &::after {
+            top: auto;
+            bottom: 100%;
+            border-block-start-color: transparent;
+            border-block-end-color: var(--ltc-tooltip-background, var(--ltc-color-neutral-800));
+        }
+    }
+
+    &[label-position="start"] {
+        display: grid;
+        grid-template-columns:
+            var(--ltc-range-label-width, max-content) minmax(0, 1fr);
+        grid-template-areas:
+            "label control"
+            ". references"
+            ". help-text";
+        column-gap: var(--ltc-spacing-medium);
+
+        > label {
+            align-self: center;
+            margin-block-end: 0;
+        }
+    }
+
+    /* children */
+    > label {
+        grid-area: label;
+        display: block;
+        margin-block-end: var(--ltc-spacing-3x-small);
+        color: inherit;
+        font-size: var(--ltc-range-label-font-size);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    > .ltc-range-box {
+        --ltc-range-fill: calc(var(--ltc-range-fraction, 0) * 100%);
+        --ltc-range-fill-start: min(var(--ltc-range-fill), var(--ltc-range-active-offset));
+        --ltc-range-fill-end: max(var(--ltc-range-fill), var(--ltc-range-active-offset));
+        grid-area: control;
+        position: relative;
+        display: flex;
+        min-width: 0;
+
+        > input {
+            --ltc-range-direction: to right;
+            flex: 1 1 auto;
+            min-width: 0;
+            block-size: var(--ltc-range-thumb);
+            margin: 0;
+            background: transparent;
+            cursor: pointer;
+            appearance: none;
+
+            &:focus-visible {
+                outline: none;
+            }
+
+            &:dir(rtl) {
+                --ltc-range-direction: to left;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            &::-webkit-slider-runnable-track {
+                block-size: var(--ltc-range-track);
+                border-radius: var(--ltc-range-track);
+                background-image: linear-gradient(
+                    var(--ltc-range-direction),
+                    var(--ltc-range-inactive-color) var(--ltc-range-fill-start),
+                    var(--ltc-range-active-color) var(--ltc-range-fill-start),
+                    var(--ltc-range-active-color) var(--ltc-range-fill-end),
+                    var(--ltc-range-inactive-color) var(--ltc-range-fill-end)
+                );
+            }
+
+            &::-webkit-slider-thumb {
+                inline-size: var(--ltc-range-thumb);
+                block-size: var(--ltc-range-thumb);
+                margin-block-start: calc((var(--ltc-range-track) - var(--ltc-range-thumb)) / 2);
+                border: none;
+                border-radius: 50%;
+                background-color: var(--ltc-range-active-color);
+                appearance: none;
+                transition: var(--ltc-transition-fast) background-color;
+            }
+
+            &::-moz-range-track {
+                block-size: var(--ltc-range-track);
+                border-radius: var(--ltc-range-track);
+                background-color: var(--ltc-range-inactive-color);
+            }
+
+            &::-moz-range-progress {
+                block-size: var(--ltc-range-track);
+                border-radius: var(--ltc-range-track);
+                background-color: var(--ltc-range-active-color);
+            }
+
+            &::-moz-range-thumb {
+                inline-size: var(--ltc-range-thumb);
+                block-size: var(--ltc-range-thumb);
+                border: none;
+                border-radius: 50%;
+                background-color: var(--ltc-range-active-color);
+                transition: var(--ltc-transition-fast) background-color;
+            }
+
+            &:enabled:hover::-webkit-slider-thumb,
+            &:enabled:active::-webkit-slider-thumb {
+                background-color: var(--ltc-range-thumb-hover-color);
+            }
+
+            &:enabled:hover::-moz-range-thumb,
+            &:enabled:active::-moz-range-thumb {
+                background-color: var(--ltc-range-thumb-hover-color);
+            }
+
+            &:enabled:active {
+                cursor: grabbing;
+            }
+
+            &:focus-visible::-webkit-slider-thumb {
+                outline: var(--ltc-focus-ring);
+                outline-offset: var(--ltc-focus-ring-offset);
+            }
+
+            &:focus-visible::-moz-range-thumb {
+                outline: var(--ltc-focus-ring);
+                outline-offset: var(--ltc-focus-ring-offset);
+            }
+
+            &:is(:focus-visible, :active) ~ output {
+                opacity: 1;
+            }
+        }
+
+        > output {
+            position: absolute;
+            bottom: calc(100% + var(--ltc-range-tooltip-gap));
+            inset-inline-start: calc(
+                var(--ltc-range-fraction, 0) * (100% - var(--ltc-range-thumb))
+                + var(--ltc-range-thumb) / 2
+            );
+            z-index: var(--ltc-z-index-tooltip);
+            translate: -50% 0;
+            padding: var(--ltc-spacing-2x-small) var(--ltc-spacing-x-small);
+            border-radius: var(--ltc-border-radius-medium);
+            background-color: var(--ltc-tooltip-background, var(--ltc-color-neutral-800));
+            color: var(--ltc-color-neutral-0);
+            font-family: var(--ltc-font-sans);
+            font-size: var(--ltc-font-size-small);
+            line-height: var(--ltc-line-height-dense);
+            white-space: nowrap;
+            pointer-events: none;
+            opacity: 0;
+            transition: var(--ltc-transition-fast) opacity;
+
+            &:dir(rtl),
+            &:dir(rtl)::after {
+                translate: 50% 0;
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 100%;
+                inset-inline-start: 50%;
+                translate: -50% 0;
+                border: solid 6px transparent;
+                border-block-start-color:
+                    var(--ltc-tooltip-background, var(--ltc-color-neutral-800));
+            }
+        }
+    }
+
+    > .ltc-range-references {
+        grid-area: references;
+        display: flex;
+        justify-content: space-between;
+        margin-block-start: var(--ltc-spacing-3x-small);
+        color: var(--ltc-color-neutral-600);
+        font-size: var(--ltc-range-help-text-font-size);
+    }
+
+    > [data-slot="help-text"] {
+        grid-area: help-text;
+        float: inline-start;
+        inline-size: 100%;
+        contain: inline-size;
+        margin-block-start: var(--ltc-spacing-3x-small);
+        color: var(--ltc-color-neutral-600);
+        font-size: var(--ltc-range-help-text-font-size);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        > .ltc-range-box > input::-webkit-slider-thumb {
+            transition: none;
+        }
+
+        > .ltc-range-box > input::-moz-range-thumb {
+            transition: none;
+        }
+
+        > .ltc-range-box > output {
+            transition: none;
+        }
+    }
+}

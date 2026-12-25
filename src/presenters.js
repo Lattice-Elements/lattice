@@ -22,6 +22,7 @@ export { default as RadioPresenter } from './components/radio/RadioPresenter.js'
 export {
     default as RadioGroupPresenter
 } from './components/radio-group/RadioGroupPresenter.js';
+export { default as RangePresenter } from './components/range/RangePresenter.js';
 export {
     default as SelectPresenter
 } from './components/select/SelectPresenter.js';

@@ -5,7 +5,7 @@ import StateProperty from './factories/StateProperty.js';
 import {
     attributePresence,
     booleanValue,
-    fallback, identity, numberValue,
+    fallback, identity, numberValue, optionalNumber,
     replaceNullish,
     wordList,
 } from '../core/propertyValues.js';
@@ -96,6 +96,10 @@ export const Placement = Attribute('placement', fallback('bottom-start'));
 export const PopupAnchor = StateProperty('anchor');
 export const PopupPlacement = Attribute('placement', fallback('top'));
 export const Readonly = ControlAttribute('readonly', attributePresence);
+export const RangeMax = ControlAttribute('max', optionalNumber(100));
+export const RangeMin = ControlAttribute('min', optionalNumber(0));
+export const RangeStep = ControlAttribute('step', optionalNumber(1));
+export const RangeTooltip = Attribute('tooltip', fallback('top'));
 export const ReflectedName = Attribute('name');
 export const ReflectedOpen = Attribute('open', attributePresence);
 export const ReflectedRequired = Attribute('required', attributePresence);
@@ -124,6 +128,7 @@ export const TabsPlacement = Attribute('placement', fallback('top'));
 export const TagColor = Attribute('color', fallback('neutral'));
 export const TagVariant = Attribute('variant', fallback('filled-outline'));
 export const TooltipDistance = Attribute('distance', numberValue(8));
+export const TooltipFormatter = StateProperty('tooltipFormatter', fallback(String));
 export const TooltipTrigger = Attribute('trigger', fallback('hover focus'));
 export const Transition = Attribute('transition');
 export const Value = Attribute('value');

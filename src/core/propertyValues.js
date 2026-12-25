@@ -42,6 +42,18 @@ export function numberValue(defaultValue = 0){
     };
 }
 
+export function optionalNumber(defaultValue) {
+    return {
+        read(value) {
+            return value == null ? defaultValue : Number(value);
+        },
+
+        write(value) {
+            return value == null ? null : Number(value);
+        },
+    };
+}
+
 export function fallback(defaultValue) {
     return {
         read(value) {

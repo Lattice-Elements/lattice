@@ -19,6 +19,7 @@ export { default as LatticeRadio } from './components/radio/LatticeRadio.js';
 export {
     default as LatticeRadioGroup
 } from './components/radio-group/LatticeRadioGroup.js';
+export { default as LatticeRange } from './components/range/LatticeRange.js';
 export { default as LatticeRouter } from './components/router/LatticeRouter.js';
 export { default as LatticeSelect } from './components/select/LatticeSelect.js';
 export { default as LatticeShadow } from './components/shadow/LatticeShadow.js';
