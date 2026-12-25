@@ -1,4 +1,5 @@
 .ltc-button {
+    --ltc-button-tint-hover: color-mix(in oklab, var(--ltc-button-tint), var(--ltc-button-solid) 15%);
     display: inline-flex;
     position: relative;
     width: auto;
@@ -6,6 +7,11 @@
 
     /* COLOR */
     &[color="default"], &:not([color]) {
+        --ltc-button-tint: var(--ltc-color-neutral-50);
+        --ltc-button-solid: var(--ltc-color-neutral-600);
+        --ltc-button-solid-hover: var(--ltc-color-neutral-500);
+        --ltc-button-ink: var(--ltc-color-neutral-800);
+
         > button:hover:not(:disabled),
         > button[aria-expanded="true"] {
             --ltc-button-border-hover-color: var(--ltc-color-primary-300);
@@ -20,6 +26,10 @@
     }
 
     &[color="success"] {
+        --ltc-button-tint: var(--ltc-color-success-50);
+        --ltc-button-solid: var(--ltc-color-success-600);
+        --ltc-button-solid-hover: var(--ltc-color-success-500);
+        --ltc-button-ink: var(--ltc-color-success-800);
         --ltc-button-border-color: var(--ltc-color-success-600, green);
         --ltc-button-background-color: var(--ltc-color-success-600, green);
         --ltc-button-hover-color: var(--ltc-color-success-500);
@@ -27,6 +37,10 @@
     }
 
     &[color="neutral"] {
+        --ltc-button-tint: var(--ltc-color-neutral-50);
+        --ltc-button-solid: var(--ltc-color-neutral-600);
+        --ltc-button-solid-hover: var(--ltc-color-neutral-500);
+        --ltc-button-ink: var(--ltc-color-neutral-800);
         --ltc-button-border-color: var(--ltc-color-neutral-600, gray);
         --ltc-button-background-color: var(--ltc-color-neutral-600, gray);
         --ltc-button-hover-color: var(--ltc-color-neutral-500);
@@ -35,6 +49,10 @@
     }
 
     &[color="warning"] {
+        --ltc-button-tint: var(--ltc-color-warning-50);
+        --ltc-button-solid: var(--ltc-color-warning-600);
+        --ltc-button-solid-hover: var(--ltc-color-warning-500);
+        --ltc-button-ink: var(--ltc-color-warning-800);
         --ltc-button-border-color: var(--ltc-color-warning-600, gold);
         --ltc-button-background-color: var(--ltc-color-warning-600, gold);
         --ltc-button-hover-color: var(--ltc-color-warning-500);
@@ -42,10 +60,21 @@
     }
 
     &[color="danger"] {
+        --ltc-button-tint: var(--ltc-color-danger-50);
+        --ltc-button-solid: var(--ltc-color-danger-600);
+        --ltc-button-solid-hover: var(--ltc-color-danger-500);
+        --ltc-button-ink: var(--ltc-color-danger-800);
         --ltc-button-border-color: var(--ltc-color-danger-600, red);
         --ltc-button-background-color: var(--ltc-color-danger-600, red);
         --ltc-button-hover-color: var(--ltc-color-danger-500);
         --ltc-button-font-color: var(--ltc-color-neutral-0);
+    }
+
+    &[color="primary"] {
+        --ltc-button-tint: var(--ltc-color-primary-50);
+        --ltc-button-solid: var(--ltc-color-primary-600);
+        --ltc-button-solid-hover: var(--ltc-color-primary-500);
+        --ltc-button-ink: var(--ltc-color-primary-800);
     }
 
     /* VARIANT */
@@ -78,6 +107,55 @@
         &:active:not(:disabled) {
             background-color: var(--ltc-button-background-color);
             border-color: var(--ltc-button-border-color);
+        }
+    }
+
+    &[variant="accent"] > button {
+        background-color: var(--ltc-button-solid);
+        border: 1px solid var(--ltc-button-solid);
+        color: var(--ltc-color-neutral-0);
+
+        &:hover:not(:disabled),
+        &[aria-expanded="true"] {
+            background-color: var(--ltc-button-solid-hover);
+            border-color: var(--ltc-button-solid-hover);
+        }
+
+        &:active:not(:disabled) {
+            background-color: var(--ltc-button-solid);
+            border-color: var(--ltc-button-solid);
+        }
+    }
+
+    &[variant="filled"] > button {
+        background-color: var(--ltc-button-tint);
+        border: 1px solid var(--ltc-button-tint);
+        color: var(--ltc-button-ink);
+
+        &:hover:not(:disabled),
+        &[aria-expanded="true"] {
+            background-color: var(--ltc-button-tint-hover);
+            border-color: var(--ltc-button-tint-hover);
+        }
+
+        &:active:not(:disabled) {
+            background-color: var(--ltc-button-tint);
+            border-color: var(--ltc-button-tint);
+        }
+    }
+
+    &[variant="plain"] > button {
+        background-color: transparent;
+        border: 1px solid transparent;
+        color: var(--ltc-button-ink);
+
+        &:hover:not(:disabled),
+        &[aria-expanded="true"] {
+            background-color: var(--ltc-button-tint);
+        }
+
+        &:active:not(:disabled) {
+            background-color: var(--ltc-button-tint-hover);
         }
     }
 

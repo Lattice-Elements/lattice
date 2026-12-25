@@ -1,6 +1,24 @@
 name: Variants
-description: Use the `variant` attribute to set the button’s variant.
+description: |-
+  Use the `variant` attribute to set the button's variant. `solid`, `outline`, and
+  `text` are the most common. `accent` always uses a strong fill, `filled` uses a soft
+  tint of the color, and `plain` stays transparent until it is hovered.
 source: |-
-  <ltc-button variant="outline" color="primary">Outline</ltc-button>
-  <ltc-button variant="solid" color="primary">Solid</ltc-button>
-  <ltc-button variant="text" color="primary">Text</ltc-button>
+  <div style="display: grid; gap: var(--ltc-spacing-medium);">
+    <div style="display: flex; flex-wrap: wrap; gap: var(--ltc-spacing-x-small);">
+      <ltc-button variant="solid" color="primary">Solid</ltc-button>
+      <ltc-button variant="outline" color="primary">Outline</ltc-button>
+      <ltc-button variant="text" color="primary">Text</ltc-button>
+      <ltc-button variant="accent" color="primary">Accent</ltc-button>
+      <ltc-button variant="filled" color="primary">Filled</ltc-button>
+      <ltc-button variant="plain" color="primary">Plain</ltc-button>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: var(--ltc-spacing-x-small);">
+      <ltc-button variant="accent">Accent</ltc-button>
+      <ltc-button variant="filled">Filled</ltc-button>
+      <ltc-button variant="plain">Plain</ltc-button>
+      <ltc-button variant="accent" color="danger">Accent</ltc-button>
+      <ltc-button variant="filled" color="danger">Filled</ltc-button>
+      <ltc-button variant="plain" color="danger">Plain</ltc-button>
+    </div>
+  </div>
