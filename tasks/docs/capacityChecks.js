@@ -4,11 +4,23 @@ const TRANSPARENT_COLOR_PATTERN = /rgba\([^)]*,\s*0\)/;
 const DOM_ELEMENTS_PATTERN = /DOM elements/;
 const NOT_BENCHMARKED_PATTERN = /has not been benchmarked yet/;
 
-async function checkCapacityHeatmap(page) {
-    await page.locator('.capacity-heatmap').waitFor();
-    assert.ok(await page.locator('.capacity-heatmap-cell').count());
+async function checkCapacityDotPlot(page) {
+    await page.locator('.capacity-dots').waitFor();
+    assert.ok(await page.locator('.capacity-dots-row').count());
     assert.ok(await page.locator('#capacity-race .capacity-bar-row').count());
     assert.ok(await page.locator('#capacity-cost .capacity-phase-row').count());
+    const selectRow = page.locator('.capacity-dots-row[data-component="select"]');
+    await selectRow.click();
+    assert.equal(await page.locator('#capacity-race-component').textContent(), 'Select');
+    assert.equal(await selectRow.getAttribute('aria-pressed'), 'true');
+}
+
+async function checkCapacityHeatmap(page) {
+    await page.locator('input[name="capacity-view"][value="heatmap"]').check();
+    await page.locator('.capacity-heatmap').waitFor();
+    assert.ok(await page.locator('.capacity-heatmap-cell').count());
+    const selectRow = page.locator('tr[data-component="select"]');
+    assert.equal(await selectRow.getAttribute('data-selected'), '');
 }
 
 async function checkCapacityInteraction(page) {
@@ -54,6 +66,7 @@ async function checkCapacityEmbeds({ page, base }) {
 
 export async function checkCapacityCharts(ctx) {
     await ctx.page.goto(`${ctx.base}/lattice/capacity.html`);
+    await checkCapacityDotPlot(ctx.page);
     await checkCapacityHeatmap(ctx.page);
     await checkCapacityInteraction(ctx.page);
     await checkCapacityEmbeds(ctx);

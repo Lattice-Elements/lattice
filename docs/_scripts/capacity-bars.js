@@ -1,16 +1,12 @@
 import { element } from './capacity-dom.js';
 import { resultDescription, unitLabel } from './capacity-description.js';
-import { capacityValue, formatCapacity, label } from './capacity-model.js';
+import {
+    capacityValue,
+    formatCapacity,
+    implementationColor,
+    label,
+} from './capacity-model.js';
 import { describeFocusableRow } from './capacity-tooltip.js';
-
-const IMPLEMENTATION_COLORS = {
-    lattice: '#38bdf8',
-    lion: '#fb7185',
-    shoelace: '#a78bfa',
-    spectrum: '#fbbf24',
-    ui5: '#34d399',
-    'web-awesome': '#f97316',
-};
 
 export function renderCapacityBars(root, results, unit, options = {}) {
     const { compact = false, detailed = true } = options;
@@ -58,7 +54,7 @@ function capacityBarTrack(result, width) {
     });
     const bar = element('span', { className: 'capacity-bar-fill' });
     bar.style.width = `${width}%`;
-    bar.style.backgroundColor = IMPLEMENTATION_COLORS[result.implementation];
+    bar.style.backgroundColor = implementationColor(result.implementation);
     track.append(bar);
     return track;
 }

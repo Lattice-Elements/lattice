@@ -1,4 +1,5 @@
 export const NUMBER = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+export const COMPACT = new Intl.NumberFormat('en-US', { notation: 'compact' });
 
 const WORD_START_PATTERN = /\b\w/g;
 
@@ -15,6 +16,10 @@ export function label(value) {
     return value
         .replaceAll('-', ' ')
         .replace(WORD_START_PATTERN, (letter) => letter.toUpperCase());
+}
+
+export function implementationColor(implementation) {
+    return `var(--capacity-color-${implementation}, var(--ltc-color-neutral-500))`;
 }
 
 export function capacityValue(result, unit = 'fixtures') {

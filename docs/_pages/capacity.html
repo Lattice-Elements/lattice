@@ -26,9 +26,15 @@
             <span class="capacity-option">Overview</span>
             <h2 id="capacity-map-heading">Compare libraries</h2>
             <p>
-                Each row compares libraries for one component. The highest result in each row is 100%;
-                the others show how close they came. Select a result to learn more.
+                Each row compares libraries for one component. The dot plot places every result on a
+                log scale, with rows sorted by Lattice's result. The heatmap shows each result as a
+                percentage of the best in its row. Select a row to see exact results.
             </p>
+            <fieldset class="capacity-view-toggle">
+                <legend>Chart</legend>
+                <label><input type="radio" name="capacity-view" value="dots" checked> Dot plot</label>
+                <label><input type="radio" name="capacity-view" value="heatmap"> Heatmap</label>
+            </fieldset>
         </div>
         <div class="capacity-chart-scroll" tabindex="0" aria-label="Scrollable chart area">
             <div class="capacity-chart capacity-chart-map" id="capacity-map">

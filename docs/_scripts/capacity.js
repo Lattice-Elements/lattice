@@ -1,11 +1,16 @@
 import { renderCapacityBars } from './capacity-bars.js';
 import { element } from './capacity-dom.js';
+import { renderDotPlot, updateDotPlotSelection } from './capacity-dotplot.js';
 import { renderHeatmap, updateHeatmapSelection } from './capacity-heatmap.js';
 import { createCapacityModel, label } from './capacity-model.js';
 import { renderPhaseBars } from './capacity-phases.js';
 import { getTooltip, hideTooltip } from './capacity-tooltip.js';
 
 const REPORT_URL = './assets/capacity-results.json';
+const OVERVIEWS = {
+    dots: { render: renderDotPlot, select: updateDotPlotSelection },
+    heatmap: { render: renderHeatmap, select: updateHeatmapSelection },
+};
 let reportPromise;
 
 function loadCapacityReport() {
@@ -37,6 +42,7 @@ function mountDashboard(dashboard, model) {
     const cost = dashboard.querySelector('#capacity-cost');
     let selectedComponent = model.components[0];
     let unit = 'fixtures';
+    let overview = OVERVIEWS.dots;
 
     select.replaceChildren(...model.components.map((component) =>
         element('option', { text: label(component), attributes: { value: component } })));
@@ -45,7 +51,7 @@ function mountDashboard(dashboard, model) {
     function selectComponent(component, scroll = false) {
         selectedComponent = component;
         select.value = component;
-        updateHeatmapSelection(map, component);
+        overview.select(map, component);
         const componentResults = model.forComponent(component);
         renderCapacityBars(race, componentResults, unit);
         renderPhaseBars(cost, componentResults);
@@ -58,7 +64,7 @@ function mountDashboard(dashboard, model) {
     }
 
     function renderAll() {
-        renderHeatmap(map, model, unit, selectedComponent, (component) =>
+        overview.render(map, model, unit, selectedComponent, (component) =>
             selectComponent(component, true));
         selectComponent(selectedComponent);
     }
@@ -67,6 +73,12 @@ function mountDashboard(dashboard, model) {
     dashboard.querySelectorAll('input[name="capacity-unit"]').forEach((input) => {
         input.addEventListener('change', () => {
             unit = input.value;
+            renderAll();
+        });
+    });
+    dashboard.querySelectorAll('input[name="capacity-view"]').forEach((input) => {
+        input.addEventListener('change', () => {
+            overview = OVERVIEWS[input.value];
             renderAll();
         });
     });
