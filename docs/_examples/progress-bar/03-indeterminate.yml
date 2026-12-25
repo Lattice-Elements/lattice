@@ -1,0 +1,6 @@
+name: Indeterminate
+description: |-
+  Add the `indeterminate` attribute when you can't tell how far along the operation is.
+  The value and any label are hidden while it is set.
+source: |-
+  <ltc-progress-bar indeterminate label="Saving changes"></ltc-progress-bar>

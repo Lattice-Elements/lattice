@@ -1,0 +1,6 @@
+name: Basic Progress Bar
+description: |-
+  Set `value` to a percentage from 0 to 100. Values outside that range are clamped. Use
+  `label` to name the progress bar for assistive technology.
+source: |-
+  <ltc-progress-bar value="50" label="Upload progress"></ltc-progress-bar>

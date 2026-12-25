@@ -1,0 +1,12 @@
+name: Colors
+description: |-
+  Use the `color` attribute to show the state of the operation, such as `success` when
+  it finishes or `danger` when it fails.
+source: |-
+  <div style="display: grid; gap: var(--ltc-spacing-medium);">
+    <ltc-progress-bar value="60" color="primary">Primary</ltc-progress-bar>
+    <ltc-progress-bar value="100" color="success">Success</ltc-progress-bar>
+    <ltc-progress-bar value="60" color="neutral">Neutral</ltc-progress-bar>
+    <ltc-progress-bar value="60" color="warning">Warning</ltc-progress-bar>
+    <ltc-progress-bar value="40" color="danger">Danger</ltc-progress-bar>
+  </div>

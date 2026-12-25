@@ -1,0 +1,12 @@
+name: Custom Height and Colors
+description: |-
+  Set `--ltc-progress-bar-height`, `--ltc-progress-bar-track-color`,
+  `--ltc-progress-bar-indicator-color`, and `--ltc-progress-bar-label-color` to restyle
+  the progress bar.
+source: |-
+  <div style="display: grid; gap: var(--ltc-spacing-medium);">
+    <ltc-progress-bar value="50" style="--ltc-progress-bar-height: 6px;"></ltc-progress-bar>
+    <ltc-progress-bar value="50" style="--ltc-progress-bar-height: 2rem;
+      --ltc-progress-bar-track-color: var(--ltc-color-neutral-100);
+      --ltc-progress-bar-indicator-color: var(--ltc-color-violet-400);">Rendering cards</ltc-progress-bar>
+  </div>

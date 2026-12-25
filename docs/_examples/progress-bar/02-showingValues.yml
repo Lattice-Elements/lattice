@@ -1,0 +1,25 @@
+name: Showing Values
+description: |-
+  Text inside the progress bar is centered across it, so it stays readable at any value.
+  Replace it with `textContent` as the value changes.
+source: |-
+  <ltc-progress-bar class="progress-bar-values" value="50" label="Upload progress"
+    style="--ltc-progress-bar-height: 1.5rem;">50%</ltc-progress-bar>
+  <div style="display: flex; gap: var(--ltc-spacing-x-small); margin-top: var(--ltc-spacing-medium);">
+    <ltc-button variant="icon" aria-label="Decrease" class="progress-bar-values-less">
+      <ltc-icon name="dash-lg"></ltc-icon>
+    </ltc-button>
+    <ltc-button variant="icon" aria-label="Increase" class="progress-bar-values-more">
+      <ltc-icon name="plus-lg"></ltc-icon>
+    </ltc-button>
+  </div>
+
+  <script>
+    const valuesBar = document.querySelector('.progress-bar-values');
+    const step = amount => {
+      valuesBar.value += amount;
+      valuesBar.textContent = `${valuesBar.value}%`;
+    };
+    document.querySelector('.progress-bar-values-less').addEventListener('click', () => step(-10));
+    document.querySelector('.progress-bar-values-more').addEventListener('click', () => step(10));
+  </script>
