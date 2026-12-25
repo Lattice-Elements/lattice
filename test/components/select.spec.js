@@ -82,6 +82,46 @@ describe('ltc-select', () => {
             expect(document.activeElement).toBe(combobox(select));
         });
 
+        it('is named by an explicit label referencing its id', () => {
+            const host = document.createElement('div');
+            host.innerHTML = `<label for="frame-select">Rarity</label>
+                <ltc-select id="frame-select">${frameOptions()}</ltc-select>`;
+            document.body.append(host);
+            hosts.push(host);
+            const label = host.querySelector('label');
+            const select = host.querySelector('ltc-select');
+
+            expect(combobox(select).ariaLabelledByElements).toEqual([label]);
+        });
+
+        it('ignores a wrapping label whose control is another element', () => {
+            const host = document.createElement('div');
+            host.innerHTML = `<input id="other">
+                <label for="other">Other <ltc-select>${frameOptions()}</ltc-select></label>`;
+            document.body.append(host);
+            hosts.push(host);
+            const select = host.querySelector('ltc-select');
+
+            expect(combobox(select).ariaLabelledByElements).toEqual([]);
+        });
+
+        it('updates external labels when moved into or out of a native label', () => {
+            const host = document.createElement('div');
+            const label = document.createElement('label');
+            label.textContent = 'Rarity ';
+            host.innerHTML = `<ltc-select>${frameOptions()}</ltc-select>`;
+            host.append(label);
+            document.body.append(host);
+            hosts.push(host);
+            const select = host.querySelector('ltc-select');
+
+            expect(combobox(select).ariaLabelledByElements).toEqual([]);
+            label.append(select);
+            expect(combobox(select).ariaLabelledByElements).toEqual([label]);
+            host.append(select);
+            expect(combobox(select).ariaLabelledByElements).toEqual([]);
+        });
+
         it('shows the placeholder until a value is selected', () => {
             const select = mount('placeholder="Choose a frame"');
 

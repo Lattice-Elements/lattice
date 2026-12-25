@@ -158,7 +158,14 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     connected() {
         super.connected();
-        if (this.state.built) this.linkLabels();
+        if (!this.state.reconnecting) return;
+        this.state.reconnecting = false;
+        this.linkLabels();
+    }
+
+    disconnected() {
+        super.disconnected();
+        this.state.reconnecting = this.built;
     }
 
     provision(provision) {
@@ -279,7 +286,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     linkLabels() {
         const { label, form } = this.state;
         const own = label.parentNode === this.host ? [label] : [];
-        this.trigger.ariaLabelledByElements = [...own, ...form.internals.labels];
+        this.trigger.ariaLabelledByElements = [...own, ...form.labels];
     }
 
     updateForm() {

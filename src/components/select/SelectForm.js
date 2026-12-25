@@ -8,6 +8,13 @@ export default class SelectForm {
         this.internals = internals;
     }
 
+    get labels() {
+        const { host } = this.select;
+        if (host.id) return [...this.internals.labels];
+        const label = host.closest('label');
+        return label?.control === host ? [label] : [];
+    }
+
     get submittedValue() {
         const { values } = this.select.state;
         if (!values.length) return null;
