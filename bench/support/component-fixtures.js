@@ -797,5 +797,10 @@ export const fixtures = {
             </ltc-tooltip>`,
             update: element => { element.content = 'View complete project details'; }
         }
+    },
+    'visually-hidden': {
+        lattice: {
+            markup: '<ltc-visually-hidden>Opens in a new window</ltc-visually-hidden>'
+        }
     }
 };
