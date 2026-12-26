@@ -141,7 +141,7 @@ export const fixtures = {
             ...ui5Update('placement', 'Bottom')
         }
     },
-    progress: {
+    'progress-bar': {
         ui5: {
             iterations: 1,
             markup: '<ui5-progress-indicator value="35" accessible-name="Project completion"></ui5-progress-indicator>',
@@ -193,7 +193,7 @@ export const fixtures = {
             ...ui5Update('disabled', true)
         }
     },
-    'tab-group': {
+    tabs: {
         ui5: {
             iterations: 1,
             markup: `<ui5-tabcontainer tab-layout="Standard">

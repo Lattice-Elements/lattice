@@ -148,7 +148,7 @@ export const lionFixtures = {
         'checked',
         true
     ),
-    'tab-group': fixture(
+    tabs: fixture(
         `<lion-tabs selected-index="0">
             <button slot="tab">Overview</button>
             <section slot="panel">Project summary and status.</section>

@@ -3,4 +3,4 @@ import { fixtures } from '../../../support/component-fixtures.js';
 import { installLionFixtures } from '../../../support/component-fixtures-lion.js';
 
 installLionFixtures();
-export default componentLifecycle('tab-group', 'lion', fixtures['tab-group'].lion);
+export default componentLifecycle('tabs', 'lion', fixtures.tabs.lion);

@@ -101,7 +101,7 @@ export const webAwesomeFixtures = {
         'placement',
         'top-start'
     ),
-    progress: fixture(
+    'progress-bar': fixture(
         '<wa-progress-bar value="35" label="Upload progress">35%</wa-progress-bar>',
         'value',
         70
@@ -160,7 +160,7 @@ export const webAwesomeFixtures = {
         'active',
         true
     ),
-    'tab-group': fixture(
+    tabs: fixture(
         `<wa-tab-group active="overview">
             <wa-tab panel="overview">Overview</wa-tab>
             <wa-tab panel="activity">Activity</wa-tab>

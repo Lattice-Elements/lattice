@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
-import { checkCapacityCharts } from './capacityChecks.js';
+import { checkCapacityCharts, checkCapacityScenarioCoverage } from './capacityChecks.js';
 import { startDocsServer } from './server.js';
 
 const HOSTING_PREFIXES = ['/', '/lattice/'];
@@ -285,6 +285,7 @@ try {
     await checkComponentPreviews(ctx);
     await checkLocalLinks(ctx);
     await checkSeedExamples(ctx);
+    await checkCapacityScenarioCoverage();
     await checkAvailableCapacityCharts(ctx);
     await checkChrome(ctx);
     console.log(

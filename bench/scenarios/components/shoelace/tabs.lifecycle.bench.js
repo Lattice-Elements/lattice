@@ -3,4 +3,4 @@ import { fixtures } from '../../../support/component-fixtures.js';
 import { installShoelaceFixtures } from '../../../support/component-fixtures-shoelace.js';
 
 installShoelaceFixtures();
-export default componentLifecycle('progress', 'shoelace', fixtures.progress.shoelace);
+export default componentLifecycle('tabs', 'shoelace', fixtures.tabs.shoelace);

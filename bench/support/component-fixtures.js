@@ -704,7 +704,7 @@ export const fixtures = {
             update: element => { element.value = ['review', 'approved']; }
         }
     },
-    progress: {
+    'progress-bar': {
         lattice: {
             markup: '<ltc-progress-bar value="35" label="Project completion"></ltc-progress-bar>',
             update: element => { element.value = 72; }
@@ -756,7 +756,7 @@ export const fixtures = {
             update: element => { element.disabled = true; }
         }
     },
-    'tab-group': {
+    tabs: {
         lattice: {
             markup: `<div ltc-scope>
                 <ltc-tabs publish="project">

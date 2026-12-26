@@ -103,12 +103,12 @@ must not be interpreted as single-component latency.
 
 | Library | Benchmarked components | Notes |
 | --- | --- | --- |
-| Lattice | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, nested menu, nested menu (provisioned), option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item, visually hidden | Reference implementations that currently have lifecycle scenarios |
-| Shoelace | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, nested menu, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item, visually hidden | All planned component names except `shadow`, plus a nested menu scenario |
-| Web Awesome | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, radio button, radio group, range, select, split panel, switch, tab, tab group, tab panel, tag, textarea, tooltip, tree, tree item | All planned component names except `shadow` and `visually-hidden`; `wa-dropdown` and `wa-dropdown-item` also represent menu and menu item |
-| Lion | button, checkbox, details, dialog, drawer, icon, input, multi-select, option, radio, radio group, range, select, switch, tab group, textarea, tooltip | Unstyled white-label components; only public visual primitives with reasonably matching behavior are included |
-| UI5 Web Components | alert, badge, button, button group, card, checkbox, details, dialog, divider, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress, radio, range, select, switch, tab, tab group, tag, textarea, tree, tree item | Non-Lit implementation; popup-open fixtures disable bulk throughput where simultaneous open components are not meaningful |
-| Spectrum Web Components | alert, badge, button, button group, card, checkbox, details, dialog, divider, dropdown, icon, input, menu, menu item, option, popup, progress, radio, radio group, range, select, switch, tab, tab group, tab panel, tag, textarea, tooltip | Runs under the light, medium `sp-theme`; compositional equivalents are used where Spectrum has no single wrapper element |
+| Lattice | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, nested menu, nested menu (provisioned), option, popup, progress bar, radio, radio button, radio group, range, select, split panel, switch, tab, tab panel, tabs, tag, textarea, tooltip, tree, tree item, visually hidden | Reference implementations that currently have lifecycle scenarios |
+| Shoelace | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, nested menu, option, popup, progress bar, radio, radio button, radio group, range, select, split panel, switch, tab, tab panel, tabs, tag, textarea, tooltip, tree, tree item, visually hidden | All planned component names except `shadow`, plus a nested menu scenario |
+| Web Awesome | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress bar, radio, radio button, radio group, range, select, split panel, switch, tab, tab panel, tabs, tag, textarea, tooltip, tree, tree item | All planned component names except `shadow` and `visually-hidden`; `wa-dropdown` and `wa-dropdown-item` also represent menu and menu item |
+| Lion | button, checkbox, details, dialog, drawer, icon, input, multi-select, option, radio, radio group, range, select, switch, tabs, textarea, tooltip | Unstyled white-label components; only public visual primitives with reasonably matching behavior are included |
+| UI5 Web Components | alert, badge, button, button group, card, checkbox, details, dialog, divider, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress bar, radio, range, select, switch, tab, tabs, tag, textarea, tree, tree item | Non-Lit implementation; popup-open fixtures disable bulk throughput where simultaneous open components are not meaningful |
+| Spectrum Web Components | alert, badge, button, button group, card, checkbox, details, dialog, divider, dropdown, icon, input, menu, menu item, option, popup, progress bar, radio, radio group, range, select, switch, tab, tab panel, tabs, tag, textarea, tooltip | Runs under the light, medium `sp-theme`; compositional equivalents are used where Spectrum has no single wrapper element |
 
 Coverage is based on every folder currently present under `src/components`,
 including folders reserved for planned Lattice components. Only reasonably
@@ -121,9 +121,11 @@ submenus instead: a dropdown whose menu holds three submenus of four checkbox
 items each, modelled on a nested select-like field. The provisioned variant builds
 the same menu from data with `provision()`, which creates each submenu's items
 only when that submenu first opens.
-Lattice has no tab group element: its tab group scenario is `ltc-tabs` publishing
-to an `ltc-router` inside an `ltc-scope` wrapper, and its tab panel scenario is an
-`ltc-view`. Its radio button scenario is `ltc-radio variant="button"`, and its switch scenario is
+Scenarios are named after Lattice components, so each component's docs page can
+show its results: the progress bar scenario compares each library's progress bar,
+and the tabs scenario compares each library's tab group. Lattice's tabs scenario is
+`ltc-tabs` publishing to an `ltc-router` inside an `ltc-scope` wrapper, and its tab
+panel scenario is an `ltc-view`. Its radio button scenario is `ltc-radio variant="button"`, and its switch scenario is
 `ltc-checkbox variant="switch"`.
 FAST Components was considered but is deprecated on npm, while FAST Element is
 an authoring framework rather than a prebuilt component library. Radix UI was

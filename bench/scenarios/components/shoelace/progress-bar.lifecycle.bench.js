@@ -3,4 +3,4 @@ import { fixtures } from '../../../support/component-fixtures.js';
 import { installShoelaceFixtures } from '../../../support/component-fixtures-shoelace.js';
 
 installShoelaceFixtures();
-export default componentLifecycle('tab-group', 'shoelace', fixtures['tab-group'].shoelace);
+export default componentLifecycle('progress-bar', 'shoelace', fixtures['progress-bar'].shoelace);

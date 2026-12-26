@@ -135,7 +135,7 @@ export const fixtures = {
         ready: shoelaceReady,
         ...shoelaceUpdate('placement', 'bottom')
     },
-    progress: {
+    'progress-bar': {
         markup: '<sl-progress-bar value="35" label="Project completion"></sl-progress-bar>',
         ready: shoelaceReady,
         ...shoelaceUpdate('value', 72)
@@ -191,7 +191,7 @@ export const fixtures = {
         ready: shoelaceReady,
         ...shoelaceUpdate('disabled', true)
     },
-    'tab-group': {
+    tabs: {
         markup: `<sl-tab-group>
             <sl-tab slot="nav" panel="overview" active>Overview</sl-tab>
             <sl-tab slot="nav" panel="activity">Activity</sl-tab>

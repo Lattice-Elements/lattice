@@ -109,7 +109,7 @@ export const spectrumFixtures = {
         'placement',
         'top'
     ),
-    progress: fixture(
+    'progress-bar': fixture(
         '<sp-progress-bar label="Project completion" progress="35"></sp-progress-bar>',
         'progress',
         70
@@ -152,7 +152,7 @@ export const spectrumFixtures = {
         'selected',
         true
     ),
-    'tab-group': fixture(
+    tabs: fixture(
         `<sp-tabs selected="overview" label="Project sections">
             <sp-tab label="Overview" value="overview"></sp-tab>
             <sp-tab label="Activity" value="activity"></sp-tab>

@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
 import { spectrumFixtures } from '../../../support/component-fixtures-spectrum.js';
 
-export default componentLifecycle('tab-group', 'spectrum', spectrumFixtures['tab-group']);
+export default componentLifecycle('progress-bar', 'spectrum', spectrumFixtures['progress-bar']);

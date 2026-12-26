@@ -1,7 +1,37 @@
 import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
 
 const TRANSPARENT_COLOR_PATTERN = /rgba\([^)]*,\s*0\)/;
 const NOT_BENCHMARKED_PATTERN = /has not been benchmarked yet/;
+const COMPONENTS_DIR = 'src/components';
+const LATTICE_SCENARIOS_DIR = 'bench/scenarios/components/lattice';
+const CAPACITY_RESULTS_FILE = 'build/docs/assets/capacity-results.json';
+const SCENARIO_SUFFIX = '.lifecycle.bench.js';
+const COMPONENTS_WITHOUT_COUNTERPARTS = new Set(['router', 'shadow', 'view']);
+
+async function latticeScenarioNames() {
+    const files = await readdir(LATTICE_SCENARIOS_DIR);
+    return files
+        .filter(file => file.endsWith(SCENARIO_SUFFIX))
+        .map(file => file.slice(0, -SCENARIO_SUFFIX.length));
+}
+
+export async function checkCapacityScenarioCoverage() {
+    const scenarios = new Set(await latticeScenarioNames());
+    const components = await readdir(COMPONENTS_DIR);
+    const missing = components.filter(component =>
+        !scenarios.has(component) && !COMPONENTS_WITHOUT_COUNTERPARTS.has(component));
+    assert.deepEqual(missing, [], 'Components without a Lattice capacity scenario');
+}
+
+async function checkCapacityResultCoverage() {
+    const report = JSON.parse(await readFile(CAPACITY_RESULTS_FILE, 'utf8'));
+    const measured = new Set(report.results
+        .filter(result => result.implementation === 'lattice')
+        .map(result => result.component));
+    const missing = (await latticeScenarioNames()).filter(name => !measured.has(name));
+    assert.deepEqual(missing, [], 'Lattice capacity scenarios without results');
+}
 
 async function checkCapacityDotPlot(page) {
     await page.locator('.capacity-dots').waitFor();
@@ -62,6 +92,7 @@ async function checkCapacityEmbeds({ page, base }) {
 }
 
 export async function checkCapacityCharts(ctx) {
+    await checkCapacityResultCoverage();
     await ctx.page.goto(`${ctx.base}/lattice/capacity.html`);
     await checkCapacityDotPlot(ctx.page);
     await checkCapacityHeatmap(ctx.page);
