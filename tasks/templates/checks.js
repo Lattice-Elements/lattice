@@ -49,6 +49,13 @@ async function verifyTailwind(page) {
     await page.waitForSelector('#invite-alert[open]');
 }
 
+async function assertStylesAttached(page) {
+    const attached = await page.evaluate(
+        () => Boolean(document.head.querySelector('style[data-lattice]')),
+    );
+    assert.equal(attached, true, 'Expected style[data-lattice] to stay in document.head');
+}
+
 async function verifyAstro(page) {
     await assertThemeLoaded(page);
     await page.waitForSelector('#ping-button.ltc-button > button');
@@ -56,8 +63,12 @@ async function verifyAstro(page) {
     await page.waitForSelector('#home-alert[open]');
     await page.click('#about-link');
     await page.waitForSelector('#about-card.ltc-card');
+    await assertStylesAttached(page);
     const headers = await page.locator('#about-card > [data-slot="header"]').count();
     assert.equal(headers, 1, 'Expected single card header after View Transition');
+    await page.click('#home-link');
+    await page.waitForSelector('#ping-button.ltc-button > button');
+    await assertStylesAttached(page);
 }
 
 async function verifyHtmlCdn(page) {
