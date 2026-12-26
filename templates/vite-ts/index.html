@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="ltc-theme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lattice + Vite + TypeScript</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <ltc-icon name="sparkles"></ltc-icon>
+          <h1>Lattice + Vite</h1>
+          <ltc-badge color="primary" pill>TypeScript</ltc-badge>
+        </div>
+        <ltc-button id="theme-toggle" variant="outline" size="small">
+          <ltc-icon data-slot="prefix" name="sun"></ltc-icon>
+          Light mode
+        </ltc-button>
+      </header>
+
+      <ltc-card>
+        <div data-slot="header" class="card-header">
+          <strong>Quick profile</strong>
+          <ltc-badge id="role-badge" color="neutral" pill>Editor</ltc-badge>
+        </div>
+
+        <form id="profile-form" class="stack">
+          <ltc-input
+            id="name-input"
+            name="name"
+            label="Display name"
+            placeholder="Ada Lovelace"
+            clearable
+          ></ltc-input>
+
+          <ltc-select id="role-select" name="role" label="Role" value="editor">
+            <ltc-option value="admin">Admin</ltc-option>
+            <ltc-option value="editor">Editor</ltc-option>
+            <ltc-option value="viewer">Viewer</ltc-option>
+          </ltc-select>
+
+          <div class="actions">
+            <ltc-button type="submit" color="primary">Save profile</ltc-button>
+            <ltc-button id="open-dialog" variant="outline">Preview JSON</ltc-button>
+          </div>
+        </form>
+      </ltc-card>
+
+      <ltc-alert id="status-alert" color="success" closable>
+        Profile saved.
+      </ltc-alert>
+
+      <ltc-dialog id="preview-dialog" label="Current profile" light-dismiss>
+        <pre id="preview-json" class="json-preview"></pre>
+        <div data-slot="footer">
+          <ltc-button color="primary" data-dialog="close">Done</ltc-button>
+        </div>
+      </ltc-dialog>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About — Lattice + Astro">
+  <ltc-card id="about-card">
+    <div data-slot="header" class="row">
+      <strong>View Transitions ready</strong>
+      <ltc-badge color="success" pill>Reconnected</ltc-badge>
+    </div>
+
+    <p>
+      Navigating with Astro's <code>ClientRouter</code> preserves custom element registration and
+      upgrades new Lattice elements cleanly without duplicate DOM.
+    </p>
+
+    <ltc-details summary="Why light DOM fits Astro">
+      Global CSS, typography, and Astro scoped styles apply naturally without shadow boundary
+      workarounds.
+    </ltc-details>
+
+    <div data-slot="footer">
+      <a href="/" id="home-link">&larr; Back home</a>
+    </div>
+  </ltc-card>
+</Layout>

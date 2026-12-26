@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="ltc-theme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lattice — Zero-Build HTML</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@lattice-elements/lattice@1/dist/css/theme/lattice-dark.css"
+    />
+    <script
+      defer
+      src="https://unpkg.com/@lattice-elements/lattice@1/dist/lattice.min.js"
+    ></script>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--ltc-color-neutral-50);
+        color: var(--ltc-color-neutral-900);
+        font-family: var(--ltc-font-sans);
+      }
+
+      main {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .stack {
+        display: grid;
+        gap: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="row">
+        <h1>Lattice CDN Starter</h1>
+        <ltc-badge color="primary" pill>No build step</ltc-badge>
+      </div>
+
+      <ltc-card>
+        <div data-slot="header">
+          <strong>Instant counter</strong>
+        </div>
+
+        <div class="stack">
+          <p id="count-output">Clicked 0 times.</p>
+          <div class="row">
+            <ltc-button id="increment-btn" color="primary">Increment</ltc-button>
+            <ltc-button id="reset-btn" variant="outline">Reset</ltc-button>
+          </div>
+        </div>
+      </ltc-card>
+
+      <ltc-details summary="How does this work?">
+        This page loads <code>lattice-dark.css</code> and <code>lattice.min.js</code>
+        directly with zero bundler or build configuration.
+      </ltc-details>
+    </main>
+
+    <script>
+      let count = 0;
+      const output = document.getElementById('count-output');
+      const render = () => {
+        output.textContent = `Clicked ${count} ${count === 1 ? 'time' : 'times'}.`;
+      };
+
+      document.getElementById('increment-btn').addEventListener('click', () => {
+        count += 1;
+        render();
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        count = 0;
+        render();
+      });
+    </script>
+  </body>
+</html>

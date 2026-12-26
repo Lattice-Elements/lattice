@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" class="ltc-theme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lattice + Tailwind CSS v4</title>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <main class="mx-auto flex max-w-xl flex-col gap-6 px-6 py-12">
+      <header class="flex items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-semibold tracking-tight">Lattice + Tailwind v4</h1>
+          <p class="mt-1 text-sm text-slate-400">
+            Light DOM components styled directly with Tailwind utilities via CSS cascade layers.
+          </p>
+        </div>
+        <ltc-badge id="layer-badge" color="primary" pill class="uppercase tracking-widest">
+          Light DOM
+        </ltc-badge>
+      </header>
+
+      <ltc-card id="demo-card" class="shadow-xl">
+        <div data-slot="header" class="flex items-center justify-between">
+          <span class="font-medium">Invite teammate</span>
+          <span class="text-xs text-slate-400">CSS @layer ordering</span>
+        </div>
+
+        <form id="invite-form" class="flex flex-col gap-4">
+          <ltc-input
+            id="email-input"
+            name="email"
+            type="email"
+            label="Work email"
+            placeholder="grace@example.com"
+            clearable
+          ></ltc-input>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <ltc-button
+              id="utility-button"
+              type="submit"
+              color="primary"
+              class="[&>button]:uppercase [&>button]:tracking-widest"
+            >
+              Send invite
+            </ltc-button>
+            <ltc-button id="reset-button" variant="outline" type="reset">
+              Reset
+            </ltc-button>
+          </div>
+        </form>
+      </ltc-card>
+
+      <ltc-alert id="invite-alert" color="success" closable>
+        Invitation queued.
+      </ltc-alert>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

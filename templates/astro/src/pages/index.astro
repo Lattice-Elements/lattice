@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Lattice + Astro">
+  <ltc-card>
+    <div data-slot="header" class="row">
+      <strong>HTML-first components</strong>
+      <ltc-badge color="primary" pill>Astro 5</ltc-badge>
+    </div>
+
+    <p>
+      Lattice renders in the light DOM, so server-rendered <code>&lt;ltc-*&gt;</code> markup
+      upgrades cleanly on the client with zero framework wrappers.
+    </p>
+
+    <div data-slot="footer" class="row">
+      <ltc-button id="ping-button" color="primary">Show alert</ltc-button>
+      <a href="/about">Test View Transitions &rarr;</a>
+    </div>
+  </ltc-card>
+
+  <ltc-alert id="home-alert" color="success" closable>
+    Upgraded and interactive on the home page.
+  </ltc-alert>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const button = document.querySelector('#ping-button');
+      const alert = document.querySelector('#home-alert') as (HTMLElement & { show?: () => void }) | null;
+      button?.addEventListener('click', () => alert?.show?.());
+    });
+  </script>
+</Layout>

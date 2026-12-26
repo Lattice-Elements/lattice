@@ -1,0 +1,9 @@
+@layer theme, base, lattice.components, lattice.states, components, utilities;
+
+@import "tailwindcss";
+@import "@lattice-elements/lattice/theme/lattice-dark.css";
+
+.ltc-theme-dark {
+  --ltc-color-primary-600: var(--color-indigo-500);
+  --ltc-color-primary-700: var(--color-indigo-400);
+}

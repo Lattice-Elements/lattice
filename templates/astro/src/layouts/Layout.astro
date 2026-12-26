@@ -1,0 +1,46 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@lattice-elements/lattice/theme/lattice-dark.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="ltc-theme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="nav">
+        <a href="/" class="brand">Lattice + Astro</a>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/about" id="about-link">About</a>
+        </div>
+      </nav>
+      <slot />
+    </main>
+
+    <script>
+      import {
+        LatticeAlert,
+        LatticeBadge,
+        LatticeButton,
+        LatticeCard,
+        LatticeDetails,
+        register,
+      } from '@lattice-elements/lattice';
+
+      register(LatticeAlert, LatticeBadge, LatticeButton, LatticeCard, LatticeDetails);
+    </script>
+  </body>
+</html>
