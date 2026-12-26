@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { checkCapacityCharts, checkCapacityScenarioCoverage } from './capacityChecks.js';
 import { checkEventDocumentation } from './eventChecks.js';
+import { checkLlmsDocs } from './llmsChecks.js';
 import { startDocsServer } from './server.js';
 
 const HOSTING_PREFIXES = ['/', '/lattice/'];
@@ -288,6 +289,7 @@ try {
     await checkSeedExamples(ctx);
     await checkCapacityScenarioCoverage();
     await checkEventDocumentation(ctx);
+    await checkLlmsDocs(ctx);
     await checkAvailableCapacityCharts(ctx);
     await checkChrome(ctx);
     console.log(

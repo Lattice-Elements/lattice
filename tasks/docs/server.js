@@ -16,7 +16,8 @@ const MIME_TYPES = {
     '.js': 'text/javascript',
     '.json': 'application/json',
     '.svg': 'image/svg+xml',
-    '.txt': 'text/plain',
+    '.md': 'text/markdown; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8',
 };
 
 const BASE_PATH_PATTERN = /^\/lattice\//;

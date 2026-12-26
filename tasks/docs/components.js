@@ -116,16 +116,20 @@ function parseComponentDoc(source, className, fallbackTag) {
 }
 
 function toPageEntry(doc, examplesBySlug) {
+    const slug = slugOf(doc);
+    const examples = examplesBySlug.get(slug) ?? [];
     return {
-        slug: slugOf(doc),
+        slug,
         title: doc.name,
         description: doc.description.replaceAll('`', ''),
         group: COMPONENTS_GROUP,
         tag: doc.tag,
         scripts: ['capacity'],
+        doc,
+        examples,
         content: renderComponentPage({
             ...doc,
-            examples: examplesBySlug.get(slugOf(doc)) ?? [],
+            examples,
         }),
     };
 }

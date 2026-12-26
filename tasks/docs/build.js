@@ -30,6 +30,7 @@ import json from 'highlight.js/lib/languages/json';
 import { build } from '../build.js';
 import { textAssetLoaders } from '../esbuild.js';
 import { loadComponentPages } from './components.js';
+import { buildLlmsDocs } from './llms.js';
 import { escapeHtml, renderPreviewShell } from './templates/html.js';
 import { renderCodePanel } from './templates/codePanel.js';
 import { buildNavigation } from './templates/navigation.js';
@@ -218,7 +219,13 @@ async function buildAllPages() {
         await buildPage(page, pages, neighbors, layoutHtml);
     }
 
-    return builtPages.length;
+    const markdownCount = await buildLlmsDocs({
+        outputDir: OUTPUT_DIR,
+        staticPages,
+        componentPages,
+    });
+
+    return { pageCount: builtPages.length, markdownCount };
 }
 
 async function bundleHighlightScript() {
@@ -306,7 +313,7 @@ async function snapshotComponentsForPages() {
 }
 
 export async function buildDocs() {
-    const pageCount = await buildAllPages();
+    const { pageCount, markdownCount } = await buildAllPages();
 
     await bundleHighlightScript();
     await bundleDocsScript();
@@ -320,7 +327,10 @@ export async function buildDocs() {
     await bundleComponentsScript();
     await copyIcons();
 
-    console.log(`[docs] generated ${pageCount} pages and local syntax highlighting`);
+    console.log(
+        `[docs] generated ${pageCount} HTML pages, ${markdownCount} Markdown pages, `
+        + 'llms.txt, and local syntax highlighting'
+    );
 }
 
 const isMain = process.argv[1] === fileURLToPath(import.meta.url);
