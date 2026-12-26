@@ -61,7 +61,7 @@ function renderPage() {
       body {
         margin: 0;
         min-height: 100vh;
-        background: var(--ltc-color-neutral-50);
+        background: var(--ltc-color-neutral-0);
         color: var(--ltc-color-neutral-900);
         font-family: var(--ltc-font-sans);
       }
