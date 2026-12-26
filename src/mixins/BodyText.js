@@ -9,9 +9,11 @@ const BodyText = {
     attributeChanged() {},
 
     get bodyNodes() {
-        if (this.body) return [...this.body.childNodes];
-        return [...this.host.childNodes]
-            .filter(node => this.getSlotKey(node) === 'body');
+        const managed = this.managedChildNodes;
+        const nodes = [...(this.body ?? this.host).childNodes]
+            .filter(node => !managed.includes(node));
+        if (this.body) return nodes;
+        return nodes.filter(node => this.getSlotKey(node) === 'body');
     },
 
     get text() {
@@ -20,9 +22,12 @@ const BodyText = {
 
     set text(value) {
         for (const node of this.bodyNodes) node.remove();
-        const container = this.body ?? this.host;
-        container.append(String(value ?? ''));
+        this.insertBodyText(String(value ?? ''));
         this.changed('text');
+    },
+
+    insertBodyText(text) {
+        (this.body ?? this.host).append(text);
     },
 };
 

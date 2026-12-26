@@ -185,7 +185,7 @@
             font-size: 1em;
             top: calc(50% - 0.5em);
             left: calc(50% - 0.5em);
-            --indicator-color: currentColor;
+            --ltc-icon-spinner-indicator-color: currentColor;
         }
     }
 }

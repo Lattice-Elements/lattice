@@ -5,7 +5,7 @@ Before completing a code-changing task:
 - Run `npm run lint` after the final edit. It must exit cleanly with no warnings; do not add `eslint-disable` comments or relax rules to get there.
 - After changing docs examples, component doc blocks, or docs tooling, also run `npm run build:docs` and `npm run test:docs`.
 - After changing a component's docs examples or CSS, run `npm run review:docs -- <slug>` and inspect every contact sheet in `build/docs-review/<slug>/`. Check that each example demonstrates its feature at 1920x1080, that controls stay reachable, and that the report's warnings are deliberate.
-- After changing exports, entry points, or the build, also run `npm run build`, `npm run validate:package`, and `npm run test:package`.
+- After changing exports, entry points, or the build, also run `npm run build`, `npm run validate:package`, `npm run test:types`, and `npm run test:package`.
 - Fix failures rather than weakening tests or checks.
 - Report validation results and any unresolved blockers, including failures that predate your change.
 - Remove any comments added in the diff that rule 10 does not allow.
@@ -160,7 +160,7 @@ Before completing a code-changing task:
 
 **10.1.** Do not use comments to explain code. Express intent through names, small functions, and structure.
 
-**10.2.** Every component class exported from `src/components.js` must have a doc block immediately before the class. The docs build parses it, so keep it accurate when slots, properties, values, events, or methods change. Use only `@name`, `@tag`, `@description`, `@slot`, `@default-slot`, `@prop`, `@values`, `@method`, and `@event`; unknown tags fail the docs build. Document each event the component emits, and each native event it guarantees, with `@event <name> - <description>` or `@event {{ <detail> }} <name> - <description>`, and describe events there rather than in `@description`.
+**10.2.** Every component class exported from `src/components.js` must have a doc block immediately before the class. The docs build parses it, so keep it accurate when slots, properties, values, events, or methods change. Use only `@name`, `@tag`, `@description`, `@slot`, `@default-slot`, `@prop`, `@values`, `@method`, and `@event`; unknown tags fail the docs build. Document each event the component emits, and each native event it guarantees, with `@event <name> - <description>` or `@event {{ <detail> }} <name> - <description>`, and describe events there rather than in `@description`. The build also generates the TypeScript declarations from it, so document every public member, include `null` in the type of a property that can be null, and write `@method` signatures with TypeScript types. Shared types, including the event map, live in `src/types.d.ts`.
 
 **10.3.** Use JSDoc on other code to document extension-facing APIs when explicitly requested. You may suggest documentation for a specific API and explain why it would help.
 

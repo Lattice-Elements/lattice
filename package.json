@@ -5,13 +5,32 @@
   "license": "MIT",
   "author": "mator",
   "type": "module",
+  "types": "./dist/esm/index.d.ts",
   "exports": {
-    ".": "./dist/esm/index.js",
-    "./all": "./dist/esm/all.js",
-    "./components": "./dist/esm/components.js",
-    "./components/*.js": "./dist/esm/components/*.js",
-    "./core/*.js": "./dist/esm/core/*.js",
-    "./presenters": "./dist/esm/presenters.js",
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "default": "./dist/esm/index.js"
+    },
+    "./all": {
+      "types": "./dist/esm/all.d.ts",
+      "default": "./dist/esm/all.js"
+    },
+    "./components": {
+      "types": "./dist/esm/components.d.ts",
+      "default": "./dist/esm/components.js"
+    },
+    "./components/*.js": {
+      "types": "./dist/esm/components/*.d.ts",
+      "default": "./dist/esm/components/*.js"
+    },
+    "./core/*.js": {
+      "types": "./dist/esm/core/*.d.ts",
+      "default": "./dist/esm/core/*.js"
+    },
+    "./presenters": {
+      "types": "./dist/esm/presenters.d.ts",
+      "default": "./dist/esm/presenters.js"
+    },
     "./theme/colors.css": "./dist/css/theme/colors.css",
     "./theme/colors-light.css": "./dist/css/theme/colors-light.css",
     "./theme/geometry.css": "./dist/css/theme/geometry.css",
@@ -43,6 +62,7 @@
     "test:unit": "node tasks/test.js",
     "test:coverage": "node tasks/test.js --coverage",
     "test:package": "node tasks/test-package.js",
+    "test:types": "node tasks/test-types.js",
     "validate:package": "node tasks/validate-package.js",
     "test:docs": "node tasks/docs/test.js",
     "review:docs": "node tasks/docs/review.js",
@@ -52,7 +72,7 @@
     "docs": "node tasks/docs/serve.js",
     "dev:docs": "node tasks/docs/dev.js",
     "test:install": "playwright install chromium",
-    "prepack": "npm run build && npm run validate:package"
+    "prepack": "npm run build && npm run validate:package && npm run test:types"
   },
   "devDependencies": {
     "@awesome.me/webawesome": "^3.14.0",
@@ -96,7 +116,8 @@
     "jasmine-core": "^7.0.2",
     "js-yaml": "^5.4.2",
     "lucide-static": "^1.96.0",
-    "playwright": "^1.63.0"
+    "playwright": "^1.63.0",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0"

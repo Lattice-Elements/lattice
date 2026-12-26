@@ -29,10 +29,10 @@ import DropdownPresenter from './DropdownPresenter.js';
  * panel to at least the trigger's width without shrinking wider content.
  * @values sync: min-width, width, height, both, min-height, min-both, none
  *
- * @method show() - Shows the dropdown.
- * @method hide() - Hides the dropdown.
- * @method reposition() - Repositions the panel. Useful when the trigger's position or
- * size changes while the dropdown is open.
+ * @method show(): void - Shows the dropdown.
+ * @method hide(): void - Hides the dropdown.
+ * @method reposition(): void - Repositions the panel. Useful when the trigger's position
+ * or size changes while the dropdown is open.
  * @event ltc-show - Emitted when the dropdown opens.
  * @event ltc-hide - Emitted when the dropdown closes.
  */

@@ -1,17 +1,17 @@
 name: Showing Indent Guides
 description: |-  
-  Indent guides can be drawn by setting `--indent-guide-width`. You can also change the 
-  color, offset, and style, using `--indent-guide-color`, `--indent-guide-style`, and 
-  `--indent-guide-offset`, respectively.
+  Indent guides can be drawn by setting `--ltc-tree-indent-guide-width`. You can also change
+  the color, offset, and style, using `--ltc-tree-indent-guide-color`,
+  `--ltc-tree-indent-guide-offset`, and `--ltc-tree-indent-guide-style`, respectively.
 source: |-
   <ltc-tree class="tree-with-lines">
     <ltc-tree-item expanded>Classics
       <ltc-tree-item>Lord of the Rings</ltc-tree-item>
     </ltc-tree-item>
     <ltc-tree-item expanded style="
-      --indent-guide-width: 2px;
-      --indent-guide-color: var(--ltc-color-danger-500);
-      --indent-guide-offset: 0.5em;
+      --ltc-tree-indent-guide-width: 2px;
+      --ltc-tree-indent-guide-color: var(--ltc-color-danger-500);
+      --ltc-tree-indent-guide-offset: 0.5em;
     ">Science Fiction / Fantasy
       <ltc-tree-item>Earth</ltc-tree-item>
       <ltc-tree-item>The Integral Trees</ltc-tree-item>
@@ -32,14 +32,14 @@ source: |-
   
   <style>
     .tree-with-lines {
-      --indent-guide-width: 1px;
+      --ltc-tree-indent-guide-width: 1px;
     }
   
     .dashed-lines {
-      --indent-guide-style: dashed;
+      --ltc-tree-indent-guide-style: dashed;
     }
   
     .green-lines {
-      --indent-guide-color: var(--ltc-color-success-500);
+      --ltc-tree-indent-guide-color: var(--ltc-color-success-500);
     }
   </style>

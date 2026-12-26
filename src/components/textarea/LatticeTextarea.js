@@ -11,7 +11,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @slot label - The textarea's label. Use the label attribute for plain text.
  * @slot help-text - The textarea's help text.
  *
- * @prop {string} label - The textarea's label text.
+ * @prop {string|null} label - The textarea's label text.
  * @prop {string} [variant=standard] - The textarea's style variant.
  * @values variant: standard, filled
  * @prop {string} [size=medium] - The textarea's size.
@@ -24,21 +24,24 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * textarea to fit its content.
  * @values resize: none, vertical, horizontal, both, auto
  * @prop {boolean} [disabled=false] - Disables the textarea.
- * @prop {string} autocapitalize - Controls automatic capitalization while editing.
+ * @prop {string|null} autocapitalize - Controls automatic capitalization while editing.
  * @values autocapitalize: none, sentences, words, characters
- * @prop {string} autocomplete - Provides an autocomplete hint to the browser.
- * @prop {string} autocorrect - Controls automatic spelling correction while editing.
+ * @prop {string|null} autocomplete - Provides an autocomplete hint to the browser.
+ * @prop {string|null} autocorrect - Controls automatic spelling correction while editing.
  * @values autocorrect: on, off
  * @prop {boolean} [autofocus=false] - Focuses the textarea when the page loads.
- * @prop {string} enterkeyhint - Hints at the action label to display on a virtual
+ * @prop {string|null} enterkeyhint - Hints at the action label to display on a virtual
  * keyboard's enter key.
  * @values enterkeyhint: enter, done, go, next, previous, search, send
- * @prop {string} inputmode - Hints at the type of virtual keyboard to display.
+ * @prop {string|null} inputmode - Hints at the type of virtual keyboard to display.
  * @values inputmode: none, text, decimal, numeric, tel, search, email, url
- * @prop {number} maxlength - The maximum number of characters accepted by the textarea.
- * @prop {number} minlength - The minimum number of characters accepted by the textarea.
- * @prop {string} name - The stable field name used for form submission and autofill.
- * @prop {string} placeholder - Placeholder text displayed when the textarea is empty.
+ * @prop {number|null} maxlength - The maximum number of characters accepted by the
+ * textarea.
+ * @prop {number|null} minlength - The minimum number of characters accepted by the
+ * textarea.
+ * @prop {string|null} name - The stable field name used for form submission and autofill.
+ * @prop {string|null} placeholder - Placeholder text displayed when the textarea is
+ * empty.
  * @prop {boolean} [readonly=false] - Prevents the textarea's value from being edited.
  * @prop {boolean} [required=false] - Marks the textarea as required.
  * @prop {string} value - The current value of the textarea. The value attribute sets
@@ -47,12 +50,14 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {HTMLTextAreaElement} control - The native textarea element, read-only.
  * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
  * and form.
- * @method focus(options) - Sets focus on the textarea.
- * @method blur() - Removes focus from the textarea.
- * @method select() - Selects all the text in the textarea.
- * @method setSelectionRange() - Sets the start and end positions of the text selection
+ * @method focus(options?: FocusOptions): void - Sets focus on the textarea.
+ * @method blur(): void - Removes focus from the textarea.
+ * @method select(): void - Selects all the text in the textarea.
+ * @method setSelectionRange(start: number, end: number, direction?: 'forward' |
+ * 'backward' | 'none'): void - Sets the start and end positions of the text selection
  * (0-based).
- * @method setRangeText() - Replaces a range of text with a new string.
+ * @method setRangeText(replacement: string, start?: number, end?: number, mode?:
+ * SelectionMode): void - Replaces a range of text with a new string.
  * @event input - The native event, emitted as the user changes the textarea's value.
  * @event change - The native event, emitted when the user commits a change to the
  * textarea's value.

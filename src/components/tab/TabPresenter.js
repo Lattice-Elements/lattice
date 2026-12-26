@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import BodyText from '../../mixins/BodyText.js';
 import Closable from '../../mixins/Closable.js';
 import Localized from '../../mixins/Localized.js';
 import { Active, Disabled, Value } from '../../mixins/properties.js';
@@ -6,6 +7,7 @@ import styles from './tab.css';
 
 export default class TabPresenter extends ComponentPresenter.with(
     Active,
+    BodyText,
     Closable,
     Disabled,
     Localized,
@@ -17,6 +19,19 @@ export default class TabPresenter extends ComponentPresenter.with(
         super(host);
         this.watch('active', () => this.updateAriaSelected());
         this.watch('disabled', () => this.updateAriaDisabled());
+    }
+
+    get managedChildNodes() {
+        return [this.state.closeButton];
+    }
+
+    get attachedCloseButton() {
+        return this.host.querySelector(':scope > [data-slot="close"]');
+    }
+
+    insertBodyText(text) {
+        const node = this.host.ownerDocument.createTextNode(text);
+        this.host.insertBefore(node, this.attachedCloseButton);
     }
 
     build() {

@@ -1,17 +1,10 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import BodyText from '../../mixins/BodyText.js';
 import { Disabled, Value } from '../../mixins/properties.js';
 import itemStyles from './item.css';
 
-function textOutsideSlots(host, managedNodes) {
-    let text = '';
-    for (const node of host.childNodes) {
-        if (node.dataset?.slot || managedNodes.includes(node)) continue;
-        text += node.textContent;
-    }
-    return text.trim();
-}
-
 export default class ItemPresenter extends ComponentPresenter.with(
+    BodyText,
     Disabled,
     Value,
 ) {
@@ -51,8 +44,7 @@ export default class ItemPresenter extends ComponentPresenter.with(
     }
 
     getTextLabel() {
-        if (this.body) return this.body.textContent.trim();
-        return textOutsideSlots(this.host, this.managedChildNodes);
+        return this.text;
     }
 
     handleClick() {

@@ -1,0 +1,31 @@
+name: Parent and Child Items
+description: |-
+  Use `parentTreeItem` and `childTreeItems` to move through a tree. This example expands every
+  ancestor of an item, then shows its path using each item's `text`.
+source: |-
+  <div class="tree-item-traversal-demo">
+    <ltc-button>Reveal Dune</ltc-button>
+    <ltc-tree>
+      <ltc-tree-item>Books
+        <ltc-tree-item>Science Fiction
+          <ltc-tree-item value="dune">Dune</ltc-tree-item>
+          <ltc-tree-item>Worm</ltc-tree-item>
+        </ltc-tree-item>
+      </ltc-tree-item>
+    </ltc-tree>
+    <p>Path: <output></output></p>
+  </div>
+
+  <script>
+    const demo = document.querySelector('.tree-item-traversal-demo');
+
+    demo.querySelector('ltc-button').addEventListener('click', () => {
+      const item = demo.querySelector('[value="dune"]');
+      const path = [item.text];
+      for (let parent = item.parentTreeItem; parent; parent = parent.parentTreeItem) {
+        parent.expanded = true;
+        path.unshift(parent.text);
+      }
+      demo.querySelector('output').textContent = path.join(' / ');
+    });
+  </script>

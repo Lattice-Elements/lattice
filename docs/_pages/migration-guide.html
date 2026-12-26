@@ -39,6 +39,17 @@ register(LatticeButton, LatticeDialog, LatticeInput);</code></pre>
     <code>LatticeButton.register('my-button')</code>.
 </p>
 
+<h3 id="typescript">TypeScript declarations</h3>
+<p>
+    The package ships its own type declarations, so delete any hand-written ones. Importing
+    <code>lattice</code> types every component class, <code>document.createElement('ltc-button')</code>
+    and <code>querySelector('ltc-button')</code> through <code>HTMLElementTagNameMap</code>, and the
+    <code>ltc-*</code> events in <code>addEventListener</code>. Helper types such as
+    <code>Provision</code> and <code>LatticeSelectionChangeEvent</code> are exported too. If a file
+    uses the tags without importing anything from Lattice, add
+    <code>import type {} from 'lattice';</code>.
+</p>
+
 <h3 id="themes-and-assets">Themes, icons, and asset checklist</h3>
 <p>
     Swap Shoelace's theme imports and root/body classes (<code>.sl-theme-light</code>,
@@ -54,9 +65,7 @@ register(LatticeButton, LatticeDialog, LatticeInput);</code></pre>
 
 <p>
     Only Lattice's internal <code>core</code> icon library (chevrons, checkmarks, close buttons,
-    spinners) is pre-registered. Register a <code>default</code> library at startup, and replace
-    any <code>&lt;sl-icon src="..."&gt;</code> usages with a named <code>UrlIconLibrary</code> (or
-    plain <code>&lt;img&gt;</code> / inline SVG):
+    spinners) is pre-registered. Register a <code>default</code> library at startup:
 </p>
 
 <pre><code class="language-javascript">import { registerIconLibrary, UrlIconLibrary } from 'lattice';
@@ -65,18 +74,59 @@ registerIconLibrary(
     'default',
     new UrlIconLibrary(name =&gt; `/assets/icons/${name}.svg`)
 );
+</code></pre>
 
-// Replaces &lt;sl-icon src="/assets/custom/spark.svg"&gt; with &lt;ltc-icon library="custom" name="spark"&gt;
-registerIconLibrary(
-    'custom',
-    new UrlIconLibrary(name =&gt; `/assets/custom/${name}.svg`)
-);</code></pre>
+<p>
+    One-off files keep their <code>src</code>:
+    <code>&lt;sl-icon src="/assets/custom/spark.svg"&gt;</code> becomes
+    <code>&lt;ltc-icon src="/assets/custom/spark.svg"&gt;</code>. As in Shoelace, <code>name</code>
+    wins when both are set. The server must send the file as <code>image/svg+xml</code>. Register a
+    second named library instead when many icons share a folder.
+</p>
+
+<h4 id="copying-bootstrap-icons">Copying Bootstrap Icons</h4>
+<p>
+    Lattice does not bundle an icon set. To keep Shoelace's icon names, install
+    <code>bootstrap-icons</code> and copy its SVG files to the folder your
+    <code>default</code> library reads from:
+</p>
+
+<pre><code class="language-bash">npm install --save-dev bootstrap-icons</code></pre>
+
+<pre><code class="language-javascript">// scripts/copy-icons.js
+import { cp, rm } from 'node:fs/promises';
+
+const source = 'node_modules/bootstrap-icons/icons';
+const target = 'public/assets/icons';
+
+await rm(target, { recursive: true, force: true });
+await cp(source, target, { recursive: true });</code></pre>
+
+<pre><code class="language-javascript">{
+  "type": "module",
+  "scripts": {
+    "copy-icons": "node scripts/copy-icons.js",
+    "predev": "npm run copy-icons",
+    "prebuild": "npm run copy-icons"
+  }
+}</code></pre>
+
+<pre><code class="language-bash"># .gitignore: the icons are generated from node_modules
+/public/assets/icons/</code></pre>
+
+<p>
+    Change <code>target</code>, the <code>.gitignore</code> entry, and the
+    <code>UrlIconLibrary</code> path together. The script deletes <code>target</code> first, so keep
+    your own SVG files in another folder. If a service worker or CDN caches the old
+    <code>shoelace/assets/icons/</code> URLs, update its precache list. The set has about 2,000
+    files, so precache only the icons your app uses.
+</p>
 
 <p>
     <strong>Asset and cleanup checklist when uninstalling Shoelace:</strong>
 </p>
 <ul>
-    <li><strong>Bootstrap Icons source:</strong> Shoelace bundles Bootstrap Icons under <code>@shoelace-style/shoelace/dist/assets/icons</code>. Once you uninstall Shoelace, install <code>bootstrap-icons</code> directly and point your asset copy script at <code>node_modules/bootstrap-icons/icons</code>.</li>
+    <li><strong>Bootstrap Icons source:</strong> Shoelace bundles Bootstrap Icons under <code>@shoelace-style/shoelace/dist/assets/icons</code>. Once you uninstall Shoelace, copy them from <code>bootstrap-icons</code> instead (see <a href="#copying-bootstrap-icons">Copying Bootstrap Icons</a>).</li>
     <li><strong>Build, cache, and config paths:</strong> Remove <code>data-shoelace</code> attributes from HTML shells, update <code>.gitignore</code> entries and service-worker precache URLs that pointed to <code>shoelace/assets/icons/</code>, update third-party license manifests, and delete custom Shoelace type declarations (such as <code>shoelace.d.ts</code>).</li>
     <li><strong>Delete obsolete Shoelace workarounds:</strong> Remove <code>await el.updateComplete</code> waits, manual overlay-deny <code>sl-request-close</code> handlers (now default), focus-restoration timeouts after dialog close, and submenu-closing patches (<code>MenuPresenter</code> closes sibling submenus automatically).</li>
 </ul>
@@ -188,7 +238,7 @@ registerIconLibrary(
 <ul>
     <li><strong>Never write <code>.textContent =</code>, <code>.innerHTML =</code>, or <code>.replaceChildren()</code> on an already-built host:</strong> Doing so wipes Lattice's generated light-DOM internals (the inner <code>&lt;button&gt;</code> in <code>ltc-button</code>, <code>[data-slot="body"]</code> in <code>ltc-badge</code>, the close button in <code>ltc-alert</code>, or the combobox and popup in <code>ltc-select</code>).</li>
     <li><strong>Populate before connecting:</strong> When creating elements from JavaScript, set attributes and append children first, then insert the host into the document.</li>
-    <li><strong>Change labels after build with <code>text</code>:</strong> <code>button.text = 'Save'</code> on <code>ltc-button</code>, <code>ltc-badge</code>, and <code>ltc-tag</code> replaces only the default-slot content and keeps the native button, prefix, suffix, caret, and remove button. It also works before build, and has no attribute form. On other components, such as <code>ltc-alert</code>, update <code>host.querySelector('[data-slot="body"]')</code>.</li>
+    <li><strong>Change labels after build with <code>text</code>:</strong> <code>button.text = 'Save'</code> on <code>ltc-button</code>, <code>ltc-badge</code>, <code>ltc-tag</code>, <code>ltc-tab</code>, <code>ltc-menu-item</code>, <code>ltc-option</code>, and <code>ltc-tree-item</code> replaces only the default-slot content and keeps everything the component generated, along with its prefix, suffix, and child items. Read it instead of <code>.textContent.trim()</code>, which also picks up slotted content and nested items. It also works before build, and has no attribute form. On other components, such as <code>ltc-alert</code>, update <code>host.querySelector('[data-slot="body"]')</code>.</li>
     <li><strong>Use <code>.provision()</code> for dynamic item lists:</strong> Never call <code>select.replaceChildren(...)</code> after build; use <code>provision()</code> on <code>ltc-select</code>, <code>ltc-menu</code>, <code>ltc-menu-item</code>, and <code>ltc-tree</code> (see <a href="#provisioning-dynamic-children">Provisioning dynamic children</a>).</li>
     <li><strong>Late-arriving slotted children:</strong> Appending a late <code>data-slot="suffix"</code> button directly to a built <code>ltc-input</code> leaves it outside <code>.ltc-input-box</code>. Either append into <code>input.querySelector(':scope &gt; .ltc-input-box') ?? input</code> or pre-render a <code>hidden</code> placeholder child before connecting.</li>
 </ul>
@@ -232,9 +282,10 @@ const hasFocus = input.contains(document.activeElement);</code></pre>
     means box-model properties (<code>padding</code>, <code>flex</code>, <code>width</code>,
     <code>overflow</code>, <code>text-overflow</code>, <code>white-space</code>) placed on
     <code>ltc-button &gt; button &gt; [data-slot="body"]</code> are silently ignored by the
-    browser. Either move those properties to <code>ltc-button &gt; button</code>, or explicitly
-    set <code>display: block;</code> (or <code>inline-block</code>) when truncating the label
-    separately from prefix/suffix icons:
+    browser. This is deliberate: it keeps icons and text inside the label aligned and evenly
+    spaced. Either move those properties to <code>ltc-button &gt; button</code>, or explicitly
+    set <code>display: block;</code> when truncating the label. The prefix, suffix, caret, and
+    loading spinner keep working:
 </p>
 
 <pre><code class="language-css">/* Truncating a button label without affecting prefix/suffix icons */
@@ -345,7 +396,7 @@ const hasFocus = input.contains(document.activeElement);</code></pre>
 <ul>
     <li><strong><code>querySelectorAll('ltc-button')</code> now matches icon buttons:</strong> Because <code>sl-icon-button</code> consolidates into <code>&lt;ltc-button variant="icon"&gt;</code>, code that previously queried <code>sl-button</code> to find text action buttons will now include icon buttons too. Filter with <code>ltc-button:not([variant="icon"])</code> or a semantic selector.</li>
     <li><strong><code>ltc-dialog</code> renders a light-DOM header close button:</strong> <code>ltc-dialog</code> places <code>&lt;ltc-button variant="icon" data-slot="close"&gt;</code> inside <code>&lt;header&gt;</code>. Scope dialog action queries to <code>dialog.querySelectorAll('[data-slot="footer"] ltc-button')</code> so you never accidentally match or click the close button first.</li>
-    <li><strong><code>ltc-tag.textContent</code> includes remove-button whitespace:</strong> A removable tag's light-DOM close button and SVG add surrounding whitespace to <code>tag.textContent</code>. Read <code>tag.text</code> or match on <code>data-*</code> attributes in tests and selectors.</li>
+    <li><strong>Read labels with <code>text</code>, not <code>textContent</code>:</strong> <code>tag.textContent</code> includes the prefix and the whitespace in your markup, and <code>treeItem.textContent</code> includes every nested item. <code>tag.text</code> returns only the trimmed label.</li>
     <li><strong>Synchronous <code>ltc-tabs</code> / <code>ltc-view</code> activation:</strong> Unlike Shoelace's asynchronous Lit render queue (<code>updateComplete</code>), setting <code>tabs.value = 'settings'</code> updates <code>active</code> on <code>&lt;ltc-tab&gt;</code> and subscribed <code>&lt;ltc-view&gt;</code> elements and dispatches <code>ltc-selection-change</code> synchronously. Watch for lazy-loaded views or tests that assumed the old panel stayed mounted until the next microtask.</li>
 </ul>
 
@@ -430,7 +481,7 @@ const hasFocus = input.contains(document.activeElement);</code></pre>
             <tr>
                 <td><code>sl-icon</code></td>
                 <td><a href="./icon.html"><code>ltc-icon</code></a></td>
-                <td><code>name</code> and <code>library</code> only; no <code>src</code> or <code>label</code> prop.</td>
+                <td>Same <code>name</code>, <code>library</code>, and <code>src</code>; no <code>label</code> prop.</td>
             </tr>
             <tr>
                 <td><code>sl-input</code></td>
@@ -674,14 +725,14 @@ tabs.value = 'settings';</code></pre>
 <ul>
     <li><strong><code>selection-mode</code> / <code>selectionMode</code>:</strong> Replaces Shoelace's <code>selection</code> attribute (<code>single</code>, <code>multiple</code>, <code>leaf</code>). <code>tree.selection</code> is the read-only <code>string[]</code> getter of selected values.</li>
     <li><strong>Value-based <code>ltc-selection-change</code>:</strong> Emits <code>{ selection: string[], source }</code> using each item's <code>item.selectionValue</code> (its <code>value</code> attribute, falling back to <code>item.getTextLabel()</code>), rather than an array of DOM elements. Give each item a stable <code>value</code> and resolve the element with <code>tree.querySelector(`ltc-tree-item[value="${CSS.escape(id)}"]`)</code>.</li>
-    <li><strong>Indentation custom property:</strong> Override <code>--tree-indent</code> (plus optional <code>--indent-guide-color</code>, <code>--indent-guide-width</code>, <code>--indent-guide-style</code>, <code>--indent-guide-offset</code>) on <code>.ltc-tree</code> instead of Shoelace's <code>--indent-size</code>.</li>
+    <li><strong>Indentation custom property:</strong> Override <code>--ltc-tree-indent</code> (plus optional <code>--ltc-tree-indent-guide-color</code>, <code>--ltc-tree-indent-guide-width</code>, <code>--ltc-tree-indent-guide-style</code>, <code>--ltc-tree-indent-guide-offset</code>) on <code>.ltc-tree</code> instead of Shoelace's <code>--indent-size</code>.</li>
     <li><strong>Child items wrapped in <code>&lt;div data-slot="nodes"&gt;</code>:</strong> After build, nested <code>ltc-tree-item</code> children live inside <code>&lt;div data-slot="nodes" role="group"&gt;</code>. Consequently:
         <ul>
-            <li><code>item.parentElement</code> is <code>&lt;div data-slot="nodes"&gt;</code>, <strong>not</strong> the parent <code>ltc-tree-item</code> — walk ancestors with <code>item.parentElement?.closest('ltc-tree-item')</code>.</li>
+            <li><code>item.parentElement</code> is <code>&lt;div data-slot="nodes"&gt;</code>, <strong>not</strong> the parent <code>ltc-tree-item</code> — use <code>item.parentTreeItem</code>, and <code>item.childTreeItems</code> for its direct children. They replace <code>getChildrenItems()</code>.</li>
             <li>CSS <code>ltc-tree-item:has(&gt; ltc-tree-item)</code> stops matching after build — use <code>ltc-tree-item:has(&gt; [data-slot="nodes"] &gt; ltc-tree-item)</code> or <code>ltc-tree-item[aria-expanded]</code>.</li>
         </ul>
     </li>
-    <li><strong>Non-tree children wrapped in <code>&lt;div data-slot="body"&gt;</code>:</strong> Label text, icons, and badges are grouped into <code>&lt;div data-slot="body"&gt;</code> alongside the expand chevron. Read labels via <code>item.getTextLabel()</code> (not <code>firstChild.textContent</code>) and append dynamic badges into <code>item.querySelector(':scope &gt; [data-slot="body"]')</code>.</li>
+    <li><strong>Non-tree children wrapped in <code>&lt;div data-slot="body"&gt;</code>:</strong> Label text, icons, and badges are grouped into <code>&lt;div data-slot="body"&gt;</code> alongside the expand chevron. Read and change labels via <code>item.text</code> (not <code>firstChild.textContent</code>) and append dynamic badges into <code>item.querySelector(':scope &gt; [data-slot="body"]')</code>.</li>
 </ul>
 
 <pre><code class="language-javascript">tree.addEventListener('ltc-selection-change', event =&gt; {
@@ -692,15 +743,9 @@ tabs.value = 'settings';</code></pre>
 function selectItemById(id) {
     const item = tree.querySelector(`ltc-tree-item[value="${CSS.escape(id)}"]`);
     if (!item) return;
-    // Walk ancestors across &lt;div data-slot="nodes"&gt; wrappers
-    for (
-        let parent = item.parentElement?.closest('ltc-tree-item');
-        parent;
-        parent = parent.parentElement?.closest('ltc-tree-item')
-    ) {
+    for (let parent = item.parentTreeItem; parent; parent = parent.parentTreeItem)
         parent.expanded = true;
-    }
-    heading.textContent = item.getTextLabel();
+    heading.textContent = item.text;
 }
 
 function attachBadge(item, count) {
@@ -765,7 +810,12 @@ function attachBadge(item, count) {
             <tr>
                 <td><a href="./tree.html"><code>ltc-tree</code></a></td>
                 <td><code>--indent-size</code>, <code>--indent-guide-*</code></td>
-                <td><code>--tree-indent</code>, <code>--indent-guide-color</code>, <code>--indent-guide-width</code>, <code>--indent-guide-style</code>, <code>--indent-guide-offset</code></td>
+                <td><code>--ltc-tree-indent</code>, <code>--ltc-tree-indent-guide-color</code>, <code>--ltc-tree-indent-guide-width</code>, <code>--ltc-tree-indent-guide-style</code>, <code>--ltc-tree-indent-guide-offset</code></td>
+            </tr>
+            <tr>
+                <td><a href="./icon.html"><code>ltc-icon</code></a> (<code>name="spinner"</code>)</td>
+                <td><code>--indicator-color</code>, <code>--track-color</code>, <code>--track-width</code>, <code>--speed</code></td>
+                <td><code>--ltc-icon-spinner-indicator-color</code>, <code>--ltc-icon-spinner-track-color</code>, <code>--ltc-icon-spinner-track-width</code>, <code>--ltc-icon-spinner-speed</code></td>
             </tr>
             <tr>
                 <td><a href="./tooltip.html"><code>ltc-tooltip</code></a></td>

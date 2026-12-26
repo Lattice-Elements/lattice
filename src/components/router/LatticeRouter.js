@@ -10,16 +10,16 @@ import RouterPresenter from './RouterPresenter.js';
  * element sits in the document. Mark an ancestor with `ltc-scope` to keep keys local
  * to a repeated fragment.
  *
- * @prop {string} value - The value of the view to show. Defaults to the first view.
- * @prop {string} [transition=none] - The transition to use when the view changes.
+ * @prop {string|null} value - The value of the view to show. Defaults to the first view.
+ * @prop {string|null} [transition=none] - The transition to use when the view changes.
  * @values transition: none, fade, carousel
  * @prop {string} subscribe - Space-separated `publish` keys whose selection the
  * router follows.
  *
- * @method onSelectionChange(selection) - Shows the view matching the last value of a
- * published selection.
- * @method onRemoval(values) - Removes the views matching published values, such as
- * those of closed tabs.
+ * @method onSelectionChange(selection: string[]): void - Shows the view matching the
+ * last value of a published selection.
+ * @method onRemoval(values: string[]): void - Removes the views matching published
+ * values, such as those of closed tabs.
  */
 class LatticeRouter extends LatticeComponent.present(RouterPresenter) {
     static defaultTagName = 'ltc-router';

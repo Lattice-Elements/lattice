@@ -77,6 +77,70 @@ describe('BodyText', () => {
         expect(slot(button, 'prefix').textContent).toBe('P');
     });
 
+    it('changes menu item and option labels and keeps their prefix and suffix', () => {
+        for (const tag of ['ltc-menu-item', 'ltc-option']) {
+            const item = mount(`<${tag}>
+                <i data-slot="prefix">P</i> Cut <kbd data-slot="suffix">X</kbd>
+            </${tag}>`);
+            const kept = [slot(item, 'prefix'), slot(item, 'body'), slot(item, 'suffix')];
+
+            expect(item.text).toBe('Cut');
+            item.text = 'Copy';
+
+            expect(item.text).toBe('Copy');
+            expect(item.getTextLabel()).toBe('Copy');
+            expect([...item.children]).toEqual(kept);
+        }
+    });
+
+    it('keeps the spinner of a loading menu item out of its text before it builds', () => {
+        const item = document.createElement('ltc-menu-item');
+        item.append('Cut');
+        item.loading = true;
+
+        item.text = 'Copy';
+        container.append(item);
+
+        expect(item.text).toBe('Copy');
+        expect(item.querySelectorAll('.ltc-loading-spinner').length).toBe(1);
+    });
+
+    it('changes a tab label and keeps its close button last', () => {
+        const tab = mount('<ltc-tabs><ltc-tab value="a" closable> One </ltc-tab></ltc-tabs>')
+            .firstElementChild;
+        const close = slot(tab, 'close');
+
+        expect(tab.text).toBe('One');
+        tab.text = 'Two';
+
+        expect(tab.text).toBe('Two');
+        expect(tab.lastChild).toBe(close);
+        expect(tab.childNodes.length).toBe(2);
+        tab.text = '';
+        tab.text = 'Three';
+        expect(tab.lastChild).toBe(close);
+        tab.closable = false;
+        tab.text = 'Four';
+        expect(tab.textContent).toBe('Four');
+    });
+
+    it('changes a tree item label and keeps its chevron and child items', () => {
+        const item = mount(`<ltc-tree-item>Parent
+            <ltc-tree-item>Child</ltc-tree-item>
+        </ltc-tree-item>`);
+        const chevron = item.querySelector('[name="chevron-right"]');
+        const child = item.querySelector('ltc-tree-item');
+
+        expect(item.text).toBe('Parent');
+        item.text = 'Renamed';
+
+        expect(item.text).toBe('Renamed');
+        expect(item.selectionValue).toBe('Renamed');
+        expect(chevron.parentNode).toBe(slot(item, 'body'));
+        expect(item.childTreeItems).toEqual([child]);
+        expect(child.text).toBe('Child');
+    });
+
     it('replays text assigned before upgrade', () => {
         class LateBadge extends LatticeComponent.present(BadgePresenter) {
             static defaultTagName = 'ltc-late-text-badge';

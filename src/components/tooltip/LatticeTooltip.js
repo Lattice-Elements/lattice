@@ -15,7 +15,7 @@ import TooltipPresenter from './TooltipPresenter.js';
  * @default-slot body - The tooltip's target element. Only the first element is used.
  * @slot content - Rich content for the tooltip. Overrides the content attribute.
  *
- * @prop {string} content - The tooltip's text content.
+ * @prop {string|null} content - The tooltip's text content.
  * @prop {string} [placement=top] - The preferred placement of the tooltip. The actual
  * placement may vary to keep the tooltip inside the viewport.
  * @values placement: top, top-start, top-end, bottom, bottom-start, bottom-end, right,
@@ -27,13 +27,13 @@ import TooltipPresenter from './TooltipPresenter.js';
  * this attribute to show and hide the tooltip, or use the show() and hide() methods.
  * @prop {number} [skidding=0] - The distance in pixels to slide the tooltip along its
  * target.
- * @prop {string} trigger - The actions that show the tooltip, separated by spaces.
- * Defaults to hover focus. Use manual to control the tooltip only through open, show(),
- * and hide().
+ * @prop {TooltipTriggers} trigger - The actions that show the tooltip, separated by
+ * spaces. Defaults to hover focus. Use manual to control the tooltip only through open,
+ * show(), and hide().
  * @values trigger: hover, focus, click, manual
  *
- * @method show() - Shows the tooltip.
- * @method hide() - Hides the tooltip.
+ * @method show(): void - Shows the tooltip.
+ * @method hide(): void - Hides the tooltip.
  * @event ltc-show - Emitted when the tooltip opens.
  * @event ltc-hide - Emitted when the tooltip closes.
  */

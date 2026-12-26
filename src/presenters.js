@@ -1,3 +1,4 @@
+export { default as AlertPresenter } from './components/alert/AlertPresenter.js';
 export { default as BadgePresenter } from './components/badge/BadgePresenter.js';
 export { default as ButtonPresenter } from './components/button/ButtonPresenter.js';
 export {
@@ -28,6 +29,7 @@ export {
     default as RadioGroupPresenter
 } from './components/radio-group/RadioGroupPresenter.js';
 export { default as RangePresenter } from './components/range/RangePresenter.js';
+export { default as RouterPresenter } from './components/router/RouterPresenter.js';
 export {
     default as SelectPresenter
 } from './components/select/SelectPresenter.js';
@@ -47,6 +49,7 @@ export {
 export {
     default as TreeItemPresenter
 } from './components/tree-item/TreeItemPresenter.js';
+export { default as ViewPresenter } from './components/view/ViewPresenter.js';
 export {
     default as VisuallyHiddenPresenter
 } from './components/visually-hidden/VisuallyHiddenPresenter.js';

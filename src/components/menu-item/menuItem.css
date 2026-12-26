@@ -31,7 +31,7 @@
         left: var(--ltc-item-marker-inset);
         width: 1em;
         font-size: 0.8em;
-        --indicator-color: currentColor;
+        --ltc-icon-spinner-indicator-color: currentColor;
     }
 
     > .ltc-popup {

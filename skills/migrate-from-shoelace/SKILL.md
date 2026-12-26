@@ -70,7 +70,7 @@ In CSS Cascade Layers, **any unlayered rule beats every layered rule regardless 
    registerIconLibrary('default', new UrlIconLibrary(name => `/assets/icons/${name}.svg`));
    register(LatticeButton, LatticeInput /* ... */);
    ```
-   - Replace any `<sl-icon src="...">` with a named `UrlIconLibrary` (`registerIconLibrary('custom', ...)` + `<ltc-icon library="custom" name="...">`) or `<img>`/inline SVG.
+   - Convert `<sl-icon src="...">` to `<ltc-icon src="...">`; `name` wins when both are set. The file must be served as `image/svg+xml`.
    - Replace `<sl-icon label="...">` with `role="img" aria-label="..."` (or `aria-label` on the enclosing button).
 3. **Swap theme stylesheets and classes**:
    - Replace `@shoelace-style/shoelace/dist/themes/*.css` with `lattice/theme/lattice-light.css` and `lattice/theme/lattice-dark.css`.
@@ -78,9 +78,9 @@ In CSS Cascade Layers, **any unlayered rule beats every layered rule regardless 
    - Rename core tokens `--sl-*` → `--ltc-*`.
    - Replace global `--sl-input-*` and `--sl-panel-*` overrides (omitted by Lattice) with scoped light-DOM rules in `@layer overrides` targeting `.ltc-input > .ltc-input-box`, `.ltc-textarea > textarea`, `.ltc-select > .ltc-select-combobox`.
 4. **Plan icon & asset migration** (needed once `@shoelace-style/shoelace` is removed):
-   - Install `bootstrap-icons` and point icon copy tasks at `node_modules/bootstrap-icons/icons`.
+   - Install `bootstrap-icons` as a dev dependency and copy `node_modules/bootstrap-icons/icons` to the folder the `default` library reads from, before every dev and production build. Add that folder to `.gitignore`. See the script in [references/reference.md](references/reference.md).
    - Remove `data-shoelace` attributes from HTML shells.
-   - Update `.gitignore`, service-worker precache paths, third-party notice scripts, and delete `shoelace.d.ts`.
+   - Update `.gitignore`, service-worker precache paths, third-party notice scripts, and delete `shoelace.d.ts`; Lattice ships its own type declarations.
 
 ---
 
@@ -104,7 +104,7 @@ Because `sl-*` and `ltc-*` do not collide, you can migrate incrementally or in o
 1. **`slot="..."` → `data-slot="..."`** everywhere on Lattice children.
 2. **Never overwrite `.textContent`, `.innerHTML`, or call `.replaceChildren()` on an already-built `ltc-*` host**:
    - Populate children *before* connecting to the DOM.
-   - After build, set `.text` on `ltc-button`, `ltc-badge`, and `ltc-tag`, or update `[data-slot="body"]` on `ltc-alert` and `ltc-tree-item`.
+   - After build, set `.text` on `ltc-button`, `ltc-badge`, `ltc-tag`, `ltc-tab`, `ltc-menu-item`, `ltc-option`, and `ltc-tree-item`, or update `[data-slot="body"]` on `ltc-alert`.
    - Use `.provision(...)` to replace items in `ltc-select`, `ltc-menu`, `ltc-menu-item`, and `ltc-tree`.
    - For late-arriving slotted children (e.g., async suffix button on `ltc-input`), append into `:scope > .ltc-input-box` or pre-render a `hidden` placeholder before build.
 3. **`event.target` and `document.activeElement` resolve to inner native controls** (`<button>`, `<input>`, `<textarea>`), not the host:
@@ -113,18 +113,18 @@ Because `sl-*` and `ltc-*` do not collide, you can migrate incrementally or in o
    - Native `focus` and `blur` do **not** bubble: bind `blur` on `host.control` or listen for `focusin`/`focusout` on the host/ancestor. (Exception: `ltc-select` dispatches `input`/`change` directly on the host.)
 4. **`sl-button::part(label)` cannot simply become `ltc-button > button > [data-slot="body"]`**:
    - Lattice sets `display: contents;` on `ltc-button > button > [data-slot="body"]`, so box-model styles (`padding`, `flex`, `width`, `overflow`, `text-overflow`, `white-space`) on it are silently ignored.
-   - Move box styles to `ltc-button > button`, OR explicitly set `display: block;` (or `inline-block`) on `> [data-slot="body"]`.
+   - Move box styles to `ltc-button > button`, OR explicitly set `display: block;` on `> [data-slot="body"]`. To truncate, add `min-width: 0; overflow: hidden; text-overflow: ellipsis;`.
 5. **Query scoping traps**:
    - `sl-icon-button` → `ltc-button[variant="icon"]`: `querySelectorAll('ltc-button')` now matches icon buttons too — narrow with `ltc-button:not([variant="icon"])`.
    - `ltc-dialog` renders `<ltc-button variant="icon" data-slot="close">` in `<header>`: scope footer button queries to `[data-slot="footer"] ltc-button`.
-   - `ltc-tag.textContent` includes whitespace from the light-DOM remove button SVG: use `tag.text` or `data-*` attributes.
+   - Replace `.textContent.trim()` label reads with `.text` (e.g. `tag.text`, `treeItem.text`): `textContent` includes slotted content and nested items.
 6. **Synchronous `<ltc-tabs>` / `<ltc-view>` activation**:
    - Setting `tabs.value` toggles `active` and emits `ltc-selection-change` synchronously (no async Lit `updateComplete` tick). Check lazy-loaded views and tests for stale panel assumptions.
 7. **`ltc-tree` DOM & API**:
-   - `selection` → `selection-mode` / `selectionMode`; indentation token is `--tree-indent`.
+   - `selection` → `selection-mode` / `selectionMode`; indentation token is `--ltc-tree-indent`.
    - `ltc-selection-change` emits `{ selection: string[], source }` (`item.selectionValue`), not DOM elements.
-   - Child items live inside `<div data-slot="nodes" role="group">`: `item.parentElement` is NOT the parent `ltc-tree-item` (use `item.parentElement?.closest('ltc-tree-item')`), and `:has(> ltc-tree-item)` fails (use `:has(> [data-slot="nodes"] > ltc-tree-item)` or `[aria-expanded]`).
-   - Non-tree children live inside `<div data-slot="body">` (use `item.getTextLabel()` and append badges into `:scope > [data-slot="body"]`).
+   - Child items live inside `<div data-slot="nodes" role="group">`: `item.parentElement` is NOT the parent `ltc-tree-item` (use `item.parentTreeItem` and `item.childTreeItems`, which replaces `getChildrenItems()`), and `:has(> ltc-tree-item)` fails (use `:has(> [data-slot="nodes"] > ltc-tree-item)` or `[aria-expanded]`).
+   - Non-tree children live inside `<div data-slot="body">` (use `item.text` and append badges into `:scope > [data-slot="body"]`).
 8. **Control & token gotchas**:
    - Use **`ltc-textarea.control`** (not `.input`).
    - `ltc-card`: `data-slot="media"` (not `image`), `--ltc-card-padding`.
@@ -171,10 +171,10 @@ Run this **as soon as core themes, layers, and primary views compile** — do no
 3. Visually compare against the Phase 1 baseline, specifically checking:
    - Hidden tooltip content (`[role="tooltip"]`) or inactive `ltc-view` panels leaking into layout.
    - Truncated or mis-padded buttons (`display: contents` on `[data-slot="body"]`).
-   - Missing icons (broken `UrlIconLibrary` path, unconverted `sl-icon[src]`, or missing `bootstrap-icons` copy).
+   - Missing icons (broken `UrlIconLibrary` path, an `src` not served as `image/svg+xml`, or missing `bootstrap-icons` copy).
    - Field borders/backgrounds in custom themes (`--sl-input-*` replacements).
    - Multi-select chips (`multiple tags`), `MenuMode` trigger prefix icons, card padding (`--ltc-card-padding`), and progress bar heights/colors (`--ltc-progress-bar-*`).
-   - Tree indentation (`--tree-indent`) and expand chevrons.
+   - Tree indentation (`--ltc-tree-indent`) and expand chevrons.
 4. Fix all visual regressions before finalizing tests.
 
 ---

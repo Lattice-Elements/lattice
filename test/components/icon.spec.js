@@ -150,4 +150,132 @@ describe('ltc-icon', () => {
         await flush();
         expect(el.innerHTML).toBe('');
     });
+
+    describe('src', () => {
+        const urls = [];
+
+        function serve(content, type = 'image/svg+xml') {
+            const url = URL.createObjectURL(new Blob([content], { type }));
+            urls.push(url);
+            return url;
+        }
+
+        function svg(id) {
+            return `<svg xmlns="http://www.w3.org/2000/svg" data-test="${id}"></svg>`;
+        }
+
+        function next(element, type) {
+            return new Promise(resolve => {
+                element.addEventListener(type, resolve, { once: true });
+            });
+        }
+
+        function rendered(element) {
+            return element.querySelector('svg')?.dataset.test ?? null;
+        }
+
+        afterEach(() => {
+            for (const url of urls.splice(0)) URL.revokeObjectURL(url);
+        });
+
+        it('renders the SVG at a URL and reflects it', async () => {
+            const url = serve(svg('one'));
+            const el = mount('ltc-icon', { src: url });
+            await next(el, 'ltc-load');
+
+            expect(el.src).toBe(url);
+            expect(rendered(el)).toBe('one');
+        });
+
+        it('takes a src property set before connecting', async () => {
+            const el = document.createElement('ltc-icon');
+            el.src = serve(svg('one'));
+            document.body.append(el);
+            hosts.push(el);
+            await next(el, 'ltc-load');
+
+            expect(el.getAttribute('src')).toBe(el.src);
+            expect(rendered(el)).toBe('one');
+        });
+
+        it('requests a shared URL once', async () => {
+            const url = serve(svg('shared'));
+            const request = spyOn(window, 'fetch').and.callThrough();
+            const icons = [mount('ltc-icon', { src: url }), mount('ltc-icon', { src: url })];
+            await Promise.all(icons.map(icon => next(icon, 'ltc-load')));
+
+            expect(request).toHaveBeenCalledTimes(1);
+            expect(icons.map(rendered)).toEqual(['shared', 'shared']);
+        });
+
+        it('prefers a library icon and falls back to src without a name', async () => {
+            const el = mount('ltc-icon', { library: 'core', name: 'check', src: serve(svg('one')) });
+            await next(el, 'ltc-load');
+            expect(el.querySelector('svg:not([data-test]) path')).not.toBeNull();
+
+            el.name = null;
+            await next(el, 'ltc-load');
+            expect(rendered(el)).toBe('one');
+        });
+
+        it('clears the icon and emits ltc-error when the URL has no SVG', async () => {
+            const el = mount('ltc-icon', { src: serve(svg('one')) });
+            await next(el, 'ltc-load');
+
+            el.src = serve('<p>Not found</p>', 'text/html');
+            const { detail } = await next(el, 'ltc-error');
+
+            expect(detail.error).toBeInstanceOf(Error);
+            expect(el.childNodes.length).toBe(0);
+        });
+
+        it('clears the icon when src is removed', async () => {
+            const el = mount('ltc-icon', { src: serve(svg('one')) });
+            await next(el, 'ltc-load');
+
+            el.removeAttribute('src');
+            expect(el.childNodes.length).toBe(0);
+        });
+
+        it('ignores a slow response after src changes', async () => {
+            let respond;
+            const slow = new Promise(resolve => { respond = resolve; });
+            const fast = serve(svg('fast'));
+            const realFetch = window.fetch;
+            spyOn(window, 'fetch').and.callFake(url => (
+                url === '/slow.svg' ? slow : realFetch.call(window, url)
+            ));
+            const el = mount('ltc-icon', { src: '/slow.svg' });
+            el.src = fast;
+            await next(el, 'ltc-load');
+
+            respond(new Response(svg('slow'), { headers: { 'content-type': 'image/svg+xml' } }));
+            await flush();
+
+            expect(rendered(el)).toBe('fast');
+        });
+    });
+
+    it('drops whitespace between elements but keeps it inside SVG text', async () => {
+        class LabelLibrary extends IconLibrary {
+            resolveIconSVG() {
+                return '<svg>\n  <g>\n  </g>\n  <text><tspan>a</tspan> <tspan>b</tspan></text>\n</svg>\n';
+            }
+        }
+        registerIconLibrary('test-label', LabelLibrary);
+        const el = mount('ltc-icon', { library: 'test-label', name: 'label' });
+        await flush();
+
+        expect(el.textContent).toBe('a b');
+    });
+
+    it('keeps inline content when it has no icon to load', async () => {
+        const el = document.createElement('ltc-icon');
+        el.innerHTML = '<svg data-test="inline"></svg>';
+        document.body.append(el);
+        hosts.push(el);
+        await flush();
+
+        expect(el.querySelector('[data-test="inline"]')).not.toBeNull();
+    });
 });

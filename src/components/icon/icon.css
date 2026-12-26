@@ -9,10 +9,10 @@
         width: 1em;
         height: 1em;
 
-        --track-color: rgb(128 128 128 / 25%);
-        --track-width: 2px;
-        --indicator-color: var(--ltc-color-primary-600);
-        --speed: 2s;
+        --ltc-icon-spinner-track-color: rgb(128 128 128 / 25%);
+        --ltc-icon-spinner-track-width: 2px;
+        --ltc-icon-spinner-indicator-color: var(--ltc-color-primary-600);
+        --ltc-icon-spinner-speed: 2s;
 
         .spinner {
             flex: 1 1 auto;
@@ -23,23 +23,23 @@
         .spinner-track,
         .spinner-indicator {
             fill: none;
-            stroke-width: var(--track-width);
-            r: calc(0.5em - var(--track-width) / 2);
+            stroke-width: var(--ltc-icon-spinner-track-width);
+            r: calc(0.5em - var(--ltc-icon-spinner-track-width) / 2);
             cx: 0.5em;
             cy: 0.5em;
             transform-origin: 50% 50%;
         }
 
         .spinner-track {
-            stroke: var(--track-color);
+            stroke: var(--ltc-icon-spinner-track-color);
             transform-origin: 0 0 0;
         }
 
         .spinner-indicator {
-            stroke: var(--indicator-color);
+            stroke: var(--ltc-icon-spinner-indicator-color);
             stroke-linecap: round;
             stroke-dasharray: 150%, 75%;
-            animation: spin var(--speed) linear infinite;
+            animation: spin var(--ltc-icon-spinner-speed) linear infinite;
         }
     }
 }

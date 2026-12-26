@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import { discoverFiles } from './discover.js';
 import { textAssetLoaders } from './esbuild.js';
+import { writeDeclarations } from './types/declarations.js';
 
 const JAVASCRIPT_PATTERN = /\.js$/;
 
@@ -82,6 +83,7 @@ async function buildDistribution() {
         buildIife({ minify: false, outdir, filename: 'lattice.js' }),
         buildIife({ minify: true, outdir, filename: 'lattice.min.js' }),
         buildEsm({ outdir }),
+        writeDeclarations(`${outdir}/esm`),
         buildThemes({ minify: true, outdir }),
     ]);
 }

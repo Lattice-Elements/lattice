@@ -10,8 +10,10 @@ import reports from 'istanbul-reports';
 import jasmineCore from 'jasmine-core';
 import { discover, withBrowser } from './browser.js';
 import { textAssetLoaders } from './esbuild.js';
+import { createDeclarations } from './types/declarations.js';
 
 async function verifyModuleContracts() {
+    await createDeclarations();
     const selectiveBundle = await esbuild.build({
         stdin: {
             contents: `

@@ -14,7 +14,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {number} [value=0] - The current progress as a percentage, from 0 to 100.
  * @prop {boolean} [indeterminate=false] - Ignores the value and shows that the
  * operation is in progress without saying how far along it is.
- * @prop {string} [label=Progress] - The progress bar's name for assistive technology.
+ * @prop {string|null} [label=Progress] - The progress bar's name for assistive
+ * technology.
  * @prop {string} [color=primary] - The indicator's color.
  * @values color: neutral, primary, success, warning, danger
  */

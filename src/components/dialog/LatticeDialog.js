@@ -21,15 +21,17 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @slot footer - The dialog's footer, usually buttons for its actions.
  *
  * @prop {boolean} [open=false] - Whether the dialog is open.
- * @prop {string} label - The dialog's label. Give every dialog a label, even with
+ * @prop {string|null} label - The dialog's label. Give every dialog a label, even with
  * noHeader, so assistive technology can name it.
  * @prop {boolean} [noHeader=false] - Hides the header, including the close button.
  * Provide another way to close the dialog.
  * @prop {boolean} [lightDismiss=false] - Closes the dialog when the user clicks outside
  * it.
  *
- * @method show() - Opens the dialog. Returns a promise that resolves after it opens.
- * @method hide() - Closes the dialog. Returns a promise that resolves after it closes.
+ * @method show(): Promise<void> - Opens the dialog. Returns a promise that resolves
+ * after it opens.
+ * @method hide(): Promise<void> - Closes the dialog. Returns a promise that resolves
+ * after it closes.
  * @event ltc-show - Emitted when the dialog opens.
  * @event ltc-after-show - Emitted after the dialog opens and its transitions finish.
  * @event ltc-hide - Emitted when the dialog closes.

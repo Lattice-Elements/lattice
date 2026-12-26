@@ -24,7 +24,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @slot footer - The drawer's footer, usually buttons for its actions.
  *
  * @prop {boolean} [open=false] - Whether the drawer is open.
- * @prop {string} label - The drawer's label. Give every drawer a label, even with
+ * @prop {string|null} label - The drawer's label. Give every drawer a label, even with
  * noHeader, so assistive technology can name it.
  * @prop {string} [placement=end] - The edge the drawer slides in from. Start and end
  * follow the text direction.
@@ -36,8 +36,10 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {boolean} [lightDismiss=false] - Closes the drawer when the user clicks outside
  * it.
  *
- * @method show() - Opens the drawer. Returns a promise that resolves after it opens.
- * @method hide() - Closes the drawer. Returns a promise that resolves after it closes.
+ * @method show(): Promise<void> - Opens the drawer. Returns a promise that resolves
+ * after it opens.
+ * @method hide(): Promise<void> - Closes the drawer. Returns a promise that resolves
+ * after it closes.
  * @event ltc-show - Emitted when the drawer opens.
  * @event ltc-after-show - Emitted after the drawer opens and its transitions finish.
  * @event ltc-hide - Emitted when the drawer closes.

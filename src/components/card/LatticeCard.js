@@ -13,7 +13,7 @@ import CardPresenter from './CardPresenter.js';
  *
  * @prop {string} [size=medium] - The card's size.
  * @values size: small, medium, large
- * @prop {string} [variant=solid] - The card's style variant.
+ * @prop {string|null} [variant=solid] - The card's style variant.
  * @values variant: solid, accent, filled, outline, plain, text
  */
 class LatticeCard extends LatticeComponent.present(CardPresenter) {

@@ -125,6 +125,61 @@ describe('ltc-tree-item', () => {
         expect(last.presenter.parentTreeItem).toBeNull();
     });
 
+    it('exposes its parent and child tree items', () => {
+        const parent = item('Parent');
+        const first = item('First');
+        const last = item('Last');
+        const grandchild = item('Grandchild');
+        first.append(grandchild);
+        parent.append(first, last);
+
+        expect(first.parentTreeItem).toBe(parent);
+        expect(parent.childTreeItems).toEqual([first, last]);
+        mount(parent);
+
+        expect(parent.parentTreeItem).toBeNull();
+        expect(first.parentTreeItem).toBe(parent);
+        expect(grandchild.parentTreeItem).toBe(first);
+        expect(parent.childTreeItems).toEqual([first, last]);
+        expect(last.childTreeItems).toEqual([]);
+    });
+
+    it('updates its parent and child tree items as items move', () => {
+        const oldParent = item('Old');
+        const newParent = item('New');
+        const child = item('Child');
+        oldParent.append(child);
+        mount(oldParent, newParent);
+
+        newParent.append(child);
+        expect(oldParent.childTreeItems).toEqual([]);
+        expect(newParent.childTreeItems).toEqual([child]);
+        expect(child.parentTreeItem).toBe(newParent);
+
+        newParent.remove();
+        expect(child.parentTreeItem).toBe(newParent);
+        container.append(newParent);
+        expect(newParent.childTreeItems).toEqual([child]);
+
+        child.remove();
+        expect(child.parentTreeItem).toBeNull();
+        expect(newParent.childTreeItems).toEqual([]);
+    });
+
+    it('has no parent tree item at the top of a tree or in a nested tree', () => {
+        const tree = document.createElement('ltc-tree');
+        const root = item('Root');
+        tree.append(root);
+        mount(tree);
+        const nestedTree = document.createElement('ltc-tree');
+        const nested = item('Nested');
+        nestedTree.append(nested);
+        root.querySelector('[data-slot="body"]').append(nestedTree);
+
+        expect(root.parentTreeItem).toBeNull();
+        expect(nested.parentTreeItem).toBeNull();
+    });
+
     it('updates both parents when a child moves between branches', () => {
         const oldParent = item();
         const newParent = item();

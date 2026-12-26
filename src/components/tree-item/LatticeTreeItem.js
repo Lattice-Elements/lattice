@@ -11,15 +11,27 @@ import TreeItemPresenter from './TreeItemPresenter.js';
  * @slot nodes - The child nodes of the tree item. Child tree items are appended to this
  * slot automatically.
  *
+ * @prop {string} text - The item's label text without its child items. Set it to change
+ * the label after the item is built.
  * @prop {boolean} [expanded=false] - Expands the tree item.
  * @prop {boolean} [selected=false] - Draws the tree item in a selected state.
  * @prop {boolean} [disabled=false] - Disables the tree item.
- * @prop {string} value - The value the tree reports when the item is selected.
+ * @prop {string|null} value - The value the tree reports when the item is selected.
  * Defaults to the item's label text.
+ * @prop {string} selectionValue - The value the tree reports for the item, read-only: its
+ * `value`, or its label text without one.
+ * @prop {boolean} isLeaf - Whether the item has no child items, read-only.
+ * @prop {LatticeTreeItem|null} parentTreeItem - The tree item that contains this one,
+ * read-only. Null for the tree's top-level items.
+ * @prop {LatticeTreeItem[]} childTreeItems - The item's direct child tree items in
+ * document order, read-only.
  *
- * @method select() - Selects the item.
- * @method deselect() - Deselects the item.
- * @method getTextLabel() - Returns the item's label text without its child items.
+ * @method select(): void - Selects the item.
+ * @method deselect(): void - Deselects the item.
+ * @method getTextLabel(): string - Returns the item's label text, like `text`.
+ * @method append(...nodes: (Node | string)[]): void - Adds nodes to the item. Tree items
+ * become its child items.
+ * @method focus(options?: FocusOptions): void - Sets focus on the item.
  * @event ltc-expand - Emitted when the item expands.
  * @event ltc-collapse - Emitted when the item collapses.
  */
@@ -29,6 +41,14 @@ class LatticeTreeItem extends LatticeComponent.present(TreeItemPresenter) {
 
     get isLeaf() {
         return !this.presenter.hasChildren;
+    }
+
+    get parentTreeItem() {
+        return this.presenter.parentItem;
+    }
+
+    get childTreeItems() {
+        return this.presenter.childItems;
     }
 }
 

@@ -13,7 +13,7 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  *
  * @prop {string} text - The button's label text. Set it to change the label after the
  * button is built; setting `textContent` would remove the elements the button generates.
- * @prop {string} [variant=solid] - The button's style variant.
+ * @prop {string|null} [variant=solid] - The button's style variant.
  * @values variant: solid, outline, text, icon
  * @prop {string} [size=medium] - The button's size.
  * @values size: small, medium, large
@@ -27,16 +27,23 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * dialog opens.
  * @prop {string} [type=button] - The type of the underlying native button.
  * @values type: button, submit, reset
- * @prop {string} name - The name submitted with the form when this button submits it.
+ * @prop {string|null} name - The name submitted with the form when this button submits
+ * it.
  * @prop {string} value - The value submitted with the button's name.
- * @prop {string} ariaLabel - Names the native button. Give icon buttons one.
+ * @prop {string|null} ariaLabel - Names the native button. Give icon buttons one.
+ * @prop {string|null} ariaDescribedBy - The ids of elements that describe the native
+ * button.
+ * @prop {string|null} ariaExpanded - Whether the element the native button controls is
+ * expanded. Dropdowns set it on their trigger.
+ * @prop {string|null} ariaHasPopup - The kind of popup the native button opens. Dropdowns
+ * set it on their trigger.
  *
  * @prop {HTMLButtonElement} control - The native button element, read-only.
  * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
  * and form.
- * @method click() - Simulates a click on the button.
- * @method focus(options) - Sets focus on the button.
- * @method blur() - Removes focus from the button.
+ * @method click(): void - Simulates a click on the button.
+ * @method focus(options?: FocusOptions): void - Sets focus on the button.
+ * @method blur(): void - Removes focus from the button.
  */
 class LatticeButton extends LatticeComponent.present(ButtonPresenter) {
     static defaultTagName = 'ltc-button';

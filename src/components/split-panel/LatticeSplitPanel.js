@@ -21,14 +21,14 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * in pixels.
  * @prop {boolean} [vertical=false] - Stacks the panels vertically.
  * @prop {boolean} [disabled=false] - Prevents the user from resizing the panels.
- * @prop {string} primary - The panel that keeps its size when the split panel is
+ * @prop {string|null} primary - The panel that keeps its size when the split panel is
  * resized. Without one, both panels resize proportionally.
  * @values primary: start, end
- * @prop {string} snap - Space-separated positions the divider snaps to, measured from
- * the primary panel's edge in pixels or percentages, with repeat() for repeating
- * intervals, such as "100px 50% repeat(10%)". Also accepts a function that receives
- * { pos, size, snapThreshold, isRtl, vertical } and returns the snapped position in
- * pixels, or null to leave it unsnapped.
+ * @prop {string|SnapFunction} snap - Space-separated positions the divider snaps to,
+ * measured from the primary panel's edge in pixels or percentages, with repeat() for
+ * repeating intervals, such as "100px 50% repeat(10%)". Also accepts a function that
+ * receives { pos, size, snapThreshold, isRtl, vertical } and returns the snapped
+ * position in pixels, or null to leave it unsnapped.
  * @prop {number} [snapThreshold=12] - How close, in pixels, the divider must be to a snap
  * position before it snaps.
  * @event {{ source: 'pointer' | 'keyboard' | 'resize' | 'api' }} ltc-reposition -

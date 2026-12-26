@@ -1,10 +1,12 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { writeAttribute } from '../../core/shared.js';
+import BodyText from '../../mixins/BodyText.js';
 import Chevron from '../../mixins/Chevron.js';
 import { Disabled, Expanded, Value, Selected } from '../../mixins/properties.js';
 import styles from './treeItem.css';
 
 export default class TreeItemPresenter extends ComponentPresenter.with(
+    BodyText,
     Chevron,
     Disabled,
     Expanded,
@@ -101,12 +103,28 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         };
     }
 
+    get managedChildNodes() {
+        return [this.body, this.state.chevron];
+    }
+
+    get parentItem() {
+        const branch = this.host.parentElement;
+        if (this.isTreeNode(branch)) return branch;
+        const owner = branch?.parentElement;
+        return owner?.presenter?.nodes === branch ? owner : null;
+    }
+
+    get childItems() {
+        const container = this.nodes ?? this.host;
+        return [...container.children].filter(node => this.isTreeNode(node));
+    }
+
     get selectionValue() {
         return this.value ?? this.getTextLabel();
     }
 
     getTextLabel() {
-        return this.body?.textContent.trim() ?? '';
+        return this.text;
     }
 
     get hasChildren() {

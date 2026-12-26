@@ -1,0 +1,33 @@
+name: Truncating Long Labels
+description: |-
+  A button never grows past its container. The label sits in `[data-slot="body"]`, which uses
+  `display: contents` so icons and text share the button's layout. Make it a block to cut long
+  text off with an ellipsis while the prefix, suffix, and caret keep their size.
+source: |-
+  <div class="truncated-buttons">
+    <ltc-button>A label that is too long for its button</ltc-button>
+    <ltc-button caret>
+      <ltc-icon data-slot="prefix" name="folder"></ltc-icon>
+      A label that is too long for its button
+    </ltc-button>
+    <ltc-button loading>A label that is too long for its button</ltc-button>
+  </div>
+
+  <style>
+    .truncated-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .truncated-buttons > ltc-button {
+      width: 14rem;
+    }
+
+    .truncated-buttons > ltc-button > button > [data-slot="body"] {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>

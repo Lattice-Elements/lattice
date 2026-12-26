@@ -13,9 +13,9 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  * @default-slot body - The `ltc-radio` choices.
  * @slot help-text - Text that describes how to use the group.
  *
- * @prop {string} label - The group's label.
- * @prop {string} value - The value of the checked radio.
- * @prop {string} name - The name used for form submission. Outside a form, or
+ * @prop {string|null} label - The group's label.
+ * @prop {string|null} value - The value of the checked radio.
+ * @prop {string|null} name - The name used for form submission. Outside a form, or
  * without a name, the radios use a generated name, so groups that share a name stay
  * independent.
  * @prop {boolean} [required=false] - Requires a radio to be checked before the form

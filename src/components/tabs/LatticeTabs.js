@@ -15,8 +15,10 @@ import TabsPresenter from './TabsPresenter.js';
  *
  * @default-slot body - The `ltc-tab` choices, plus any other content for the tab bar.
  *
- * @prop {string} value - The value of the chosen tab. Defaults to the first enabled
+ * @prop {string|null} value - The value of the chosen tab. Defaults to the first enabled
  * tab.
+ * @prop {string[]} selection - The value of the chosen tab in an array, or an empty
+ * array, read-only.
  * @prop {string} [placement=top] - The side of the content the tabs sit on. It sets
  * the orientation, the indicator edge, and the arrow keys that move between tabs.
  * @values placement: top, bottom, start, end

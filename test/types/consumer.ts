@@ -1,0 +1,118 @@
+import 'lattice/all';
+import * as components from 'lattice/components';
+import LatticeDividerModule from 'lattice/components/divider/LatticeDivider.js';
+import ButtonPresenterModule from 'lattice/components/button/ButtonPresenter.js';
+import LatticeComponent from 'lattice/core/LatticeComponent.js';
+import ComponentPresenter from 'lattice/core/ComponentPresenter.js';
+import { DividerPresenter } from 'lattice/presenters';
+import {
+    IconLibrary,
+    LatticeButton,
+    LatticeDivider,
+    LatticeMenuItem,
+    LatticeSelect,
+    LatticeTreeItem,
+    UrlIconLibrary,
+    register,
+    registerIconLibrary,
+    registerTranslation,
+} from 'lattice';
+import type { Provision, SnapFunction } from 'lattice';
+
+type Equal<A, B> =
+    (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+
+function assertType<T extends true>(): T | void {}
+
+register(LatticeButton, LatticeSelect);
+register(...Object.values(components));
+LatticeButton.register('my-button');
+assertType<Equal<typeof LatticeDividerModule, typeof LatticeDivider>>();
+
+class StarLibrary extends IconLibrary {
+    resolveIconSVG(iconName: string) {
+        return iconName === 'star' ? '<svg></svg>' : null;
+    }
+}
+registerIconLibrary('star', StarLibrary);
+registerIconLibrary('default', new UrlIconLibrary(name => `/icons/${name}.svg`), true);
+// @ts-expect-error A library must extend IconLibrary.
+registerIconLibrary('invalid', {});
+registerTranslation({ $code: 'de', close: 'Schließen' });
+
+const button = document.createElement('ltc-button');
+assertType<Equal<typeof button, LatticeButton>>();
+button.text = 'Save';
+button.variant = 'outline';
+button.control.setCustomValidity('');
+button.focus({ preventScroll: true });
+// @ts-expect-error Unknown variants are rejected.
+button.variant = 'primary';
+// @ts-expect-error The native control is read-only.
+button.control = document.createElement('button');
+
+const item = document.querySelector('ltc-tree-item')!;
+assertType<Equal<typeof item.parentTreeItem, LatticeTreeItem | null>>();
+for (const child of item.childTreeItems) child.expanded = !child.isLeaf;
+
+const icon = document.createElement('ltc-icon');
+icon.src = '/logo.svg';
+icon.addEventListener('ltc-error', event => console.error(event.detail.error));
+
+document.addEventListener('ltc-selection-change', ({ detail }) => {
+    assertType<Equal<typeof detail.selection, string[]>>();
+    assertType<Equal<typeof detail.source, 'pointer' | 'keyboard' | 'api'>>();
+});
+button.addEventListener('ltc-select', ({ detail }) => detail.item.getTextLabel());
+
+interface Choice {
+    id: string;
+    name: string;
+    items?: Choice[];
+}
+const choices: Choice[] = [{ id: 'a', name: 'A', items: [{ id: 'b', name: 'B' }] }];
+
+const select = document.createElement('ltc-select');
+select.provision({
+    items: choices,
+    render(element, choice) {
+        assertType<Equal<typeof choice, Choice>>();
+        element.value = choice.id;
+        element.text = choice.name;
+        if (element instanceof LatticeMenuItem) element.type = 'radio';
+    },
+    isDivider: choice => choice.id === 'divider',
+});
+const treeProvision: Provision<LatticeTreeItem, Choice> = {
+    items: () => choices,
+    render: (element, choice) => element.append(choice.name),
+};
+document.createElement('ltc-tree').provision(treeProvision);
+
+const snap: SnapFunction = ({ pos, size }) => pos > size / 2 ? size : null;
+document.createElement('ltc-split-panel').snap = snap;
+document.createElement('ltc-tooltip').trigger = 'hover focus';
+document.createElement('ltc-popup').anchor = {
+    getBoundingClientRect: () => new DOMRect(0, 0, 1, 1),
+};
+const opened: Promise<void> = document.createElement('ltc-dialog').show();
+
+class NotePresenter extends ComponentPresenter.with({ id: 'Note', props: ['note'] }) {
+    static styles = '.my-note { display: block; }';
+
+    build() {
+        if (this.state.built) return;
+        super.build();
+        this.emit('note-ready', { host: this.host });
+    }
+}
+
+class Note extends LatticeComponent.present(NotePresenter) {
+    static defaultTagName = 'my-note';
+    static dependencies = [LatticeButton];
+}
+register(Note);
+class PlainDivider extends LatticeComponent.present(DividerPresenter) {}
+class PlainButton extends LatticeComponent.present(ButtonPresenterModule) {}
+
+export { PlainButton, PlainDivider, opened };

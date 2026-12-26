@@ -19,13 +19,16 @@ import TreePresenter from './TreePresenter.js';
  * @prop {string} [selection-mode=single] - The selection mode to use for items in the
  * tree.
  * @values selection-mode: single, multiple, leaf
+ * @prop {string[]} selection - The values of the selected items in document order,
+ * read-only.
  * @prop {string} publish - A key that subscribers, such as routers, use to follow
  * the tree's selection.
  * @prop {string} [size=medium] - The size to use for items in the tree.
  * @values size: small, medium, large
  *
- * @method provision(provision) - Replaces the items with ones built from data:
- * `{ items, render(element, item) }`. An item's `items` become its child items.
+ * @method provision<Item>(provision: Provision<LatticeTreeItem, Item>): void - Replaces
+ * the items with ones built from data: `{ items, render(element, item) }`. An item's
+ * `items` become its child items.
  * @event {{ selection: string[], source: 'pointer' | 'keyboard' | 'api' }}
  * ltc-selection-change - Emitted when the selection changes. `selection` holds the
  * selected items' values.

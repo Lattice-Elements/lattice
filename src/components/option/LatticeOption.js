@@ -12,13 +12,15 @@ import OptionPresenter from './OptionPresenter.js';
  * @default-slot body - The option's label.
  * @slot suffix - Content rendered after the option's label.
  *
+ * @prop {string} text - The option's label text without prefix or suffix. Set it to
+ * change the label after the option is built.
  * @prop {boolean} [current=false] - Highlights the option that keyboard actions apply
  * to. Selects manage it while open.
  * @prop {boolean} [disabled=false] - Disables the option.
  * @prop {boolean} [selected=false] - Draws the option as selected.
- * @prop {string} value - The value associated with the option.
+ * @prop {string|null} value - The value associated with the option.
  *
- * @method getTextLabel() - Returns the option's label text without prefix or suffix.
+ * @method getTextLabel(): string - Returns the option's label text, like `text`.
  * @event {{ item: LatticeOption }} ltc-select - Emitted when the user chooses the
  * option.
  */

@@ -19,7 +19,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 | `sl-divider` | `ltc-divider` | 1:1 (`vertical`). |
 | `sl-drawer` | `ltc-drawer` | Same `ModalPresenter` as `ltc-dialog`; opt-in `light-dismiss`. |
 | `sl-dropdown` | `ltc-dropdown` | No `hoist` (top-layer Popover API); `ltc-show`/`ltc-hide` only; `sync` defaults to `min-width`. |
-| `sl-icon` | `ltc-icon` | `name` + `library` only; no `src` (use `UrlIconLibrary`) or `label` prop (use `role="img" aria-label="..."`). |
+| `sl-icon` | `ltc-icon` | Same `name`, `library`, and `src` (`name` wins); no `label` prop (use `role="img" aria-label="..."`). |
 | `sl-input` | `ltc-input` | `filled` → `variant="filled"`; native events + `ltc-clear`; adds `label-position`; no password toggle. |
 | `sl-menu` | `ltc-menu` | Adds `provision()`; auto-closes sibling submenus; no `getAllItems`/`getCurrentItem`. |
 | `sl-menu-item` | `ltc-menu-item` | Adds `type="radio"`, `provision()`, flat `<ltc-menu-item data-slot="submenu">` children. |
@@ -38,7 +38,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 | `sl-textarea` | `ltc-textarea` | `filled` → `variant="filled"`; native events; use `.control` (not `.input`). |
 | `sl-tooltip` | `ltc-tooltip` | No `hoist`; lazy popup; `ltc-show`/`ltc-hide` only. |
 | `sl-tree` | `ltc-tree` | `selection` → `selection-mode`; emits `string[]` values; adds `publish`, `size`, `provision()`. |
-| `sl-tree-item` | `ltc-tree-item` | Children in `[data-slot="nodes"]`, label in `[data-slot="body"]`; adds `value`, `selectionValue`, `getTextLabel()`; no `lazy`. |
+| `sl-tree-item` | `ltc-tree-item` | Children in `[data-slot="nodes"]`, label in `[data-slot="body"]`; adds `value`, `selectionValue`, `text`, `parentTreeItem`, `childTreeItems` (was `getChildrenItems()`); no `lazy`. |
 | `sl-visually-hidden` | `ltc-visually-hidden` | 1:1. |
 
 ### No Direct Counterpart
@@ -110,16 +110,39 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 - **Component-scoped tokens**:
   - `ltc-card`: `--ltc-card-padding`, `--ltc-card-background`, `--ltc-card-border-color`, `--ltc-card-border-radius`, `--ltc-card-gap`.
   - `ltc-progress-bar`: `--ltc-progress-bar-height`, `--ltc-progress-bar-indicator-color`, `--ltc-progress-bar-track-color`, `--ltc-progress-bar-label-color`.
-  - `ltc-tree`: `--tree-indent`, `--indent-guide-color`, `--indent-guide-width`, `--indent-guide-style`, `--indent-guide-offset`.
+  - `ltc-tree`: `--ltc-tree-indent`, `--ltc-tree-indent-guide-color`, `--ltc-tree-indent-guide-width`, `--ltc-tree-indent-guide-style`, `--ltc-tree-indent-guide-offset`.
+  - `ltc-icon name="spinner"`: `--ltc-icon-spinner-indicator-color`, `--ltc-icon-spinner-track-color`, `--ltc-icon-spinner-track-width`, `--ltc-icon-spinner-speed`.
   - `ltc-tooltip`: `--ltc-tooltip-max-width`, `--ltc-tooltip-show-delay`, `--ltc-tooltip-hide-delay`, `--ltc-tooltip-background`.
 
 ---
 
 ## 5. High-Leverage Patterns
 
-### Safe post-build label update
+### Labels
 ```js
-button.text = 'Save'; // also ltc-badge and ltc-tag; keeps prefix, suffix, and generated elements
+// ltc-button, ltc-badge, ltc-tag, ltc-tab, ltc-menu-item, ltc-option, ltc-tree-item
+button.text = 'Save'; // keeps prefix, suffix, child items, and generated elements
+const label = tag.text; // instead of tag.textContent.trim()
+```
+
+### Truncated button label
+```css
+.toolbar-button > button > [data-slot="body"] {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+```
+
+### Bootstrap Icons copy script
+Run it from `predev` and `prebuild`, and add `/public/assets/icons/` to `.gitignore`. It deletes the target first, so keep custom SVG files elsewhere.
+```js
+import { cp, rm } from 'node:fs/promises';
+
+const target = 'public/assets/icons';
+await rm(target, { recursive: true, force: true });
+await cp('node_modules/bootstrap-icons/icons', target, { recursive: true });
 ```
 
 ### `ltc-select` `MenuMode` with item icons
@@ -143,14 +166,8 @@ select.provision({
 
 ### `ltc-tree` ancestor walk and dynamic badge
 ```js
-// Walk ancestors across <div data-slot="nodes">
-for (
-    let parent = item.parentElement?.closest('ltc-tree-item');
-    parent;
-    parent = parent.parentElement?.closest('ltc-tree-item')
-) {
+for (let parent = item.parentTreeItem; parent; parent = parent.parentTreeItem)
     parent.expanded = true;
-}
 
 // Append badge into <div data-slot="body">
 const body = item.querySelector(':scope > [data-slot="body"]') ?? item;

@@ -1,0 +1,9 @@
+name: Custom SVG Files
+description: |-
+  Set `src` to render a single SVG file without registering an icon library. The SVG becomes
+  part of the page, so it inherits the text color and size. Only use URLs you trust.
+source: |-
+  <div style="display: flex; gap: 1rem; font-size: 2rem;">
+    <ltc-icon src="./assets/icons/palette.svg"></ltc-icon>
+    <ltc-icon src="./assets/icons/brush.svg" style="color: var(--ltc-color-primary-600);"></ltc-icon>
+  </div>

@@ -23,13 +23,14 @@ import SelectPresenter from './SelectPresenter.js';
  * @default-slot body - The choices: `ltc-option` or `ltc-menu-item` elements, with
  * `ltc-divider` between groups.
  *
- * @prop {string} label - The select's label.
+ * @prop {string|null} label - The select's label.
  * @prop {string} [labelPosition=top] - The label's position relative to the select.
  * @values labelPosition: top, start
- * @prop {string} name - The name used for form submission.
- * @prop {string} value - The selected value. With `multiple`, an array of values, and a
- * space-separated list in the attribute. The attribute is also the reset value.
- * @prop {string} placeholder - Text displayed when nothing is selected.
+ * @prop {string|null} name - The name used for form submission.
+ * @prop {string|string[]} value - The selected value. With `multiple`, an array of
+ * values, and a space-separated list in the attribute. The attribute is also the reset
+ * value.
+ * @prop {string|null} placeholder - Text displayed when nothing is selected.
  * @prop {boolean} [multiple=false] - Allows more than one value to be selected.
  * @prop {number} [maxOptionsVisible=3] - The number of selected labels shown before
  * the rest are summarized as "+N". Use 0 to show all of them.
@@ -42,19 +43,36 @@ import SelectPresenter from './SelectPresenter.js';
  * @prop {string} [size=medium] - The select's size.
  * @values size: small, medium, large
  * @prop {string} [placement=bottom-start] - The preferred placement of the list.
+ * @values placement: top, top-start, top-end, bottom, bottom-start, bottom-end, right,
+ * right-start, right-end, left, left-start, left-end
  * @prop {string} [sync=min-width] - Matches the list's size to the select.
- * @values sync: width, height, both, min-width, min-height, min-both
+ * @values sync: min-width, width, height, both, min-height, min-both, none
+ * @prop {number} [distance=0] - The distance in pixels between the list and the select.
+ * @prop {number} [skidding=0] - The distance in pixels to slide the list along the
+ * select.
+ * @prop {HTMLFormElement|null} form - The form the select belongs to, read-only.
+ * @prop {ValidityState} validity - The select's validity states, read-only.
+ * @prop {string} validationMessage - The message shown when the select is invalid,
+ * read-only.
+ * @prop {boolean} willValidate - Whether the select takes part in form validation,
+ * read-only.
  *
- * @method show() - Opens the list.
- * @method hide() - Closes the list.
- * @method focus(options) - Focuses the select.
- * @method blur() - Removes focus from the select.
- * @method checkValidity() - Returns whether the select satisfies its constraints.
- * @method reportValidity() - Checks validity and shows the browser's message if invalid.
- * @method setCustomValidity(message) - Sets a custom validation message; empty clears it.
- * @method provision(provision) - Replaces the choices with ones built from data:
- * `{ items, render(element, item), isDivider(item) }`. Items with nested `items` make
- * the select a nested menu whose submenus are created when first opened.
+ * @method show(): void - Opens the list.
+ * @method hide(): void - Closes the list.
+ * @method reposition(): void - Repositions the list. Useful when the select moves while
+ * open.
+ * @method focus(options?: FocusOptions): void - Focuses the select.
+ * @method blur(): void - Removes focus from the select.
+ * @method checkValidity(): boolean - Returns whether the select satisfies its
+ * constraints.
+ * @method reportValidity(): boolean - Checks validity and shows the browser's message if
+ * invalid.
+ * @method setCustomValidity(message: string): void - Sets a custom validation message;
+ * empty clears it.
+ * @method provision<Item>(provision: Provision<LatticeOption | LatticeMenuItem, Item>):
+ * void - Replaces the choices with ones built from data: `{ items, render(element,
+ * item), isDivider(item) }`. Items with nested `items` make the select a nested menu
+ * whose submenus are created when first opened.
  * @event ltc-show - Emitted when the list opens.
  * @event ltc-hide - Emitted when the list closes.
  * @event input - Emitted when the user chooses, removes, or clears a value.

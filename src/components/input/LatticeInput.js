@@ -13,7 +13,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @slot suffix - Content to display inside the input after the editable area.
  * @slot help-text - The input's help text.
  *
- * @prop {string} label - The input's label text.
+ * @prop {string|null} label - The input's label text.
  * @prop {string} [variant=standard] - The input's style variant.
  * @values variant: standard, filled
  * @prop {string} [size=medium] - The input's size.
@@ -23,27 +23,27 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {boolean} [disabled=false] - Disables the input.
  * @prop {boolean} [pill=false] - Draws the input with fully rounded ends.
  * @prop {boolean} [clearable=false] - Adds a clear button when the input has content.
- * @prop {string} autocapitalize - Controls automatic capitalization while editing.
+ * @prop {string|null} autocapitalize - Controls automatic capitalization while editing.
  * @values autocapitalize: none, sentences, words, characters
- * @prop {string} autocomplete - Provides an autocomplete hint to the browser.
- * @prop {string} autocorrect - Controls automatic spelling correction while editing.
+ * @prop {string|null} autocomplete - Provides an autocomplete hint to the browser.
+ * @prop {string|null} autocorrect - Controls automatic spelling correction while editing.
  * @values autocorrect: on, off
  * @prop {boolean} [autofocus=false] - Focuses the input when the page loads.
- * @prop {string} enterkeyhint - Hints at the action label to display on a virtual
+ * @prop {string|null} enterkeyhint - Hints at the action label to display on a virtual
  * keyboard's enter key.
  * @values enterkeyhint: enter, done, go, next, previous, search, send
- * @prop {string} inputmode - Hints at the type of virtual keyboard to display.
+ * @prop {string|null} inputmode - Hints at the type of virtual keyboard to display.
  * @values inputmode: none, text, decimal, numeric, tel, search, email, url
- * @prop {string} max - The maximum value accepted by the input.
- * @prop {number} maxlength - The maximum number of characters accepted by the input.
- * @prop {string} min - The minimum value accepted by the input.
- * @prop {number} minlength - The minimum number of characters accepted by the input.
- * @prop {string} name - The stable field name used for form submission and autofill.
- * @prop {string} pattern - A regular expression that the input's value must match.
- * @prop {string} placeholder - Placeholder text displayed when the input is empty.
+ * @prop {string|null} max - The maximum value accepted by the input.
+ * @prop {number|null} maxlength - The maximum number of characters accepted by the input.
+ * @prop {string|null} min - The minimum value accepted by the input.
+ * @prop {number|null} minlength - The minimum number of characters accepted by the input.
+ * @prop {string|null} name - The stable field name used for form submission and autofill.
+ * @prop {string|null} pattern - A regular expression that the input's value must match.
+ * @prop {string|null} placeholder - Placeholder text displayed when the input is empty.
  * @prop {boolean} [readonly=false] - Prevents the input's value from being edited.
  * @prop {boolean} [required=false] - Marks the input as required.
- * @prop {string} step - The interval between valid numeric values.
+ * @prop {string|null} step - The interval between valid numeric values.
  * @prop {string} [type=text] - The type of the underlying native input.
  * @values type: date, datetime-local, email, number, password, search, tel, text, time,
  * url
@@ -52,17 +52,20 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {HTMLInputElement} control - The native input element, read-only.
  * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
  * and form.
- * @method focus(options) - Sets focus on the input.
- * @method blur() - Removes focus from the input.
- * @method select() - Selects all the text in the input.
- * @method setSelectionRange() - Sets the start and end positions of the text selection
+ * @method focus(options?: FocusOptions): void - Sets focus on the input.
+ * @method blur(): void - Removes focus from the input.
+ * @method select(): void - Selects all the text in the input.
+ * @method setSelectionRange(start: number, end: number, direction?: 'forward' |
+ * 'backward' | 'none'): void - Sets the start and end positions of the text selection
  * (0-based).
- * @method setRangeText() - Replaces a range of text with a new string.
- * @method stepUp() - Increments the value of a numeric input type by the value of the
- * step attribute.
- * @method stepDown() - Decrements the value of a numeric input type by the value of the
- * step attribute.
- * @method showPicker() - Displays the browser picker for an input element if supported.
+ * @method setRangeText(replacement: string, start?: number, end?: number, mode?:
+ * SelectionMode): void - Replaces a range of text with a new string.
+ * @method stepUp(count?: number): void - Increments the value of a numeric input type by
+ * the value of the step attribute.
+ * @method stepDown(count?: number): void - Decrements the value of a numeric input type
+ * by the value of the step attribute.
+ * @method showPicker(): void - Displays the browser picker for an input element if
+ * supported.
  * @event input - The native event, emitted as the user changes the input's value.
  * @event change - The native event, emitted when the user commits a change to the
  * input's value.

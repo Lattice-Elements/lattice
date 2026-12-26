@@ -1,5 +1,6 @@
 import '../../src/all.js';
 import LatticeComponent from '../../src/core/LatticeComponent.js';
+import ButtonPresenter from '../../src/components/button/ButtonPresenter.js';
 import DropdownPresenter from '../../src/components/dropdown/DropdownPresenter.js';
 
 function press(target, key) {
@@ -164,6 +165,40 @@ describe('ltc-dropdown', () => {
             expect(dropdown.open).toBeFalse();
             expect(isOpen(dropdown)).toBeFalse();
             expect(button.getAttribute('aria-expanded')).toBe('false');
+        });
+
+        it('gives the trigger its expanded styling only while open', () => {
+            const dropdown = mount();
+            const button = triggerButton(dropdown);
+            dropdown.style.setProperty('--ltc-color-neutral-0', 'rgb(1, 1, 1)');
+            dropdown.style.setProperty('--ltc-color-primary-50', 'rgb(2, 2, 2)');
+            const background = () => getComputedStyle(button).backgroundColor;
+
+            expect(background()).toBe('rgb(1, 1, 1)');
+            dropdown.show();
+            expect(background()).toBe('rgb(2, 2, 2)');
+            dropdown.hide();
+            expect(background()).toBe('rgb(1, 1, 1)');
+        });
+
+        it('maintains aria-expanded on a trigger that upgrades after the dropdown', () => {
+            const host = mount().parentElement;
+            host.innerHTML = `<ltc-dropdown>
+                <ltc-late-trigger data-slot="trigger">Edit</ltc-late-trigger>
+                <p>Panel</p>
+            </ltc-dropdown>`;
+            const late = host.firstElementChild;
+
+            class LateTrigger extends LatticeComponent.present(ButtonPresenter) {
+                static defaultTagName = 'ltc-button';
+            }
+            customElements.define('ltc-late-trigger', LateTrigger);
+
+            const button = triggerButton(late);
+            expect(button.getAttribute('aria-haspopup')).toBe('true');
+            expect(button.getAttribute('aria-expanded')).toBe('false');
+            late.show();
+            expect(button.getAttribute('aria-expanded')).toBe('true');
         });
 
         it('emits ltc-show and ltc-hide', () => {

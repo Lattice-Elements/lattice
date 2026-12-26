@@ -2,19 +2,19 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Closable from '../../mixins/Closable.js';
 import Localized from '../../mixins/Localized.js';
 import {
-    Color,
     Countdown,
     Duration,
+    ProgressColor,
     ReflectedOpen,
 } from '../../mixins/properties.js';
 import styles from './alert.css';
 
 export default class AlertPresenter extends ComponentPresenter.with(
     Closable,
-    Color,
     Countdown,
     Duration,
     Localized,
+    ProgressColor,
     ReflectedOpen,
 ) {
     static styles = styles;

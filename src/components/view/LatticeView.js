@@ -7,7 +7,11 @@ import ViewPresenter from './ViewPresenter.js';
  * @description Content which can be lazily rendered.
  *
  * @prop {boolean} [active=false] - Corresponds to the view's display state.
- * @prop {string} value - The value for the view, used to work with a parent ltc-router.
+ * @prop {string|null} value - The value for the view, used to work with a parent
+ * ltc-router.
+ *
+ * @method activate(): void - Clones the view's only child into the view when that child
+ * is a template. Views call it when they become active.
  */
 class LatticeView extends LatticeComponent.present(ViewPresenter) {
     static defaultTagName = 'ltc-view';

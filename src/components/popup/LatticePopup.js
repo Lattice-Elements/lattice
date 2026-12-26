@@ -14,8 +14,9 @@ import PopupPresenter from './PopupPresenter.js';
  * @slot anchor - The element the popup is anchored to. If the anchor lives outside the
  * popup, use the anchor attribute or property instead.
  *
- * @prop {string} anchor - The id of an element to anchor to. The property also accepts
- * an element, or a virtual element with a getBoundingClientRect() method.
+ * @prop {string|Element|VirtualElement|null} anchor - The id of an element to anchor to.
+ * The property also accepts an element, or a virtual element with a
+ * getBoundingClientRect() method.
  * @prop {boolean} [active=false] - Shows the popup and keeps it positioned.
  * @prop {string} [placement=top] - The preferred placement. The actual placement may
  * change to keep the popup in view when flip or shift is set.
@@ -37,8 +38,8 @@ import PopupPresenter from './PopupPresenter.js';
  * the popup's edges.
  * @prop {boolean} [flip=false] - Moves the popup to the opposite side when it does not
  * fit at its preferred placement.
- * @prop {string} flipFallbackPlacements - Space-separated placements to try, in order,
- * when the preferred placement does not fit.
+ * @prop {string[]} flipFallbackPlacements - Placements to try, in order, when the
+ * preferred placement does not fit. The attribute separates them with spaces.
  * @prop {string} [flipFallbackStrategy=best-fit] - Where to place the popup when no
  * placement fits.
  * @values flipFallbackStrategy: best-fit, initial
@@ -47,18 +48,18 @@ import PopupPresenter from './PopupPresenter.js';
  * @prop {boolean} [shift=false] - Slides the popup along its anchor to keep it in view.
  * @prop {number} [shiftPadding=0] - The padding in pixels between the popup and the
  * boundary when shifting.
- * @prop {string} autoSize - Limits the popup's size to the space available. Content that
- * does not fit scrolls.
+ * @prop {string|null} autoSize - Limits the popup's size to the space available. Content
+ * that does not fit scrolls.
  * @values autoSize: horizontal, vertical, both
  * @prop {number} [autoSizePadding=0] - The padding in pixels between the popup and the
  * boundary when sizing.
- * @prop {string} sync - Matches the popup's width, height, or both to its anchor's. The
- * min- values only grow the popup to the anchor's size and never shrink it.
+ * @prop {string|null} sync - Matches the popup's width, height, or both to its anchor's.
+ * The min- values only grow the popup to the anchor's size and never shrink it.
  * @values sync: width, height, both, min-width, min-height, min-both
  * @prop {boolean} [hoverBridge=false] - Fills the gap between the anchor and the popup
  * with an invisible element, so the pointer can travel between them without leaving.
  *
- * @method reposition() - Forces the popup to recalculate and reposition itself.
+ * @method reposition(): void - Forces the popup to recalculate and reposition itself.
  * @event ltc-reposition - Emitted each time the popup is positioned.
  */
 export default class LatticePopup extends LatticeComponent.present(PopupPresenter) {

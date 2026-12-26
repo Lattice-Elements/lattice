@@ -16,18 +16,25 @@ import LatticePopup from '../popup/LatticePopup.js';
  * @slot submenu - Menu items that open in a submenu beside the item on hover, click,
  * Enter, or ArrowRight. The submenu and its popup are created the first time it opens.
  *
- * @prop {boolean} checked - Draws the item in a checked state.
+ * @prop {string} text - The item's label text without prefix, suffix, or submenu. Set
+ * it to change the label after the item is built.
+ * @prop {boolean} [checked=false] - Draws the item in a checked state.
  * @prop {boolean} [disabled=false] - Disables the item.
  * @prop {boolean} [loading=false] - Draws the item in a loading state.
- * @prop {string} type - The item's selection behavior.
+ * @prop {string|null} type - The item's selection behavior.
  * @values type: checkbox, radio
- * @prop {string} value - The value associated with the item.
+ * @prop {string|null} value - The value associated with the item.
+ * @prop {boolean} hasSubmenu - Whether the item has a submenu, read-only.
+ * @prop {LatticeMenu|null} submenu - The item's submenu, read-only. Reading it creates
+ * the submenu if the item has one.
+ * @prop {boolean} submenuOpen - Whether the item's submenu is open, read-only.
  *
- * @method getTextLabel() - Returns the item's label text without prefix or suffix.
- * @method showSubmenu() - Opens the item's submenu.
- * @method hideSubmenu() - Closes the item's submenu and any submenus nested in it.
- * @method provision(provision) - Builds the item's submenu from data when it first
- * opens. Takes the same object as the menu's `provision()`.
+ * @method getTextLabel(): string - Returns the item's label text, like `text`.
+ * @method showSubmenu(): void - Opens the item's submenu.
+ * @method hideSubmenu(): void - Closes the item's submenu and any submenus nested in it.
+ * @method provision<Item>(provision: Provision<LatticeMenuItem, Item>): void - Builds
+ * the item's submenu from data when it first opens. Takes the same object as the menu's
+ * `provision()`.
  * @event {{ item: LatticeMenuItem }} ltc-select - Emitted when the user chooses the
  * item.
  */

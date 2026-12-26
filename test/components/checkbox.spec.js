@@ -1,6 +1,11 @@
 import LatticeComponent from '../../src/core/LatticeComponent.js';
 import LatticeCheckbox from '../../src/components/checkbox/LatticeCheckbox.js';
 import CheckboxPresenter from '../../src/components/checkbox/CheckboxPresenter.js';
+import darkColorStyles from '../../src/theme/colors.css';
+import lightColorStyles from '../../src/theme/colors-light.css';
+import darkThemeStyles from '../../src/theme/lattice-dark.css';
+import lightThemeStyles from '../../src/theme/lattice-light.css';
+import themeRoleStyles from '../../src/theme/theme-roles.css';
 import geometryStyles from '../../src/theme/geometry.css';
 import typographyStyles from '../../src/theme/typography.css';
 
@@ -351,4 +356,53 @@ describe('Checkbox layout', () => {
         expect(box.getBoundingClientRect().width).toBeCloseTo(
             box.getBoundingClientRect().height * 2, 0);
     });
+});
+
+describe('Checkbox contrast', () => {
+    const themeStyles = [
+        darkColorStyles, lightColorStyles, themeRoleStyles, darkThemeStyles, lightThemeStyles,
+    ].join('\n').replace(/@import[^;]+;/g, '');
+    let container;
+    let style;
+
+    beforeEach(() => {
+        style = document.createElement('style');
+        style.textContent = `${geometryStyles}\n${themeStyles}
+            .ltc-checkbox-box { transition: none !important; }`;
+        container = document.createElement('div');
+        document.head.append(style);
+        document.body.append(container);
+    });
+
+    afterEach(() => {
+        style.remove();
+        container.remove();
+    });
+
+    function luminance(color) {
+        const channels = color.match(/[\d.]+/g).slice(0, 3).map(channel => {
+            const value = channel / 255;
+            return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    }
+
+    function contrast(first, second) {
+        const [dark, light] = [luminance(first), luminance(second)].sort((a, b) => a - b);
+        return (light + 0.05) / (dark + 0.05);
+    }
+
+    for (const [theme, minimum] of [['dark', 4.5], ['light', 3]]) {
+        for (const state of ['checked', 'indeterminate']) {
+            it(`keeps the ${state} mark readable in the ${theme} theme`, () => {
+                container.className = `ltc-theme-${theme}`;
+                const el = document.createElement(layoutTag);
+                el[state] = true;
+                container.append(el);
+                const box = getComputedStyle(el.querySelector('.ltc-checkbox-box'));
+
+                expect(contrast(box.color, box.backgroundColor)).toBeGreaterThanOrEqual(minimum);
+            });
+        }
+    }
 });

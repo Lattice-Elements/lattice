@@ -145,7 +145,7 @@ export async function loadComponentDocs() {
         if (!specifier)
             throw new Error(`Could not resolve the source file for ${className}`);
         const source = await readFile(resolve(dirname(indexPath), specifier), 'utf8');
-        docs.push(parseComponentDoc(source, className));
+        docs.push({ ...parseComponentDoc(source, className), specifier });
     }
     return docs;
 }

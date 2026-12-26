@@ -8,12 +8,12 @@
         position: relative;
         padding-top: 2px;
         padding-inline-start: calc(
-                var(--tree-depth, 0) * var(--tree-indent, 1.5em) + 2em
+                var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em) + 2em
         );
 
         > [name="chevron-right"] {
             position: absolute;
-            inset-inline-start: calc(var(--tree-depth, 0) * var(--tree-indent, 1.5em));
+            inset-inline-start: calc(var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em));
             inset-block-start: 0;
             display: inline-flex;
             align-items: center;
@@ -39,24 +39,24 @@
     }
 
     > [data-slot="nodes"] {
-        --branch-depth: calc(var(--tree-depth, 0) + 1);
+        --ltc-tree-branch-depth: calc(var(--ltc-tree-depth, 0) + 1);
         position: relative;
 
         > .ltc-tree-item {
-            --tree-depth: var(--branch-depth);
+            --ltc-tree-depth: var(--ltc-tree-branch-depth);
         }
 
         &::before {
             content: "";
             position: absolute;
-            top: var(--indent-guide-offset);
-            bottom: var(--indent-guide-offset);
-            left: calc(1.2em - (var(--indent-guide-width) / 2) - 1px);
+            top: var(--ltc-tree-indent-guide-offset);
+            bottom: var(--ltc-tree-indent-guide-offset);
+            left: calc(1.2em - (var(--ltc-tree-indent-guide-width) / 2) - 1px);
             border-inline-end:
-                    var(--indent-guide-width)
-                    var(--indent-guide-style)
-                    var(--indent-guide-color);
-            padding-left: calc(var(--tree-depth, 0) * var(--tree-indent, 1.5em));
+                    var(--ltc-tree-indent-guide-width)
+                    var(--ltc-tree-indent-guide-style)
+                    var(--ltc-tree-indent-guide-color);
+            padding-left: calc(var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em));
             z-index: 1;
         }
     }

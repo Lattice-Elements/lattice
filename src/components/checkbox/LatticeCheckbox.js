@@ -17,19 +17,19 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {boolean} [disabled=false] - Disables the checkbox.
  * @prop {boolean} [indeterminate=false] - Draws the checkbox in an indeterminate state.
  * Switches have no indeterminate state and ignore it.
- * @prop {string} name - The name of the checkbox used for form submission.
+ * @prop {string|null} name - The name of the checkbox used for form submission.
  * @prop {boolean} [required=false] - Marks the checkbox as required.
  * @prop {string} [size=medium] - The checkbox's size.
  * @values size: small, medium, large
  * @prop {string} [value=on] - The value submitted when the checkbox is checked.
- * @prop {string} variant - Draws the checkbox as a switch instead of a box.
+ * @prop {string|null} variant - Draws the checkbox as a switch instead of a box.
  * @values variant: switch
  * @prop {HTMLInputElement} control - The native checkbox input element, read-only.
  * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
  * and form.
- * @method click() - Simulates a click on the checkbox.
- * @method focus(options) - Sets focus on the checkbox.
- * @method blur() - Removes focus from the checkbox.
+ * @method click(): void - Simulates a click on the checkbox.
+ * @method focus(options?: FocusOptions): void - Sets focus on the checkbox.
+ * @method blur(): void - Removes focus from the checkbox.
  * @event input - The native event, emitted when the user checks or unchecks the
  * checkbox.
  * @event change - The native event, emitted when the user checks or unchecks the

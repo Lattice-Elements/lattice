@@ -9,11 +9,13 @@ import TabPresenter from './TabPresenter.js';
  *
  * @default-slot body - The tab's label.
  *
+ * @prop {string} text - The tab's label text. Set it to change the label after the tab
+ * is built; the close button stays in place.
  * @prop {boolean} [active=false] - Draws the tab as the chosen one. The parent tabs
  * manage it from their value.
  * @prop {boolean} [disabled=false] - Disables the tab and skips it during keyboard
  * navigation.
- * @prop {string} value - The value the tabs take when this tab is chosen.
+ * @prop {string|null} value - The value the tabs take when this tab is chosen.
  * @prop {boolean} [closable=false] - Adds a button that closes the tab.
  * @event {{ source: 'pointer' | 'keyboard' }} ltc-close - Emitted when the user closes a
  * closable tab. Call `preventDefault()` to keep the tab; otherwise the tabs remove it.

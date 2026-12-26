@@ -87,6 +87,15 @@ describe('ltc-tag', () => {
         expect(removeButton(tag)).toBeNull();
     });
 
+    it('adds no whitespace to its text content for the remove button', async () => {
+        const tag = mount('<ltc-tag removable>draw</ltc-tag>');
+        await new Promise(resolve => { setTimeout(resolve); });
+
+        expect(removeButton(tag).querySelector('svg path')).not.toBeNull();
+        expect(tag.textContent).toBe('draw');
+        expect(tag.text).toBe('draw');
+    });
+
     it('takes a removable property set before upgrade', () => {
         container = document.createElement('div');
         const tag = document.createElement('ltc-tag');

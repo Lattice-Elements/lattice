@@ -22,7 +22,7 @@ const DESCRIPTION_TAG_PATTERN = /^@description\s+(.+)$/;
 const SLOT_TAG_PATTERN = /^@(default-)?slot\s+([\w-]+)\s+-\s+(.+)$/;
 const PROP_TAG_PATTERN = /^@prop\s+\{([^}]+)}\s+(\S+)\s+-\s+(.+)$/;
 const VALUES_TAG_PATTERN = /^@values\s+([\w-]+)\s*:\s*(.+)$/;
-const METHOD_TAG_PATTERN = /^@method\s+(\S+)\s+-\s+(.+)$/;
+const METHOD_TAG_PATTERN = /^@method\s+(.+?)\s+-\s+(.+)$/;
 const EVENT_TAG_PATTERN = /^@event\s+(?:\{(.+)}\s+)?(\S+)\s+-\s+(.+)$/;
 
 function parsePropertyToken(token, className) {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { discoverFiles as discover } from './discover.js';
+import { createDeclarations } from './types/declarations.js';
 
 const IMPORT_PATTERN = /(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g;
 const TEXT_ASSET_IMPORT_PATTERN = /from\s*["'][^"']+\.(?:css|html|svg)["']/;
@@ -24,6 +25,24 @@ async function exists(path) {
     }
 }
 
+function exportTargets(manifest) {
+    return Object.entries(manifest.exports).flatMap(([name, target]) => (
+        typeof target === 'string'
+            ? [[name, target]]
+            : Object.values(target).map(path => [name, path])
+    ));
+}
+
+async function validateDeclarations() {
+    const declarations = await createDeclarations();
+    for (const [path, source] of declarations) {
+        const target = `dist/esm/${path}`;
+        assert(await exists(target), `Missing declarations: ${target}`);
+        assert.equal(await readFile(target, 'utf8'), source, `Outdated: ${target}`);
+    }
+    return declarations.size;
+}
+
 function validateModuleImports(path, source) {
     assert(
         !TEXT_ASSET_IMPORT_PATTERN.test(source),
@@ -40,7 +59,7 @@ function validateModuleImports(path, source) {
 
 export async function validatePackage() {
     const manifest = JSON.parse(await readFile('package.json', 'utf8'));
-    for (const [name, target] of Object.entries(manifest.exports)) {
+    for (const [name, target] of exportTargets(manifest)) {
         if (name.includes('*')) continue;
         assert(await exists(target), `Missing export target ${name}: ${target}`);
     }
@@ -68,11 +87,16 @@ export async function validatePackage() {
         'Only dist should be explicitly published'
     );
     assert(
-        Object.values(manifest.exports).every(target => !target.startsWith('./src/')),
+        exportTargets(manifest).every(([, target]) => !target.startsWith('./src/')),
         'Package exports must not target source files'
     );
 
-    console.log(`[package] validated ${generatedModules.length} ESM modules`);
+    const declarationCount = await validateDeclarations();
+
+    console.log(
+        `[package] validated ${generatedModules.length} ESM modules `
+        + `and ${declarationCount} type declarations`
+    );
 }
 
 const isMain = process.argv[1] === fileURLToPath(import.meta.url);

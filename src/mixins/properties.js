@@ -134,6 +134,7 @@ export const SnapThreshold = Attribute(
     numberValue(12),
     'snap-threshold'
 );
+export const Src = Attribute('src');
 export const SplitPanelPosition = Attribute('position', percentValue(50));
 export const SplitPanelPrimary = Attribute('primary');
 export const Step = ControlAttribute('step');

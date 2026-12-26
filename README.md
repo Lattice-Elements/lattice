@@ -50,6 +50,11 @@ npm run build
 
 On Linux machines missing browser libraries, use `npx playwright install --with-deps chromium`.
 
+The build also writes TypeScript declarations next to the ESM files. They come from
+the component doc blocks and the hand-written `.d.ts` files in `src/`, and the build
+fails if a doc block does not match its component. `npm run test:types` compiles
+`test/types/consumer.ts` against the built package.
+
 ## Unit Tests
 
 ```sh
