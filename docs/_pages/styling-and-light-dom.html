@@ -9,7 +9,7 @@
 <p>
     Shadow DOM isolates component internals from page CSS, at the cost of extra DOM overhead and
     <code>::part()</code> indirection. Lattice makes the opposite choice: every component except
-    <a href="./shadow.html"><code>ltc-shadow</code></a> renders ordinary elements in the document
+    <a href="./shadow"><code>ltc-shadow</code></a> renders ordinary elements in the document
     tree and adds its canonical class (such as <code>.ltc-button</code>) on connect.
 </p>
 <p>
@@ -92,7 +92,7 @@
     <code>utilities</code> after <code>lattice.states</code> ensures Tailwind utility classes can
     override Lattice defaults even though Lattice injects <code>&lt;style data-lattice&gt;</code>
     dynamically at runtime. See the CI-verified
-    <a href="./starter-templates.html#tailwind-layers">Tailwind CSS v4 starter template</a> for a
+    <a href="./starter-templates#tailwind-layers">Tailwind CSS v4 starter template</a> for a
     complete working setup.
 </p>
 
@@ -199,7 +199,7 @@ ltc-view { display: flex; }</code></pre>
 <p>
     When you have no control over the host page's CSS—such as embedding a Lattice widget in a
     legacy application, CMS theme, or marketing site with aggressive global rules—wrap the
-    isolated region in <a href="./shadow.html"><code>ltc-shadow</code></a>:
+    isolated region in <a href="./shadow"><code>ltc-shadow</code></a>:
 </p>
 
 <pre data-label="Isolated widget"><code class="language-html">&lt;ltc-shadow class="ltc-theme-dark"&gt;
@@ -223,7 +223,7 @@ ltc-view { display: flex; }</code></pre>
     Use <code>ltc-shadow</code> as a targeted boundary rather than wrapping every individual
     control: global utility classes (like Tailwind) cannot style elements inside it, and native
     <code>&lt;form&gt;</code> elements outside the shadow root will not submit inputs inside it.
-    See the <a href="./shadow.html">Shadow component reference</a> for a live side-by-side demo.
+    See the <a href="./shadow">Shadow component reference</a> for a live side-by-side demo.
 </p>
 
 <h2 id="customizing-components">Customizing Lattice components</h2>

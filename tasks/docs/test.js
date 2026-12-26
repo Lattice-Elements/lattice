@@ -31,11 +31,15 @@ async function previewStage(example) {
     return stage;
 }
 
+function pagePath(prefix, slug) {
+    return slug === 'index' ? prefix : `${prefix}${slug}`;
+}
+
 function pageUrls(base) {
     const urls = [];
     for (const prefix of HOSTING_PREFIXES) {
         for (const { slug, title } of pages)
-            urls.push({ prefix, slug, title, url: `${base}${prefix}${slug}.html` });
+            urls.push({ prefix, slug, title, url: `${base}${pagePath(prefix, slug)}` });
     }
     return urls;
 }
@@ -85,7 +89,7 @@ async function checkStaticPage(ctx, entry) {
     assert.ok(navigationVisible, `No-JS navigation: ${url}`);
     const snapshot = await staticPage.evaluate(readStaticSnapshot);
     assert.equal(new Set(snapshot.ids).size, snapshot.ids.length, `Static IDs: ${url}`);
-    assert.deepEqual(snapshot.active, [['page', `${prefix}${slug}.html`]], url);
+    assert.deepEqual(snapshot.active, [['page', pagePath(prefix, slug)]], url);
     assert.ok(snapshot.headings.length, `Page headings: ${url}`);
     assert.deepEqual(snapshot.toc, snapshot.headings, `Page-specific TOC: ${url}`);
     documents.set(url, snapshot.ids);
@@ -103,7 +107,7 @@ async function checkStaticPages(ctx) {
 }
 
 async function checkBuildTimeHighlighting({ staticPage, base }) {
-    await staticPage.goto(`${base}/lattice/button.html`);
+    await staticPage.goto(`${base}/lattice/button`);
     const tags = staticPage.locator('pre code.language-html .hljs-tag');
     assert.ok(await tags.count(), 'Build-time html highlighting');
 }
@@ -144,7 +148,7 @@ async function checkLivePage({ page }, { prefix, slug, url }) {
     assert.equal(await active.count(), 1, url);
     assert.equal(await active.getAttribute('aria-current'), 'page');
     const activePath = await active.evaluate(link => link.pathname);
-    assert.equal(activePath, `${prefix}${slug}.html`);
+    assert.equal(activePath, pagePath(prefix, slug));
     await checkNoOverflow(page, [375, 1440], `${url}: `);
 }
 
@@ -159,7 +163,7 @@ function isDefined(tag) {
 
 async function checkComponentPreview({ page, base }, prefix, component) {
     const tag = `ltc-${component}`;
-    await page.goto(`${base}${prefix}${component}.html`);
+    await page.goto(`${base}${prefix}${component}`);
     const example = page.locator(`[data-playground="${component}"]`).first();
     await example.scrollIntoViewIfNeeded();
     const stage = await previewStage(example);
@@ -207,7 +211,7 @@ async function checkSeedExamples({ page, base }) {
         ['menu-item', 'menu-item-basic', 'Basic'],
         ['icon', 'icon-basic', 'Basic'],
     ]) {
-        await page.goto(`${base}/lattice/${slug}.html`);
+        await page.goto(`${base}/lattice/${slug}`);
         const title = await page.locator(`h3#${example}-heading`).textContent();
         assert.equal(title, heading);
         const source = await page.locator(`#${example}-markup`).textContent();
@@ -226,20 +230,20 @@ async function checkCopyAndSearch(page) {
     await page.locator('#nav-search').fill('ltc-menu-item');
     assert.equal(await page.locator('#navigation a:visible').count(), 1);
     await page.locator('#nav-search').press('Enter');
-    await page.waitForURL('**/lattice/menu-item.html');
+    await page.waitForURL('**/lattice/menu-item');
     await page.locator('#nav-search').fill('');
 }
 
 async function checkMobileSidebar(page) {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.locator('#menu-toggle').click();
-    await page.locator('#navigation a[href="./button.html"]').click();
-    await page.waitForURL('**/lattice/button.html');
+    await page.locator('#navigation a[href="./button"]').click();
+    await page.waitForURL('**/lattice/button');
     assert.equal(await page.locator('#sidebar').isVisible(), false);
 }
 
 async function checkChrome({ page, base, failures }) {
-    await page.goto(`${base}/lattice/index.html`);
+    await page.goto(`${base}/lattice/`);
     await checkCopyAndSearch(page);
     await page.locator('#theme-toggle').click();
     await page.reload();

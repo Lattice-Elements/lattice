@@ -42,7 +42,7 @@ async function checkEmittedEventsAreDocumented() {
 }
 
 async function checkEventsSection({ page, base }) {
-    await page.goto(`${base}/lattice/dialog.html`);
+    await page.goto(`${base}/lattice/dialog`);
     const row = page.locator('#events + .table-scroll tr', {
         hasText: 'ltc-request-close',
     });

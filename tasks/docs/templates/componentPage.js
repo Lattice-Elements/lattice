@@ -133,7 +133,7 @@ function renderPerformance({ tag, name }) {
         + `${sectionHeading('performance', 'Performance')}\n`
         + `<p>See how many ${escapeHtml(name)} components each library can `
         + `render in under one second. `
-        + `<a href="./capacity.html">Explore the full benchmark</a>.</p>\n`
+        + `<a href="./capacity">Explore the full benchmark</a>.</p>\n`
         + `<div class="component-capacity-chart" data-capacity-chart>`
         + `<p>Loading ${escapeHtml(name)} benchmark results…</p></div>\n`
         + `</section>`

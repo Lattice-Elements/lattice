@@ -1,7 +1,7 @@
 <h1>Component Patterns</h1>
 <p class="component-description">
     Before-and-after code recipes for components where Lattice intentionally diverges from Shoelace.
-    For a complete tag-by-tag inventory, see <a href="./migration-reference.html">Reference Tables</a>.
+    For a complete tag-by-tag inventory, see <a href="./migration-reference">Reference Tables</a>.
 </p>
 
 <h2 id="form-conventions">Shared form control conventions</h2>
@@ -35,7 +35,7 @@ textarea.control.scrollTop = 0;</code></pre>
 
 <h2 id="buttons">Buttons and icon buttons</h2>
 <p>
-    <a href="./button.html"><code>ltc-button</code></a> splits <code>variant</code>
+    <a href="./button"><code>ltc-button</code></a> splits <code>variant</code>
     (<code>solid|outline|text|icon</code>) from <code>color</code>, consolidates
     <code>sl-icon-button</code> into <code>variant="icon"</code>, and omits <code>href</code> in favor
     of a real anchor. <code>aria-label</code>, <code>aria-describedby</code>, <code>aria-expanded</code>,
@@ -84,7 +84,7 @@ textarea.control.scrollTop = 0;</code></pre>
 
 <h2 id="select-and-provisioning">Select and dynamic provisioning</h2>
 <p>
-    <a href="./select.html"><code>ltc-select</code></a> renders a compact comma summary for
+    <a href="./select"><code>ltc-select</code></a> renders a compact comma summary for
     <code>multiple</code> by default—add <code>tags</code> for removable chips, and use kebab-case
     HTML attributes (<code>max-options-visible="5"</code>).
 </p>
@@ -130,8 +130,8 @@ select.provision({
 
 <h2 id="dialogs-and-overlays">Dialogs, drawers, dropdowns, and menus</h2>
 <p>
-    <a href="./dialog.html"><code>ltc-dialog</code></a> and
-    <a href="./drawer.html"><code>ltc-drawer</code></a> wrap native <code>&lt;dialog&gt;</code>.
+    <a href="./dialog"><code>ltc-dialog</code></a> and
+    <a href="./drawer"><code>ltc-drawer</code></a> wrap native <code>&lt;dialog&gt;</code>.
     Overlay clicks are <strong>denied by default</strong> (add <code>light-dismiss</code> to opt in),
     and native <code>autofocus</code> replaces <code>sl-initial-focus</code>.
 </p>
@@ -148,8 +148,8 @@ select.provision({
 </div>
 
 <p>
-    Popovers (<a href="./dropdown.html"><code>ltc-dropdown</code></a>,
-    <a href="./tooltip.html"><code>ltc-tooltip</code></a>, <a href="./popup.html"><code>ltc-popup</code></a>)
+    Popovers (<a href="./dropdown"><code>ltc-dropdown</code></a>,
+    <a href="./tooltip"><code>ltc-tooltip</code></a>, <a href="./popup"><code>ltc-popup</code></a>)
     always render in the top layer via <code>popover="manual"</code>—drop <code>hoist</code> and
     <code>strategy</code>, and map <code>sl-after-show</code> to <code>ltc-show</code>. Animated
     modals and disclosures (<code>ltc-dialog</code>, <code>ltc-drawer</code>, <code>ltc-alert</code>,
@@ -184,8 +184,8 @@ select.provision({
 <h2 id="tabs-and-router">Tabs, routers, and publish-subscribe</h2>
 <p>
     Replace <code>sl-tab-group</code> + <code>sl-tab-panel</code> with
-    <a href="./tabs.html"><code>ltc-tabs</code></a> + <a href="./router.html"><code>ltc-router</code></a>
-    + <a href="./view.html"><code>ltc-view</code></a> wired via <code>publish</code> and
+    <a href="./tabs"><code>ltc-tabs</code></a> + <a href="./router"><code>ltc-router</code></a>
+    + <a href="./view"><code>ltc-view</code></a> wired via <code>publish</code> and
     <code>subscribe</code>. Add <code>ltc-scope</code> on a container in repeating templates to keep
     keys local.
 </p>
@@ -229,7 +229,7 @@ tabs.value = 'settings';</code></pre>
 
 <h2 id="trees">Tree API and DOM structure</h2>
 <p>
-    <a href="./tree.html"><code>ltc-tree</code></a> uses <code>selection-mode</code>
+    <a href="./tree"><code>ltc-tree</code></a> uses <code>selection-mode</code>
     (<code>single|multiple|leaf</code>) and emits value strings in
     <code>event.detail.selection</code> instead of DOM nodes. After build, nested items live inside
     <code>&lt;div data-slot="nodes"&gt;</code> and labels/icons live inside

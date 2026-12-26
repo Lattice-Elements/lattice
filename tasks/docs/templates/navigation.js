@@ -33,9 +33,14 @@ export function renderNavigation(groupsHtml) {
     return groupsHtml.join('\n');
 }
 
+function pageHref(page) {
+    if (page.href) return page.href;
+    return page.slug === 'index' ? '' : page.slug;
+}
+
 function renderPageNavLink(page, currentSlug) {
     return renderNavigationLink({
-        href: page.href ?? `${page.slug}.html`,
+        href: pageHref(page),
         title: escapeHtml(page.title),
         tag: page.tag ?? '',
         isCurrentPage: page.slug === currentSlug,

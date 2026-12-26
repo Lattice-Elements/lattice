@@ -78,9 +78,9 @@
     <p>
         For the migration patterns, light-DOM gotchas, and LLM skill distilled
         from this work, see the
-        <a href="./migration-guide.html">Shoelace migration guide</a>.
+        <a href="./migration-guide">Shoelace migration guide</a>.
         For synthetic single-component measurements across six libraries, see
-        the <a href="./capacity.html">capacity benchmark</a>.
+        the <a href="./capacity">capacity benchmark</a>.
     </p>
 </section>
 
@@ -91,7 +91,7 @@
         nested-menu fields (<code>faceSymbol</code>, <code>cardStamp</code>, and
         <code>watermarkStyle</code>, with two actively displayed). Moving these
         fields from nested Shoelace dropdown menus to Lattice's
-        <a href="./select.html"><code>ltc-select</code></a> menu mode with
+        <a href="./select"><code>ltc-select</code></a> menu mode with
         <code>provision()</code> cut both layout and paint times by roughly
         two-thirds.
     </p>
@@ -685,7 +685,7 @@
                 Card switching previously mounted full nested
                 <code>sl-dropdown</code>, <code>sl-menu</code>, and
                 <code>sl-menu-item</code> trees on every switch. Lattice's
-                <a href="./select.html"><code>ltc-select</code></a> menu mode
+                <a href="./select"><code>ltc-select</code></a> menu mode
                 with <code>provision()</code> defers creating nested submenu
                 popups and items until a submenu is opened or holds the active
                 selection—cutting card-switch layout time by 68.1%.
@@ -706,10 +706,10 @@
     </div>
     <aside class="case-study-callout">
         <strong>Planning a similar migration?</strong>
-        Start with the <a href="./migration-guide.html">Shoelace migration guide</a>
+        Start with the <a href="./migration-guide">Shoelace migration guide</a>
         for API mappings, light-DOM patterns, and the bundled
-        <a href="./migration-guide.html#agent-migration-skill">LLM migration skill</a>,
+        <a href="./migration-guide#agent-migration-skill">LLM migration skill</a>,
         or explore component-level numbers in the
-        <a href="./capacity.html">capacity benchmark</a>.
+        <a href="./capacity">capacity benchmark</a>.
     </aside>
 </section>

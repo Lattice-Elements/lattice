@@ -1,10 +1,10 @@
 <h1>Light DOM &amp; Styling</h1>
 <p class="component-description">
-    Every Lattice component except <a href="./shadow.html"><code>ltc-shadow</code></a> renders in
+    Every Lattice component except <a href="./shadow"><code>ltc-shadow</code></a> renders in
     light DOM and adds its canonical class (such as <code>.ltc-button</code>) on connect. For the
     general light-DOM CSS tradeoff, Tailwind CSS v4, Bootstrap resets, and
     <code>ltc-shadow</code> isolation, see
-    <a href="./styling-and-light-dom.html">Styling &amp; Light DOM</a>. This page covers the
+    <a href="./styling-and-light-dom">Styling &amp; Light DOM</a>. This page covers the
     specific styling, DOM, and event shifts when migrating from Shoelace.
 </p>
 
@@ -157,7 +157,7 @@ const hasFocus = input.contains(document.activeElement);</code></pre>
 <p>
     <code>::part()</code> and <code>exportparts</code> do nothing in light DOM. Replace them with
     direct-child selectors scoped under the host or <code>.ltc-&lt;slug&gt;</code> (see the full
-    <a href="./migration-reference.html#part-selectors">::part() selector reference table</a>).
+    <a href="./migration-reference#part-selectors">::part() selector reference table</a>).
     In tests, replace <code>el.shadowRoot.querySelector('[part=...]')</code> with
     <code>el.querySelector(':scope &gt; ...')</code>.
 </p>
@@ -236,6 +236,6 @@ const label = treeItem.text;</code></pre>
     renaming <code>--sl-*</code> to <code>--ltc-*</code>. Global <code>--sl-input-*</code> and
     <code>--sl-panel-*</code> tokens are intentionally omitted—style light-DOM fields and panels
     directly inside <code>@layer overrides</code>. See the
-    <a href="./migration-reference.html#component-tokens">component token reference table</a> for
+    <a href="./migration-reference#component-tokens">component token reference table</a> for
     per-component custom property renames.
 </p>

@@ -3,26 +3,26 @@
     Move an application from Shoelace 2.x (or Web Awesome 3.x) to Lattice. Lattice mirrors
     Shoelace's public API where light DOM and native HTML elements allow it, and diverges where
     shadow roots, implicit observers, or synthetic form controls add overhead. See the
-    <a href="./card-magician-case-study.html">Card Magician case study</a> for measured
+    <a href="./card-magician-case-study">Card Magician case study</a> for measured
     before-and-after results from a 411-file production migration, or jump straight to the
     <a href="#agent-migration-skill">LLM migration skill</a>.
 </p>
 
 <h2 id="guide-overview">Migration guide sections</h2>
 <div class="migration-cards">
-    <a class="migration-card" href="./migration-setup.html">
+    <a class="migration-card" href="./migration-setup">
         <strong>1. Setup, Themes &amp; Icons</strong>
         <span>Install, explicit registration, TypeScript, dark/light themes, Bootstrap Icons, and cleanup.</span>
     </a>
-    <a class="migration-card" href="./migration-light-dom.html">
+    <a class="migration-card" href="./migration-light-dom">
         <strong>2. Light DOM &amp; Styling</strong>
         <span>CSS cascade layers, data-slot, post-build DOM writes, native events, focus, and replacing ::part().</span>
     </a>
-    <a class="migration-card" href="./migration-components.html">
+    <a class="migration-card" href="./migration-components">
         <strong>3. Component Patterns</strong>
         <span>Before-and-after recipes for buttons, forms, select, dialogs, menus, tabs, routers, and trees.</span>
     </a>
-    <a class="migration-card" href="./migration-reference.html">
+    <a class="migration-card" href="./migration-reference">
         <strong>4. Reference Tables</strong>
         <span>Tag mapping, components without counterparts, Web Awesome 3 deltas, ::part() selectors, and tokens.</span>
     </a>
@@ -35,11 +35,11 @@
 </p>
 <ol>
     <li><strong>Capture a baseline:</strong> Record passing tests and dark + light screenshots of representative screens before editing.</li>
-    <li><strong>Set up CSS layers and tighten selectors:</strong> Declare cascade layers and audit broad descendant rules (<a href="./migration-light-dom.html#css-layer-architecture">Light DOM &amp; Styling</a>).</li>
-    <li><strong>Install and wire themes &amp; icons:</strong> Add <code>register()</code>, <code>UrlIconLibrary</code>, <code>.ltc-theme-*</code>, and <code>--ltc-*</code> tokens (<a href="./migration-setup.html">Setup, Themes &amp; Icons</a>).</li>
+    <li><strong>Set up CSS layers and tighten selectors:</strong> Declare cascade layers and audit broad descendant rules (<a href="./migration-light-dom#css-layer-architecture">Light DOM &amp; Styling</a>).</li>
+    <li><strong>Install and wire themes &amp; icons:</strong> Add <code>register()</code>, <code>UrlIconLibrary</code>, <code>.ltc-theme-*</code>, and <code>--ltc-*</code> tokens (<a href="./migration-setup">Setup, Themes &amp; Icons</a>).</li>
     <li><strong>Convert shared form fields first:</strong> Updating shared input, select, checkbox, switch, radio, and textarea wrappers migrates most of the UI at once.</li>
-    <li><strong>Migrate overlays, tabs, and trees:</strong> Convert dialogs, replace nested-menu dropdowns with <code>ltc-select</code>, switch tabs to <code>ltc-tabs</code> + <code>ltc-router</code>, and adopt value-based <code>ltc-tree</code> (<a href="./migration-components.html">Component Patterns</a>).</li>
-    <li><strong>Sweep remaining controls, CSS, and tests:</strong> Update buttons, icons, tooltips, alerts, badges, tags, details, cards, <code>::part()</code> rules, and <code>.shadowRoot</code> test queries (<a href="./migration-reference.html">Reference Tables</a>).</li>
+    <li><strong>Migrate overlays, tabs, and trees:</strong> Convert dialogs, replace nested-menu dropdowns with <code>ltc-select</code>, switch tabs to <code>ltc-tabs</code> + <code>ltc-router</code>, and adopt value-based <code>ltc-tree</code> (<a href="./migration-components">Component Patterns</a>).</li>
+    <li><strong>Sweep remaining controls, CSS, and tests:</strong> Update buttons, icons, tooltips, alerts, badges, tags, details, cards, <code>::part()</code> rules, and <code>.shadowRoot</code> test queries (<a href="./migration-reference">Reference Tables</a>).</li>
     <li><strong>Verify and uninstall Shoelace:</strong> Run the static checks below, compare dark/light screenshots, switch icons to <code>bootstrap-icons</code>, and remove <code>@shoelace-style/shoelace</code>.</li>
 </ol>
 

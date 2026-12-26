@@ -112,7 +112,7 @@ async function reviewExamples(page, config, theme, results) {
 }
 
 async function reviewTheme(browser, config, base, theme, results) {
-    const url = `${base}/${config.slug}.html`;
+    const url = config.slug === 'index' ? `${base}/` : `${base}/${config.slug}`;
     const { page, errors } = await openPage(browser, url, config, theme);
     try {
         await reviewExamples(page, config, theme, results);

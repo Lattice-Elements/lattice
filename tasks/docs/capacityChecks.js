@@ -75,25 +75,25 @@ async function capacityScriptCount(page) {
 }
 
 async function checkCapacityEmbeds({ page, base }) {
-    await page.goto(`${base}/lattice/button.html`);
+    await page.goto(`${base}/lattice/button`);
     await page.locator('.component-capacity-chart .capacity-bars').waitFor();
     const rows = page.locator('.component-capacity-chart .capacity-bar-row');
     assert.ok(await rows.count());
     assert.equal(await capacityScriptCount(page), 1);
 
-    await page.goto(`${base}/lattice/shadow.html`);
+    await page.goto(`${base}/lattice/shadow`);
     const unavailable = page.locator('.capacity-unavailable');
     await unavailable.waitFor();
     assert.match(await unavailable.textContent(), NOT_BENCHMARKED_PATTERN);
 
-    await page.goto(`${base}/lattice/index.html`);
+    await page.goto(`${base}/lattice/`);
     await page.locator('.component-capacity-chart .capacity-bars').waitFor();
     assert.equal(await capacityScriptCount(page), 1);
 }
 
 export async function checkCapacityCharts(ctx) {
     await checkCapacityResultCoverage();
-    await ctx.page.goto(`${ctx.base}/lattice/capacity.html`);
+    await ctx.page.goto(`${ctx.base}/lattice/capacity`);
     await checkCapacityDotPlot(ctx.page);
     await checkCapacityHeatmap(ctx.page);
     await checkCapacityInteraction(ctx.page);

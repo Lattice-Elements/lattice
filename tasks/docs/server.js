@@ -22,23 +22,44 @@ const MIME_TYPES = {
 
 const BASE_PATH_PATTERN = /^\/lattice\//;
 
+async function tryReadFile(file) {
+    try {
+        return await readFile(file);
+    } catch (error) {
+        if (error.code === 'ENOENT' || error.code === 'EISDIR') return null;
+        throw error;
+    }
+}
+
+async function readDocsFile(serverRoot, pathname) {
+    const requested = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
+    const candidates = extname(requested)
+        ? [requested]
+        : [requested, `${requested}.html`];
+    for (const candidate of candidates) {
+        const file = resolve(serverRoot, `.${candidate}`);
+        if (!file.startsWith(serverRoot + sep)) return { status: 403 };
+        const content = await tryReadFile(file);
+        if (content) return { status: 200, file, content };
+    }
+    return { status: 404 };
+}
+
 export async function startDocsServer({ root = resolve('build/docs'), port = 0 } = {}) {
     const serverRoot = resolve(root);
     const server = createServer(async (request, response) => {
         try {
             const pathname = new URL(request.url, 'http://localhost').pathname
                 .replace(BASE_PATH_PATTERN, '/');
-            const path = pathname.endsWith('/') ? `${pathname}index.html` : pathname;
-            const file = resolve(serverRoot, `.${path}`);
-            if (!file.startsWith(serverRoot + sep)) {
-                response.writeHead(403).end();
+            const result = await readDocsFile(serverRoot, pathname);
+            if (result.status !== 200) {
+                response.writeHead(result.status).end();
                 return;
             }
-            const content = await readFile(file);
-            const contentType = MIME_TYPES[extname(file)]
+            const contentType = MIME_TYPES[extname(result.file)]
                 || 'application/octet-stream';
             response.setHeader('Content-Type', contentType);
-            response.end(content);
+            response.end(result.content);
         } catch {
             response.writeHead(404).end();
         }

@@ -39,9 +39,10 @@ function renderLinkList(entries) {
 }
 
 function toStaticLink(page, baseUrl) {
+    const suffix = page.slug === 'index' ? '/' : `/${page.slug}`;
     return {
         label: page.title,
-        url: `${baseUrl}/${page.slug}.html`,
+        url: `${baseUrl}${suffix}`,
         description: page.description,
     };
 }

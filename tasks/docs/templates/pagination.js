@@ -2,8 +2,9 @@ import { escapeHtml } from './html.js';
 
 function renderPaginationLink(page, direction, label) {
     if (!page) return '<span aria-hidden="true"></span>';
+    const href = page.slug === 'index' ? '' : page.slug;
     return (
-        `<a class="${direction}-page" href="./${page.slug}.html">`
+        `<a class="${direction}-page" href="./${href}">`
         + `<span>${label}</span>`
         + `${escapeHtml(page.title)}`
         + `</a>`
