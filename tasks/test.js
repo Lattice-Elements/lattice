@@ -9,6 +9,7 @@ import report from 'istanbul-lib-report';
 import reports from 'istanbul-reports';
 import jasmineCore from 'jasmine-core';
 import { BROWSER_NAMES, discover, getBrowserType, withBrowser } from './browser.js';
+import { runInDocker } from './docker.js';
 import { textAssetLoaders } from './esbuild.js';
 import { createDeclarations } from './types/declarations.js';
 
@@ -158,13 +159,24 @@ function resolveBrowsers(value) {
     return names;
 }
 
+function dockerArgs(values) {
+    const args = ['--browser', values.browser];
+    if (values.coverage) args.push('--coverage');
+    return args;
+}
+
 async function main() {
     const { values } = parseArgs({
         options: {
             browser: { type: 'string', default: 'chromium' },
             coverage: { type: 'boolean', default: false },
+            docker: { type: 'boolean', default: false },
         }
     });
+    if (values.docker) {
+        process.exitCode = await runInDocker('tasks/test.js', dockerArgs(values));
+        return;
+    }
     const browsers = resolveBrowsers(values.browser);
     await verifyModuleContracts(browsers[0]);
     const specs = await discover('test', '.spec.js');

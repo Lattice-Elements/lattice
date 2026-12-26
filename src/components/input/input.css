@@ -148,7 +148,12 @@
             }
 
             &::-webkit-textfield-decoration-container {
-                align-items: baseline;
+                position: relative;
+            }
+
+            &::-webkit-inner-spin-button {
+                position: absolute;
+                inset-inline-end: 0;
             }
         }
 

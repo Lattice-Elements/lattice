@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { getBrowserType } from './browser.js';
+import { runInDocker } from './docker.js';
 import { validatePackage } from './validate-package.js';
 
 const contentTypes = {
@@ -39,8 +40,18 @@ async function serveFile(request, response) {
 
 async function main() {
     const { values } = parseArgs({
-        options: { browser: { type: 'string', default: 'chromium' } }
+        options: {
+            browser: { type: 'string', default: 'chromium' },
+            docker: { type: 'boolean', default: false },
+        }
     });
+    if (values.docker) {
+        process.exitCode = await runInDocker(
+            'tasks/test-package.js',
+            ['--browser', values.browser]
+        );
+        return;
+    }
     const browserType = getBrowserType(values.browser);
     await validatePackage();
     const server = createServer((request, response) => {

@@ -10,7 +10,7 @@ npm run test:install
 npm run build
 ```
 
-On Linux machines missing browser libraries, use `npx playwright install --with-deps chromium firefox webkit`.
+On Linux machines missing browser libraries, use `npx playwright install --with-deps chromium firefox webkit`. On non-Ubuntu Linux distributions where Playwright's WebKit build lacks host libraries, pass `--docker` to run inside the matching Playwright Docker image (for example, `npm run test:webkit -- --docker` or `npm run test:browsers -- --docker`).
 
 The build also writes TypeScript declarations next to the ESM files. They come from
 the component doc blocks and the hand-written `.d.ts` files in `src/`, and the build
