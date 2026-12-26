@@ -69,6 +69,7 @@
     "bench": "node tasks/bench.js",
     "bench:capacity": "node tasks/capacity.js",
     "bench:capacity:summary": "node tasks/capacity-summary.js",
+    "bench:capacity:publish": "npm run bench:capacity:summary && node tasks/capacity-publish.js",
     "docs": "node tasks/docs/serve.js",
     "dev:docs": "node tasks/docs/dev.js",
     "test:install": "playwright install chromium",

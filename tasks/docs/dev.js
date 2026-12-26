@@ -8,7 +8,7 @@ const { values } = parseArgs({
     options: { port: { type: 'string', default: '8081' } },
 });
 
-const watchPaths = ['docs', 'src', 'tasks/docs', 'benchmark-results'];
+const watchPaths = ['docs', 'src', 'tasks/docs'];
 let debounceTimer;
 let rebuilding = false;
 let rebuildQueued = false;

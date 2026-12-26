@@ -4,16 +4,15 @@ A browser component library.
 
 ## Documentation
 
-The static documentation site lives in [`docs/`](docs/README.md), with component
-references, development guides, and GitHub Pages / Codeberg Pages publishing
-instructions. Build and serve it locally, rebuilding when documentation or
+The static documentation site lives in `docs/`, with component references and
+development guides. Build and serve it locally, rebuilding when documentation or
 library source changes:
 
 ```sh
-npm run docs:dev
+npm run dev:docs
 ```
 
-Then open http://127.0.0.1:8081. Use `npm run docs:dev -- --port 8000` to
+Then open http://127.0.0.1:8081. Use `npm run dev:docs -- --port 8000` to
 choose a different port.
 
 The docs include generated pages, syntax-highlighted editable examples, and a
@@ -21,6 +20,23 @@ bundled snapshot of the current components. Edit page content in `docs/_pages/`
 and the shared shell in `docs/_layout.html`, then run `npm run build:docs` to
 regenerate the site. Run the same command after changing library source.
 `npm run test:docs` checks every page, navigation, and live examples in Chromium.
+
+### Publishing
+
+The Docs workflow builds, tests, and deploys the site to GitHub Pages on every push
+to `main` or `master`, and on manual dispatch. In the GitHub repository, set
+**Settings → Pages → Source** to **GitHub Actions** before the first deployment.
+
+The benchmark charts read the tracked snapshot at `docs/_data/capacity-results.json`,
+so new benchmark runs do not change the site until you publish them:
+
+```sh
+npm run bench:capacity:publish
+```
+
+This summarizes the local results in `benchmark-results/capacity/` and replaces the
+snapshot. Review and commit the change. Without the snapshot, `build:docs` warns and
+leaves the charts unavailable, and the Docs workflow fails.
 
 ## Migrating from Shoelace
 
@@ -202,6 +218,7 @@ npm run bench:capacity -- --filter components/button/lattice
 npm run bench:capacity -- --filter components/button/lattice --update
 npm run bench:capacity -- --threshold 1000 --samples 20 --max-count 50000
 npm run bench:capacity:summary
+npm run bench:capacity:publish
 ```
 
 Capacity is a separate warm-runtime initial-presentation metric. It reports a
@@ -253,6 +270,8 @@ runs near the configured time threshold.
 ## CI
 
 Separate GitHub Actions workflows run unit tests with coverage and benchmarks
-on pushes, pull requests, and manual dispatch. Both use Node.js 22 and Chromium,
+on pushes, pull requests, and manual dispatch, and a third publishes the docs (see
+[Publishing](#publishing)). The first two use Node.js 22 and Chromium,
 and upload their respective reports as workflow artifacts. Generated reports,
-build outputs, and dependencies are ignored by Git.
+build outputs, and dependencies are ignored by Git, except for the published
+benchmark snapshot.
