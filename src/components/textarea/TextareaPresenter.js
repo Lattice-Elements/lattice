@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import FormControl from '../../mixins/FormControl.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
     Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
@@ -18,6 +19,7 @@ export default class TextareaPresenter extends ComponentPresenter.with(
     ControlDisabled,
     Enterkeyhint,
     FieldLabel,
+    FormControl,
     HelpText,
     Inputmode,
     InputVariant,
@@ -39,10 +41,6 @@ export default class TextareaPresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-textarea';
     static styles = styles;
-
-    static get getters() {
-        return ['control'];
-    }
 
     constructor(host) {
         super(host);

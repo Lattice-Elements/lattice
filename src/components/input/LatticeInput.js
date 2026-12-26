@@ -50,8 +50,12 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} value - The current value of the input.
  *
  * @prop {HTMLInputElement} control - The native input element, read-only.
- * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
- * and form.
+ * @prop {HTMLFormElement|null} form - The form the input belongs to, read-only.
+ * @prop {ValidityState} validity - The input's validity states, read-only.
+ * @prop {string} validationMessage - The message shown when the input is invalid,
+ * read-only.
+ * @prop {boolean} willValidate - Whether the input takes part in form validation,
+ * read-only.
  * @method focus(options?: FocusOptions): void - Sets focus on the input.
  * @method blur(): void - Removes focus from the input.
  * @method select(): void - Selects all the text in the input.
@@ -66,6 +70,12 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * by the value of the step attribute.
  * @method showPicker(): void - Displays the browser picker for an input element if
  * supported.
+ * @method checkValidity(): boolean - Returns whether the input satisfies its
+ * constraints.
+ * @method reportValidity(): boolean - Checks validity and shows the browser's message if
+ * invalid.
+ * @method setCustomValidity(message: string): void - Sets a custom validation message;
+ * empty clears it.
  * @event input - The native event, emitted as the user changes the input's value.
  * @event change - The native event, emitted when the user commits a change to the
  * input's value.

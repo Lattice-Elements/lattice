@@ -48,8 +48,12 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * the default value that a form reset restores.
  *
  * @prop {HTMLTextAreaElement} control - The native textarea element, read-only.
- * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
- * and form.
+ * @prop {HTMLFormElement|null} form - The form the textarea belongs to, read-only.
+ * @prop {ValidityState} validity - The textarea's validity states, read-only.
+ * @prop {string} validationMessage - The message shown when the textarea is invalid,
+ * read-only.
+ * @prop {boolean} willValidate - Whether the textarea takes part in form validation,
+ * read-only.
  * @method focus(options?: FocusOptions): void - Sets focus on the textarea.
  * @method blur(): void - Removes focus from the textarea.
  * @method select(): void - Selects all the text in the textarea.
@@ -58,6 +62,12 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * (0-based).
  * @method setRangeText(replacement: string, start?: number, end?: number, mode?:
  * SelectionMode): void - Replaces a range of text with a new string.
+ * @method checkValidity(): boolean - Returns whether the textarea satisfies its
+ * constraints.
+ * @method reportValidity(): boolean - Checks validity and shows the browser's message if
+ * invalid.
+ * @method setCustomValidity(message: string): void - Sets a custom validation message;
+ * empty clears it.
  * @event input - The native event, emitted as the user changes the textarea's value.
  * @event change - The native event, emitted when the user commits a change to the
  * textarea's value.

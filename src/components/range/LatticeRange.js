@@ -32,12 +32,22 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @values labelPosition: top, start
  *
  * @prop {HTMLInputElement} control - The native range input element, read-only.
- * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
- * and form.
+ * @prop {HTMLFormElement|null} form - The form the range belongs to, read-only.
+ * @prop {ValidityState} validity - The range's validity states, read-only.
+ * @prop {string} validationMessage - The message shown when the range is invalid,
+ * read-only.
+ * @prop {boolean} willValidate - Whether the range takes part in form validation,
+ * read-only.
  * @method focus(options?: FocusOptions): void - Sets focus on the range.
  * @method blur(): void - Removes focus from the range.
  * @method stepUp(count?: number): void - Increases the value by the step.
  * @method stepDown(count?: number): void - Decreases the value by the step.
+ * @method checkValidity(): boolean - Returns whether the range satisfies its
+ * constraints.
+ * @method reportValidity(): boolean - Checks validity and shows the browser's message if
+ * invalid.
+ * @method setCustomValidity(message: string): void - Sets a custom validation message;
+ * empty clears it.
  * @event input - The native event, emitted continuously as the user moves the thumb.
  * @event change - The native event, emitted when the user releases the thumb or commits
  * a keyboard change.

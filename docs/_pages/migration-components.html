@@ -6,11 +6,13 @@
 
 <h2 id="form-conventions">Shared form control conventions</h2>
 <p>
-    Native-wrapped controls (<code>ltc-button</code>, <code>ltc-checkbox</code>, <code>ltc-input</code>,
-    <code>ltc-radio</code>, <code>ltc-range</code>, <code>ltc-textarea</code>) expose their inner
-    element via read-only <code>.control</code> instead of duplicating native form and validity
-    methods. <code>ltc-select</code> is form-associated via <code>ElementInternals</code> and exposes
-    those APIs directly on the host.
+    All form controls (<code>ltc-button</code>, <code>ltc-checkbox</code>, <code>ltc-input</code>,
+    <code>ltc-radio</code>, <code>ltc-radio-group</code>, <code>ltc-range</code>,
+    <code>ltc-select</code>, <code>ltc-textarea</code>) expose <code>form</code>,
+    <code>validity</code>, <code>validationMessage</code>, <code>willValidate</code>,
+    <code>checkValidity()</code>, <code>reportValidity()</code>, and
+    <code>setCustomValidity()</code> directly on the host. Native-wrapped controls also expose
+    their inner element via read-only <code>.control</code> for control-specific native DOM APIs.
 </p>
 
 <div class="code-comparison">
@@ -18,13 +20,10 @@
 input.setCustomValidity('Required');
 const form = input.getForm();
 textarea.input.scrollTop = 0;</code></pre>
-    <pre data-label="Lattice"><code class="language-javascript">input.control.reportValidity();
-input.control.setCustomValidity('Required');
-const form = input.control.form;
-textarea.control.scrollTop = 0;
-
-// ltc-select exposes validity directly on the host
-select.reportValidity();</code></pre>
+    <pre data-label="Lattice"><code class="language-javascript">input.reportValidity();
+input.setCustomValidity('Required');
+const form = input.form;
+textarea.control.scrollTop = 0;</code></pre>
 </div>
 
 <div class="code-comparison">

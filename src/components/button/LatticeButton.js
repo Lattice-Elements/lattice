@@ -39,11 +39,21 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * set it on their trigger.
  *
  * @prop {HTMLButtonElement} control - The native button element, read-only.
- * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
- * and form.
+ * @prop {HTMLFormElement|null} form - The form the button belongs to, read-only.
+ * @prop {ValidityState} validity - The button's validity states, read-only.
+ * @prop {string} validationMessage - The message shown when the button is invalid,
+ * read-only.
+ * @prop {boolean} willValidate - Whether the button takes part in form validation,
+ * read-only.
  * @method click(): void - Simulates a click on the button.
  * @method focus(options?: FocusOptions): void - Sets focus on the button.
  * @method blur(): void - Removes focus from the button.
+ * @method checkValidity(): boolean - Returns whether the button satisfies its
+ * constraints.
+ * @method reportValidity(): boolean - Checks validity and shows the browser's message if
+ * invalid.
+ * @method setCustomValidity(message: string): void - Sets a custom validation message;
+ * empty clears it.
  */
 class LatticeButton extends LatticeComponent.present(ButtonPresenter) {
     static defaultTagName = 'ltc-button';

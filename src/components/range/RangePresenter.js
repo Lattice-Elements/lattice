@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import FormControl from '../../mixins/FormControl.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
     ControlDisabled, Label, LabelPosition, Name, RangeMax, RangeMin, RangeStep,
@@ -12,6 +13,7 @@ import styles from './range.css';
 export default class RangePresenter extends ComponentPresenter.with(
     ControlDisabled,
     FieldLabel,
+    FormControl,
     HelpText,
     Label,
     LabelPosition,
@@ -26,10 +28,6 @@ export default class RangePresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur') {
     static marker = 'ltc-range';
     static styles = styles;
-
-    static get getters() {
-        return ['control'];
-    }
 
     static get methods() {
         return [...super.methods, 'stepUp', 'stepDown'];

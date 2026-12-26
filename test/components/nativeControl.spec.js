@@ -22,16 +22,22 @@ describe('native controls of control-backed fields', () => {
     };
 
     for (const [tag, [markup, controlTag]] of Object.entries(fields)) {
-        it(`exposes the native control of ${tag} for constraint validation`, () => {
+        it(`exposes constraint validation and form on ${tag} and its control`, () => {
             const el = mount(markup);
             const { control } = el;
 
             expect(control.localName).toBe(controlTag);
-            expect(control.form).toBe(container);
-            control.setCustomValidity('Pick something else');
-            expect(control.checkValidity()).toBeFalse();
-            control.setCustomValidity('');
             expect(el.control).toBe(control);
+            expect(el.form).toBe(container);
+            expect(el.willValidate).toBe(control.willValidate);
+            el.setCustomValidity('Pick something else');
+            expect(el.checkValidity()).toBeFalse();
+            expect(el.validity.customError).toBeTrue();
+            expect(el.validationMessage).toBe('Pick something else');
+            expect(el.reportValidity()).toBeFalse();
+            el.setCustomValidity('');
+            expect(el.validity.customError).toBeFalse();
+            expect(el.validationMessage).toBe(control.validationMessage);
         });
     }
 
@@ -49,12 +55,14 @@ describe('native controls of control-backed fields', () => {
         }
     });
 
-    it('reports required fields as invalid through their controls', () => {
+    it('reports required fields as invalid through the host and control', () => {
         const el = mount('<ltc-input required></ltc-input>');
 
+        expect(el.checkValidity()).toBeFalse();
         expect(el.control.checkValidity()).toBeFalse();
         expect(container.checkValidity()).toBeFalse();
         el.value = 'Bolt';
+        expect(el.checkValidity()).toBeTrue();
         expect(el.control.checkValidity()).toBeTrue();
     });
 

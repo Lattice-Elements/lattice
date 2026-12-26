@@ -27,11 +27,21 @@ import RadioPresenter from './RadioPresenter.js';
  * @prop {boolean} [required=false] - Marks the native input as required. Groups set
  * it for their radios.
  * @prop {HTMLInputElement} control - The native radio input element, read-only.
- * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
- * and form.
+ * @prop {HTMLFormElement|null} form - The form the radio belongs to, read-only.
+ * @prop {ValidityState} validity - The radio's validity states, read-only.
+ * @prop {string} validationMessage - The message shown when the radio is invalid,
+ * read-only.
+ * @prop {boolean} willValidate - Whether the radio takes part in form validation,
+ * read-only.
  * @method click(): void - Checks the radio as a user's click would.
  * @method focus(options?: FocusOptions): void - Sets focus on the radio.
  * @method blur(): void - Removes focus from the radio.
+ * @method checkValidity(): boolean - Returns whether the radio satisfies its
+ * constraints.
+ * @method reportValidity(): boolean - Checks validity and shows the browser's message if
+ * invalid.
+ * @method setCustomValidity(message: string): void - Sets a custom validation message;
+ * empty clears it.
  * @event input - The native event, emitted when the user checks the radio.
  * @event change - The native event, emitted when the user checks the radio.
  */

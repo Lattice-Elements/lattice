@@ -34,6 +34,8 @@ function appendNodes(target, nodes) {
 export default class ComponentPresenter {
     static mixins = [];
     static properties = [];
+    static getters = [];
+    static methods = [];
     static attributeProperties = new Map();
     static reflectedProperties = [];
     static initMixins = [];
@@ -55,9 +57,20 @@ export default class ComponentPresenter {
         );
         const mixinsByProperty = indexMixinsByProperty(allMixins);
 
+        const ownGetters = mixins.flatMap(mixin => mixin.getters || []);
+        const ownMethods = mixins.flatMap(mixin => mixin.methods || []);
+        const getters = ownGetters.length
+            ? [...(this.getters || []), ...ownGetters]
+            : this.getters;
+        const methods = ownMethods.length
+            ? [...(this.methods || []), ...ownMethods]
+            : this.methods;
+
         class Mixed extends this {
             static mixins = allMixins;
             static properties = properties;
+            static getters = getters;
+            static methods = methods;
             static attributeProperties = attributeProperties;
             static reflectedProperties = reflectedProperties;
             static initMixins = initMixins;
@@ -71,6 +84,8 @@ export default class ComponentPresenter {
             const descriptors = Object.getOwnPropertyDescriptors(mixin);
             delete descriptors.id;
             delete descriptors.props;
+            delete descriptors.getters;
+            delete descriptors.methods;
             delete descriptors.attributes;
             delete descriptors.reflectedProps;
             delete descriptors.attributeChanged;
@@ -87,7 +102,7 @@ export default class ComponentPresenter {
     static proxy(...methods) {
         class Proxied extends this {
             static get methods() {
-                return methods;
+                return [...(super.methods || []), ...methods];
             }
         }
 

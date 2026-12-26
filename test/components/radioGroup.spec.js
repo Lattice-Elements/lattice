@@ -259,4 +259,32 @@ describe('ltc-radio', () => {
         radio.blur();
         expect(document.activeElement).not.toBe(radio.control);
     });
+
+    it('exposes constraint validation and form on the radio group', () => {
+        container = document.createElement('form');
+        container.innerHTML = `<ltc-radio-group name="choice" required>
+            <ltc-radio value="a">A</ltc-radio>
+            <ltc-radio value="b">B</ltc-radio>
+        </ltc-radio-group>`;
+        document.body.append(container);
+        const group = container.firstElementChild;
+
+        expect(group.form).toBe(container);
+        expect(group.willValidate).toBeTrue();
+        expect(group.checkValidity()).toBeFalse();
+        expect(group.validity.valueMissing).toBeTrue();
+
+        group.value = 'b';
+        expect(group.checkValidity()).toBeTrue();
+
+        group.setCustomValidity('Choose another option');
+        expect(group.checkValidity()).toBeFalse();
+        expect(group.validity.customError).toBeTrue();
+        expect(group.validationMessage).toBe('Choose another option');
+        expect(group.reportValidity()).toBeFalse();
+
+        group.setCustomValidity('');
+        expect(group.checkValidity()).toBeTrue();
+        expect(group.validationMessage).toBe('');
+    });
 });

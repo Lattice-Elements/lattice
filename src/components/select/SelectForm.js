@@ -8,6 +8,22 @@ export default class SelectForm {
         this.internals = internals;
     }
 
+    get form() {
+        return this.internals.form;
+    }
+
+    get validity() {
+        return this.internals.validity;
+    }
+
+    get validationMessage() {
+        return this.internals.validationMessage;
+    }
+
+    get willValidate() {
+        return this.internals.willValidate;
+    }
+
     get labels() {
         const { host } = this.select;
         if (host.id) return [...this.internals.labels];
@@ -27,6 +43,14 @@ export default class SelectForm {
     update() {
         this.internals.setFormValue(this.submittedValue);
         this.updateValidity();
+    }
+
+    checkValidity() {
+        return this.internals.checkValidity();
+    }
+
+    reportValidity() {
+        return this.internals.reportValidity();
     }
 
     setCustomValidity(message) {

@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { writeAttribute } from '../../core/shared.js';
+import FormControl from '../../mixins/FormControl.js';
 import {
     Checked,
     Disabled,
@@ -16,6 +17,7 @@ import styles from './radio.css';
 export default class RadioPresenter extends ComponentPresenter.with(
     Checked,
     Disabled,
+    FormControl,
     Name,
     Pill,
     Required,
@@ -25,10 +27,6 @@ export default class RadioPresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur', 'click') {
     static marker = 'ltc-radio';
     static styles = [surfaceStyles, styles];
-
-    static get getters() {
-        return ['control'];
-    }
 
     constructor(host) {
         super(host);

@@ -2,6 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import FormControl from '../../mixins/FormControl.js';
 import HelpText from '../../mixins/HelpText.js';
 import Localized from '../../mixins/Localized.js';
 import Type from '../../mixins/Type.js';
@@ -22,6 +23,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     ControlDisabled,
     Enterkeyhint,
     FieldLabel,
+    FormControl,
     HelpText,
     Inputmode,
     InputVariant,
@@ -50,10 +52,6 @@ export default class InputPresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-input';
     static styles = styles;
-
-    static get getters() {
-        return ['control'];
-    }
 
     constructor(host) {
         super(host);

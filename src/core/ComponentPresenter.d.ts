@@ -1,6 +1,8 @@
 export interface PresenterMixin {
     id: string;
     props?: string[];
+    getters?: string[];
+    methods?: string[];
     attributes?: string[];
     reflectedProps?: string[];
     init?(host: HTMLElement): object | void;

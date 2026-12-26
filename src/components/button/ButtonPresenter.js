@@ -2,6 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import BodyText from '../../mixins/BodyText.js';
 import Caret from '../../mixins/Caret.js';
 import ControlValue from '../../mixins/ControlValue.js';
+import FormControl from '../../mixins/FormControl.js';
 import Loading from '../../mixins/Loading.js';
 import Spinner from '../../mixins/Spinner.js';
 import {
@@ -37,6 +38,7 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Caret,
     Color,
     Disabled,
+    FormControl,
     Loading,
     Name,
     Pill,
@@ -48,10 +50,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur', 'click') {
     static marker = 'ltc-button';
     static styles = [surfaceStyles, styles];
-
-    static get getters() {
-        return ['control'];
-    }
 
     constructor(host) {
         super(host);

@@ -27,6 +27,14 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     static marker = 'ltc-radio-group';
     static styles = [surfaceStyles, styles];
 
+    static get getters() {
+        return ['form', 'validity', 'validationMessage', 'willValidate'];
+    }
+
+    static get methods() {
+        return ['checkValidity', 'reportValidity', 'setCustomValidity'];
+    }
+
     constructor(host) {
         super(host);
         this.state.generatedName = `ltc-radio-group-${++generatedNames}`;
@@ -54,6 +62,27 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     get radios() {
         if (!this.body) return [];
         return radiosIn(this.body);
+    }
+
+    get validationTarget() {
+        const radios = this.radios;
+        return radios.find(radio => !radio.disabled) ?? radios[0] ?? null;
+    }
+
+    get form() {
+        return this.validationTarget?.form ?? this.host.closest('form');
+    }
+
+    get validity() {
+        return this.validationTarget?.validity ?? null;
+    }
+
+    get validationMessage() {
+        return this.validationTarget?.validationMessage ?? '';
+    }
+
+    get willValidate() {
+        return this.validationTarget?.willValidate ?? false;
     }
 
     get radioName() {
@@ -91,6 +120,27 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         writeAttribute(this.host, 'aria-labelledby', label.hidden ? null : label.id);
     }
 
+    checkValidity() {
+        return this.validationTarget?.checkValidity() ?? true;
+    }
+
+    reportValidity() {
+        return this.validationTarget?.reportValidity() ?? true;
+    }
+
+    setCustomValidity(message) {
+        this.state.customValidity = message ?? '';
+        this.syncCustomValidity();
+    }
+
+    syncCustomValidity() {
+        const target = this.validationTarget;
+        for (const radio of this.radios) {
+            const message = radio === target ? (this.state.customValidity ?? '') : '';
+            radio.setCustomValidity(message);
+        }
+    }
+
     syncDisabled() {
         if (!this.body) return;
         this.body.disabled = this.disabled;
@@ -101,6 +151,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
             radio.name = this.radioName;
             radio.required = this.required;
         }
+        if (this.state.customValidity) this.syncCustomValidity();
     }
 
     syncChecked() {

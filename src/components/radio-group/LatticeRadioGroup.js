@@ -23,6 +23,18 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  * @prop {boolean} [disabled=false] - Disables every radio in the group.
  * @prop {string} [size=medium] - The size of the group's label and radios.
  * @values size: small, medium, large
+ * @prop {HTMLFormElement|null} form - The form the radio group belongs to, read-only.
+ * @prop {ValidityState|null} validity - The group's validity states, read-only.
+ * @prop {string} validationMessage - The message shown when the group is invalid,
+ * read-only.
+ * @prop {boolean} willValidate - Whether the group takes part in form validation,
+ * read-only.
+ * @method checkValidity(): boolean - Returns whether the group satisfies its
+ * constraints.
+ * @method reportValidity(): boolean - Checks validity and shows the browser's message if
+ * invalid.
+ * @method setCustomValidity(message: string): void - Sets a custom validation message;
+ * empty clears it.
  * @event input - The native event from the radio the user checks. It bubbles through the
  * group.
  * @event change - The native event from the radio the user checks. It bubbles through

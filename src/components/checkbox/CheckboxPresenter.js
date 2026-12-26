@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { writeAttribute } from '../../core/shared.js';
 import ControlValue from '../../mixins/ControlValue.js';
+import FormControl from '../../mixins/FormControl.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
     Checked,
@@ -18,6 +19,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     Checked,
     ControlDisabled,
     DefaultChecked,
+    FormControl,
     HelpText,
     Indeterminate,
     Name,
@@ -28,10 +30,6 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur', 'click') {
     static marker = 'ltc-checkbox';
     static styles = styles;
-
-    static get getters() {
-        return ['control'];
-    }
 
     constructor(host) {
         super(host);
@@ -108,14 +106,14 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
 
     connected() {
         const form = this.control.form;
-        if (form === this.form) return;
-        this.form?.removeEventListener('reset', this.handleReset);
-        this.form = form;
-        this.form?.addEventListener('reset', this.handleReset);
+        if (form === (this.state.form ?? null)) return;
+        this.state.form?.removeEventListener('reset', this.handleReset);
+        this.state.form = form;
+        form?.addEventListener('reset', this.handleReset);
     }
 
     disconnected() {
-        this.form?.removeEventListener('reset', this.handleReset);
-        this.form = null;
+        this.state.form?.removeEventListener('reset', this.handleReset);
+        if (this.state.form) this.state.form = null;
     }
 }

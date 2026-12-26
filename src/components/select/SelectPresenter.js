@@ -2,6 +2,7 @@ import { resolveItems } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import FormValidity from '../../mixins/FormValidity.js';
 import HelpText from '../../mixins/HelpText.js';
 import Localized from '../../mixins/Localized.js';
 import {
@@ -21,6 +22,7 @@ const TAG_REMOVE_SELECTOR = '.ltc-tag > [data-slot="remove"]';
 export default class SelectPresenter extends PanelPresenter.with(
     Clearable,
     FieldLabel,
+    FormValidity,
     HelpText,
     Label,
     LabelPosition,
@@ -38,14 +40,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     static styles = styles;
 
     static get methods() {
-        return [
-            ...super.methods, 'focus', 'blur', 'provision',
-            'checkValidity', 'reportValidity', 'setCustomValidity',
-        ];
-    }
-
-    static get getters() {
-        return ['form', 'validity', 'validationMessage', 'willValidate'];
+        return [...super.methods, 'focus', 'blur', 'provision'];
     }
 
     constructor(host) {
@@ -90,20 +85,8 @@ export default class SelectPresenter extends PanelPresenter.with(
         return this.disabled || Boolean(this.state.formDisabled);
     }
 
-    get form() {
-        return this.state.form.internals.form;
-    }
-
-    get validity() {
-        return this.state.form.internals.validity;
-    }
-
-    get validationMessage() {
-        return this.state.form.internals.validationMessage;
-    }
-
-    get willValidate() {
-        return this.state.form.internals.willValidate;
+    get validityTarget() {
+        return this.state.form;
     }
 
     get slots() {
@@ -268,18 +251,6 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     blur() {
         this.trigger.blur();
-    }
-
-    checkValidity() {
-        return this.state.form.internals.checkValidity();
-    }
-
-    reportValidity() {
-        return this.state.form.internals.reportValidity();
-    }
-
-    setCustomValidity(message) {
-        this.state.form.setCustomValidity(message);
     }
 
     updateLabel() {
