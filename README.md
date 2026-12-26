@@ -109,8 +109,8 @@ cp -r path/to/lattice/skills/migrate-from-shoelace .agents/skills/
 ```
 
 Machine-readable documentation is also published with the docs site at
-[`llms.txt`](https://matortheeternal.github.io/lattice/llms.txt),
-[`llms-full.txt`](https://matortheeternal.github.io/lattice/llms-full.txt), and
+[`llms.txt`](https://lattice-elements.github.io/lattice/llms.txt),
+[`llms-full.txt`](https://lattice-elements.github.io/lattice/llms-full.txt), and
 `/<component>.md` for every component.
 
 ## Migrating from Shoelace
