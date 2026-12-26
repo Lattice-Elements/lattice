@@ -1,4 +1,5 @@
 const KEBAB_LETTER_PATTERN = /-(\w)/g;
+const HYPHEN_PATTERN = /-/g;
 const STRING_TYPE_PATTERN = /\bstring\b(?!\[)/;
 const VALUE_SEPARATOR_PATTERN = /\s*,\s*/;
 const METHOD_NAME_PATTERN = /^\w+/;
@@ -10,6 +11,16 @@ const ATTRIBUTE_ONLY = new Set(['publish', 'subscribe']);
 
 const HTML_ELEMENT_TYPES = { autocapitalize: 'string', autocorrect: 'any' };
 
+export function normalizeAttributeName(name) {
+    return name.replace(HYPHEN_PATTERN, '').toLowerCase();
+}
+
+export function observedAttributeMap(observedAttributes = []) {
+    return new Map(
+        observedAttributes.map(attr => [normalizeAttributeName(attr), attr])
+    );
+}
+
 export function propertyNameOf(property) {
     return property.name.replace(
         KEBAB_LETTER_PATTERN,
@@ -17,7 +28,7 @@ export function propertyNameOf(property) {
     );
 }
 
-function propertyTypeOf(property) {
+export function propertyTypeOf(property) {
     const inherited = HTML_ELEMENT_TYPES[property.name];
     if (inherited) return inherited;
     if (!property.values) return property.type;
@@ -87,14 +98,64 @@ function referencedImports(body, className, importsByType) {
         .map(name => importsByType.get(name));
 }
 
-export function renderComponentDeclaration(doc, actual, importsByType) {
+function formatKey(name) {
+    return name.includes('-') ? `'${name}'` : name;
+}
+
+function renderJsxMember(name, type, description) {
+    return `${describe(description)}    ${formatKey(name)}?: ${type};`;
+}
+
+function jsxPropertyLines(doc, actual, attrMap) {
+    const lines = [];
+    for (const property of doc.properties) {
+        const name = propertyNameOf(property);
+        if (actual.get(name)?.isReadonly) continue;
+        const type = propertyTypeOf(property);
+        if (ATTRIBUTE_ONLY.has(name)) {
+            lines.push(renderJsxMember(property.name, type, property.description));
+            continue;
+        }
+        lines.push(renderJsxMember(name, type, property.description));
+        const attribute = attrMap.get(normalizeAttributeName(property.name));
+        if (attribute && attribute !== name)
+            lines.push(renderJsxMember(attribute, type, property.description));
+    }
+    return lines;
+}
+
+function jsxEventLines(doc) {
+    const lines = [];
+    for (const { name, description } of doc.events) {
+        if (!name.startsWith('ltc-')) continue;
+        const handler = `(event: LatticeEventMap['${name}']) => void`;
+        lines.push(renderJsxMember(`on${name}`, handler, description));
+    }
+    return lines;
+}
+
+export function renderComponentDeclaration(
+    doc,
+    actual,
+    importsByType,
+    observedAttributes = []
+) {
     const { className, description, tag } = doc;
     const documented = documentedMembers(doc);
     assertSameMembers(className, documented, actual);
 
     const members = [...documented]
         .map(([name, member]) => renderMember(member, actual.get(name)));
-    const signatures = [...documented.values()].map(member => member.declaration);
+    const attrMap = observedAttributeMap(observedAttributes);
+    const jsxMembers = [
+        ...jsxPropertyLines(doc, actual, attrMap),
+        ...jsxEventLines(doc),
+    ];
+    const signatures = [
+        ...[...documented.values()].map(member => member.declaration),
+        ...jsxMembers,
+        'LatticeJSXAttributes',
+    ];
     const imports = referencedImports(signatures.join('\n'), className, importsByType);
 
     return [
@@ -106,9 +167,19 @@ export function renderComponentDeclaration(doc, actual, importsByType) {
         ...members,
         '}',
         '',
+        `export interface ${className}Attributes `
+            + `extends LatticeJSXAttributes<${className}> {`,
+        ...jsxMembers,
+        '}',
+        '',
         'declare global {',
         '    interface HTMLElementTagNameMap {',
         `        '${tag}': ${className};`,
+        '    }',
+        '    namespace JSX {',
+        '        interface IntrinsicElements {',
+        `            '${tag}': ${className}Attributes;`,
+        '        }',
         '    }',
         '}',
         '',

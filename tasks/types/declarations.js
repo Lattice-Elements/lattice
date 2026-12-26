@@ -52,16 +52,40 @@ async function addPresenters(declarations) {
         declarations.set(`${path}.d.ts`, renderPresenter(name));
 }
 
+function renderJsxIndex(docs) {
+    const imports = docs.map(({ className, specifier }) => (
+        `import type { ${className}Attributes } from '${specifier}';`
+    ));
+    const entries = docs.map(({ className, tag }) => (
+        `    '${tag}': ${className}Attributes;`
+    ));
+    return [
+        ...imports,
+        '',
+        'export interface LatticeIntrinsicElements {',
+        ...entries,
+        '}',
+        '',
+    ].join('\n');
+}
+
 async function addComponents(declarations) {
     const docs = await loadComponentDocs();
     const lattice = await loadLattice();
     const imports = typeImports(docs, await readFile(SHARED_TYPES_PATH, 'utf8'));
     declarations.set('components.d.ts', await readFile('src/components.js', 'utf8'));
+    declarations.set('jsx.d.ts', renderJsxIndex(docs));
     for (const doc of docs) {
-        const members = publicMembers(lattice[doc.className]);
+        const Component = lattice[doc.className];
+        const members = publicMembers(Component);
         declarations.set(
             declarationPath(doc.specifier),
-            renderComponentDeclaration(doc, members, imports)
+            renderComponentDeclaration(
+                doc,
+                members,
+                imports,
+                Component.observedAttributes
+            )
         );
     }
 }

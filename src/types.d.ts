@@ -87,6 +87,28 @@ export interface LatticeEventMap {
     'ltc-show': CustomEvent<null>;
 }
 
+export interface LatticeJSXAttributes<Element extends HTMLElement = HTMLElement> {
+    children?: unknown;
+    class?: string;
+    className?: string;
+    'data-slot'?: string;
+    dir?: string;
+    hidden?: boolean;
+    id?: string;
+    key?: string | number | null;
+    lang?: string;
+    ref?: ((instance: Element | null) => void) | { current: Element | null } | null;
+    role?: string;
+    slot?: string;
+    style?: string | Record<string, string | number | undefined>;
+    tabIndex?: number;
+    tabindex?: number | string;
+    title?: string;
+    [attribute: `aria-${string}`]: string | number | boolean | null | undefined;
+    [attribute: `data-${string}`]: string | number | boolean | null | undefined;
+    [attribute: `on${string}`]: ((event: any) => void) | undefined;
+}
+
 declare global {
     interface GlobalEventHandlersEventMap extends LatticeEventMap {}
 }

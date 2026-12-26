@@ -4,10 +4,11 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "lib": ["es2023", "dom", "dom.iterable"],
+    "jsx": "preserve",
     "types": [],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": false
   },
-  "include": ["*.ts"]
+  "include": ["*.ts", "*.tsx"]
 }
