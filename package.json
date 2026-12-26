@@ -1,5 +1,5 @@
 {
-  "name": "lattice",
+  "name": "@lattice-elements/lattice",
   "version": "1.0.0",
   "description": "A component library built for performance and extensibility.",
   "license": "MIT",
@@ -45,6 +45,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": [
     "./src/all.js",
     "./dist/esm/all.js",

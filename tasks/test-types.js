@@ -35,7 +35,7 @@ async function testExports() {
     await mkdir(EXPORTS_DIRECTORY, { recursive: true });
     try {
         await writeFile(path, [
-            `import { ${names.join(', ')} } from 'lattice';`,
+            `import { ${names.join(', ')} } from '@lattice-elements/lattice';`,
             `export const values = [${names.join(', ')}];`,
         ].join('\n'));
         await compile([

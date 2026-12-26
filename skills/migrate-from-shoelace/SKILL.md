@@ -62,10 +62,10 @@ In CSS Cascade Layers, **any unlayered rule beats every layered rule regardless 
 
 ## Phase 3 — Dependency, Registration, Theme & Icon Swap
 
-1. **Install Lattice**: `npm install lattice` (only runtime dependency: `@floating-ui/dom`).
+1. **Install Lattice**: `npm install @lattice-elements/lattice` (only runtime dependency: `@floating-ui/dom`).
 2. **Create an explicit registration module** (importing a Lattice module never self-registers; `register()` resolves `static dependencies` recursively):
    ```js
-   import { LatticeButton, LatticeInput, /* ... */ register, registerIconLibrary, UrlIconLibrary } from 'lattice';
+   import { LatticeButton, LatticeInput, /* ... */ register, registerIconLibrary, UrlIconLibrary } from '@lattice-elements/lattice';
 
    registerIconLibrary('default', new UrlIconLibrary(name => `/assets/icons/${name}.svg`));
    register(LatticeButton, LatticeInput /* ... */);
@@ -73,7 +73,7 @@ In CSS Cascade Layers, **any unlayered rule beats every layered rule regardless 
    - Convert `<sl-icon src="...">` to `<ltc-icon src="...">`; `name` wins when both are set. The file must be served as `image/svg+xml`.
    - Replace `<sl-icon label="...">` with `role="img" aria-label="..."` (or `aria-label` on the enclosing button).
 3. **Swap theme stylesheets and classes**:
-   - Replace `@shoelace-style/shoelace/dist/themes/*.css` with `lattice/theme/lattice-light.css` and `lattice/theme/lattice-dark.css`.
+   - Replace `@shoelace-style/shoelace/dist/themes/*.css` with `@lattice-elements/lattice/theme/lattice-light.css` and `@lattice-elements/lattice/theme/lattice-dark.css`.
    - Rename `sl-theme-light` / `sl-theme-dark` (on `<html>` or `<body>`, plus test shells and theme-toggle JS) to `ltc-theme-light` / `ltc-theme-dark`.
    - Rename core tokens `--sl-*` → `--ltc-*`.
    - Replace global `--sl-input-*` and `--sl-panel-*` overrides (omitted by Lattice) with scoped light-DOM rules in `@layer overrides` targeting `.ltc-input > .ltc-input-box`, `.ltc-textarea > textarea`, `.ltc-select > .ltc-select-combobox`.

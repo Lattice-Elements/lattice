@@ -1,10 +1,10 @@
-import 'lattice/all';
-import * as components from 'lattice/components';
-import LatticeDividerModule from 'lattice/components/divider/LatticeDivider.js';
-import ButtonPresenterModule from 'lattice/components/button/ButtonPresenter.js';
-import LatticeComponent from 'lattice/core/LatticeComponent.js';
-import ComponentPresenter from 'lattice/core/ComponentPresenter.js';
-import { DividerPresenter } from 'lattice/presenters';
+import '@lattice-elements/lattice/all';
+import * as components from '@lattice-elements/lattice/components';
+import LatticeDividerModule from '@lattice-elements/lattice/components/divider/LatticeDivider.js';
+import ButtonPresenterModule from '@lattice-elements/lattice/components/button/ButtonPresenter.js';
+import LatticeComponent from '@lattice-elements/lattice/core/LatticeComponent.js';
+import ComponentPresenter from '@lattice-elements/lattice/core/ComponentPresenter.js';
+import { DividerPresenter } from '@lattice-elements/lattice/presenters';
 import {
     IconLibrary,
     LatticeButton,
@@ -16,8 +16,8 @@ import {
     register,
     registerIconLibrary,
     registerTranslation,
-} from 'lattice';
-import type { Provision, SnapFunction } from 'lattice';
+} from '@lattice-elements/lattice';
+import type { Provision, SnapFunction } from '@lattice-elements/lattice';
 
 type Equal<A, B> =
     (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;

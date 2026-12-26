@@ -46,21 +46,21 @@
     <p>
         Install the package from npm:
     </p>
-    <pre><code class="language-bash">npm install lattice</code></pre>
+    <pre><code class="language-bash">npm install @lattice-elements/lattice</code></pre>
     <p>
         Import a theme stylesheet and register only the components your page
         uses. Component modules are side-effect-free, and <code>register()</code>
         automatically registers each component's dependencies:
     </p>
-    <pre><code class="language-javascript">import 'lattice/theme/lattice-dark.css';
-import { register, LatticeButton, LatticeInput, LatticeSelect } from 'lattice';
+    <pre><code class="language-javascript">import '@lattice-elements/lattice/theme/lattice-dark.css';
+import { register, LatticeButton, LatticeInput, LatticeSelect } from '@lattice-elements/lattice';
 
 register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
     <p>
-        To register every component at once, import <code>lattice/all</code> or
-        load the bundled <code>lattice/lattice.min.js</code> script. Add the
+        To register every component at once, import <code>@lattice-elements/lattice/all</code> or
+        load the bundled <code>@lattice-elements/lattice/lattice.min.js</code> script. Add the
         matching theme class (<code>ltc-theme-dark</code> or
-        <code>ltc-theme-light</code> with <code>lattice/theme/lattice-light.css</code>)
+        <code>ltc-theme-light</code> with <code>@lattice-elements/lattice/theme/lattice-light.css</code>)
         to <code>&lt;html&gt;</code>, then use elements directly in HTML:
     </p>
     <pre><code class="language-html">&lt;html lang="en" class="ltc-theme-dark"&gt;

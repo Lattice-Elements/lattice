@@ -12,7 +12,7 @@
 
 <h3 id="install-and-registration">Install and explicit registration</h3>
 <p>
-    Install <code>lattice</code> (its only runtime dependency is <code>@floating-ui/dom</code>).
+    Install <code>@lattice-elements/lattice</code> (its only runtime dependency is <code>@floating-ui/dom</code>).
     Unlike Shoelace's per-component side-effect imports, importing a Lattice component module never
     registers it. Registration is always explicit through <code>register()</code>, which
     recursively registers each component's <code>static dependencies</code> (for example,
@@ -20,34 +20,34 @@
     <code>LatticeIcon</code>):
 </p>
 
-<pre><code class="language-bash">npm install lattice</code></pre>
+<pre><code class="language-bash">npm install @lattice-elements/lattice</code></pre>
 
 <pre><code class="language-javascript">import {
     LatticeButton,
     LatticeDialog,
     LatticeInput,
     register,
-} from 'lattice';
+} from '@lattice-elements/lattice';
 
 register(LatticeButton, LatticeDialog, LatticeInput);</code></pre>
 
 <p>
     You can also import individual modules via
-    <code>lattice/components/&lt;slug&gt;/Lattice&lt;Name&gt;.js</code>, register everything with
-    <code>import 'lattice/all';</code>, load the prebuilt IIFE bundle
-    <code>lattice/lattice.min.js</code>, or register under a custom tag name with
+    <code>@lattice-elements/lattice/components/&lt;slug&gt;/Lattice&lt;Name&gt;.js</code>, register everything with
+    <code>import '@lattice-elements/lattice/all';</code>, load the prebuilt IIFE bundle
+    <code>@lattice-elements/lattice/lattice.min.js</code>, or register under a custom tag name with
     <code>LatticeButton.register('my-button')</code>.
 </p>
 
 <h3 id="typescript">TypeScript declarations</h3>
 <p>
     The package ships its own type declarations, so delete any hand-written ones. Importing
-    <code>lattice</code> types every component class, <code>document.createElement('ltc-button')</code>
+    <code>@lattice-elements/lattice</code> types every component class, <code>document.createElement('ltc-button')</code>
     and <code>querySelector('ltc-button')</code> through <code>HTMLElementTagNameMap</code>, and the
     <code>ltc-*</code> events in <code>addEventListener</code>. Helper types such as
     <code>Provision</code> and <code>LatticeSelectionChangeEvent</code> are exported too. If a file
     uses the tags without importing anything from Lattice, add
-    <code>import type {} from 'lattice';</code>.
+    <code>import type {} from '@lattice-elements/lattice';</code>.
 </p>
 
 <h3 id="themes-and-assets">Themes, icons, and asset checklist</h3>
@@ -57,8 +57,8 @@ register(LatticeButton, LatticeDialog, LatticeInput);</code></pre>
     (whether applied to <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>):
 </p>
 
-<pre><code class="language-css">@import 'lattice/theme/lattice-light.css';
-@import 'lattice/theme/lattice-dark.css';</code></pre>
+<pre><code class="language-css">@import '@lattice-elements/lattice/theme/lattice-light.css';
+@import '@lattice-elements/lattice/theme/lattice-dark.css';</code></pre>
 
 <pre><code class="language-html">&lt;html lang="en" class="ltc-theme-dark"&gt;
 &lt;!-- Or body.ltc-theme-dark / body.ltc-theme-light if your app toggles on &lt;body&gt; --&gt;</code></pre>
@@ -68,7 +68,7 @@ register(LatticeButton, LatticeDialog, LatticeInput);</code></pre>
     spinners) is pre-registered. Register a <code>default</code> library at startup:
 </p>
 
-<pre><code class="language-javascript">import { registerIconLibrary, UrlIconLibrary } from 'lattice';
+<pre><code class="language-javascript">import { registerIconLibrary, UrlIconLibrary } from '@lattice-elements/lattice';
 
 registerIconLibrary(
     'default',
@@ -837,7 +837,7 @@ function attachBadge(item, count) {
 <ol>
     <li><strong>Capture baseline:</strong> Record passing unit/E2E test results and dark + light theme screenshots of representative screens before editing.</li>
     <li><strong>CSS layer setup and selector audit:</strong> Declare <code>@layer app, lattice.components, lattice.states, overrides;</code> and tighten broad descendant selectors.</li>
-    <li><strong>Foundation:</strong> Install <code>lattice</code>, add explicit <code>register(...)</code> + <code>UrlIconLibrary</code> setup, switch <code>.sl-theme-*</code> &rarr; <code>.ltc-theme-*</code>, and migrate <code>--sl-*</code> tokens.</li>
+    <li><strong>Foundation:</strong> Install <code>@lattice-elements/lattice</code>, add explicit <code>register(...)</code> + <code>UrlIconLibrary</code> setup, switch <code>.sl-theme-*</code> &rarr; <code>.ltc-theme-*</code>, and migrate <code>--sl-*</code> tokens.</li>
     <li><strong>Shared form-field wrappers:</strong> Convert shared field components (inputs, selects, checkboxes, switches, radios, textareas) first — this updates a large fraction of the UI in one step.</li>
     <li><strong>High-leverage simplifications and navigation:</strong> Convert dialogs (removing Shoelace workarounds), replace hand-rolled nested-menu dropdowns with <code>ltc-select</code> <code>MenuMode</code>, migrate tabs to <code>ltc-tabs</code> + <code>ltc-router</code>, and convert trees to value-based <code>ltc-tree</code>.</li>
     <li><strong>Remaining controls, CSS, and tests:</strong> Sweep buttons (splitting <code>variant</code>/<code>color</code> and <code>variant="icon"</code>), icons, tooltips, alerts, badges, tags, details, cards, progress bars, <code>::part()</code> CSS rules, and <code>.shadowRoot</code> test queries.</li>

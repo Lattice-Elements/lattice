@@ -21,19 +21,8 @@ performance and customization.
 
 ## Installation
 
-Lattice is not published to npm yet, and the `lattice` package there is an unrelated
-project. For now, build a package from a clone of this repository with Node.js 22 or
-newer:
-
 ```sh
-npm ci
-npm pack
-```
-
-Then install the resulting file in your project:
-
-```sh
-npm install path/to/lattice-1.0.0.tgz
+npm install @lattice-elements/lattice
 ```
 
 ## Quick start
@@ -42,8 +31,8 @@ In an app with a bundler, import a theme and register the components you use.
 `register()` also registers anything they depend on:
 
 ```js
-import 'lattice/theme/lattice-dark.css';
-import { register, LatticeButton, LatticeInput } from 'lattice';
+import '@lattice-elements/lattice/theme/lattice-dark.css';
+import { register, LatticeButton, LatticeInput } from '@lattice-elements/lattice';
 
 register(LatticeButton, LatticeInput);
 ```
@@ -59,9 +48,10 @@ Add the matching theme class to your page, then use the elements in HTML:
 </html>
 ```
 
-For the light theme, use `lattice/theme/lattice-light.css` with `ltc-theme-light`. To
-register every component at once, import `lattice/all` or load the bundled
-`lattice/lattice.min.js` script.
+For the light theme, use `@lattice-elements/lattice/theme/lattice-light.css` with
+`ltc-theme-light`. To register every component at once, import
+`@lattice-elements/lattice/all` or load the bundled
+`@lattice-elements/lattice/lattice.min.js` script.
 
 ## Styling
 
@@ -84,7 +74,12 @@ Register a library to choose where `<ltc-icon>` loads its icons from. Do this be
 registering any components, since some of them register `<ltc-icon>` too:
 
 ```js
-import { register, registerIconLibrary, LatticeButton, UrlIconLibrary } from 'lattice';
+import {
+  LatticeButton,
+  register,
+  registerIconLibrary,
+  UrlIconLibrary,
+} from '@lattice-elements/lattice';
 
 registerIconLibrary('default', new UrlIconLibrary(name => `/assets/icons/${name}.svg`));
 register(LatticeButton);
