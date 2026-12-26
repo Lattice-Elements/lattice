@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { discoverFiles as discover } from './discover.js';
+import { createManifests } from './manifests.js';
 import { createDeclarations } from './types/declarations.js';
 
 const IMPORT_PATTERN = /(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g;
@@ -41,6 +42,24 @@ async function validateDeclarations() {
         assert.equal(await readFile(target, 'utf8'), source, `Outdated: ${target}`);
     }
     return declarations.size;
+}
+
+async function validateManifests(manifest) {
+    assert(
+        await exists(manifest.customElements),
+        `Missing customElements manifest: ${manifest.customElements}`
+    );
+    assert(
+        await exists(manifest['web-types']),
+        `Missing web-types manifest: ${manifest['web-types']}`
+    );
+    const manifests = await createManifests();
+    for (const [filename, source] of manifests) {
+        const target = `dist/${filename}`;
+        assert(await exists(target), `Missing manifest: ${target}`);
+        assert.equal(await readFile(target, 'utf8'), source, `Outdated: ${target}`);
+    }
+    return manifests.size;
 }
 
 function validateModuleImports(path, source) {
@@ -92,10 +111,11 @@ export async function validatePackage() {
     );
 
     const declarationCount = await validateDeclarations();
+    const manifestCount = await validateManifests(manifest);
 
     console.log(
-        `[package] validated ${generatedModules.length} ESM modules `
-        + `and ${declarationCount} type declarations`
+        `[package] validated ${generatedModules.length} ESM modules, `
+        + `${declarationCount} type declarations, and ${manifestCount} manifests`
     );
 }
 
