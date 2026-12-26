@@ -77,7 +77,9 @@
             var(--ltc-transition-fast) border-color,
             var(--ltc-transition-fast) box-shadow;
 
-        &:focus-visible {
+        &:focus,
+        &:focus-within,
+        &[aria-expanded="true"] {
             outline: none;
             border-color: var(--ltc-color-primary-600);
             box-shadow: var(--ltc-focus-shadow);

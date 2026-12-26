@@ -6,6 +6,8 @@
  * on the root customizes both the docs chrome and every live component example.
  */
 
+@layer docs, lattice.components, lattice.states;
+
 :root {
     --docs-sidebar-width: 19rem;
     --docs-panel-background: var(--ltc-color-neutral-50);
@@ -93,12 +95,14 @@ a {
     }
 }
 
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--ltc-color-primary-600);
-    outline-offset: 2px;
+@layer docs {
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+        outline: 2px solid var(--ltc-color-primary-600);
+        outline-offset: 2px;
+    }
 }
 
 .skip-link {

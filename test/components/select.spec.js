@@ -521,4 +521,17 @@ describe('ltc-select', () => {
             expect(displayText(select)).toBe('Stone');
         });
     });
+
+    it('applies focus ring styling when focused by pointer or opened', () => {
+        const select = mount();
+        const trigger = combobox(select);
+        select.style.setProperty('--ltc-focus-shadow', '0 0 0 3px rgb(1, 2, 3)');
+
+        expect(getComputedStyle(trigger).boxShadow).toBe('none');
+        trigger.focus();
+        expect(getComputedStyle(trigger).boxShadow).toContain('rgb(1, 2, 3)');
+        trigger.blur();
+        select.show();
+        expect(getComputedStyle(trigger).boxShadow).toContain('rgb(1, 2, 3)');
+    });
 });
