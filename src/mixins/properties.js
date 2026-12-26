@@ -1,3 +1,4 @@
+import ControlDisabled from './ControlDisabled.js';
 import Attribute from './factories/Attribute.js';
 import ControlAttribute from './factories/ControlAttribute.js';
 import ControlProperty from './factories/ControlProperty.js';
@@ -39,7 +40,7 @@ export const AutoSizePadding = Attribute(
 export const Boundary = Attribute('boundary', fallback('viewport'));
 export const Checked = ControlProperty('checked', booleanValue);
 export const ButtonType = ControlProperty('type', replaceNullish('button'));
-export const ControlDisabled = ControlProperty('disabled', booleanValue);
+export { ControlDisabled };
 export const Color = Attribute('color', fallback('default'));
 export const Content = Attribute('content');
 export const Contained = Attribute('contained', attributePresence);

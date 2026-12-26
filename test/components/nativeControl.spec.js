@@ -35,6 +35,20 @@ describe('native controls of control-backed fields', () => {
         });
     }
 
+    it('reflects disabled to the host for control-backed fields', () => {
+        for (const tag of ['ltc-input', 'ltc-textarea', 'ltc-checkbox', 'ltc-range']) {
+            const el = mount(`<${tag}></${tag}>`);
+
+            el.disabled = true;
+            expect(el.hasAttribute('disabled')).toBeTrue();
+            expect(el.control.disabled).toBeTrue();
+            el.disabled = false;
+            expect(el.hasAttribute('disabled')).toBeFalse();
+            expect(el.control.disabled).toBeFalse();
+            container.remove();
+        }
+    });
+
     it('reports required fields as invalid through their controls', () => {
         const el = mount('<ltc-input required></ltc-input>');
 
