@@ -1,0 +1,251 @@
+<h1>Using with Frameworks</h1>
+<p class="component-description">
+    Lattice components are standard light-DOM custom elements, so they work in React, Vue,
+    Svelte, and Angular without wrapper packages. Import a theme, register the elements you use,
+    and render <code>&lt;ltc-*&gt;</code> tags directly in your templates.
+</p>
+
+<h2 id="shared-setup">Shared setup</h2>
+<p>
+    In every framework, import a theme stylesheet, add the matching theme class
+    (<code>ltc-theme-dark</code> or <code>ltc-theme-light</code>) to <code>&lt;html&gt;</code> or
+    <code>&lt;body&gt;</code>, and register the components your app uses once at startup:
+</p>
+
+<pre data-label="main.ts"><code class="language-typescript">import '@lattice-elements/lattice/theme/lattice-dark.css';
+import {
+    LatticeButton,
+    LatticeInput,
+    LatticeMenuItem,
+    LatticeSelect,
+    register,
+} from '@lattice-elements/lattice';
+
+register(LatticeButton, LatticeInput, LatticeSelect, LatticeMenuItem);</code></pre>
+
+<div class="docs-callout">
+    <p>
+        Lattice uses light DOM, so named slots use <code>data-slot</code> (such as
+        <code>data-slot="prefix"</code>) instead of <code>slot</code>. When updating the label of
+        a component that renders internal DOM (such as <code>&lt;ltc-button&gt;</code> or
+        <code>&lt;ltc-checkbox&gt;</code>) after mount, bind its <code>text</code> property instead
+        of replacing its text children directly. See
+        <a href="./migration-light-dom.html">Light DOM &amp; Styling</a> for more details.
+    </p>
+</div>
+
+<h2 id="react">React</h2>
+<p>
+    React 19 supports custom element properties and custom events natively. Pass attributes and
+    properties directly on <code>&lt;ltc-*&gt;</code> elements and listen to custom events with
+    <code>onltc-*</code>:
+</p>
+
+<pre data-label="ProfileForm.tsx"><code class="language-tsx">import { useState } from 'react';
+import type { LatticeInput, LatticeSelect } from '@lattice-elements/lattice';
+
+export function ProfileForm() {
+    const [name, setName] = useState('');
+    const [role, setRole] = useState('editor');
+
+    return (
+        &lt;form onSubmit={event =&gt; event.preventDefault()}&gt;
+            &lt;ltc-input
+                label="Display name"
+                value={name}
+                clearable
+                onInput={event =&gt; setName((event.currentTarget as LatticeInput).value)}
+            /&gt;
+            &lt;ltc-select
+                label="Role"
+                value={role}
+                onChange={event =&gt; setRole((event.currentTarget as LatticeSelect).value as string)}
+            &gt;
+                &lt;ltc-option value="admin"&gt;Admin&lt;/ltc-option&gt;
+                &lt;ltc-option value="editor"&gt;Editor&lt;/ltc-option&gt;
+            &lt;/ltc-select&gt;
+            &lt;ltc-button type="submit" color="primary" text={`Save ${name || 'profile'}`} /&gt;
+        &lt;/form&gt;
+    );
+}</code></pre>
+
+<p>
+    On React 18, attach listeners for custom <code>ltc-*</code> events with a <code>ref</code>
+    and <code>addEventListener</code>, since React 18 only binds synthetic DOM events automatically.
+</p>
+
+<h3 id="react-typescript">React 19 TypeScript setup</h3>
+<p>
+    Lattice augments the global <code>JSX.IntrinsicElements</code> namespace automatically, which
+    covers React 18 and generic JSX projects. Because <code>@types/react</code> 19 scopes
+    <code>IntrinsicElements</code> under the <code>react</code> module, add a declaration file
+    re-exporting <code>LatticeIntrinsicElements</code>:
+</p>
+
+<pre data-label="src/lattice.d.ts"><code class="language-typescript">import type { LatticeIntrinsicElements } from '@lattice-elements/lattice';
+
+declare module 'react' {
+    namespace JSX {
+        interface IntrinsicElements extends LatticeIntrinsicElements {}
+    }
+}</code></pre>
+
+<h2 id="vue">Vue 3</h2>
+<p>
+    Tell Vue's template compiler to treat <code>ltc-*</code> tags as native custom elements so
+    it does not try to resolve them as Vue components:
+</p>
+
+<pre data-label="vite.config.ts"><code class="language-typescript">import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+
+export default defineConfig({
+    plugins: [
+        vue({
+            template: {
+                compilerOptions: {
+                    isCustomElement: tag =&gt; tag.startsWith('ltc-'),
+                },
+            },
+        }),
+    ],
+});</code></pre>
+
+<p>
+    Bind properties with <code>:prop</code> (or <code>.prop</code> for non-string values) and
+    listen to both native and <code>ltc-*</code> events with <code>@</code>:
+</p>
+
+<pre data-label="ProfileForm.vue"><code class="language-html">&lt;script setup lang="ts"&gt;
+import { ref } from 'vue';
+import type { LatticeInput, LatticeSelectEvent } from '@lattice-elements/lattice';
+
+const name = ref('');
+const action = ref('none');
+
+function onInput(event: Event) {
+    name.value = (event.target as LatticeInput).value;
+}
+
+function onSelect(event: LatticeSelectEvent) {
+    action.value = event.detail.item.value ?? '';
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+    &lt;ltc-input label="Display name" :value="name" clearable @input="onInput" /&gt;
+    &lt;ltc-dropdown @ltc-select="onSelect"&gt;
+        &lt;ltc-button data-slot="trigger" caret&gt;Actions&lt;/ltc-button&gt;
+        &lt;ltc-menu&gt;
+            &lt;ltc-menu-item value="rename"&gt;Rename&lt;/ltc-menu-item&gt;
+            &lt;ltc-menu-item value="archive"&gt;Archive&lt;/ltc-menu-item&gt;
+        &lt;/ltc-menu&gt;
+    &lt;/ltc-dropdown&gt;
+&lt;/template&gt;</code></pre>
+
+<h2 id="svelte">Svelte</h2>
+<p>
+    Svelte renders custom elements and binds custom events without extra compiler configuration.
+    Use <code>oninput</code> and <code>onltc-*</code> in Svelte 5 (or <code>on:ltc-*</code> in
+    Svelte 4):
+</p>
+
+<pre data-label="ProfileForm.svelte"><code class="language-html">&lt;script lang="ts"&gt;
+    import type { LatticeInput, LatticeSelectEvent } from '@lattice-elements/lattice';
+
+    let name = $state('');
+    let selected = $state('');
+
+    function handleInput(event: Event) {
+        name = (event.currentTarget as LatticeInput).value;
+    }
+
+    function handleSelect(event: LatticeSelectEvent) {
+        selected = event.detail.item.value ?? '';
+    }
+&lt;/script&gt;
+
+&lt;ltc-input label="Display name" value={name} clearable oninput={handleInput} /&gt;
+
+&lt;ltc-dropdown onltc-select={handleSelect}&gt;
+    &lt;ltc-button data-slot="trigger" caret&gt;Actions&lt;/ltc-button&gt;
+    &lt;ltc-menu&gt;
+        &lt;ltc-menu-item value="rename"&gt;Rename&lt;/ltc-menu-item&gt;
+        &lt;ltc-menu-item value="archive"&gt;Archive&lt;/ltc-menu-item&gt;
+    &lt;/ltc-menu&gt;
+&lt;/ltc-dropdown&gt;
+
+&lt;ltc-button color="primary" text={`Save ${name || 'profile'}`} /&gt;</code></pre>
+
+<h2 id="angular">Angular</h2>
+<p>
+    Add <code>CUSTOM_ELEMENTS_SCHEMA</code> to your component's <code>schemas</code> array so
+    Angular allows <code>&lt;ltc-*&gt;</code> tags and property bindings in templates:
+</p>
+
+<pre data-label="profile-form.component.ts"><code class="language-typescript">import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import type { LatticeInput, LatticeSelectEvent } from '@lattice-elements/lattice';
+
+@Component({
+    selector: 'app-profile-form',
+    standalone: true,
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    template: `
+        &lt;ltc-input
+            label="Display name"
+            [value]="name"
+            clearable
+            (input)="onInput($event)"
+        &gt;&lt;/ltc-input&gt;
+
+        &lt;ltc-dropdown (ltc-select)="onSelect($event)"&gt;
+            &lt;ltc-button data-slot="trigger" caret&gt;Actions&lt;/ltc-button&gt;
+            &lt;ltc-menu&gt;
+                &lt;ltc-menu-item value="rename"&gt;Rename&lt;/ltc-menu-item&gt;
+                &lt;ltc-menu-item value="archive"&gt;Archive&lt;/ltc-menu-item&gt;
+            &lt;/ltc-menu&gt;
+        &lt;/ltc-dropdown&gt;
+    `,
+})
+export class ProfileFormComponent {
+    name = '';
+    action = '';
+
+    onInput(event: Event) {
+        this.name = (event.target as LatticeInput).value;
+    }
+
+    onSelect(event: Event) {
+        const detail = (event as LatticeSelectEvent).detail;
+        this.action = detail.item.value ?? '';
+    }
+}</code></pre>
+
+<h2 id="editor-support">TypeScript and editor support</h2>
+<p>
+    Installing <code>@lattice-elements/lattice</code> provides types and IDE metadata without
+    extra packages:
+</p>
+
+<ul>
+    <li>
+        <strong>TypeScript declarations</strong> — Importing from
+        <code>@lattice-elements/lattice</code> registers every component in
+        <code>HTMLElementTagNameMap</code>, every <code>ltc-*</code> event in
+        <code>GlobalEventHandlersEventMap</code>, and every element's attributes and event
+        handlers in <code>JSX.IntrinsicElements</code> (also exported as
+        <code>LatticeIntrinsicElements</code>).
+    </li>
+    <li>
+        <strong>Custom Elements Manifest</strong> — Published at
+        <code>@lattice-elements/lattice/custom-elements.json</code> (and referenced via
+        <code>package.json#customElements</code>) for VS Code, Storybook, and custom-element
+        analyzers.
+    </li>
+    <li>
+        <strong>JetBrains Web Types</strong> — Published at
+        <code>@lattice-elements/lattice/web-types.json</code> (and referenced via
+        <code>package.json#web-types</code>) for autocomplete and documentation in WebStorm and
+        IntelliJ IDEA.
+    </li>
+</ul>

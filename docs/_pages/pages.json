@@ -7,6 +7,12 @@
     "scripts": ["capacity"]
   },
   {
+    "slug": "with-frameworks",
+    "title": "Using with Frameworks",
+    "description": "Use Lattice custom elements with React, Vue, Svelte, and Angular, including TypeScript and editor setup.",
+    "group": "Guide"
+  },
+  {
     "slug": "migration-guide",
     "title": "Migrating from Shoelace",
     "description": "Move an application from Shoelace 2.x or Web Awesome 3.x to Lattice.",

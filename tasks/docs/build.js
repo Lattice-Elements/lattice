@@ -23,7 +23,9 @@ import hljs from 'highlight.js/lib/core';
 import xml from 'highlight.js/lib/languages/xml';
 import bash from 'highlight.js/lib/languages/bash';
 import javascript from 'highlight.js/lib/languages/javascript';
+import typescript from 'highlight.js/lib/languages/typescript';
 import css from 'highlight.js/lib/languages/css';
+import json from 'highlight.js/lib/languages/json';
 
 import { build } from '../build.js';
 import { textAssetLoaders } from '../esbuild.js';
@@ -97,14 +99,19 @@ const ENTITY_PATTERN = /&(lt|gt|amp|quot|apos|#39);/g;
 const HIGHLIGHT_LANGUAGE_NAMES = {
     html: 'xml',
     javascript: 'javascript',
+    typescript: 'typescript',
+    tsx: 'typescript',
     css: 'css',
     bash: 'bash',
+    json: 'json',
 };
 
 hljs.registerLanguage('xml', xml);
 hljs.registerLanguage('bash', bash);
 hljs.registerLanguage('javascript', javascript);
+hljs.registerLanguage('typescript', typescript);
 hljs.registerLanguage('css', css);
+hljs.registerLanguage('json', json);
 
 function decodeHtmlEntities(value) {
     return value.replace(ENTITY_PATTERN, (_, entity) => HTML_ENTITIES[entity]);
