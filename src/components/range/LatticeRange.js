@@ -36,8 +36,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * and form.
  * @method focus(options?: FocusOptions): void - Sets focus on the range.
  * @method blur(): void - Removes focus from the range.
- * @method stepUp(): void - Increases the value by the step.
- * @method stepDown(): void - Decreases the value by the step.
+ * @method stepUp(count?: number): void - Increases the value by the step.
+ * @method stepDown(count?: number): void - Decreases the value by the step.
  * @event input - The native event, emitted continuously as the user moves the thumb.
  * @event change - The native event, emitted when the user releases the thumb or commits
  * a keyboard change.

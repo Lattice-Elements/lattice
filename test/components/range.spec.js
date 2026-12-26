@@ -242,4 +242,13 @@ describe('ltc-range', () => {
         expect(el.querySelector(':scope > label').textContent).toBe('Thumbnail size');
         expect(fractionOf(el)).toBeCloseTo(64 / 288, 5);
     });
+
+    it('forwards count to stepUp and stepDown', () => {
+        const el = mount('<ltc-range min="0" max="100" step="5" value="20"></ltc-range>');
+
+        el.stepUp(3);
+        expect(el.value).toBe(35);
+        el.stepDown(2);
+        expect(el.value).toBe(25);
+    });
 });

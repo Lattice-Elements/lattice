@@ -114,7 +114,7 @@ export default class RangePresenter extends ComponentPresenter.with(
     }
 
     connected() {
-        const form = this.host.closest('form');
+        const form = this.control.form;
         if (form === this.state.form) return;
         this.state.form?.removeEventListener('reset', this.handleReset);
         this.state.form = form;
@@ -126,13 +126,13 @@ export default class RangePresenter extends ComponentPresenter.with(
         this.state.form = null;
     }
 
-    stepUp() {
-        this.control.stepUp();
+    stepUp(count = 1) {
+        this.control.stepUp(count);
         this.changed('value');
     }
 
-    stepDown() {
-        this.control.stepDown();
+    stepDown(count = 1) {
+        this.control.stepDown(count);
         this.changed('value');
     }
 

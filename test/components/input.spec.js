@@ -385,6 +385,21 @@ describe('ltc-input', () => {
             el.clearable = true;
             expect(el.querySelectorAll('.ltc-input-clear').length).toBe(1);
         });
+
+        it('syncs the clear button when the owning form resets', async () => {
+            const form = document.createElement('form');
+            form.innerHTML = '<ltc-input clearable></ltc-input>';
+            document.body.append(form);
+            hosts.push(form);
+            const el = form.firstElementChild;
+
+            el.value = 'Bolt';
+            expect(clearOf(el).hidden).toBeFalse();
+            form.reset();
+            await Promise.resolve();
+            expect(el.value).toBe('');
+            expect(clearOf(el).hidden).toBeTrue();
+        });
     });
     it('rounds its box fully when pill is set', () => {
         const style = document.createElement('style');

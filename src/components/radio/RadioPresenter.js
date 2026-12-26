@@ -22,7 +22,7 @@ export default class RadioPresenter extends ComponentPresenter.with(
     Size,
     Value,
     Variant,
-).proxy('click') {
+).proxy('focus', 'blur', 'click') {
     static marker = 'ltc-radio';
     static styles = [surfaceStyles, styles];
 

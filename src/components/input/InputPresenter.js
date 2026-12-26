@@ -59,6 +59,7 @@ export default class InputPresenter extends ComponentPresenter.with(
         this.control.setAttribute('type', 'text');
         this.box = this.host.ownerDocument.createElement('div');
         this.box.className = 'ltc-input-box';
+        this.handleReset = () => queueMicrotask(() => this.syncClearButton());
         this.watch('clearable', () => this.updateClearButton());
     }
 
@@ -100,6 +101,19 @@ export default class InputPresenter extends ComponentPresenter.with(
         super.build();
         this.updateLabel();
         this.updateClearButton();
+    }
+
+    connected() {
+        const form = this.control.form;
+        if (form === (this.state.form ?? null)) return;
+        this.state.form?.removeEventListener('reset', this.handleReset);
+        this.state.form = form;
+        form?.addEventListener('reset', this.handleReset);
+    }
+
+    disconnected() {
+        this.state.form?.removeEventListener('reset', this.handleReset);
+        if (this.state.form) this.state.form = null;
     }
 
     updateClearButton() {

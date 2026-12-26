@@ -30,6 +30,8 @@ import RadioPresenter from './RadioPresenter.js';
  * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
  * and form.
  * @method click(): void - Checks the radio as a user's click would.
+ * @method focus(options?: FocusOptions): void - Sets focus on the radio.
+ * @method blur(): void - Removes focus from the radio.
  * @event input - The native event, emitted when the user checks the radio.
  * @event change - The native event, emitted when the user checks the radio.
  */

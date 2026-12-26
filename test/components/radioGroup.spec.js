@@ -247,4 +247,16 @@ describe('ltc-radio', () => {
         expect(group.value).toBe('b');
         expect(events).toEqual(['click', 'input', 'change']);
     });
+
+    it('focuses and blurs the native radio input', () => {
+        container = document.createElement('div');
+        container.innerHTML = '<ltc-radio value="a">A</ltc-radio>';
+        document.body.append(container);
+        const radio = container.firstElementChild;
+
+        radio.focus();
+        expect(document.activeElement).toBe(radio.control);
+        radio.blur();
+        expect(document.activeElement).not.toBe(radio.control);
+    });
 });
