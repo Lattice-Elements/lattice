@@ -1,0 +1,262 @@
+<h1>Styling &amp; Light DOM</h1>
+<p class="component-description">
+    Lattice renders native controls in light DOM for speed, standard forms, and direct CSS styling.
+    That same design means global stylesheets can reach into components unless you manage the
+    cascade. Here is the tradeoff and the three ways to handle it.
+</p>
+
+<h2 id="the-light-dom-tradeoff">The light-DOM tradeoff</h2>
+<p>
+    Shadow DOM isolates component internals from page CSS, at the cost of extra DOM overhead and
+    <code>::part()</code> indirection. Lattice makes the opposite choice: every component except
+    <a href="./shadow.html"><code>ltc-shadow</code></a> renders ordinary elements in the document
+    tree and adds its canonical class (such as <code>.ltc-button</code>) on connect.
+</p>
+<p>
+    The upside is that normal CSS selectors, forms, and developer tools work directly. The
+    tradeoff is that global CSS resets—Tailwind Preflight, Bootstrap Reboot, or bare
+    <code>button { ... }</code> rules—will also match Lattice's inner elements if they sit higher
+    in the cascade.
+</p>
+<p>
+    Lattice injects component styles lazily into <code>&lt;style data-lattice&gt;</code> under two
+    cascade layers: <code>@layer lattice.components, lattice.states;</code> (where
+    <code>lattice.states</code> handles <code>[hidden] { display: none; }</code>). Because
+    <strong>unlayered CSS beats every <code>@layer</code> rule regardless of specificity</strong>,
+    an unlayered reset or global element rule will override Lattice defaults and can even break
+    <code>hidden</code>.
+</p>
+
+<h2 id="choosing-a-strategy">Choosing a strategy</h2>
+<p>
+    Lattice supports three paths for coexisting with global CSS, ordered from simplest to most
+    isolated:
+</p>
+
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Path</th>
+                <th>Best for</th>
+                <th>How it works</th>
+                <th>Tradeoff</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="#path-1-css-layers"><strong>1. CSS <code>@layer</code></strong></a> (Recommended)</td>
+                <td>Tailwind CSS v4, Bootstrap, Normalize, and apps where you control the main CSS entry point</td>
+                <td>Declare layer order once so resets stay below <code>lattice.components</code> and utilities/overrides sit above <code>lattice.states</code></td>
+                <td>Requires CSS cascade layers (all modern evergreen browsers)</td>
+            </tr>
+            <tr>
+                <td><a href="#path-2-scoped-selectors"><strong>2. Scoped selectors</strong></a></td>
+                <td>Existing unlayered stylesheets you cannot wrap in <code>@layer</code> yet</td>
+                <td>Avoid bare tag descendants; use <code>&gt;</code> direct-child combinators, explicit classes, and <code>:not([hidden])</code></td>
+                <td>More discipline required in app CSS selectors</td>
+            </tr>
+            <tr>
+                <td><a href="#path-3-ltc-shadow"><strong>3. <code>ltc-shadow</code></strong></a> (Escape hatch)</td>
+                <td>Hostile host pages (legacy apps, CMS themes, embeddable widgets) whose global CSS you cannot control</td>
+                <td>Projects a <code>&lt;template&gt;</code> into an isolated shadow root where Lattice auto-injects its styles</td>
+                <td>Page utilities cannot style inside; native <code>&lt;form&gt;</code> submission does not cross the shadow boundary</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="path-1-css-layers">Path 1: Order stylesheets with CSS cascade layers</h2>
+<p>
+    Declaring layer order at the top of your main stylesheet is the happy path. It keeps resets
+    and base styles below Lattice while letting your utility classes and intentional overrides win
+    cleanly without <code>!important</code>.
+</p>
+
+<h3 id="tailwind-css-v4">Tailwind CSS v4</h3>
+<p>
+    Tailwind CSS v4 already places Preflight in <code>@layer base</code> and utility classes in
+    <code>@layer utilities</code>. Declare the combined layer order once before
+    <code>@import "tailwindcss";</code>:
+</p>
+
+<pre data-label="src/styles.css"><code class="language-css">/* Preflight (base) stays below Lattice; utilities win above Lattice */
+@layer theme, base, lattice.components, lattice.states, components, utilities;
+
+@import "tailwindcss";
+@import "@lattice-elements/lattice/theme/lattice-dark.css";</code></pre>
+
+<p>
+    Both halves of that line matter: placing <code>base</code> before
+    <code>lattice.components</code> stops Preflight from stripping Lattice controls, and placing
+    <code>utilities</code> after <code>lattice.states</code> ensures Tailwind utility classes can
+    override Lattice defaults even though Lattice injects <code>&lt;style data-lattice&gt;</code>
+    dynamically at runtime. See the CI-verified
+    <a href="./starter-templates.html#tailwind-layers">Tailwind CSS v4 starter template</a> for a
+    complete working setup.
+</p>
+
+<h3 id="bootstrap-and-resets">Bootstrap, Normalize, and third-party resets</h3>
+<p>
+    Unlayered third-party stylesheets—including Bootstrap Reboot, Normalize, Tailwind v3 output,
+    or legacy resets—do not need to be rewritten. Import them directly into a lower layer with
+    standard CSS <code>layer()</code> syntax:
+</p>
+
+<pre data-label="main.css"><code class="language-css">/* Declare order first — before any imports or rules */
+@layer reset, app, lattice.components, lattice.states, overrides;
+
+@import "bootstrap/dist/css/bootstrap.min.css" layer(reset);
+@import "@lattice-elements/lattice/theme/lattice-dark.css";
+
+@layer app {
+    /* Normal app styles stay below Lattice component internals */
+    .heading &gt; div { display: flex; }
+}
+
+@layer overrides {
+    /* Intentional overrides beat Lattice defaults.
+       Always guard host display rules with :not([hidden]). */
+    .ltc-view[active]:not([hidden]) {
+        display: flex;
+    }
+
+    .ltc-input &gt; .ltc-input-box {
+        background-color: var(--app-field-surface);
+        border-color: var(--app-field-border);
+    }
+}</code></pre>
+
+<div class="docs-callout">
+    <p>
+        Keep <code>overrides</code> a top-level layer: a dotted name like <code>app.overrides</code>
+        is a sublayer of <code>app</code> and stays below <code>lattice.components</code>.
+    </p>
+</div>
+
+<h3 id="tailwind-preflight-test">What happens with Tailwind Preflight</h3>
+<p>
+    We tested Lattice's core components against Tailwind CSS v4 Preflight in Chromium both without
+    and with the <code>@layer</code> order above:
+</p>
+<ul>
+    <li>
+        <strong>Unlayered Preflight (no <code>@layer</code>):</strong> Preflight's universal
+        <code>border: 0 solid; padding: 0; margin: 0;</code> and element resets for
+        <code>button</code>, <code>input</code>, <code>textarea</code>, and <code>summary</code>
+        override <code>@layer lattice.components</code>. Buttons lose their background, border,
+        radius, and padding; inputs and textareas lose borders and padding;
+        <code>ltc-details &gt; details &gt; summary</code> reverts to
+        <code>display: list-item</code>; and cards, alerts, badges, tags, and dividers collapse to
+        zero border and padding.
+    </li>
+    <li>
+        <strong>Layered Preflight (<code>@layer base</code> before <code>lattice.components</code>):</strong>
+        Every tested component (<code>ltc-button</code>, <code>ltc-input</code>,
+        <code>ltc-textarea</code>, <code>ltc-select</code>, <code>ltc-checkbox</code>,
+        <code>ltc-radio-group</code>, <code>ltc-range</code>, <code>ltc-details</code>,
+        <code>ltc-alert</code>, <code>ltc-badge</code>, <code>ltc-tag</code>,
+        <code>ltc-card</code>, <code>ltc-tabs</code>, <code>ltc-divider</code>, and
+        <code>[hidden]</code>) retains 100% of its default computed styles while still allowing
+        Tailwind utilities in <code>@layer utilities</code> to override them.
+    </li>
+</ul>
+<p>
+    Note one honest nuance: cascade layers only prevent lower layers from overriding properties
+    that Lattice explicitly sets. Inherited document defaults—such as <code>font-family</code> or
+    <code>line-height</code> on <code>html</code>—still flow into components from
+    <code>@layer base</code>, which is usually what you want for cohesive page typography.
+</p>
+
+<h2 id="path-2-scoped-selectors">Path 2: Scope unlayered selectors</h2>
+<p>
+    If you are adopting Lattice inside an existing codebase whose CSS cannot be wrapped in
+    <code>@layer</code> yet, remember that CSS specificity does not help layered rules beat
+    unlayered ones. Instead, narrow your unlayered selectors so they do not match inside Lattice
+    components:
+</p>
+<ul>
+    <li>Use direct-child combinators (<code>&gt;</code>) instead of open descendant selectors.</li>
+    <li>Target explicit classes rather than bare tags (<code>button</code>, <code>input</code>,
+        <code>label</code>, <code>div</code>, <code>span</code>, <code>summary</code>) or broad
+        <code>[role=...]</code> selectors.</li>
+    <li>Always guard host <code>display</code> rules with <code>:not([hidden])</code> so they do
+        not override <code>@layer lattice.states</code>.</li>
+</ul>
+
+<div class="code-comparison">
+    <pre data-label="Avoid (reaches into Lattice internals)"><code class="language-css">.heading div { display: flex; }
+.toolbar button { padding: 0; }
+.form-panel input { border: none; }
+ltc-view { display: flex; }</code></pre>
+    <pre data-label="Use (scoped to your own markup)"><code class="language-css">.heading &gt; div { display: flex; }
+.toolbar &gt; .action-btn { padding: 0; }
+.form-panel &gt; .legacy-input { border: none; }
+.ltc-view[active]:not([hidden]) { display: flex; }</code></pre>
+</div>
+
+<h2 id="path-3-ltc-shadow">Path 3: Isolate with ltc-shadow</h2>
+<p>
+    When you have no control over the host page's CSS—such as embedding a Lattice widget in a
+    legacy application, CMS theme, or marketing site with aggressive global rules—wrap the
+    isolated region in <a href="./shadow.html"><code>ltc-shadow</code></a>:
+</p>
+
+<pre data-label="Isolated widget"><code class="language-html">&lt;ltc-shadow class="ltc-theme-dark"&gt;
+  &lt;template&gt;
+    &lt;ltc-card variant="filled"&gt;
+      &lt;div data-slot="header"&gt;Protected from host page CSS&lt;/div&gt;
+      &lt;ltc-input label="Email" placeholder="ada@example.com"&gt;&lt;/ltc-input&gt;
+      &lt;ltc-button color="primary"&gt;Subscribe&lt;/ltc-button&gt;
+    &lt;/ltc-card&gt;
+  &lt;/template&gt;
+&lt;/ltc-shadow&gt;</code></pre>
+
+<p>
+    Lattice's style manager detects the shadow root automatically and injects
+    <code>&lt;style data-lattice&gt;</code> inside it, so Lattice components work inside
+    <code>ltc-shadow</code> with no extra setup. CSS custom properties (<code>--ltc-*</code>)
+    inherit across the shadow boundary from <code>&lt;html class="ltc-theme-dark"&gt;</code>, or
+    you can place a theme class directly on <code>&lt;ltc-shadow&gt;</code>.
+</p>
+<p>
+    Use <code>ltc-shadow</code> as a targeted boundary rather than wrapping every individual
+    control: global utility classes (like Tailwind) cannot style elements inside it, and native
+    <code>&lt;form&gt;</code> elements outside the shadow root will not submit inputs inside it.
+    See the <a href="./shadow.html">Shadow component reference</a> for a live side-by-side demo.
+</p>
+
+<h2 id="customizing-components">Customizing Lattice components</h2>
+<p>
+    Once your layer order is set, you can customize Lattice at three levels of granularity:
+</p>
+<ol>
+    <li>
+        <strong>Theme tokens:</strong> Override <code>--ltc-color-primary-*</code> or other
+        <code>--ltc-*</code> variables on <code>.ltc-theme-dark</code> /
+        <code>.ltc-theme-light</code> to rebrand every component at once.
+    </li>
+    <li>
+        <strong>Component tokens:</strong> Override component-scoped custom properties such as
+        <code>--ltc-button-*</code> or <code>--ltc-dialog-*</code> on a host or container.
+    </li>
+    <li>
+        <strong>Direct light-DOM selectors:</strong> Target inner native elements or
+        <code>[data-slot]</code> children directly inside <code>@layer overrides</code>:
+    </li>
+</ol>
+
+<pre data-label="Customizing in @layer overrides"><code class="language-css">@layer overrides {
+    .ltc-theme-dark {
+        --ltc-color-primary-600: mediumseagreen;
+    }
+
+    .ltc-button &gt; button {
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .ltc-dialog &gt; dialog {
+        max-width: 40rem;
+    }
+}</code></pre>

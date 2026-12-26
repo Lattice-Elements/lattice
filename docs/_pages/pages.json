@@ -7,6 +7,12 @@
     "scripts": ["capacity"]
   },
   {
+    "slug": "styling-and-light-dom",
+    "title": "Styling & Light DOM",
+    "description": "The light-DOM CSS tradeoff and three ways to handle global resets: CSS @layer, scoped selectors, and ltc-shadow.",
+    "group": "Guide"
+  },
+  {
     "slug": "with-frameworks",
     "title": "Using with Frameworks",
     "description": "Use Lattice custom elements with React, Vue, Svelte, and Angular, including TypeScript and editor setup.",
