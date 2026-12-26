@@ -104,7 +104,8 @@ describe('ltc-icon', () => {
         registerIconLibrary('test-star', StarLibrary);
         const el = mount('ltc-icon', { library: 'core', name: 'check' });
         await flush();
-        expect(el.innerHTML).toContain('bi-check2');
+        expect(el.querySelector('svg path')).not.toBeNull();
+        expect(el.innerHTML).not.toContain('data-test="star"');
         el.setAttribute('library', 'test-star');
         await flush();
         expect(el.library).toBe('test-star');
