@@ -5,15 +5,15 @@ description: |-
 source: |-
   <ltc-radio-group label="Alignment" value="left">
     <ltc-radio variant="button" pill value="left">
-      <ltc-icon data-slot="prefix" name="text-left"></ltc-icon>
+      <ltc-icon data-slot="prefix" name="text-align-start"></ltc-icon>
       Left
     </ltc-radio>
     <ltc-radio variant="button" pill value="center">
-      <ltc-icon data-slot="prefix" name="text-center"></ltc-icon>
+      <ltc-icon data-slot="prefix" name="text-align-center"></ltc-icon>
       Center
     </ltc-radio>
     <ltc-radio variant="button" pill value="right">
-      <ltc-icon data-slot="prefix" name="text-right"></ltc-icon>
+      <ltc-icon data-slot="prefix" name="text-align-end"></ltc-icon>
       Right
     </ltc-radio>
   </ltc-radio-group>

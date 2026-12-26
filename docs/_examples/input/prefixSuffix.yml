@@ -6,12 +6,12 @@ source: |-
   <div style="display: grid; gap: var(--ltc-spacing-medium); max-width: 300px;">
     <ltc-input size="small" placeholder="Small">
       <ltc-icon data-slot="prefix" name="search"></ltc-icon>
-      <ltc-icon data-slot="suffix" name="gear"></ltc-icon>
+      <ltc-icon data-slot="suffix" name="settings"></ltc-icon>
     </ltc-input>
     <ltc-input placeholder="Medium">
       <ltc-icon data-slot="prefix" name="search"></ltc-icon>
       <ltc-button data-slot="suffix" variant="icon" aria-label="Search settings">
-        <ltc-icon name="gear"></ltc-icon>
+        <ltc-icon name="settings"></ltc-icon>
       </ltc-button>
     </ltc-input>
     <ltc-input size="large" type="number" value="20">

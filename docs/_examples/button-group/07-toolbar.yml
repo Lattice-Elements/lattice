@@ -5,32 +5,32 @@ source: |-
   <div role="toolbar" aria-label="Text formatting" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
     <ltc-button-group label="History">
       <ltc-tooltip content="Undo">
-        <ltc-button aria-label="Undo"><ltc-icon name="arrow-counterclockwise"></ltc-icon></ltc-button>
+        <ltc-button aria-label="Undo"><ltc-icon name="rotate-ccw"></ltc-icon></ltc-button>
       </ltc-tooltip>
       <ltc-tooltip content="Redo">
-        <ltc-button aria-label="Redo"><ltc-icon name="arrow-clockwise"></ltc-icon></ltc-button>
+        <ltc-button aria-label="Redo"><ltc-icon name="rotate-cw"></ltc-icon></ltc-button>
       </ltc-tooltip>
     </ltc-button-group>
     <ltc-button-group label="Formatting">
       <ltc-tooltip content="Bold">
-        <ltc-button aria-label="Bold"><ltc-icon name="type-bold"></ltc-icon></ltc-button>
+        <ltc-button aria-label="Bold"><ltc-icon name="bold"></ltc-icon></ltc-button>
       </ltc-tooltip>
       <ltc-tooltip content="Italic">
-        <ltc-button aria-label="Italic"><ltc-icon name="type-italic"></ltc-icon></ltc-button>
+        <ltc-button aria-label="Italic"><ltc-icon name="italic"></ltc-icon></ltc-button>
       </ltc-tooltip>
       <ltc-tooltip content="Underline">
-        <ltc-button aria-label="Underline"><ltc-icon name="type-underline"></ltc-icon></ltc-button>
+        <ltc-button aria-label="Underline"><ltc-icon name="underline"></ltc-icon></ltc-button>
       </ltc-tooltip>
     </ltc-button-group>
     <ltc-button-group label="Alignment">
       <ltc-tooltip content="Align left">
-        <ltc-button aria-label="Align left"><ltc-icon name="text-left"></ltc-icon></ltc-button>
+        <ltc-button aria-label="Align left"><ltc-icon name="text-align-start"></ltc-icon></ltc-button>
       </ltc-tooltip>
       <ltc-tooltip content="Align center">
-        <ltc-button aria-label="Align center"><ltc-icon name="text-center"></ltc-icon></ltc-button>
+        <ltc-button aria-label="Align center"><ltc-icon name="text-align-center"></ltc-icon></ltc-button>
       </ltc-tooltip>
       <ltc-tooltip content="Align right">
-        <ltc-button aria-label="Align right"><ltc-icon name="text-right"></ltc-icon></ltc-button>
+        <ltc-button aria-label="Align right"><ltc-icon name="text-align-end"></ltc-icon></ltc-button>
       </ltc-tooltip>
     </ltc-button-group>
   </div>

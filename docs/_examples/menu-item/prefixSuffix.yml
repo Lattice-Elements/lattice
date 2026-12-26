@@ -8,7 +8,7 @@ source: |-
     </ltc-menu-item>
   
     <ltc-menu-item>
-      <ltc-icon data-slot="prefix" name="envelope"></ltc-icon>
+      <ltc-icon data-slot="prefix" name="mail"></ltc-icon>
       Messages
       <kbd data-slot="suffix">Ctrl+M</kbd>
     </ltc-menu-item>
@@ -16,7 +16,7 @@ source: |-
     <ltc-divider></ltc-divider>
   
     <ltc-menu-item>
-      <ltc-icon data-slot="prefix" name="gear"></ltc-icon>
+      <ltc-icon data-slot="prefix" name="settings"></ltc-icon>
       Settings
     </ltc-menu-item>
   </ltc-menu>

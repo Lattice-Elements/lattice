@@ -7,10 +7,10 @@ source: |-
     style="--ltc-progress-bar-height: 1.5rem;">50%</ltc-progress-bar>
   <div style="display: flex; gap: var(--ltc-spacing-x-small); margin-top: var(--ltc-spacing-medium);">
     <ltc-button variant="icon" aria-label="Decrease" class="progress-bar-values-less">
-      <ltc-icon name="dash-lg"></ltc-icon>
+      <ltc-icon name="minus"></ltc-icon>
     </ltc-button>
     <ltc-button variant="icon" aria-label="Increase" class="progress-bar-values-more">
-      <ltc-icon name="plus-lg"></ltc-icon>
+      <ltc-icon name="plus"></ltc-icon>
     </ltc-button>
   </div>
 

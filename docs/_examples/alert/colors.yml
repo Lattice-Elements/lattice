@@ -2,27 +2,27 @@ name: Colors
 description: Set the `color` attribute to change the alert’s color.
 source: |-
   <ltc-alert color="primary" open>
-    <ltc-icon data-slot="icon" name="info-circle"></ltc-icon>
+    <ltc-icon data-slot="icon" name="info"></ltc-icon>
     <strong>This is super informative</strong><br />
     You can tell by how pretty the alert is.
   </ltc-alert><br />
   <ltc-alert color="success" open>
-    <ltc-icon data-slot="icon" name="check2-circle"></ltc-icon>
+    <ltc-icon data-slot="icon" name="circle-check"></ltc-icon>
     <strong>Your changes have been saved</strong><br />
     You can safely exit the app now.
   </ltc-alert><br />
   <ltc-alert color="neutral" open>
-    <ltc-icon data-slot="icon" name="gear"></ltc-icon>
+    <ltc-icon data-slot="icon" name="settings"></ltc-icon>
     <strong>Your settings have been updated</strong><br />
     Settings will take effect on next login.
   </ltc-alert><br />
   <ltc-alert color="warning" open>
-    <ltc-icon data-slot="icon" name="exclamation-triangle"></ltc-icon>
+    <ltc-icon data-slot="icon" name="triangle-alert"></ltc-icon>
     <strong>Your session has ended</strong><br />
     Please login again to continue.
   </ltc-alert><br />
   <ltc-alert color="danger" open>
-    <ltc-icon data-slot="icon" name="exclamation-octagon"></ltc-icon>
+    <ltc-icon data-slot="icon" name="octagon-alert"></ltc-icon>
     <strong>Your account has been deleted</strong><br />
     We're very sorry to see you go!
   </ltc-alert>

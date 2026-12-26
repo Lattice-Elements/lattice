@@ -2,6 +2,6 @@ name: Basic
 description: A standard alert.
 source: |-
   <ltc-alert open>
-    <ltc-icon data-slot="icon" name="info-circle"></ltc-icon>
+    <ltc-icon data-slot="icon" name="info"></ltc-icon>
     This is a standard alert. You can customize its content and icon.
   </ltc-alert>

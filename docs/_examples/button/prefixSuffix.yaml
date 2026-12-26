@@ -2,15 +2,15 @@ name: Prefix and Suffix Icons
 description: Use the `prefix` and `suffix` slots to add icons.
 source: |-
   <ltc-button size="large">
-    <ltc-icon data-slot="prefix" library="core" name="check"></ltc-icon>
+    <ltc-icon data-slot="prefix" name="settings"></ltc-icon>
     Settings
   </ltc-button>
   <ltc-button size="large">
     Refresh
-    <ltc-icon data-slot="suffix" library="core" name="spinner"></ltc-icon>
+    <ltc-icon data-slot="suffix" name="rotate-ccw"></ltc-icon>
   </ltc-button>
   <ltc-button size="large">
-    <ltc-icon data-slot="prefix" library="core" name="check"></ltc-icon>
+    <ltc-icon data-slot="prefix" name="link"></ltc-icon>
     Open
-    <ltc-icon data-slot="suffix" library="core" name="check"></ltc-icon>
+    <ltc-icon data-slot="suffix" name="external-link"></ltc-icon>
   </ltc-button>

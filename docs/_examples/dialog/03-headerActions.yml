@@ -5,7 +5,7 @@ source: |-
     Lorem ipsum dolor sit amet, consectetur adipiscing elit.
     <ltc-button data-slot="header-actions" variant="icon" aria-label="Open in new window"
       class="dialog-header-actions-popout">
-      <ltc-icon name="box-arrow-up-right"></ltc-icon>
+      <ltc-icon name="external-link"></ltc-icon>
     </ltc-button>
     <ltc-button data-slot="footer" color="primary" data-dialog="close">Close</ltc-button>
   </ltc-dialog>

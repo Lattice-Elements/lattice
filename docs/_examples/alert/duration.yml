@@ -8,7 +8,7 @@ source: |-
   
     <ltc-alert color="primary" duration="3000" closable 
                style="margin-top: var(--ltc-spacing-medium);">
-      <ltc-icon data-slot="icon" name="info-circle"></ltc-icon>
+      <ltc-icon data-slot="icon" name="info"></ltc-icon>
       This alert will automatically hide itself after three seconds, unless you interact with it.
     </ltc-alert>
   </div>

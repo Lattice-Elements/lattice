@@ -2,8 +2,8 @@ name: Sizing
 description: Icons are sized relative to the current font size. Set `font-size` to resize them.
 source: |-
   <div style="display: flex; align-items: center; gap: 1rem;">
-    <ltc-icon name="gear" style="font-size: 1rem;"></ltc-icon>
-    <ltc-icon name="gear" style="font-size: 2rem;"></ltc-icon>
-    <ltc-icon name="gear" style="font-size: 3rem;"></ltc-icon>
-    <ltc-icon name="gear" style="font-size: 4rem;"></ltc-icon>
+    <ltc-icon name="settings" style="font-size: 1rem;"></ltc-icon>
+    <ltc-icon name="settings" style="font-size: 2rem;"></ltc-icon>
+    <ltc-icon name="settings" style="font-size: 3rem;"></ltc-icon>
+    <ltc-icon name="settings" style="font-size: 4rem;"></ltc-icon>
   </div>

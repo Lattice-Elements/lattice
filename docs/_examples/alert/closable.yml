@@ -2,7 +2,7 @@ name: Closable
 description: Add the `closable` attribute to show a close button that will hide the alert.
 source: |-
   <ltc-alert color="primary" open closable class="alert-closable">
-    <ltc-icon data-slot="icon" name="info-circle"></ltc-icon>
+    <ltc-icon data-slot="icon" name="info"></ltc-icon>
     You can close this alert any time!
   </ltc-alert>
 

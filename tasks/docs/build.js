@@ -67,7 +67,7 @@ const DOCS_STYLESHEET_DEST = 'build/docs/assets/docs.css';
 const COMPONENT_SNAPSHOT_OUTDIR = 'build/docs/assets/components';
 const COMPONENTS_SCRIPT_ENTRYPOINT = 'docs/_scripts/components.js';
 const COMPONENTS_SCRIPT_OUTFILE = 'build/docs/assets/lattice.js';
-const ICONS_SOURCE = 'node_modules/@shoelace-style/shoelace/dist/assets/icons';
+const ICONS_SOURCE = 'node_modules/lucide-static/icons';
 const ICONS_DEST = 'build/docs/assets/icons';
 
 const HEADING_PATTERN = /<h([123])\s+id="([^"]+)">([^<]+)<\/h[123]>/g;
@@ -287,6 +287,7 @@ async function bundleComponentsScript() {
 }
 
 async function copyIcons() {
+    await rm(ICONS_DEST, { recursive: true, force: true });
     await cp(ICONS_SOURCE, ICONS_DEST, { recursive: true });
 }
 
