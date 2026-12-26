@@ -1,5 +1,6 @@
 import '../../src/all.js';
 import geometryStyles from '../../src/theme/geometry.css';
+import typographyStyles from '../../src/theme/typography.css';
 
 describe('ltc-button', () => {
     const hosts = [];
@@ -83,6 +84,29 @@ describe('ltc-button', () => {
         expect(button.hasAttribute('pill')).toBeTrue();
         const rounded = parseFloat(getComputedStyle(controlOf(button)).borderTopLeftRadius);
         expect(rounded).toBeGreaterThan(squared);
+        style.remove();
+    });
+
+    it('keeps buttons with prefix and suffix icons on the text baseline', async () => {
+        const style = document.createElement('style');
+        style.textContent = `${geometryStyles}\n${typographyStyles}`;
+        document.head.append(style);
+        const row = mount(`<ltc-button>Plain</ltc-button>
+            <ltc-button><ltc-icon data-slot="prefix" library="core" name="check"></ltc-icon>Prefix</ltc-button>
+            <ltc-button>Suffix<ltc-icon data-slot="suffix" library="core" name="check"></ltc-icon></ltc-button>`)
+            .parentElement;
+        await new Promise(requestAnimationFrame);
+        const buttons = [...row.querySelectorAll('ltc-button')].map(controlOf);
+        const tops = buttons.map(button => button.getBoundingClientRect().top);
+
+        expect(tops[1]).toBeCloseTo(tops[0], 1);
+        expect(tops[2]).toBeCloseTo(tops[0], 1);
+        for (const button of buttons.slice(1)) {
+            const box = button.getBoundingClientRect();
+            const glyph = button.querySelector('svg').getBoundingClientRect();
+            const offset = (glyph.top + glyph.bottom) / 2 - (box.top + box.bottom) / 2;
+            expect(Math.abs(offset)).toBeLessThan(1.5);
+        }
         style.remove();
     });
 

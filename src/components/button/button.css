@@ -167,6 +167,10 @@
             display: contents;
         }
 
+        > .ltc-icon > svg {
+            vertical-align: middle;
+        }
+
         > .ltc-caret {
             flex: none;
             font-size: 0.75em;
