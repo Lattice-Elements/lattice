@@ -78,7 +78,8 @@ import SelectPresenter from './SelectPresenter.js';
  * @event input - Emitted when the user chooses, removes, or clears a value.
  * @event change - Emitted after `input` when the user chooses, removes, or clears a
  * value.
- * @event ltc-clear - Emitted when the user clears the value with the clear button.
+ * @event ltc-clear - Emitted when the clear button empties the select, before the `input`
+ * and `change` events it also fires.
  */
 class LatticeSelect extends LatticeComponent.present(SelectPresenter) {
     static defaultTagName = 'ltc-select';

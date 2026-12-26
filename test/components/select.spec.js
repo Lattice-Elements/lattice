@@ -275,7 +275,7 @@ describe('ltc-select', () => {
             expect(select.value).toBe('');
             expect(clear.hidden).toBeTrue();
             expect(select.open).toBeFalse();
-            expect(events).toEqual(['input', 'change', 'ltc-clear']);
+            expect(events).toEqual(['ltc-clear', 'input', 'change']);
         });
 
         it('does not open while disabled', () => {

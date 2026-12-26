@@ -242,8 +242,10 @@ export default class SelectPresenter extends PanelPresenter.with(
     }
 
     clear() {
-        this.commitValues([]);
+        this.selectValues([]);
         this.emit('ltc-clear');
+        this.emit('input');
+        this.emit('change');
         this.focusTrigger();
     }
 
