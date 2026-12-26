@@ -103,7 +103,7 @@ describe('component style manager', () => {
         mount(root);
 
         expect(styleElements(root).length).toBe(1);
-        expect(root.firstElementChild).toBe(styleElements(root)[0]);
+        expect(first.nextElementSibling).toBe(styleElements(root)[0]);
         expect(occurrences(
             styleElements(root)[0].textContent,
             '--ltc-test-style-probe: registered'
@@ -201,6 +201,57 @@ describe('component style manager', () => {
         root.append(override);
 
         expect(getComputedStyle(element).color).toBe('rgb(255, 0, 0)');
+    });
+
+    describe('with a consumer layer order', () => {
+        const CONSUMER_STYLES = `
+            @layer app, lattice.components, lattice.states, overrides;
+            @layer app {
+                .ltc-test-style-probe { color: rgb(255, 0, 0); opacity: 0.5; }
+            }
+            @layer overrides {
+                .ltc-test-style-probe.overridden { color: rgb(0, 255, 0); }
+                .ltc-test-style-probe.overridden[hidden] { display: flex; }
+            }`;
+
+        function createFrameDocument() {
+            const frame = document.createElement('iframe');
+            document.body.append(frame);
+            fixtures.push(frame);
+            return frame.contentDocument;
+        }
+
+        function mountWithConsumerStyles(root, styleTarget, mountTarget) {
+            const consumer = document.createElement('style');
+            consumer.textContent = CONSUMER_STYLES;
+            styleTarget.append(consumer);
+            const element = new StyleProbe();
+            mountTarget.append(element);
+            return { element, consumer, collection: styleElements(root)[0] };
+        }
+
+        function expectConsumerOrder({ element, consumer, collection }) {
+            const style = element.ownerDocument.defaultView.getComputedStyle(element);
+            expect(consumer.compareDocumentPosition(collection))
+                .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+            expect(style.opacity).toBe('0.5');
+            expect(style.color).toBe('rgb(0, 0, 255)');
+            element.hidden = true;
+            expect(style.display).toBe('none');
+            element.classList.add('overridden');
+            expect(style.color).toBe('rgb(0, 255, 0)');
+            expect(style.display).toBe('flex');
+        }
+
+        it('places consumer layers below and above its own in a document', () => {
+            const root = createFrameDocument();
+            expectConsumerOrder(mountWithConsumerStyles(root, root.head, root.body));
+        });
+
+        it('places consumer layers below and above its own in a shadow root', () => {
+            const root = createShadowRoot();
+            expectConsumerOrder(mountWithConsumerStyles(root, root, root));
+        });
     });
 
     it('adds and preserves stable component marker classes', () => {

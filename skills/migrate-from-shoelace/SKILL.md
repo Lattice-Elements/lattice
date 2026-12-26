@@ -46,11 +46,12 @@ In CSS Cascade Layers, **any unlayered rule beats every layered rule regardless 
 **Action:**
 1. Declare the layer order at the very top of the main CSS entry point (before all imports/rules):
    ```css
-   @layer app, lattice.components, lattice.states, app.overrides;
+   @layer app, lattice.components, lattice.states, overrides;
    ```
+   - Load this declaration before the first component connects. Keep `overrides` top-level: `app.overrides` is a sublayer of `app` and stays below Lattice.
    - Place normal app styles in `@layer app`.
-   - Place intentional component tweaks (field surfaces, custom widths, active view layouts) in `@layer app.overrides`.
-   - Whenever an override in `@layer app.overrides` sets `display` on a Lattice host, guard it with `:not([hidden])` (and `[active]` on `ltc-view`).
+   - Place intentional component tweaks (field surfaces, custom widths, active view layouts) in `@layer overrides`.
+   - Whenever an override in `@layer overrides` sets `display` on a Lattice host, guard it with `:not([hidden])` (and `[active]` on `ltc-view`).
 2. **If the app cannot adopt `@layer` immediately**, audit and tighten broad descendant selectors first:
    ```bash
    rg -n --glob '*.css' '\s(div|button|label|span|input|summary|\[role=)' src/
@@ -75,7 +76,7 @@ In CSS Cascade Layers, **any unlayered rule beats every layered rule regardless 
    - Replace `@shoelace-style/shoelace/dist/themes/*.css` with `lattice/theme/lattice-light.css` and `lattice/theme/lattice-dark.css`.
    - Rename `sl-theme-light` / `sl-theme-dark` (on `<html>` or `<body>`, plus test shells and theme-toggle JS) to `ltc-theme-light` / `ltc-theme-dark`.
    - Rename core tokens `--sl-*` → `--ltc-*`.
-   - Replace global `--sl-input-*` and `--sl-panel-*` overrides (omitted by Lattice) with scoped light-DOM rules in `@layer app.overrides` targeting `.ltc-input > .ltc-input-box`, `.ltc-textarea > textarea`, `.ltc-select > .ltc-select-combobox`.
+   - Replace global `--sl-input-*` and `--sl-panel-*` overrides (omitted by Lattice) with scoped light-DOM rules in `@layer overrides` targeting `.ltc-input > .ltc-input-box`, `.ltc-textarea > textarea`, `.ltc-select > .ltc-select-combobox`.
 4. **Plan icon & asset migration** (needed once `@shoelace-style/shoelace` is removed):
    - Install `bootstrap-icons` and point icon copy tasks at `node_modules/bootstrap-icons/icons`.
    - Remove `data-shoelace` attributes from HTML shells.

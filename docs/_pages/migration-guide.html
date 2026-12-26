@@ -107,14 +107,14 @@ registerIconLibrary(
 </p>
 
 <pre><code class="language-css">/* Top of main CSS entry point — before any other rules or imports */
-@layer app, lattice.components, lattice.states, app.overrides;
+@layer app, lattice.components, lattice.states, overrides;
 
 @layer app {
     /* Normal application styles lose to Lattice component internals */
     .heading &gt; div { display: flex; }
 }
 
-@layer app.overrides {
+@layer overrides {
     /* Intentional tweaks beat Lattice defaults.
        Guard host display overrides with :not([hidden]) so [hidden] keeps working. */
     .ltc-view[active]:not([hidden]) {
@@ -125,6 +125,14 @@ registerIconLibrary(
         border-color: var(--app-field-border);
     }
 }</code></pre>
+
+<p>
+    This declaration must load before the first component connects. Lattice appends its styles
+    after existing stylesheets, so your order wins; layers declared earlier without naming
+    Lattice's rank below its components. Keep <code>overrides</code> a separate top-level layer: a
+    dotted name such as <code>app.overrides</code> is a sublayer of <code>app</code> and would
+    stay below Lattice.
+</p>
 
 <h3 id="broad-descendant-selectors">Tightening broad descendant selectors</h3>
 <p>
@@ -730,7 +738,7 @@ function attachBadge(item, count) {
     <strong>No global <code>--ltc-input-*</code> or <code>--ltc-panel-*</code> tokens:</strong>
     Shoelace exposes dozens of global component tokens because shadow roots block ordinary CSS.
     Lattice omits them intentionally: style light-DOM field and panel surfaces directly inside
-    <code>@layer app.overrides</code> (see <a href="#css-layer-architecture">Recommended CSS layer
+    <code>@layer overrides</code> (see <a href="#css-layer-architecture">Recommended CSS layer
     architecture</a>), and read your own app variables for shared surface colors.
 </p>
 
@@ -778,7 +786,7 @@ function attachBadge(item, count) {
 </p>
 <ol>
     <li><strong>Capture baseline:</strong> Record passing unit/E2E test results and dark + light theme screenshots of representative screens before editing.</li>
-    <li><strong>CSS layer setup and selector audit:</strong> Declare <code>@layer app, lattice.components, lattice.states, app.overrides;</code> and tighten broad descendant selectors.</li>
+    <li><strong>CSS layer setup and selector audit:</strong> Declare <code>@layer app, lattice.components, lattice.states, overrides;</code> and tighten broad descendant selectors.</li>
     <li><strong>Foundation:</strong> Install <code>lattice</code>, add explicit <code>register(...)</code> + <code>UrlIconLibrary</code> setup, switch <code>.sl-theme-*</code> &rarr; <code>.ltc-theme-*</code>, and migrate <code>--sl-*</code> tokens.</li>
     <li><strong>Shared form-field wrappers:</strong> Convert shared field components (inputs, selects, checkboxes, switches, radios, textareas) first — this updates a large fraction of the UI in one step.</li>
     <li><strong>High-leverage simplifications and navigation:</strong> Convert dialogs (removing Shoelace workarounds), replace hand-rolled nested-menu dropdowns with <code>ltc-select</code> <code>MenuMode</code>, migrate tabs to <code>ltc-tabs</code> + <code>ltc-router</code>, and convert trees to value-based <code>ltc-tree</code>.</li>

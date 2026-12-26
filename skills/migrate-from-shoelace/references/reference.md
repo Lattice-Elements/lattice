@@ -106,7 +106,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 ## 4. Design Tokens
 
 - **Prefix swap (`--sl-*` → `--ltc-*`)**: `--ltc-color-*`, `--ltc-spacing-*`, `--ltc-border-radius-*`, `--ltc-font-*`, `--ltc-line-height-*`, `--ltc-letter-spacing-*`, `--ltc-transition-*`, `--ltc-shadow-*`, `--ltc-overlay-background-color`, `--ltc-focus-ring-*`, `--ltc-focus-shadow`.
-- **Omitted global tokens**: `--sl-input-*` and `--sl-panel-*` do not exist. Style `.ltc-input > .ltc-input-box`, `.ltc-textarea > textarea`, and `.ltc-select > .ltc-select-combobox` directly in `@layer app.overrides`.
+- **Omitted global tokens**: `--sl-input-*` and `--sl-panel-*` do not exist. Style `.ltc-input > .ltc-input-box`, `.ltc-textarea > textarea`, and `.ltc-select > .ltc-select-combobox` directly in `@layer overrides`.
 - **Component-scoped tokens**:
   - `ltc-card`: `--ltc-card-padding`, `--ltc-card-background`, `--ltc-card-border-color`, `--ltc-card-border-radius`, `--ltc-card-gap`.
   - `ltc-progress-bar`: `--ltc-progress-bar-height`, `--ltc-progress-bar-indicator-color`, `--ltc-progress-bar-track-color`, `--ltc-progress-bar-label-color`.

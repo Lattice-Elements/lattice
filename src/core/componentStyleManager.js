@@ -10,7 +10,7 @@ function createStyleCollection(element, root) {
     styleElement.dataset.lattice = '';
     styleElement.append(LAYER_ORDER);
     const target = root === element.ownerDocument ? root.head : root;
-    target.prepend(styleElement);
+    target.append(styleElement);
     const styleEntry = { styleElement, styles: new Set() };
     styleCollections.set(root, styleEntry);
     return styleEntry;

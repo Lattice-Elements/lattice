@@ -56,7 +56,7 @@ describe('ltc-shadow', () => {
         const button = root.querySelector('ltc-button');
 
         expect(styles.length).toBe(1);
-        expect(root.firstElementChild).toBe(style);
+        expect(root.lastElementChild).toBe(style);
         expect(style.textContent).toContain('.ltc-card');
         expect(style.textContent).toContain('.ltc-button');
         expect(root.querySelector('link[rel="stylesheet"]')).toBeNull();
