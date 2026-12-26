@@ -16,7 +16,7 @@
  * since GitHub Pages cannot serve the sibling dist/ directory.
  */
 
-import { copyFile, cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import hljs from 'highlight.js/lib/core';
@@ -291,7 +291,14 @@ async function copyIcons() {
 }
 
 async function copyCapacityResults() {
-    await copyFile(CAPACITY_RESULTS_SOURCE, CAPACITY_RESULTS_DEST);
+    await rm(CAPACITY_RESULTS_DEST, { force: true });
+    try {
+        await copyFile(CAPACITY_RESULTS_SOURCE, CAPACITY_RESULTS_DEST);
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        console.warn(`[docs] ${CAPACITY_RESULTS_SOURCE} is missing; `
+            + 'benchmark charts will be unavailable');
+    }
 }
 
 async function copyHighlightLicense() {
