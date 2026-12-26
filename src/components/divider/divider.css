@@ -3,14 +3,14 @@
         display: inline-block;
         height: 100%;
         border-left: solid var(--ltc-divider-width, 1px)
-            var(--ltc-divider-color, var(--ltc-color-neutral-400));
+            var(--ltc-divider-color, var(--ltc-color-neutral-200));
         margin: 0 var(--ltc-divider-spacing, var(--ltc-spacing-medium));
     }
 
     &:not([vertical]) {
         display: block;
         border-top: solid var(--ltc-divider-width, 1px)
-            var(--ltc-divider-color, var(--ltc-color-neutral-400));
+            var(--ltc-divider-color, var(--ltc-color-neutral-200));
         margin: var(--ltc-divider-spacing, var(--ltc-spacing-medium)) 0;
     }
 }

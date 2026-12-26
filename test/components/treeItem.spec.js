@@ -245,6 +245,18 @@ describe('ltc-tree-item', () => {
         expect(leaf.hasAttribute('selected')).toBeFalse();
     });
 
+    it('scales its row height with the font size', () => {
+        const leaf = item();
+        leaf.text = 'Leaf';
+        mount(leaf);
+        const rowHeight = () => leaf.getBoundingClientRect().height;
+        leaf.style.fontSize = '10px';
+        const small = rowHeight();
+        leaf.style.fontSize = '20px';
+
+        expect(rowHeight() / small).toBeCloseTo(2, 0);
+    });
+
     it('uses expanded for both branch visibility and chevron activation', () => {
         const parent = item();
         parent.append(item());

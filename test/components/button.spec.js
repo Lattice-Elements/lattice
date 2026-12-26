@@ -105,7 +105,7 @@ describe('ltc-button', () => {
             const box = button.getBoundingClientRect();
             const glyph = button.querySelector('svg').getBoundingClientRect();
             const offset = (glyph.top + glyph.bottom) / 2 - (box.top + box.bottom) / 2;
-            expect(Math.abs(offset)).toBeLessThan(1.5);
+            expect(Math.abs(offset)).toBeLessThan(0.5);
         }
         style.remove();
     });
@@ -125,7 +125,7 @@ describe('ltc-button', () => {
             --ltc-color-primary-600: rgb(0, 0, 2);
             --ltc-color-primary-500: rgb(0, 0, 3);
             --ltc-color-danger-600: rgb(0, 0, 4);
-            --ltc-color-neutral-300: rgb(0, 0, 5);
+            --ltc-color-neutral-400: rgb(0, 0, 5);
             --ltc-color-neutral-700: rgb(0, 0, 6);
             --ltc-color-primary-50: rgb(0, 0, 7);
             --ltc-color-primary-300: rgb(0, 0, 8);

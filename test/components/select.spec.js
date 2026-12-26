@@ -1,4 +1,5 @@
 import '../../src/all.js';
+import geometryStyles from '../../src/theme/geometry.css';
 
 function press(target, key) {
     const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
@@ -520,6 +521,28 @@ describe('ltc-select', () => {
             expect(options(select).length).toBe(2);
             expect(displayText(select)).toBe('Stone');
         });
+    });
+
+    it('highlights a single choice and marks multiple choices with a check', () => {
+        const single = mount('value="gold"');
+        const multiple = mount('multiple value="gold"');
+        const [singleChoice, multipleChoice] = [single, multiple]
+            .map(select => select.querySelector('ltc-option[value="gold"]'));
+        const markerDisplay = option => getComputedStyle(option, '::before').display;
+        const paddingStart = option => parseFloat(getComputedStyle(option).paddingLeft);
+        const theme = document.createElement('style');
+        theme.textContent = geometryStyles;
+        single.before(theme);
+        for (const select of [single, multiple]) {
+            select.style.setProperty('--ltc-color-primary-100', 'rgb(1, 2, 3)');
+            select.querySelector('.ltc-popup').active = true;
+        }
+
+        expect(markerDisplay(singleChoice)).toBe('none');
+        expect(getComputedStyle(singleChoice).backgroundColor).toBe('rgb(1, 2, 3)');
+        expect(markerDisplay(multipleChoice)).not.toBe('none');
+        expect(getComputedStyle(multipleChoice).backgroundColor).not.toBe('rgb(1, 2, 3)');
+        expect(paddingStart(singleChoice)).toBeLessThan(paddingStart(multipleChoice));
     });
 
     it('applies focus ring styling when focused by pointer or opened', () => {

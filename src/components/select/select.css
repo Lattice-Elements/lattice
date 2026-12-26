@@ -210,6 +210,27 @@
         }
     }
 
+    /* single choice */
+    &:not([multiple]) :is(.ltc-option, .ltc-menu-item) {
+        &:not([loading]) {
+            padding-inline-start: var(--ltc-spacing-small);
+        }
+
+        &::before {
+            display: none;
+        }
+
+        &:is([selected], [checked], :has(.ltc-menu-item[checked])):not(:focus-visible) {
+            background-color: var(--ltc-color-primary-100);
+            color: var(--ltc-color-primary-700);
+
+            &:hover,
+            &[current] {
+                background-color: var(--ltc-color-primary-200);
+            }
+        }
+    }
+
     /* states */
     &[disabled],
     &:disabled {

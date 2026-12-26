@@ -4,8 +4,20 @@
     align-items: flex-start;
     gap: var(--ltc-spacing-3x-small);
 
+    &[size="small"] {
+        --ltc-radio-font-size: var(--ltc-font-size-small);
+    }
+
+    &[size="medium"], &:not([size]) {
+        --ltc-radio-font-size: var(--ltc-font-size-medium);
+    }
+
+    &[size="large"] {
+        --ltc-radio-font-size: var(--ltc-font-size-large);
+    }
+
     > [data-slot="label"] {
-        font-size: var(--ltc-button-font-size);
+        font-size: var(--ltc-radio-font-size);
 
         &[hidden] {
             display: none;

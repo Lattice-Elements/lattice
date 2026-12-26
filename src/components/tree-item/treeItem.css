@@ -6,7 +6,7 @@
     > [data-slot="body"] {
         border-inline-start: 3px solid transparent;
         position: relative;
-        padding-top: 2px;
+        padding-block: 0.3em;
         padding-inline-start: calc(
                 var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em) + 2em
         );
@@ -14,13 +14,13 @@
         > [name="chevron-right"] {
             position: absolute;
             inset-inline-start: calc(var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em));
-            inset-block-start: 0;
+            inset-block: 0;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             box-sizing: border-box;
             inline-size: 2em;
-            block-size: 1lh;
+            block-size: auto;
             padding-inline: 0.5em;
             cursor: pointer;
 

@@ -1,3 +1,17 @@
+.ltc-radio:not(:where(.ltc-radio-group *)) {
+    &[size="small"] {
+        --ltc-radio-font-size: var(--ltc-font-size-small);
+    }
+
+    &[size="medium"], &:not([size]) {
+        --ltc-radio-font-size: var(--ltc-font-size-medium);
+    }
+
+    &[size="large"] {
+        --ltc-radio-font-size: var(--ltc-font-size-large);
+    }
+}
+
 .ltc-radio {
     display: block;
 
@@ -5,7 +19,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5em;
-        font-size: var(--ltc-button-font-size);
+        font-size: var(--ltc-radio-font-size);
         cursor: pointer;
         user-select: none;
     }

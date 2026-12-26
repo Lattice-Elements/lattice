@@ -3,21 +3,24 @@
 .ltc-radio:not(:where(.ltc-radio-group *)) {
     &[size="small"] {
         --ltc-button-height: 1.875rem;
-        --ltc-button-font-size: var(--ltc-font-size-small);
+        --ltc-button-font-size: var(--ltc-font-size-x-small);
+        --ltc-button-gap: var(--ltc-spacing-x-small);
         --ltc-button-spacing: var(--ltc-spacing-small);
         --ltc-button-radius: var(--ltc-border-radius-medium);
     }
 
     &[size="medium"], &:not([size]) {
         --ltc-button-height: 2.5rem;
-        --ltc-button-font-size: var(--ltc-font-size-medium);
+        --ltc-button-font-size: var(--ltc-font-size-small);
+        --ltc-button-gap: var(--ltc-spacing-small);
         --ltc-button-spacing: var(--ltc-spacing-medium);
         --ltc-button-radius: var(--ltc-border-radius-medium);
     }
 
     &[size="large"] {
         --ltc-button-height: 3.125rem;
-        --ltc-button-font-size: var(--ltc-font-size-large);
+        --ltc-button-font-size: var(--ltc-font-size-medium);
+        --ltc-button-gap: var(--ltc-spacing-small);
         --ltc-button-spacing: var(--ltc-spacing-large);
         --ltc-button-radius: var(--ltc-border-radius-medium);
     }
@@ -25,7 +28,7 @@
 
 .ltc-button:is([color="default"], :not([color])),
 .ltc-radio[variant="button"] {
-    --ltc-button-border-color: var(--ltc-color-neutral-300);
+    --ltc-button-border-color: var(--ltc-color-neutral-400);
     --ltc-button-background-color: var(--ltc-color-neutral-0);
     --ltc-button-font-color: var(--ltc-color-neutral-700);
     --ltc-button-hover-color: var(--ltc-color-primary-50);
@@ -53,7 +56,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--ltc-spacing-2x-small, 0.375rem);
+    gap: var(--ltc-button-gap);
     min-width: 0;
     max-width: 100%;
     flex: 1;
@@ -68,4 +71,22 @@
     white-space: nowrap;
     user-select: none;
     -webkit-user-select: none;
+
+    > .ltc-icon {
+        flex: none;
+    }
+
+    &:has(> [data-slot="prefix"]) {
+        padding-inline-start: var(--ltc-button-gap);
+
+        &::before {
+            content: '\200b';
+            inline-size: 0;
+            margin-inline-end: calc(-1 * var(--ltc-button-gap));
+        }
+    }
+
+    &:has(> :is([data-slot="suffix"], .ltc-caret)) {
+        padding-inline-end: var(--ltc-button-gap);
+    }
 }
