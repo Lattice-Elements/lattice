@@ -202,6 +202,7 @@
             line-height: var(--ltc-line-height-dense);
             white-space: nowrap;
             pointer-events: none;
+            user-select: none;
             opacity: 0;
             transition: var(--ltc-transition-fast) opacity;
 

@@ -172,6 +172,16 @@ describe('ltc-range', () => {
         expect(tooltipOf(el).textContent).toBe('60%');
     });
 
+    it('keeps the tooltip out of a text selection that spans the range', () => {
+        const el = mount('<ltc-range label="Volume" value="47"></ltc-range>');
+        el.focus();
+        getSelection().selectAllChildren(el.parentElement);
+
+        expect(getSelection().toString()).toContain('Volume');
+        expect(getSelection().toString()).not.toContain('47');
+        getSelection().removeAllRanges();
+    });
+
     it('never creates a tooltip when tooltip is none', () => {
         const el = mount('<ltc-range tooltip="none"></ltc-range>');
 
