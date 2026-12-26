@@ -545,6 +545,20 @@ describe('ltc-select', () => {
         expect(paddingStart(singleChoice)).toBeLessThan(paddingStart(multipleChoice));
     });
 
+    it('centers the placeholder of an empty tags select', () => {
+        const select = mount('multiple tags size="small" placeholder="No selection"');
+        const theme = document.createElement('style');
+        theme.textContent = geometryStyles;
+        select.before(theme);
+        const center = element => {
+            const { top, bottom } = element.getBoundingClientRect();
+            return (top + bottom) / 2;
+        };
+        const display = select.querySelector('.ltc-select-display');
+
+        expect(Math.abs(center(display) - center(combobox(select)))).toBeLessThan(0.5);
+    });
+
     it('applies focus ring styling when focused by pointer or opened', () => {
         const select = mount();
         const trigger = combobox(select);

@@ -139,6 +139,10 @@
             cursor: inherit;
             appearance: none;
 
+            &::placeholder {
+                color: var(--ltc-color-neutral-500);
+            }
+
             &:focus-visible, &:active, &:focus {
                 outline: none;
             }

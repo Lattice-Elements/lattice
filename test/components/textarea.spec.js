@@ -39,6 +39,13 @@ describe('ltc-textarea', () => {
         });
     }
 
+    it('draws placeholder text in the shared placeholder color', () => {
+        const el = mount('<ltc-textarea placeholder="Search"></ltc-textarea>');
+        el.style.setProperty('--ltc-color-neutral-500', 'rgb(1, 2, 3)');
+        const style = getComputedStyle(el.querySelector('textarea'), '::placeholder');
+        expect(style.color).toBe('rgb(1, 2, 3)');
+    });
+
     it('builds a label, a textarea, and help text in order', () => {
         const el = mount(`<ltc-textarea id="notes" label="Notes">
             <span data-slot="help-text">Visible to the team.</span>

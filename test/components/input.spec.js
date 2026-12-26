@@ -27,6 +27,13 @@ describe('ltc-input', () => {
         return el.querySelector('input');
     }
 
+    it('draws placeholder text in the shared placeholder color', () => {
+        const el = mount({ placeholder: 'Search' });
+        el.style.setProperty('--ltc-color-neutral-500', 'rgb(1, 2, 3)');
+        const style = getComputedStyle(el.querySelector('input'), '::placeholder');
+        expect(style.color).toBe('rgb(1, 2, 3)');
+    });
+
     it('builds separate associated label, control, and help-text items', () => {
         const el = document.createElement('ltc-input');
         el.id = 'account-email';

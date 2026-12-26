@@ -125,6 +125,10 @@
                 var(--ltc-transition-fast) box-shadow,
                 var(--ltc-transition-fast) background-color;
 
+        &::placeholder {
+            color: var(--ltc-color-neutral-500);
+        }
+
         &:focus {
             border-color: var(--ltc-color-primary-600);
             box-shadow: var(--ltc-focus-shadow);
