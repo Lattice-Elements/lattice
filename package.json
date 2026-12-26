@@ -98,6 +98,7 @@
     "test:docs": "node tasks/docs/test.js",
     "review:docs": "node tasks/docs/review.js",
     "bench": "node tasks/bench.js",
+    "bench:compare": "node tasks/bench-compare.js",
     "bench:install": "npm ci --prefix bench",
     "bench:capacity": "node tasks/capacity.js",
     "bench:capacity:summary": "node tasks/capacity-summary.js",

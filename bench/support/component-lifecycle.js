@@ -2,10 +2,18 @@ function assert(condition, message) {
     if (!condition) throw new Error(message);
 }
 
+function customElementTags(markup) {
+    const template = document.createElement('template');
+    template.innerHTML = markup;
+    const names = [...template.content.querySelectorAll('*')].map(element => element.localName);
+    return [...new Set(names.filter(name => name.includes('-')))];
+}
+
 export function componentLifecycle(component, implementation, fixture) {
     const id = `${component}/${implementation}`;
     const label = fixture.variant ? `${id} ${fixture.variant}` : id;
     const batchSize = fixture.batchSize ?? 50;
+    const requires = customElementTags(fixture.markup);
 
     async function setup() {
         const host = fixture.createHost?.() ?? document.createElement('div');
@@ -61,6 +69,7 @@ export function componentLifecycle(component, implementation, fixture) {
         metric: 'settled latency',
         operationsPerRun: 1,
         iterations: fixture.latencyIterations ?? fixture.iterations ?? 1,
+        requires,
         setup,
         run: run(1),
         teardown
@@ -72,6 +81,7 @@ export function componentLifecycle(component, implementation, fixture) {
             batchSize,
             operationsPerRun: batchSize,
             iterations: fixture.throughputIterations ?? 1,
+            requires,
             setup,
             run: run(batchSize),
             teardown

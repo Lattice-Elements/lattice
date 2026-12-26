@@ -10,6 +10,10 @@ function isFunction(value) {
     return typeof value === 'function';
 }
 
+function isStringArray(value) {
+    return Array.isArray(value) && value.every(isNonEmptyString);
+}
+
 function optional(check) {
     return value => value === undefined || check(value);
 }
@@ -23,6 +27,7 @@ const SCENARIO_CONTRACT = {
     metric: optional(isNonEmptyString),
     setup: optional(isFunction),
     teardown: optional(isFunction),
+    requires: optional(isStringArray),
 };
 
 function isScenario(scenario) {
@@ -39,17 +44,25 @@ function validateScenarios(scenarios) {
     }
 }
 
-function selectScenarios(scenarios, filter) {
-    const selected = scenarios.filter(({ scenario }) => {
-        return scenario.name.includes(filter);
-    });
-    if (!selected.length)
-        throw new Error(`No benchmark scenarios match ${JSON.stringify(filter)}`);
+function scenarioMatcher(config) {
+    if (!config.names) return scenario => scenario.name.includes(config.filter);
+    const names = new Set(config.names);
+    return scenario => names.has(scenario.name);
+}
+
+function selectScenarios(scenarios, config) {
+    const matches = scenarioMatcher(config);
+    const selected = scenarios.filter(({ scenario }) => matches(scenario));
+    if (!selected.length) {
+        const selection = config.names ?? config.filter;
+        throw new Error(`No benchmark scenarios match ${JSON.stringify(selection)}`);
+    }
     return selected;
 }
 
 function planScenario(scenario, config) {
     const iterations = config.iterations
+        ?? config.iterationPlan?.[scenario.name]
         ?? scenario.iterations
         ?? config.defaultIterations;
     const operationsPerRun = scenario.operationsPerRun ?? 1;
@@ -67,6 +80,12 @@ async function repeat(scenario, context, iterations) {
         await scenario.run(context);
 }
 
+async function timeBatch(scenario, context, iterations) {
+    const start = performance.now();
+    await repeat(scenario, context, iterations);
+    return performance.now() - start;
+}
+
 async function measure(scenario, context, plan, config) {
     for (let batch = 0; batch < config.warmup; batch++)
         await repeat(scenario, context, plan.iterations);
@@ -79,25 +98,56 @@ async function measure(scenario, context, plan, config) {
     return rawSamples;
 }
 
-async function runScenario({ scenario, file }, config) {
-    const plan = planScenario(scenario, config);
+async function withContext(scenario, use) {
     let context;
     try {
         context = await scenario.setup?.();
-        const rawSamples = await measure(scenario, context, plan, config);
-        return {
-            name: scenario.name,
-            file,
-            metric: scenario.metric ?? 'operation',
-            batchSize: scenario.batchSize,
-            iterations: plan.iterations,
-            operationsPerRun: plan.operationsPerRun,
-            operations: plan.operations,
-            iterationsOverridden: isIterationOverride(scenario, config),
-            rawSamples
-        };
+        return await use(context);
     } finally {
         await scenario.teardown?.(context);
+    }
+}
+
+async function runScenario({ scenario, file }, config) {
+    const plan = planScenario(scenario, config);
+    const rawSamples = await withContext(scenario, context => {
+        return measure(scenario, context, plan, config);
+    });
+    return {
+        name: scenario.name,
+        file,
+        metric: scenario.metric ?? 'operation',
+        batchSize: scenario.batchSize,
+        iterations: plan.iterations,
+        operationsPerRun: plan.operationsPerRun,
+        operations: plan.operations,
+        iterationsOverridden: isIterationOverride(scenario, config),
+        rawSamples
+    };
+}
+
+function withTimeout(promise, timeout, name) {
+    let timer;
+    const expired = new Promise((_, reject) => {
+        timer = setTimeout(() => {
+            reject(new Error(`${name} timed out after ${timeout} ms`));
+        }, timeout);
+    });
+    return Promise.race([promise, expired]).finally(() => clearTimeout(timer));
+}
+
+function assertDefined(scenario) {
+    const missing = (scenario.requires ?? []).filter(tag => !customElements.get(tag));
+    if (missing.length) throw new Error(`Requires undefined ${missing.join(', ')}`);
+}
+
+async function runScenarioTolerantly(entry, config) {
+    const { name } = entry.scenario;
+    try {
+        assertDefined(entry.scenario);
+        return await withTimeout(runScenario(entry, config), config.scenarioTimeout, name);
+    } catch (error) {
+        return { name, file: entry.file, error: String(error?.message ?? error) };
     }
 }
 
@@ -112,8 +162,37 @@ function describeEnvironment() {
 
 export async function runBenchmarks(scenarios, config) {
     validateScenarios(scenarios);
+    const run = config.tolerateErrors ? runScenarioTolerantly : runScenario;
     const results = [];
-    for (const entry of selectScenarios(scenarios, config.filter))
-        results.push(await runScenario(entry, config));
+    for (const entry of selectScenarios(scenarios, config))
+        results.push(await run(entry, config));
     return { results, environment: describeEnvironment() };
+}
+
+async function growIterations(scenario, context, start, config) {
+    let iterations = start;
+    let elapsed = await timeBatch(scenario, context, iterations);
+    while (elapsed < config.targetSampleMs / 4 && iterations < config.maxIterations) {
+        iterations = Math.min(iterations * 10, config.maxIterations);
+        elapsed = await timeBatch(scenario, context, iterations);
+    }
+    return { iterations, elapsed };
+}
+
+async function calibrateScenario(scenario, config) {
+    const start = planScenario(scenario, config).iterations;
+    return withContext(scenario, async context => {
+        await repeat(scenario, context, start);
+        const { iterations, elapsed } = await growIterations(scenario, context, start, config);
+        const scaled = Math.ceil(iterations * config.targetSampleMs / Math.max(elapsed, 0.001));
+        return Math.min(Math.max(scaled, start), config.maxIterations);
+    });
+}
+
+export async function calibrateBenchmarks(scenarios, config) {
+    validateScenarios(scenarios);
+    const plan = {};
+    for (const { scenario } of selectScenarios(scenarios, config))
+        plan[scenario.name] = await calibrateScenario(scenario, config);
+    return plan;
 }

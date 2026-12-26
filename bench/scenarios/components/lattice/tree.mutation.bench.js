@@ -4,6 +4,7 @@ export default [1, 16, 32].map(depth => ({
     name: `components/tree/lattice leaf remove-append depth-${depth}`,
     metric: 'settled remove-append round trip',
     iterations: 20,
+    requires: ['ltc-tree', 'ltc-tree-item'],
     async setup() {
         const container = document.createElement('div');
         container.innerHTML = treeMarkup(depth, true);

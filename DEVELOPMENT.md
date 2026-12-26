@@ -209,7 +209,42 @@ and mean, median, minimum, maximum, and nearest-rank p95 in normalized
 milliseconds per operation. `benchmark-results/results.json` contains those
 statistics, raw samples, configuration, scenario metadata, timestamps, and
 environment metadata. Scenario errors and timeouts fail the command. Timings
-are informational, without noisy shared-runner performance thresholds.
+from `npm run bench` are informational; regressions are gated by the
+comparison below.
+
+### Regression comparison
+
+```sh
+npm run bench:compare
+npm run bench:compare -- --base master
+npm run bench:compare -- --base HEAD~3 --filter components/tree
+```
+
+The comparison measures the working tree's Lattice scenarios against the `src/`
+of `--base` (default `HEAD`) in the same session, so machine speed and drift
+affect both sides equally. It extracts the base `src/` into
+`build/bench-base/<commit>/` and bundles the working tree's scenarios and
+fixtures against it, so only the library differs. Comparison libraries are never
+included.
+
+It first calibrates each scenario on the working tree so one sample takes about
+`--target-ms` (20 ms), avoiding timer-resolution noise, and uses the same
+iteration counts on both sides. It then runs `--rounds` (4) alternating base and
+head passes of `--samples` (5) samples each, in fresh browsers. A scenario is a
+regression when the head median is more than `--threshold` (0.25) slower and a
+one-sided Mann-Whitney U test gives p < `--alpha` (0.01). Flagged scenarios are
+re-run, and only regressions that reproduce are reported as confirmed; confirmed
+regressions fail the command unless `--warn` is passed.
+
+On the base side, a scenario that throws, times out, or `requires` a custom
+element the base does not define is reported as having no baseline rather than
+failing. Lifecycle scenarios derive `requires` from their fixture markup; other
+scenarios may list the tags they need. When a change alters a fixture, both sides
+run the altered fixture, which may exercise APIs the base handles differently.
+
+The console and `benchmark-results/compare.json` contain every comparison and
+its raw samples. Under GitHub Actions the command also writes a job summary and
+annotates confirmed regressions.
 
 ### Capacity benchmarks
 
@@ -276,8 +311,10 @@ runs near the configured time threshold.
 Separate GitHub Actions workflows run unit tests with coverage and benchmarks
 on pushes, pull requests, and manual dispatch. Both use Node.js 22 and Chromium,
 and upload their respective reports as workflow artifacts. On pushes and pull
-requests the benchmark workflow runs a one-sample smoke pass that only checks
-every scenario still runs; shared runners are too noisy for useful timings. The
-full benchmark suite runs on manual dispatch. A third workflow publishes
+requests the benchmark workflow runs a one-sample smoke pass of the Lattice
+scenarios, then `npm run bench:compare` against the pull request's base or the
+push's previous commit. The comparison currently runs with `--warn`, so
+regressions annotate the run without failing it. The full benchmark suite,
+including comparison libraries, runs on manual dispatch. A third workflow publishes
 the docs; see [Publishing](#publishing). Generated reports,
 build outputs, and dependencies are ignored by Git.

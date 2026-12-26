@@ -20,3 +20,7 @@ export function selectRunnable(files) {
     }
     return runnable;
 }
+
+export function selectLattice(files) {
+    return files.filter(file => !needsComparisonLibrary(file));
+}

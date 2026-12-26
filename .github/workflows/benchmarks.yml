@@ -9,23 +9,46 @@ permissions:
   contents: read
 
 jobs:
-  smoke:
+  regression:
     if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            bench/package-lock.json
       - run: npm ci
-      - run: npm run bench:install
       - run: npx playwright install --with-deps chromium
-      - run: npm run bench -- --samples 1 --warmup 0 --timeout 300000
+      - name: Smoke test Lattice benchmarks
+        run: npm run bench -- --samples 1 --warmup 0 --timeout 300000
+      - name: Select comparison base
+        id: base
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base="$BEFORE"
+          if [ "$EVENT_NAME" = pull_request ]; then base="$(git rev-parse HEAD^1)"; fi
+          if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            echo "::notice title=Benchmark comparison skipped::No base commit is available."
+            exit 0
+          fi
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+      - name: Compare with base
+        if: steps.base.outputs.sha
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+        run: npm run bench:compare -- --base "$BASE_SHA" --warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-comparison
+          path: benchmark-results/
+          if-no-files-found: warn
 
   full:
     if: github.event_name == 'workflow_dispatch'

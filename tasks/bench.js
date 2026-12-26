@@ -1,11 +1,11 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve, relative } from 'node:path';
+import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { selectRunnable } from './benchmark-targets.js';
-import { discover, withBrowser } from './browser.js';
+import { discover } from './browser.js';
+import { buildBenchmarkSource, callBenchmarks } from './benchmark-suite.js';
 
 const INTEGER_PATTERN = /^\d+$/;
-const RUNNER_PATH = resolve('bench/support/benchmark-runner.js');
 
 function parseInteger(name, raw, minimum) {
     const value = Number(raw);
@@ -38,33 +38,11 @@ function parseConfig() {
     return { config, timeout };
 }
 
-function buildSource(files) {
-    const imports = files.map((file, index) => {
-        return `import * as scenario${index} from ${JSON.stringify(file)};`;
-    });
-    const entries = files.map((file, index) => {
-        const path = JSON.stringify(relative(process.cwd(), file));
-        return `{ exported: scenario${index}.default, file: ${path} }`;
-    });
-    return [
-        `import { runBenchmarks } from ${JSON.stringify(RUNNER_PATH)};`,
-        ...imports,
-        `const scenarios = [${entries.join(',')}].flatMap(({ exported, file }) => {`,
-        '    const list = Array.isArray(exported) ? exported : [exported];',
-        '    return list.map(scenario => ({ scenario, file }));',
-        '});',
-        'globalThis.runBenchmarks = config => runBenchmarks(scenarios, config);',
-    ].join('\n');
-}
-
 async function runInBrowser(source, config, timeout) {
-    return withBrowser({ source, timeout }, async page => {
-        const data = await page.evaluate(options => {
-            return globalThis.runBenchmarks(options);
-        }, config);
-        data.environment.browserVersion = page.context().browser().version();
-        return data;
-    });
+    const browser = { source, timeout };
+    const { data, browserVersion } = await callBenchmarks(browser, 'run', config);
+    data.environment.browserVersion = browserVersion;
+    return data;
 }
 
 function median(sorted) {
@@ -147,7 +125,7 @@ async function main() {
     const files = selectRunnable(await discover('bench/scenarios', '.bench.js'));
     if (!files.length) throw new Error('No benchmark scenarios found');
     const startedAt = new Date().toISOString();
-    const result = await runInBrowser(buildSource(files), config, timeout);
+    const result = await runInBrowser(buildBenchmarkSource(files), config, timeout);
     for (const entry of result.results)
         summarize(entry);
     await writeReport(result, config, startedAt);
