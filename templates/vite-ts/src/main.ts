@@ -71,9 +71,7 @@ roleSelect.addEventListener('change', () => {
 form.addEventListener('submit', (event) => {
     event.preventDefault();
     const profile = currentProfile();
-    statusAlert.querySelector('[data-slot="body"]')?.replaceChildren(
-        `Saved ${profile.name} (${ROLE_LABELS[profile.role] ?? profile.role}).`,
-    );
+    statusAlert.text = `Saved ${profile.name} (${ROLE_LABELS[profile.role] ?? profile.role}).`;
     statusAlert.show();
 });
 

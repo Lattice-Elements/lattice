@@ -18,8 +18,6 @@ const alert = document.querySelector('#invite-alert');
 form.addEventListener('submit', (event) => {
     event.preventDefault();
     const email = emailInput.value.trim() || 'grace@example.com';
-    alert.querySelector('[data-slot="body"]')?.replaceChildren(
-        `Invitation queued for ${email}.`,
-    );
+    alert.text = `Invitation queued for ${email}.`;
     alert.show();
 });

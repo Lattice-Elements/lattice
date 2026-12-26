@@ -1,5 +1,5 @@
-import LatticeComponent from '@lattice-elements/lattice/core/LatticeComponent.js';
-import { BadgePresenter } from '@lattice-elements/lattice/presenters';
+import { Attribute, BadgePresenter, LatticeComponent } from '@lattice-elements/lattice';
+import { fallback } from '@lattice-elements/lattice/core/propertyValues.js';
 import customStyles from './status-badge.css?inline';
 
 const STATUS_TO_COLOR = {
@@ -15,20 +15,7 @@ const STATUS_LABELS = {
 };
 
 const STATUS_ORDER = ['online', 'degraded', 'offline'];
-
-const StatusProperty = {
-    id: 'StatusProperty',
-    props: ['status'],
-    reflectedProps: ['status'],
-
-    get status() {
-        return this.host.getAttribute('status') || 'online';
-    },
-
-    set status(value) {
-        this.host.setAttribute('status', String(value || 'online'));
-    },
-};
+const StatusProperty = Attribute('status', fallback('online'));
 
 export class StatusBadgePresenter extends BadgePresenter.with(StatusProperty) {
     static styles = `${BadgePresenter.styles}\n${customStyles}`;
@@ -44,7 +31,6 @@ export class StatusBadgePresenter extends BadgePresenter.with(StatusProperty) {
 
     build() {
         if (this.state.built) return;
-        this.host.classList.add('ltc-badge');
         super.build();
         this.state.dot = document.createElement('span');
         this.state.dot.className = 'status-dot';
