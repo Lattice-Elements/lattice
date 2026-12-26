@@ -3,7 +3,12 @@ import LatticeComponent from '../../core/LatticeComponent.js';
 /*
  * @name Shadow
  * @tag ltc-shadow
- * @description Shadow hosts project a template child into an isolated shadow root.
+ * @description Projects a `<template>` child into an isolated shadow root as an escape
+ * hatch when you cannot control global page CSS (such as legacy apps, CMS themes, or
+ * embeddable widgets). Lattice automatically injects component styles into the shadow
+ * root, and `--ltc-*` theme tokens inherit across the boundary. Prefer CSS `@layer`
+ * ordering for apps where you control the stylesheet, since page utilities cannot style
+ * inside `ltc-shadow` and outer `<form>` elements do not collect inputs inside it.
  */
 export default class LatticeShadow extends LatticeComponent {
     static defaultTagName = 'ltc-shadow';
