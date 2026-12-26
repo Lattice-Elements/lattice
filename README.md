@@ -22,6 +22,22 @@ and the shared shell in `docs/_layout.html`, then run `npm run build:docs` to
 regenerate the site. Run the same command after changing library source.
 `npm run test:docs` checks every page, navigation, and live examples in Chromium.
 
+## Migrating from Shoelace
+
+See [`docs/_pages/migration-guide.html`](docs/_pages/migration-guide.html) for the
+full Shoelace 2.x / Web Awesome 3.x migration guide, including CSS `@layer`
+architecture, light-DOM behavioral gotchas, and verification checks.
+
+Lattice also ships a distributable Agent Skill at
+[`skills/migrate-from-shoelace/SKILL.md`](skills/migrate-from-shoelace/SKILL.md)
+for coding agents (Claude Code, Antigravity, Codex, Cursor, etc.). Copy it into
+your project's skills directory before starting a migration:
+
+```sh
+mkdir -p .agents/skills
+cp -r path/to/lattice/skills/migrate-from-shoelace .agents/skills/
+```
+
 ## Development
 
 Use Node.js 22 or newer. Install dependencies and the Playwright Chromium browser:
