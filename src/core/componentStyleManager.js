@@ -5,12 +5,15 @@ function hiddenRule(marker) {
     return `@layer lattice.states {\n.${marker}[hidden] { display: none; }\n}`;
 }
 
+function styleTarget(element, root) {
+    return root === element.ownerDocument ? root.head : root;
+}
+
 function createStyleCollection(element, root) {
     const styleElement = element.ownerDocument.createElement('style');
     styleElement.dataset.lattice = '';
     styleElement.append(LAYER_ORDER);
-    const target = root === element.ownerDocument ? root.head : root;
-    target.append(styleElement);
+    styleTarget(element, root).append(styleElement);
     const styleEntry = { styleElement, styles: new Set() };
     styleCollections.set(root, styleEntry);
     return styleEntry;
@@ -18,8 +21,11 @@ function createStyleCollection(element, root) {
 
 function stylesForElement(element) {
     const root = element.getRootNode();
-    return styleCollections.get(root)
-        || createStyleCollection(element, root);
+    const existing = styleCollections.get(root);
+    if (!existing) return createStyleCollection(element, root);
+    if (!existing.styleElement.isConnected)
+        styleTarget(element, root).append(existing.styleElement);
+    return existing;
 }
 
 function appendStyles(styleCollection, styles) {

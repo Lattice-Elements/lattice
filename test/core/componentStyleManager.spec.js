@@ -279,4 +279,17 @@ describe('component style manager', () => {
             '--ltc-test-style-probe: registered'
         )).toBe(1);
     });
+
+    it('re-attaches its stylesheet when a router or view transition removes it', () => {
+        const root = createShadowRoot();
+        mount(root);
+        const style = styleElements(root)[0];
+        style.remove();
+
+        expect(styleElements(root).length).toBe(0);
+
+        const next = mount(root);
+        expect(styleElements(root)).toEqual([style]);
+        expect(getComputedStyle(next).display).toBe('block');
+    });
 });
