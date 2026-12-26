@@ -89,21 +89,35 @@ register(LatticeButton);
 <ltc-icon name="search"></ltc-icon>
 ```
 
+## AI agent skills and docs
+
+Lattice ships distributable Agent Skills for coding agents (Claude Code, Antigravity,
+Codex, Cursor, etc.):
+
+- [`skills/build-ui-with-lattice/SKILL.md`](skills/build-ui-with-lattice/SKILL.md) —
+  teaches Lattice conventions (`register()`, theme classes, `data-slot`, CSS `@layer`,
+  icon libraries, and light-DOM lifecycle).
+- [`skills/migrate-from-shoelace/SKILL.md`](skills/migrate-from-shoelace/SKILL.md) —
+  step-by-step playbook for migrating from Shoelace 2.x or Web Awesome 3.x.
+
+Copy either skill into your project's skills directory:
+
+```sh
+mkdir -p .agents/skills
+cp -r path/to/lattice/skills/build-ui-with-lattice .agents/skills/
+cp -r path/to/lattice/skills/migrate-from-shoelace .agents/skills/
+```
+
+Machine-readable documentation is also published with the docs site at
+[`llms.txt`](https://matortheeternal.github.io/lattice/llms.txt),
+[`llms-full.txt`](https://matortheeternal.github.io/lattice/llms-full.txt), and
+`/<component>.md` for every component.
+
 ## Migrating from Shoelace
 
 See [`docs/_pages/migration-guide.html`](docs/_pages/migration-guide.html) for the
 full Shoelace 2.x / Web Awesome 3.x migration guide, including CSS `@layer`
 architecture, light-DOM behavioral gotchas, and verification checks.
-
-Lattice also ships a distributable Agent Skill at
-[`skills/migrate-from-shoelace/SKILL.md`](skills/migrate-from-shoelace/SKILL.md)
-for coding agents (Claude Code, Antigravity, Codex, Cursor, etc.). Copy it into
-your project's skills directory before starting a migration:
-
-```sh
-mkdir -p .agents/skills
-cp -r path/to/lattice/skills/migrate-from-shoelace .agents/skills/
-```
 
 ## Browser support
 
