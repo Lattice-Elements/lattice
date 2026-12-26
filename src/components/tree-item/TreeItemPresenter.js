@@ -34,12 +34,17 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         this.parentTreeItem = owner?.nodes === branch ? owner : null;
         this.syncChevron();
         this.parentTreeItem?.syncChevron();
+        this.joinTree();
+    }
+
+    joinTree() {
         this.state.tree = this.findTree();
         this.state.tree?.adoptItem(this.host);
     }
 
     findTree() {
-        if (this.parentTreeItem) return this.parentTreeItem.state.tree;
+        const parentTree = this.parentTreeItem?.state.tree;
+        if (parentTree) return parentTree;
         const parent = this.host.parentElement;
         if (parent?.hasAttribute('data-tree-root')) return parent.presenter;
         return this.host.closest('[data-tree-root]')?.presenter;
@@ -111,6 +116,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
 
     build() {
         if (this.state.built) return;
+        if (!this.state.tree) this.joinTree();
         super.build();
         this.host.setAttribute('role', 'treeitem');
         if (this.hasChildren) this.attachChevron();

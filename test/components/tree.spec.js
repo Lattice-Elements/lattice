@@ -410,3 +410,97 @@ describe('ltc-tree keyboard and ARIA', () => {
         expect(events).toEqual(['ltc-collapse:a', 'ltc-expand:a']);
     });
 });
+
+describe('ltc-tree nested item ownership', () => {
+    const ITEMS = `
+        <ltc-tree-item value="a" expanded>A
+            <ltc-tree-item value="b" expanded>B
+                <ltc-tree-item value="c" expanded>C
+                    <ltc-tree-item value="d">D</ltc-tree-item>
+                </ltc-tree-item>
+            </ltc-tree-item>
+        </ltc-tree-item>`;
+    let container;
+
+    beforeEach(() => {
+        container = document.createElement('div');
+        document.body.append(container);
+    });
+
+    afterEach(() => container.remove());
+
+    function createItem(value, ...children) {
+        const item = document.createElement('ltc-tree-item');
+        item.setAttribute('value', value);
+        item.expanded = children.length > 0;
+        item.append(value, ...children);
+        return item;
+    }
+
+    function createNestedItems() {
+        return createItem('a', createItem('b', createItem('c', createItem('d'))));
+    }
+
+    const assemblies = {
+        'container innerHTML'() {
+            container.innerHTML = `<ltc-tree>${ITEMS}</ltc-tree>`;
+        },
+        'innerHTML of a connected tree'() {
+            container.append(document.createElement('ltc-tree'));
+            container.firstElementChild.innerHTML = ITEMS;
+        },
+        'a detached fragment'() {
+            const fragment = document.createDocumentFragment();
+            const tree = document.createElement('ltc-tree');
+            tree.append(createNestedItems());
+            fragment.append(tree);
+            container.append(fragment);
+        },
+        'append to a connected tree'() {
+            container.append(document.createElement('ltc-tree'));
+            container.firstElementChild.append(createNestedItems());
+        },
+        'append to a connected item'() {
+            container.innerHTML = '<ltc-tree><ltc-tree-item value="a" expanded>A</ltc-tree-item></ltc-tree>';
+            const child = createItem('b', createItem('c', createItem('d')));
+            container.querySelector('ltc-tree-item').append(child);
+        },
+        'reconnecting'() {
+            container.innerHTML = `<ltc-tree>${ITEMS}</ltc-tree>`;
+            const tree = container.firstElementChild;
+            tree.remove();
+            container.append(tree);
+        },
+    };
+
+    for (const [name, assemble] of Object.entries(assemblies)) {
+        it(`reports selection at every depth after ${name}`, () => {
+            assemble();
+            const tree = container.querySelector('ltc-tree');
+            const items = [...tree.querySelectorAll('ltc-tree-item')];
+            const selections = [];
+            tree.addEventListener('ltc-selection-change', event => {
+                selections.push(event.detail.selection);
+            });
+
+            for (const item of items) item.click();
+
+            expect(items.map(item => item.presenter.state.tree))
+                .toEqual(items.map(() => tree.presenter));
+            expect(selections).toEqual([['a'], ['b'], ['c'], ['d']]);
+        });
+
+        it(`starts with the first item as the only tab stop after ${name}`, () => {
+            assemble();
+            const stops = [...container.querySelectorAll('[tabindex="0"]')];
+            expect(stops.map(item => item.getAttribute('value'))).toEqual(['a']);
+        });
+    }
+
+    it('prefers a visible selected nested item as the tab stop', () => {
+        const items = ITEMS.replace('value="d"', 'value="d" selected');
+        container.innerHTML = `<ltc-tree>${items}</ltc-tree>`;
+        const stops = [...container.querySelectorAll('[tabindex="0"]')];
+        expect(stops.map(item => item.getAttribute('value'))).toEqual(['d']);
+    });
+});
