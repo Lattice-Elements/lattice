@@ -245,6 +245,18 @@ describe('ltc-dialog', () => {
         expect(document.activeElement).toBe(trigger);
     });
 
+    it('focuses an autofocus ltc-button when it opens', async () => {
+        const el = mount(`<ltc-dialog label="Delete card">
+            <input>
+            <ltc-button data-slot="footer">Cancel</ltc-button>
+            <ltc-button data-slot="footer" autofocus>Delete</ltc-button>
+        </ltc-dialog>`);
+
+        await el.show();
+
+        expect(document.activeElement).toBe(el.querySelector('ltc-button[autofocus]').control);
+    });
+
     it('stays modal when moved while open and releases the scroll lock when removed', () => {
         const el = mount('<ltc-dialog label="Notice" open></ltc-dialog>');
         const other = document.createElement('div');

@@ -11,4 +11,14 @@
     > .ltc-divider {
         --ltc-divider-spacing: var(--ltc-spacing-x-small);
     }
+
+    &:has(> .ltc-menu-item > [data-slot="prefix"]) > .ltc-menu-item {
+        > [data-slot="prefix"] {
+            min-inline-size: var(--ltc-menu-prefix-size, 1em);
+        }
+
+        &:not(:has(> [data-slot="prefix"])) > [data-slot="body"] {
+            margin-inline-start: calc(var(--ltc-menu-prefix-size, 1em) + var(--ltc-spacing-x-small));
+        }
+    }
 }

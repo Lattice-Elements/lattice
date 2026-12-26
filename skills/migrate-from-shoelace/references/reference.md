@@ -119,21 +119,15 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 
 ### Safe post-build label update
 ```js
-function setLabel(host, text) {
-    const body = host.querySelector(':scope > button > [data-slot="body"]')
-        ?? host.querySelector(':scope > [data-slot="body"]')
-        ?? host;
-    body.textContent = text;
-}
+button.text = 'Save'; // also ltc-badge and ltc-tag; keeps prefix, suffix, and generated elements
 ```
 
-### `ltc-select` `MenuMode` with trigger prefix icon
+### `ltc-select` `MenuMode` with item icons
+
+The closed select shows a copy of the chosen item's `data-slot="prefix"`.
+
 ```js
 const select = document.createElement('ltc-select');
-const prefix = document.createElement('span');
-prefix.dataset.slot = 'prefix';
-prefix.hidden = true;
-select.append(prefix);
 
 select.provision({
     items: options,

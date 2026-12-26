@@ -35,8 +35,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @values enterkeyhint: enter, done, go, next, previous, search, send
  * @prop {string} inputmode - Hints at the type of virtual keyboard to display.
  * @values inputmode: none, text, decimal, numeric, tel, search, email, url
- * @prop {string} maxlength - The maximum number of characters accepted by the textarea.
- * @prop {string} minlength - The minimum number of characters accepted by the textarea.
+ * @prop {number} maxlength - The maximum number of characters accepted by the textarea.
+ * @prop {number} minlength - The minimum number of characters accepted by the textarea.
  * @prop {string} name - The stable field name used for form submission and autofill.
  * @prop {string} placeholder - Placeholder text displayed when the textarea is empty.
  * @prop {boolean} [readonly=false] - Prevents the textarea's value from being edited.
@@ -45,7 +45,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * the default value that a form reset restores.
  *
  * @prop {HTMLTextAreaElement} control - The native textarea element, read-only.
- * Use it for native APIs such as checkValidity(), reportValidity(), and form.
+ * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
+ * and form.
  * @method focus(options) - Sets focus on the textarea.
  * @method blur() - Removes focus from the textarea.
  * @method select() - Selects all the text in the textarea.

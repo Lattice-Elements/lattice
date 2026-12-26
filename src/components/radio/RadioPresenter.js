@@ -22,7 +22,7 @@ export default class RadioPresenter extends ComponentPresenter.with(
     Size,
     Value,
     Variant,
-) {
+).proxy('click') {
     static styles = [surfaceStyles, styles];
 
     static get getters() {

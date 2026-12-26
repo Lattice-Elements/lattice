@@ -184,6 +184,27 @@ describe('ltc-input', () => {
         }
     });
 
+    for (const tag of ['ltc-input', 'ltc-textarea']) {
+        it(`exposes ${tag} length limits as numbers`, () => {
+            const el = document.createElement(tag);
+            expect(el.maxlength).toBeNull();
+            expect(el.minlength).toBeNull();
+
+            el.setAttribute('maxlength', '12');
+            el.minlength = 2;
+            expect(el.maxlength).toBe(12);
+            expect(el.minlength).toBe(2);
+            expect(el.control.maxLength).toBe(12);
+            expect(el.control.minLength).toBe(2);
+
+            el.setAttribute('maxlength', '');
+            el.minlength = null;
+            expect(el.maxlength).toBeNull();
+            expect(el.control.maxLength).toBe(-1);
+            expect(el.control.minLength).toBe(-1);
+        });
+    }
+
     it('updates type and exposes the native live value', () => {
         const el = mount({ type: 'email' });
         const control = controlOf(el);

@@ -224,4 +224,27 @@ describe('ltc-radio', () => {
         expect(a.checked).toBeFalse();
         expect(b.checked).toBeTrue();
     });
+
+    it('activates its native radio from click(), updating its group', () => {
+        container = document.createElement('div');
+        container.innerHTML = `<ltc-radio-group value="a">
+            <ltc-radio value="a">A</ltc-radio>
+            <ltc-radio value="b">B</ltc-radio>
+            <ltc-radio value="c" disabled>C</ltc-radio>
+        </ltc-radio-group>`;
+        document.body.append(container);
+        const group = container.firstElementChild;
+        const [, b, c] = group.querySelectorAll('ltc-radio');
+        const events = [];
+        for (const type of ['click', 'input', 'change'])
+            group.addEventListener(type, () => events.push(type));
+
+        b.click();
+        c.click();
+
+        expect(b.checked).toBeTrue();
+        expect(c.checked).toBeFalse();
+        expect(group.value).toBe('b');
+        expect(events).toEqual(['click', 'input', 'change']);
+    });
 });

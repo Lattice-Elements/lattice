@@ -11,6 +11,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @slot prefix - Content shown before the label, such as an icon.
  * @slot suffix - Content shown after the label, such as an icon.
  *
+ * @prop {string} text - The button's label text. Set it to change the label after the
+ * button is built; setting `textContent` would remove the elements the button generates.
  * @prop {string} [variant=solid] - The button's style variant.
  * @values variant: solid, outline, text, icon
  * @prop {string} [size=medium] - The button's size.
@@ -21,6 +23,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {boolean} [caret=false] - Draws the button with a caret.
  * @prop {boolean} [disabled=false] - Disables the button.
  * @prop {boolean} [loading=false] - Draws the button in a loading state.
+ * @prop {boolean} [autofocus=false] - Focuses the button when the page loads or its
+ * dialog opens.
  * @prop {string} [type=button] - The type of the underlying native button.
  * @values type: button, submit, reset
  * @prop {string} name - The name submitted with the form when this button submits it.
@@ -28,7 +32,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {string} ariaLabel - Names the native button. Give icon buttons one.
  *
  * @prop {HTMLButtonElement} control - The native button element, read-only.
- * Use it for native APIs such as checkValidity(), reportValidity(), and form.
+ * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
+ * and form.
  * @method click() - Simulates a click on the button.
  * @method focus(options) - Sets focus on the button.
  * @method blur() - Removes focus from the button.

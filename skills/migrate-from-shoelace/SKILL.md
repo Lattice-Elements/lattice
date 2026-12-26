@@ -103,7 +103,7 @@ Because `sl-*` and `ltc-*` do not collide, you can migrate incrementally or in o
 1. **`slot="..."` → `data-slot="..."`** everywhere on Lattice children.
 2. **Never overwrite `.textContent`, `.innerHTML`, or call `.replaceChildren()` on an already-built `ltc-*` host**:
    - Populate children *before* connecting to the DOM.
-   - After build, update `:scope > button > [data-slot="body"]` (on `ltc-button`) or `:scope > [data-slot="body"]` (on `ltc-badge`, `ltc-alert`, `ltc-tree-item`).
+   - After build, set `.text` on `ltc-button`, `ltc-badge`, and `ltc-tag`, or update `[data-slot="body"]` on `ltc-alert` and `ltc-tree-item`.
    - Use `.provision(...)` to replace items in `ltc-select`, `ltc-menu`, `ltc-menu-item`, and `ltc-tree`.
    - For late-arriving slotted children (e.g., async suffix button on `ltc-input`), append into `:scope > .ltc-input-box` or pre-render a `hidden` placeholder before build.
 3. **`event.target` and `document.activeElement` resolve to inner native controls** (`<button>`, `<input>`, `<textarea>`), not the host:
@@ -116,7 +116,7 @@ Because `sl-*` and `ltc-*` do not collide, you can migrate incrementally or in o
 5. **Query scoping traps**:
    - `sl-icon-button` → `ltc-button[variant="icon"]`: `querySelectorAll('ltc-button')` now matches icon buttons too — narrow with `ltc-button:not([variant="icon"])`.
    - `ltc-dialog` renders `<ltc-button variant="icon" data-slot="close">` in `<header>`: scope footer button queries to `[data-slot="footer"] ltc-button`.
-   - `ltc-tag.textContent` includes whitespace from the light-DOM remove button SVG: use `.trim()`, `[data-slot="body"]`, or `data-*` attributes.
+   - `ltc-tag.textContent` includes whitespace from the light-DOM remove button SVG: use `tag.text` or `data-*` attributes.
 6. **Synchronous `<ltc-tabs>` / `<ltc-view>` activation**:
    - Setting `tabs.value` toggles `active` and emits `ltc-selection-change` synchronously (no async Lit `updateComplete` tick). Check lazy-loaded views and tests for stale panel assumptions.
 7. **`ltc-tree` DOM & API**:
@@ -128,7 +128,7 @@ Because `sl-*` and `ltc-*` do not collide, you can migrate incrementally or in o
    - Use **`ltc-textarea.control`** (not `.input`).
    - `ltc-card`: `data-slot="media"` (not `image`), `--ltc-card-padding`.
    - `ltc-progress-bar`: `--ltc-progress-bar-height`, `--ltc-progress-bar-indicator-color`, `--ltc-progress-bar-track-color`, `--ltc-progress-bar-label-color`.
-   - `ltc-select`: add `tags` with `multiple` for chips; use kebab-case `max-options-visible`. In `MenuMode`, `.ltc-select-display` renders text only (`Parent / Child`) — pre-render `<span data-slot="prefix" hidden>` on `<ltc-select>` and sync its icon on selection change if the closed trigger needs the selected item's icon.
+   - `ltc-select`: add `tags` with `multiple` for chips; use kebab-case `max-options-visible`. In `MenuMode`, a single select shows `Parent / Child` preceded by a copy of the chosen item's `data-slot="prefix"`, unless the select has its own prefix. Remove hand-written icon syncing.
    - Non-animated popovers (`ltc-dropdown`, `ltc-select`, `ltc-tooltip`) emit `ltc-show`/`ltc-hide` only (no `ltc-after-*`); keep `ltc-after-show`/`ltc-after-hide` for `ltc-dialog`, `ltc-drawer`, `ltc-alert`, `ltc-details`.
 
 ---

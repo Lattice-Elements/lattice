@@ -35,9 +35,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} inputmode - Hints at the type of virtual keyboard to display.
  * @values inputmode: none, text, decimal, numeric, tel, search, email, url
  * @prop {string} max - The maximum value accepted by the input.
- * @prop {string} maxlength - The maximum number of characters accepted by the input.
+ * @prop {number} maxlength - The maximum number of characters accepted by the input.
  * @prop {string} min - The minimum value accepted by the input.
- * @prop {string} minlength - The minimum number of characters accepted by the input.
+ * @prop {number} minlength - The minimum number of characters accepted by the input.
  * @prop {string} name - The stable field name used for form submission and autofill.
  * @prop {string} pattern - A regular expression that the input's value must match.
  * @prop {string} placeholder - Placeholder text displayed when the input is empty.
@@ -50,7 +50,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} value - The current value of the input.
  *
  * @prop {HTMLInputElement} control - The native input element, read-only.
- * Use it for native APIs such as checkValidity(), reportValidity(), and form.
+ * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
+ * and form.
  * @method focus(options) - Sets focus on the input.
  * @method blur() - Removes focus from the input.
  * @method select() - Selects all the text in the input.

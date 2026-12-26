@@ -32,7 +32,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @values labelPosition: top, start
  *
  * @prop {HTMLInputElement} control - The native range input element, read-only.
- * Use it for native APIs such as checkValidity(), reportValidity(), and form.
+ * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
+ * and form.
  * @method focus(options) - Sets focus on the range.
  * @method blur() - Removes focus from the range.
  * @method stepUp() - Increases the value by the step.

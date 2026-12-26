@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import BodyText from '../../mixins/BodyText.js';
 import Caret from '../../mixins/Caret.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import Loading from '../../mixins/Loading.js';
@@ -8,6 +9,7 @@ import {
     AriaExpanded,
     AriaHasPopup,
     AriaLabel,
+    Autofocus,
     Color,
     Disabled,
     ButtonType,
@@ -30,6 +32,8 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     AriaExpanded,
     AriaHasPopup,
     AriaLabel,
+    Autofocus,
+    BodyText,
     Caret,
     Color,
     Disabled,

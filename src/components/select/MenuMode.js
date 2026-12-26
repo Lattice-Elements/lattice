@@ -70,6 +70,10 @@ export default class MenuMode extends SelectMode {
         return labels.join(PATH_SEPARATOR);
     }
 
+    prefixesOf(item) {
+        return [...item.querySelectorAll(':scope > [data-slot="prefix"]')];
+    }
+
     closed() {
         for (const item of menuItemsOf(this.list)) item.hideSubmenu?.();
     }

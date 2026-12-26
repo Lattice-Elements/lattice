@@ -376,6 +376,76 @@ describe('ltc-select', () => {
         });
     });
 
+    describe('with menu item prefixes', () => {
+        function themeChoices() {
+            return `
+                <ltc-menu-item type="radio" value="dark">
+                    <i id="dark-swatch" data-slot="prefix">D</i>Dark
+                </ltc-menu-item>
+                <ltc-menu-item type="radio" value="light">
+                    <i data-slot="prefix">L</i>Light
+                </ltc-menu-item>
+                <ltc-menu-item type="radio" value="system">System</ltc-menu-item>`;
+        }
+
+        function shownPrefixes(select) {
+            const prefixes = combobox(select).querySelectorAll('[data-slot="prefix"]');
+            return [...prefixes].map(prefix => prefix.textContent);
+        }
+
+        it('shows a hidden-from-ARIA copy of the selected item prefix', () => {
+            const select = mount('value="dark"', themeChoices());
+            const copy = combobox(select).querySelector('[data-slot="prefix"]');
+
+            expect(shownPrefixes(select)).toEqual(['D']);
+            expect(copy.getAttribute('aria-hidden')).toBe('true');
+            expect(copy.id).toBe('');
+            expect(select.querySelector('[value="dark"] > #dark-swatch')).not.toBeNull();
+        });
+
+        it('follows the selection and drops the prefix when there is none to show', () => {
+            const select = mount('value="dark" clearable placeholder="Theme"', themeChoices());
+
+            select.querySelector('[value="light"]').click();
+            expect(shownPrefixes(select)).toEqual(['L']);
+            select.value = 'system';
+            expect(shownPrefixes(select)).toEqual([]);
+            select.value = 'dark';
+            expect(shownPrefixes(select)).toEqual(['D']);
+            select.value = '';
+            expect(shownPrefixes(select)).toEqual([]);
+            expect(displayText(select)).toBe('Theme');
+        });
+
+        it('keeps its own prefix instead of the item prefix', () => {
+            const own = '<b data-slot="prefix">Own</b>';
+            const select = mount('value="dark"', own + themeChoices());
+
+            expect(shownPrefixes(select)).toEqual(['Own']);
+            select.value = 'light';
+            expect(shownPrefixes(select)).toEqual(['Own']);
+            expect(displayText(select)).toBe('Light');
+        });
+
+        it('shows the prefix of an item in an unopened submenu', () => {
+            const select = mount('value="gold"', `<ltc-menu-item>Frame
+                <ltc-menu-item data-slot="submenu" type="radio" value="gold">
+                    <i data-slot="prefix">G</i>Gold
+                </ltc-menu-item>
+            </ltc-menu-item>`);
+
+            expect(shownPrefixes(select)).toEqual(['G']);
+            expect(displayText(select)).toBe('GFrame / Gold');
+        });
+
+        it('shows only labels when multiple', () => {
+            const select = mount('multiple value="dark light"', themeChoices());
+
+            expect(shownPrefixes(select)).toEqual([]);
+            expect(displayText(select)).toBe('Dark, Light');
+        });
+    });
+
     it('keeps one trigger and list across reconnects', () => {
         const select = mount('value="gold"');
         const parent = select.parentElement;

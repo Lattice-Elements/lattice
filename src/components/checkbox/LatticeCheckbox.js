@@ -25,7 +25,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {string} variant - Draws the checkbox as a switch instead of a box.
  * @values variant: switch
  * @prop {HTMLInputElement} control - The native checkbox input element, read-only.
- * Use it for native APIs such as checkValidity(), reportValidity(), and form.
+ * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
+ * and form.
  * @method click() - Simulates a click on the checkbox.
  * @method focus(options) - Sets focus on the checkbox.
  * @method blur() - Removes focus from the checkbox.

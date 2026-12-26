@@ -1,0 +1,17 @@
+name: Item Prefixes
+description: |-
+  With `ltc-menu-item` children, a single select shows a copy of the chosen item's
+  `prefix`. Items without a prefix keep their labels aligned with the others. A
+  `prefix` on the select itself takes precedence.
+source: |-
+  <ltc-select label="Theme" value="dark" style="max-width: 300px;">
+    <ltc-menu-item type="radio" value="system">System</ltc-menu-item>
+    <ltc-menu-item type="radio" value="dark">
+      <ltc-icon data-slot="prefix" name="moon"></ltc-icon>
+      Dark
+    </ltc-menu-item>
+    <ltc-menu-item type="radio" value="light">
+      <ltc-icon data-slot="prefix" name="sun"></ltc-icon>
+      Light
+    </ltc-menu-item>
+  </ltc-select>

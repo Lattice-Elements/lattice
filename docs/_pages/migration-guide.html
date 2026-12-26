@@ -180,14 +180,7 @@ registerIconLibrary(
 <ul>
     <li><strong>Never write <code>.textContent =</code>, <code>.innerHTML =</code>, or <code>.replaceChildren()</code> on an already-built host:</strong> Doing so wipes Lattice's generated light-DOM internals (the inner <code>&lt;button&gt;</code> in <code>ltc-button</code>, <code>[data-slot="body"]</code> in <code>ltc-badge</code>, the close button in <code>ltc-alert</code>, or the combobox and popup in <code>ltc-select</code>).</li>
     <li><strong>Populate before connecting:</strong> When creating elements from JavaScript, set attributes and append children first, then insert the host into the document.</li>
-    <li><strong>Update the managed body slot after build:</strong> To change a built button, badge, or alert label, target its body wrapper (or write a small helper):
-        <pre><code class="language-javascript">function setLabel(host, text) {
-    const body = host.querySelector(':scope &gt; button &gt; [data-slot="body"]')
-        ?? host.querySelector(':scope &gt; [data-slot="body"]')
-        ?? host;
-    body.textContent = text;
-}</code></pre>
-    </li>
+    <li><strong>Change labels after build with <code>text</code>:</strong> <code>button.text = 'Save'</code> on <code>ltc-button</code>, <code>ltc-badge</code>, and <code>ltc-tag</code> replaces only the default-slot content and keeps the native button, prefix, suffix, caret, and remove button. It also works before build, and has no attribute form. On other components, such as <code>ltc-alert</code>, update <code>host.querySelector('[data-slot="body"]')</code>.</li>
     <li><strong>Use <code>.provision()</code> for dynamic item lists:</strong> Never call <code>select.replaceChildren(...)</code> after build; use <code>provision()</code> on <code>ltc-select</code>, <code>ltc-menu</code>, <code>ltc-menu-item</code>, and <code>ltc-tree</code> (see <a href="#provisioning-dynamic-children">Provisioning dynamic children</a>).</li>
     <li><strong>Late-arriving slotted children:</strong> Appending a late <code>data-slot="suffix"</code> button directly to a built <code>ltc-input</code> leaves it outside <code>.ltc-input-box</code>. Either append into <code>input.querySelector(':scope &gt; .ltc-input-box') ?? input</code> or pre-render a <code>hidden</code> placeholder child before connecting.</li>
 </ul>
@@ -344,7 +337,7 @@ const hasFocus = input.contains(document.activeElement);</code></pre>
 <ul>
     <li><strong><code>querySelectorAll('ltc-button')</code> now matches icon buttons:</strong> Because <code>sl-icon-button</code> consolidates into <code>&lt;ltc-button variant="icon"&gt;</code>, code that previously queried <code>sl-button</code> to find text action buttons will now include icon buttons too. Filter with <code>ltc-button:not([variant="icon"])</code> or a semantic selector.</li>
     <li><strong><code>ltc-dialog</code> renders a light-DOM header close button:</strong> <code>ltc-dialog</code> places <code>&lt;ltc-button variant="icon" data-slot="close"&gt;</code> inside <code>&lt;header&gt;</code>. Scope dialog action queries to <code>dialog.querySelectorAll('[data-slot="footer"] ltc-button')</code> so you never accidentally match or click the close button first.</li>
-    <li><strong><code>ltc-tag.textContent</code> includes remove-button whitespace:</strong> A removable tag's light-DOM close button and SVG add surrounding whitespace to <code>tag.textContent</code>. Read <code>tag.querySelector('[data-slot="body"]').textContent.trim()</code>, call <code>tag.textContent.trim()</code>, or match on <code>data-*</code> attributes in tests and selectors.</li>
+    <li><strong><code>ltc-tag.textContent</code> includes remove-button whitespace:</strong> A removable tag's light-DOM close button and SVG add surrounding whitespace to <code>tag.textContent</code>. Read <code>tag.text</code> or match on <code>data-*</code> attributes in tests and selectors.</li>
     <li><strong>Synchronous <code>ltc-tabs</code> / <code>ltc-view</code> activation:</strong> Unlike Shoelace's asynchronous Lit render queue (<code>updateComplete</code>), setting <code>tabs.value = 'settings'</code> updates <code>active</code> on <code>&lt;ltc-tab&gt;</code> and subscribed <code>&lt;ltc-view&gt;</code> elements and dispatches <code>ltc-selection-change</code> synchronously. Watch for lazy-loaded views or tests that assumed the old panel stayed mounted until the next microtask.</li>
 </ul>
 
@@ -585,7 +578,7 @@ const hasFocus = input.contains(document.activeElement);</code></pre>
     focused on real behavioral changes:
 </p>
 <ul>
-    <li><strong>Read-only <code>.control</code> getter on native-wrapped controls:</strong> <code>ltc-button</code>, <code>ltc-checkbox</code>, <code>ltc-input</code>, <code>ltc-radio</code>, <code>ltc-range</code>, and <code>ltc-textarea</code> wrap real native elements and expose them via <code>el.control</code> instead of duplicating <code>getForm()</code> or validity proxy methods. Call <code>el.control.checkValidity()</code>, <code>el.control.reportValidity()</code>, <code>el.control.setCustomValidity(msg)</code>, <code>el.control.form</code>, and <code>el.control.validity</code> directly. Note especially that <strong><code>ltc-textarea.control</code></strong> replaces Shoelace's internal <code>sl-textarea.input</code> (for <code>scrollTop</code>, selection, etc.).</li>
+    <li><strong>Read-only <code>.control</code> getter on native-wrapped controls:</strong> <code>ltc-button</code>, <code>ltc-checkbox</code>, <code>ltc-input</code>, <code>ltc-radio</code>, <code>ltc-range</code>, and <code>ltc-textarea</code> wrap real native elements and expose them via <code>el.control</code> instead of duplicating <code>getForm()</code> or validity proxy methods. Call <code>el.control.checkValidity()</code>, <code>el.control.reportValidity()</code>, <code>el.control.setCustomValidity(msg)</code>, <code>el.control.form</code>, and <code>el.control.validity</code> directly; these methods are deliberately absent from the hosts. Note especially that <strong><code>ltc-textarea.control</code></strong> replaces Shoelace's internal <code>sl-textarea.input</code> (for <code>scrollTop</code>, selection, etc.).</li>
     <li><strong>Form-associated <code>ltc-select</code>:</strong> <code>ltc-select</code> uses <code>ElementInternals</code> (<code>static formAssociated = true</code>) and exposes <code>checkValidity()</code>, <code>reportValidity()</code>, <code>setCustomValidity()</code>, <code>form</code>, <code>validity</code>, <code>validationMessage</code>, and <code>willValidate</code> directly on the host.</li>
     <li><strong>Help text:</strong> Pass <code>&lt;span data-slot="help-text"&gt;</code> instead of the <code>help-text="..."</code> attribute (attribute form planned).</li>
     <li><strong>Popover lifecycle events:</strong> Non-animated top-layer popovers (<code>ltc-dropdown</code>, <code>ltc-select</code>, <code>ltc-tooltip</code>) emit <code>ltc-show</code> and <code>ltc-hide</code> only (map <code>sl-after-show</code> &rarr; <code>ltc-show</code>). Animated disclosures and modals (<code>ltc-dialog</code>, <code>ltc-drawer</code>, <code>ltc-alert</code>, <code>ltc-details</code>) still emit <code>ltc-after-show</code> and <code>ltc-after-hide</code>.</li>
@@ -594,7 +587,7 @@ const hasFocus = input.contains(document.activeElement);</code></pre>
 <h3 id="buttons-dialogs-and-overlays">Buttons, dialogs, menus, and overlays</h3>
 <ul>
     <li><strong><a href="./button.html"><code>ltc-button</code></a>:</strong> Separates <code>variant="solid|outline|text|icon"</code> from <code>color="default|neutral|primary|success|warning|danger"</code>. Forwards <code>aria-label</code>, <code>aria-describedby</code>, <code>aria-expanded</code>, and <code>aria-haspopup</code> to its inner <code>&lt;button&gt;</code>. Omits <code>href</code> deliberately — wrap button-styled links in a real <code>&lt;a href="..." aria-label="..."&gt;&lt;ltc-button inert&gt;...&lt;/ltc-button&gt;&lt;/a&gt;</code> (or set <code>el.control.tabIndex = -1</code> if you need inner <code>:hover</code>) so middle-click and accessibility work with one tab stop.</li>
-    <li><strong><a href="./dialog.html"><code>ltc-dialog</code></a> and <a href="./drawer.html"><code>ltc-drawer</code></a>:</strong> Wrap native <code>&lt;dialog&gt;</code>. Backdrop dismissal is <strong>denied by default</strong> (add <code>light-dismiss</code> to allow overlay clicks to close), eliminating boilerplate <code>sl-request-close</code> overlay guards. Replace <code>sl-initial-focus</code> with native HTML <code>autofocus</code> on the target descendant. <code>[data-dialog="close"]</code> and <code>[data-drawer="close"]</code> continue to work.</li>
+    <li><strong><a href="./dialog.html"><code>ltc-dialog</code></a> and <a href="./drawer.html"><code>ltc-drawer</code></a>:</strong> Wrap native <code>&lt;dialog&gt;</code>. Backdrop dismissal is <strong>denied by default</strong> (add <code>light-dismiss</code> to allow overlay clicks to close), eliminating boilerplate <code>sl-request-close</code> overlay guards. Replace <code>sl-initial-focus</code> with native HTML <code>autofocus</code> on the target descendant, including <code>ltc-button</code>, <code>ltc-input</code>, and <code>ltc-textarea</code>. <code>[data-dialog="close"]</code> and <code>[data-drawer="close"]</code> continue to work.</li>
     <li><strong><a href="./dropdown.html"><code>ltc-dropdown</code></a>, <a href="./menu.html"><code>ltc-menu</code></a>, <a href="./menu-item.html"><code>ltc-menu-item</code></a>, <a href="./popup.html"><code>ltc-popup</code></a>:</strong> Drop <code>hoist</code> and <code>strategy</code> (popups always use <code>popover="manual"</code> top layer); <code>sync</code> defaults to <code>min-width</code> and adds <code>min-height</code>/<code>min-both</code>/<code>none</code>; <code>boundary="viewport|scroll"</code> replaces per-middleware boundary props. Place submenu items directly inside a parent <code>ltc-menu-item</code> with <code>data-slot="submenu"</code> (or use <code>provision()</code>) — Lattice creates nested popups lazily and auto-closes sibling submenus. <code>ltc-select</code> fires on the selected item with <code>{ item }</code> and bubbles through <code>ltc-menu</code>.</li>
     <li><strong><a href="./alert.html"><code>ltc-alert</code></a>, <a href="./badge.html"><code>ltc-badge</code></a>, <a href="./tag.html"><code>ltc-tag</code></a>, <a href="./icon.html"><code>ltc-icon</code></a>, <a href="./details.html"><code>ltc-details</code></a>, <a href="./card.html"><code>ltc-card</code></a>, <a href="./progress-bar.html"><code>ltc-progress-bar</code></a>, <a href="./split-panel.html"><code>ltc-split-panel</code></a>:</strong> Map <code>variant</code> &rarr; <code>color</code> on alerts, badges, and tags (tags also take <code>variant="filled-outline|filled|outline|accent"</code>). Replace <code>sl-icon label="..."</code> with <code>role="img" aria-label="..."</code> (or <code>aria-label</code> on its parent button). <code>ltc-details</code> wraps native <code>&lt;details&gt;</code> and supports <code>name</code> for accordions; <code>ltc-card</code> renames <code>slot="image"</code> to <code>data-slot="media"</code>; <code>ltc-split-panel</code> emits <code>ltc-reposition</code> with <code>{ source }</code>.</li>
 </ul>
@@ -604,7 +597,7 @@ const hasFocus = input.contains(document.activeElement);</code></pre>
     <li><strong><a href="./select.html"><code>ltc-select</code></a> multi-select &amp; casing:</strong> <code>multiple</code> renders a compact comma summary by default; add <code>tags</code> (<code>multiple tags</code>) for Shoelace-style removable chips, and ensure HTML attributes use kebab-case (<code>max-options-visible="5"</code>, not camelCase <code>maxOptionsVisible</code>).</li>
     <li><strong><code>ltc-select</code> nested <code>MenuMode</code> and prefix icon handling:</strong> If your app hand-rolled nested-menu dropdowns with <code>sl-dropdown</code> + <code>sl-menu</code>, replace them with <code>ltc-select</code> + <code>provision()</code>. When items have nested <code>items</code>, <code>ltc-select</code> switches to <code>MenuMode</code> automatically and formats the closed display text as <code>Parent / Child</code>. Note two practical details:
         <ol>
-            <li><code>MenuMode</code> displays text only inside <code>.ltc-select-display</code> and does not copy <code>data-slot="prefix"</code> icons from the chosen menu item into the trigger. To mirror the selected option's icon inside the closed combobox, pre-render a <code>&lt;span data-slot="prefix" hidden&gt;</code> child on <code>&lt;ltc-select&gt;</code> before connecting and update its icon + <code>hidden</code> state when the value changes.</li>
+            <li>A single select in <code>MenuMode</code> shows a copy of the chosen item's <code>data-slot="prefix"</code> before its label. A <code>data-slot="prefix"</code> on <code>&lt;ltc-select&gt;</code> itself takes precedence. Labels of items without a prefix align with the others; set <code>--ltc-menu-prefix-size</code> when prefixes are wider than <code>1em</code>.</li>
             <li>When an options list can be either flat or nested, guard <code>element.localName === 'ltc-menu-item'</code> before setting <code>element.type = 'radio'</code> inside <code>render(element, option)</code>, because flat lists switch to <code>ListboxMode</code> and render <code>&lt;ltc-option&gt;</code> elements.</li>
         </ol>
     </li>
@@ -615,12 +608,6 @@ select.size = 'small';
 select.label = 'Category';
 select.placeholder = 'No selection';
 
-// Pre-rendered prefix slot keeps the selected item's icon visible in the closed trigger
-const prefix = document.createElement('span');
-prefix.dataset.slot = 'prefix';
-prefix.hidden = true;
-select.append(prefix);
-
 select.provision({
     items: options,
     render(element, option) {
@@ -630,18 +617,10 @@ select.provision({
         element.innerHTML = `${renderPrefixIcon(option)}${option.name}`;
     },
     isDivider: option =&gt; Boolean(option.separator),
-});
-
-function syncTriggerIcon(value) {
-    const iconHtml = renderPrefixIcon(findOption(value, options));
-    prefix.innerHTML = iconHtml;
-    prefix.hidden = !iconHtml;
-}
-
-select.addEventListener('change', () =&gt; syncTriggerIcon(select.value));</code></pre>
+});</code></pre>
 
 <ul>
-    <li><strong><a href="./input.html"><code>ltc-input</code></a> and <a href="./textarea.html"><code>ltc-textarea</code></a>:</strong> Replace boolean <code>filled</code> with <code>variant="filled"</code>. Both add <code>label-position="top|start"</code>. <code>ltc-input</code> supports <code>clearable</code> (emits <code>ltc-clear</code>, <code>input</code>, <code>change</code>) and omits password-toggle attributes. Access native textarea APIs (such as <code>scrollTop</code>) via <code>textarea.control</code>, not <code>textarea.input</code>.</li>
+    <li><strong><a href="./input.html"><code>ltc-input</code></a> and <a href="./textarea.html"><code>ltc-textarea</code></a>:</strong> Replace boolean <code>filled</code> with <code>variant="filled"</code>. Both add <code>label-position="top|start"</code>. <code>ltc-input</code> supports <code>clearable</code> (emits <code>ltc-clear</code>, <code>input</code>, <code>change</code>) and omits password-toggle attributes. Access native textarea APIs (such as <code>scrollTop</code>) via <code>textarea.control</code>, not <code>textarea.input</code>. <code>maxlength</code> and <code>minlength</code> are numbers, or <code>null</code> when unset (Shoelace: <code>undefined</code>).</li>
     <li><strong><a href="./checkbox.html"><code>ltc-checkbox</code></a>, <a href="./radio-group.html"><code>ltc-radio-group</code></a>, <a href="./range.html"><code>ltc-range</code></a>:</strong> <code>sl-switch</code> &rarr; <code>ltc-checkbox variant="switch"</code>; <code>sl-radio-button</code> &rarr; <code>ltc-radio variant="button"</code>; <code>ltc-radio-group</code> adds group-level <code>disabled</code>; <code>ltc-range</code> adds <code>size</code>, <code>label-position</code>, and <code>data-slot="reference"</code>.</li>
 </ul>
 

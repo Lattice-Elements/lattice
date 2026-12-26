@@ -13,6 +13,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @slot prefix - An icon, image, or icon button before the label.
  * @default-slot body - The tag's label.
  *
+ * @prop {string} text - The tag's label text. Set it to change the label after the
+ * tag is built; setting `textContent` would remove the elements the tag generates.
  * @prop {string} [color=neutral] - The tag's color.
  * @values color: neutral, primary, success, warning, danger
  * @prop {string} [variant=filled-outline] - The tag's fill style.

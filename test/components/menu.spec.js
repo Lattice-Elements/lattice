@@ -1,4 +1,5 @@
 import '../../src/all.js';
+import geometryStyles from '../../src/theme/geometry.css';
 
 function press(target, key) {
     const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
@@ -260,6 +261,27 @@ describe('ltc-menu', () => {
         checkbox.click();
         expect(checkbox.getAttribute('aria-checked')).toBe('false');
         expect(getComputedStyle(checkbox, '::before').content).toBe('none');
+    });
+
+    it('aligns labels of items with and without a prefix', () => {
+        const menu = mount(`<style>${geometryStyles}</style>
+        <ltc-menu style="--ltc-menu-prefix-size: 24px">
+            <ltc-menu-item><i data-slot="prefix" style="width: 24px"></i>Dark</ltc-menu-item>
+            <ltc-menu-item><i data-slot="prefix" style="width: 10px"></i>Light</ltc-menu-item>
+            <ltc-menu-item>System</ltc-menu-item>
+        </ltc-menu>`);
+        const starts = items(menu).map(item =>
+            item.querySelector('[data-slot="body"]').getBoundingClientRect().left);
+
+        expect(starts[1]).toBeCloseTo(starts[0], 1);
+        expect(starts[2]).toBeCloseTo(starts[0], 1);
+    });
+
+    it('does not indent labels when no item has a prefix', () => {
+        const menu = mount('<ltc-menu><ltc-menu-item>System</ltc-menu-item></ltc-menu>');
+        const body = items(menu)[0].querySelector('[data-slot="body"]');
+
+        expect(getComputedStyle(body).marginInlineStart).toBe('0px');
     });
 
     it('keeps its roving tabindex across reconnects', () => {

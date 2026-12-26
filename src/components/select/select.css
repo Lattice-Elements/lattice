@@ -115,6 +115,18 @@
             text-overflow: ellipsis;
             white-space: nowrap;
 
+            > [data-slot="prefix"] {
+                display: inline-flex;
+                align-items: center;
+                vertical-align: middle;
+                margin-inline-end: var(--ltc-spacing-x-small);
+            }
+
+            > img[data-slot="prefix"] {
+                block-size: 1.25em;
+                inline-size: auto;
+            }
+
             &[data-placeholder] {
                 color: var(--ltc-color-neutral-500);
             }

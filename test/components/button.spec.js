@@ -85,4 +85,13 @@ describe('ltc-button', () => {
         expect(rounded).toBeGreaterThan(squared);
         style.remove();
     });
+
+    it('forwards autofocus to the native button', () => {
+        const button = mount('<ltc-button autofocus>Save</ltc-button>');
+        expect(button.autofocus).toBeTrue();
+        expect(controlOf(button).autofocus).toBeTrue();
+
+        button.autofocus = false;
+        expect(controlOf(button).autofocus).toBeFalse();
+    });
 });

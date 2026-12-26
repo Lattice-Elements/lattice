@@ -42,14 +42,18 @@ export function numberValue(defaultValue = 0){
     };
 }
 
+function isAbsent(value) {
+    return value == null || value === '';
+}
+
 export function optionalNumber(defaultValue) {
     return {
         read(value) {
-            return value == null ? defaultValue : Number(value);
+            return isAbsent(value) ? defaultValue : Number(value);
         },
 
         write(value) {
-            return value == null ? null : Number(value);
+            return isAbsent(value) ? null : Number(value);
         },
     };
 }

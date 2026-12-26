@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import BodyText from '../../mixins/BodyText.js';
 import {
     Color,
     Pill,
@@ -6,6 +7,7 @@ import {
 import styles from './badge.css';
 
 export default class BadgePresenter extends ComponentPresenter.with(
+    BodyText,
     Color,
     Pill,
 ) {

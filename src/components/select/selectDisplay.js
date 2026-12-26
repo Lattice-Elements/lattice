@@ -37,8 +37,24 @@ function summaryNodes(select, choices) {
     return [hidden > 0 ? `${shown} +${hidden}` : shown];
 }
 
+function hasOwnPrefix(select) {
+    return select.trigger.querySelector(':scope > [data-slot="prefix"]') !== null;
+}
+
+function copyPrefix(prefix) {
+    const copy = prefix.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.setAttribute('aria-hidden', 'true');
+    return copy;
+}
+
+function prefixNodes(select, choice) {
+    if (hasOwnPrefix(select)) return [];
+    return select.mode.prefixesOf(choice).map(copyPrefix);
+}
+
 function labelNodes(select, [choice]) {
-    return [select.mode.labelOf(choice)];
+    return [...prefixNodes(select, choice), select.mode.labelOf(choice)];
 }
 
 const DISPLAYS = [

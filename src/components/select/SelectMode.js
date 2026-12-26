@@ -29,6 +29,10 @@ export default class SelectMode {
         return choice.getTextLabel();
     }
 
+    prefixesOf() {
+        return [];
+    }
+
     prepareTrigger() {
         this.trigger.setAttribute('role', this.triggerRole);
         this.trigger.removeAttribute('aria-controls');

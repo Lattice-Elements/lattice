@@ -79,7 +79,7 @@ export const Label = Attribute('label');
 export const LightDismiss = Attribute('lightDismiss', attributePresence, 'light-dismiss');
 export const Library = Attribute('library', fallback('default'));
 export const Max = ControlAttribute('max');
-export const Maxlength = ControlAttribute('maxlength');
+export const Maxlength = ControlAttribute('maxlength', optionalNumber(null));
 export const MenuItemType = Attribute('type');
 export const MenuItemChecked = Attribute('checked', attributePresence);
 export const MaxOptionsVisible = Attribute(
@@ -88,7 +88,7 @@ export const MaxOptionsVisible = Attribute(
     'max-options-visible'
 );
 export const Min = ControlAttribute('min');
-export const Minlength = ControlAttribute('minlength');
+export const Minlength = ControlAttribute('minlength', optionalNumber(null));
 export const Multiple = Attribute('multiple', attributePresence);
 export const Name = ControlAttribute('name');
 export const NoHeader = Attribute('noHeader', attributePresence, 'no-header');
