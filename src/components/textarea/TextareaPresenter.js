@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import HelpText from '../../mixins/HelpText.js';
 import {
     Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
     Enterkeyhint, Inputmode, InputVariant, Label, LabelPosition, Maxlength, Minlength,
@@ -17,6 +18,7 @@ export default class TextareaPresenter extends ComponentPresenter.with(
     ControlDisabled,
     Enterkeyhint,
     FieldLabel,
+    HelpText,
     Inputmode,
     InputVariant,
     Label,
@@ -60,10 +62,6 @@ export default class TextareaPresenter extends ComponentPresenter.with(
         return [this.state.label, this.control];
     }
 
-    get helpText() {
-        return this.host.querySelector(':scope > [data-slot="help-text"]');
-    }
-
     build() {
         if (this.state.built) return;
         const idBase = `${this.host.id || 'ltc-textarea'}-control`;
@@ -72,17 +70,9 @@ export default class TextareaPresenter extends ComponentPresenter.with(
         super.build();
         this.host.prepend(this.control);
         this.updateLabel();
-        this.describeWithHelpText();
     }
 
     updateRows() {
         this.control.style.setProperty('--ltc-textarea-rows', this.rows);
-    }
-
-    describeWithHelpText() {
-        const helpText = this.helpText;
-        if (!helpText) return;
-        helpText.id ||= uniqueId(this.host.ownerDocument, 'ltc-textarea-help-text');
-        this.control.setAttribute('aria-describedby', helpText.id);
     }
 };

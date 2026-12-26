@@ -2,6 +2,7 @@ import { resolveItems } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import HelpText from '../../mixins/HelpText.js';
 import Localized from '../../mixins/Localized.js';
 import {
     Label, LabelPosition, MaxOptionsVisible, Multiple, ReflectedName,
@@ -20,6 +21,7 @@ const TAG_REMOVE_SELECTOR = '.ltc-tag > [data-slot="remove"]';
 export default class SelectPresenter extends PanelPresenter.with(
     Clearable,
     FieldLabel,
+    HelpText,
     Label,
     LabelPosition,
     Localized,
@@ -66,6 +68,14 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     get trigger() {
         return this.state.trigger;
+    }
+
+    get helpText() {
+        return this.state.helpText[0] ?? null;
+    }
+
+    get helpTextTarget() {
+        return this.trigger;
     }
 
     get mode() {
@@ -148,7 +158,6 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.localize(this.state.clear, 'clearEntry');
         this.state.popup.before(this.trigger, ...this.state.helpText);
         this.updateLabel();
-        this.describeWithHelpText();
         this.mode.prepareTrigger();
         this.adoptInitialValues();
         this.applyValue();
@@ -188,13 +197,6 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.state.mode = mode;
         this.prepareTrigger();
         mode.prepareTrigger();
-    }
-
-    describeWithHelpText() {
-        const [helpText] = this.state.helpText;
-        if (!helpText) return;
-        helpText.id ||= uniqueId(this.host.ownerDocument, 'ltc-select-help-text');
-        this.trigger.setAttribute('aria-describedby', helpText.id);
     }
 
     adoptInitialValues() {

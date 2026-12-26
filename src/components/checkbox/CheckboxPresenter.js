@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import { uniqueId, writeAttribute } from '../../core/shared.js';
+import { writeAttribute } from '../../core/shared.js';
 import ControlValue from '../../mixins/ControlValue.js';
+import HelpText from '../../mixins/HelpText.js';
 import {
     Checked,
     ControlDisabled,
@@ -17,6 +18,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     Checked,
     ControlDisabled,
     DefaultChecked,
+    HelpText,
     Indeterminate,
     Name,
     Required,
@@ -84,10 +86,6 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         return this.variant === 'switch';
     }
 
-    get helpText() {
-        return this.host.querySelector(':scope > [data-slot="help-text"]');
-    }
-
     updateCheckIcon() {
         if (this.isSwitch) return this.checkIcon.remove();
         if (this.checked || this.indeterminate)
@@ -106,14 +104,6 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         if (this.state.built) return;
         super.build();
         this.body.prepend(this.box, this.control);
-        this.describeWithHelpText();
-    }
-
-    describeWithHelpText() {
-        const helpText = this.helpText;
-        if (!helpText) return;
-        helpText.id ||= uniqueId(this.host.ownerDocument, 'ltc-checkbox-help-text');
-        this.control.setAttribute('aria-describedby', helpText.id);
     }
 
     connected() {

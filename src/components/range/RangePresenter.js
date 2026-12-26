@@ -1,6 +1,7 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import HelpText from '../../mixins/HelpText.js';
 import {
     ControlDisabled, Label, LabelPosition, Name, RangeMax, RangeMin, RangeStep,
     RangeTooltip, Size, TooltipFormatter,
@@ -11,6 +12,7 @@ import styles from './range.css';
 export default class RangePresenter extends ComponentPresenter.with(
     ControlDisabled,
     FieldLabel,
+    HelpText,
     Label,
     LabelPosition,
     Name,
@@ -51,10 +53,6 @@ export default class RangePresenter extends ComponentPresenter.with(
 
     get managedChildNodes() {
         return [this.state.label, this.state.box, this.state.references];
-    }
-
-    get helpText() {
-        return this.host.querySelector(':scope > [data-slot="help-text"]');
     }
 
     attach(key, ...nodes) {
@@ -109,7 +107,6 @@ export default class RangePresenter extends ComponentPresenter.with(
         super.build();
         this.host.prepend(this.state.box);
         this.updateLabel();
-        this.describeWithHelpText();
         this.updateValue();
     }
 
@@ -151,12 +148,5 @@ export default class RangePresenter extends ComponentPresenter.with(
         const { tooltip } = this.state;
         if (!tooltip) return;
         tooltip.textContent = this.tooltipFormatter(this.value);
-    }
-
-    describeWithHelpText() {
-        const helpText = this.helpText;
-        if (!helpText) return;
-        helpText.id ||= uniqueId(this.host.ownerDocument, 'ltc-range-help-text');
-        this.control.setAttribute('aria-describedby', helpText.id);
     }
 };

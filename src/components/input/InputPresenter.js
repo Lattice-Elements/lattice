@@ -2,6 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import HelpText from '../../mixins/HelpText.js';
 import Localized from '../../mixins/Localized.js';
 import Type from '../../mixins/Type.js';
 import ControlValue from '../../mixins/ControlValue.js';
@@ -21,6 +22,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     ControlDisabled,
     Enterkeyhint,
     FieldLabel,
+    HelpText,
     Inputmode,
     InputVariant,
     Label,

@@ -401,6 +401,17 @@ describe('ltc-input', () => {
             expect(clearOf(el).hidden).toBeTrue();
         });
     });
+
+    it('associates help-text with the native control via aria-describedby', () => {
+        const el = document.createElement('ltc-input');
+        el.innerHTML = '<span data-slot="help-text">Use your work email.</span>';
+        document.body.append(el);
+        hosts.push(el);
+        const help = el.querySelector('[data-slot="help-text"]');
+
+        expect(help.id).toBeTruthy();
+        expect(controlOf(el).getAttribute('aria-describedby')).toBe(help.id);
+    });
     it('rounds its box fully when pill is set', () => {
         const style = document.createElement('style');
         style.textContent = geometryStyles;

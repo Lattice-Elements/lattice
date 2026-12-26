@@ -1,5 +1,6 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { uniqueId, writeAttribute } from '../../core/shared.js';
+import HelpText from '../../mixins/HelpText.js';
 import {
     Disabled,
     Label,
@@ -16,6 +17,7 @@ let generatedNames = 0;
 
 export default class RadioGroupPresenter extends ComponentPresenter.with(
     Disabled,
+    HelpText,
     Label,
     ReflectedName,
     ReflectedRequired,
@@ -54,10 +56,6 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         return radiosIn(this.body);
     }
 
-    get helpText() {
-        return this.host.querySelector(':scope > [data-slot="help-text"]');
-    }
-
     get radioName() {
         if (!this.state.form) return this.state.generatedName;
         return this.name ?? this.state.generatedName;
@@ -79,7 +77,6 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         this.host.setAttribute('role', 'radiogroup');
         this.body.setAttribute('role', 'presentation');
         this.updateLabel();
-        this.describeWithHelpText();
         this.syncDisabled();
         this.syncRadios();
         this.syncChecked();
@@ -92,13 +89,6 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         this.state.labelText.data = this.label ?? '';
         label.hidden = !label.textContent.trim();
         writeAttribute(this.host, 'aria-labelledby', label.hidden ? null : label.id);
-    }
-
-    describeWithHelpText() {
-        const helpText = this.helpText;
-        if (!helpText) return;
-        helpText.id ||= uniqueId(this.host.ownerDocument, 'ltc-radio-group-help-text');
-        this.host.setAttribute('aria-describedby', helpText.id);
     }
 
     syncDisabled() {
