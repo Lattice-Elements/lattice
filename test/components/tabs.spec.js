@@ -289,16 +289,12 @@ describe('ltc-tabs closing and scroll controls', () => {
         expect(changes).toEqual([]);
     });
 
-    it('adds hidden scroll buttons once a pointer enters unless no-scroll-controls is set', () => {
+    it('adds hidden scroll arrows unless no-scroll-controls is set', () => {
         mount();
         const buttons = () => [...tabs.querySelectorAll(':scope > [data-slot^="scroll-"]')];
 
-        expect(buttons()).toEqual([]);
-        tabs.dispatchEvent(new PointerEvent('pointerenter'));
-
         expect(buttons().map(button => button.dataset.slot)).toEqual(['scroll-start', 'scroll-end']);
-        expect(buttons().every(button => button.ariaHidden === 'true' && button.tabIndex === -1))
-            .toBeTrue();
+        expect(buttons().every(button => button.ariaHidden === 'true')).toBeTrue();
 
         tabs.noScrollControls = true;
         expect(tabs.getAttribute('no-scroll-controls')).toBe('');
@@ -307,14 +303,33 @@ describe('ltc-tabs closing and scroll controls', () => {
         expect(buttons().length).toBe(2);
     });
 
-    it('scrolls the tab bar by its width from the scroll buttons', () => {
-        mount('style="width: 60px; scroll-behavior: auto"');
-        tabs.dispatchEvent(new PointerEvent('pointerenter'));
+    it('scrolls the tab bar while an arrow is hovered', async () => {
+        mount('style="width: 60px"');
         const [start, end] = tabs.querySelectorAll(':scope > [data-slot^="scroll-"]');
+        const hover = button => button.dispatchEvent(new PointerEvent('pointerenter'));
+        const leave = button => button.dispatchEvent(new PointerEvent('pointerleave'));
+        const scrolledTo = async reached => {
+            while (!reached()) await new Promise(requestAnimationFrame);
+        };
+        const limit = tabs.scrollWidth - tabs.clientWidth;
 
-        end.click();
-        expect(tabs.scrollLeft).toBe(Math.min(60, tabs.scrollWidth - tabs.clientWidth));
-        start.click();
+        hover(end);
+        await scrolledTo(() => tabs.scrollLeft > 0);
+        leave(end);
+        const stopped = tabs.scrollLeft;
+        await new Promise(requestAnimationFrame);
+        expect(tabs.scrollLeft).toBe(stopped);
+
+        hover(end);
+        await scrolledTo(() => limit - tabs.scrollLeft <= 1);
+        hover(start);
+        await scrolledTo(() => tabs.scrollLeft === 0);
         expect(tabs.scrollLeft).toBe(0);
+    });
+
+    it('hides the native scrollbar of an overflowing tab bar', () => {
+        mount('style="width: 60px"');
+        expect(tabs.scrollWidth).toBeGreaterThan(tabs.clientWidth);
+        expect(tabs.offsetHeight).toBe(tabs.clientHeight);
     });
 });

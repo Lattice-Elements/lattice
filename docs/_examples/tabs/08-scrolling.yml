@@ -1,7 +1,7 @@
 name: Scrolling Tabs
 description: |-
-  A tab bar that overflows scrolls. Once a pointer enters it, buttons appear at
-  whichever edges have more tabs past them. Add `no-scroll-controls` to keep native
+  A tab bar that overflows shows an arrow at whichever edges have more tabs past
+  them. Hover an arrow to scroll toward it. Add `no-scroll-controls` to keep native
   scrolling only.
 source: |-
   <ltc-tabs style="max-width: 420px;">

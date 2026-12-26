@@ -10,8 +10,8 @@ import TabsPresenter from './TabsPresenter.js';
  * matching `ltc-view`, wherever the router sits in the document. Tabs label the
  * views they control as tab panels for assistive technology. A closable tab's close
  * button, or Delete on the focused tab, removes the tab: the tabs choose the next
- * enabled tab if it was chosen, and routers remove its view. When a pointer is over a
- * tab bar that overflows, buttons at its edges scroll it.
+ * enabled tab if it was chosen, and routers remove its view. When a tab bar
+ * overflows, hovering the arrows at its edges scrolls it.
  *
  * @default-slot body - The `ltc-tab` choices, plus any other content for the tab bar.
  *
@@ -27,7 +27,7 @@ import TabsPresenter from './TabsPresenter.js';
  * @values activation: auto, manual
  * @prop {string} publish - A key that subscribers, such as routers, use to follow
  * the chosen tab.
- * @prop {boolean} [no-scroll-controls=false] - Hides the buttons that scroll an
+ * @prop {boolean} [no-scroll-controls=false] - Hides the arrows that scroll an
  * overflowing tab bar.
  * @event {{ selection: string[], source: 'pointer' | 'keyboard' | 'api' }}
  * ltc-selection-change - Emitted when the selected tab changes. `selection` holds the

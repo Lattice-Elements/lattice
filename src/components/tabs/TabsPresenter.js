@@ -83,6 +83,10 @@ export default class TabsPresenter extends ComponentPresenter.with(
         this.adoptInitialValue();
     }
 
+    disconnected() {
+        this.stopScrolling();
+    }
+
     adoptInitialValue() {
         const value = this.initialValue;
         if (value === this.value) return this.applyValue();
@@ -169,7 +173,7 @@ export default class TabsPresenter extends ComponentPresenter.with(
 
     handleClick(event) {
         const tab = closestTab(this.host, event.target);
-        if (!tab) return this.scrollFromButton(event.target);
+        if (!tab) return;
         if (isCloseButton(tab, event.target)) return this.closeTab(tab, 'pointer');
         this.chooseTab(tab, 'pointer');
     }

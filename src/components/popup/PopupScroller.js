@@ -1,4 +1,5 @@
-const SCROLL_SPEED = 0.5;
+import HoverScroller from '../../core/HoverScroller.js';
+
 const DIRECTIONS = { up: -1, down: 1 };
 const WHEEL_SCALES = [
     () => 1,
@@ -11,10 +12,9 @@ export default class PopupScroller {
         return body.scrollHeight - body.clientHeight > 1;
     }
 
-    #frame = 0;
-
     constructor(body, popup) {
         this.body = body;
+        this.scroller = new HoverScroller(body, 'top');
         this.buttons = {
             up: this.createButton('up'),
             down: this.createButton('down'),
@@ -28,8 +28,7 @@ export default class PopupScroller {
         button.setAttribute('data-scroll', direction);
         button.setAttribute('aria-hidden', 'true');
         button.hidden = true;
-        button.addEventListener('pointerenter', () => this.scroll(direction));
-        button.addEventListener('pointerleave', () => this.stop());
+        this.scroller.bind(button, () => DIRECTIONS[direction], () => !button.hidden);
         const forwardWheel = event => this.forwardWheel(event);
         button.addEventListener('wheel', forwardWheel, { passive: false });
         return button;
@@ -49,21 +48,8 @@ export default class PopupScroller {
         this.buttons.down.hidden = !this.canScrollDown;
     }
 
-    scroll(direction) {
-        this.stop();
-        let previous = performance.now();
-        const step = now => {
-            const distance = SCROLL_SPEED * (now - previous);
-            this.body.scrollTop += DIRECTIONS[direction] * distance;
-            previous = now;
-            if (this.buttons[direction].hidden) return;
-            this.#frame = requestAnimationFrame(step);
-        };
-        this.#frame = requestAnimationFrame(step);
-    }
-
     stop() {
-        cancelAnimationFrame(this.#frame);
+        this.scroller.stop();
     }
 
     forwardWheel(event) {

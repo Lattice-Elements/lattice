@@ -1,12 +1,10 @@
 import Attribute from '../../mixins/factories/Attribute.js';
+import HoverScroller from '../../core/HoverScroller.js';
 import { attributePresence } from '../../core/propertyValues.js';
 
 const BUTTONS_HTML = ['start', 'end'].map(edge => (
-    `<button type="button" tabindex="-1" aria-hidden="true" data-slot="scroll-${edge}">`
-    + '</button>'
+    `<div aria-hidden="true" data-slot="scroll-${edge}"></div>`
 )).join('');
-
-const SCROLL_STEPS = new Map([['scroll-start', -1], ['scroll-end', 1]]);
 
 let buttonsTemplate = null;
 
@@ -14,6 +12,14 @@ function scrollButtonsTemplate() {
     buttonsTemplate ??= document.createElement('template');
     buttonsTemplate.innerHTML ||= BUTTONS_HTML;
     return buttonsTemplate;
+}
+
+function hasTabsBefore(host) {
+    return Math.abs(host.scrollLeft) > 0;
+}
+
+function hasTabsAfter(host) {
+    return host.scrollWidth - host.clientWidth - Math.abs(host.scrollLeft) > 1;
 }
 
 const ScrollControls = Attribute(
@@ -24,33 +30,32 @@ const ScrollControls = Attribute(
 
 ScrollControls.init = function() {
     this.watch('noScrollControls', () => ScrollControls.afterBuild.call(this));
-    this.host.addEventListener('pointerenter', () => {
-        this.state.scrollControlsWanted = true;
-        ScrollControls.afterBuild.call(this);
-    }, { once: true });
 };
 
 ScrollControls.createScrollButtons = function() {
+    const { host } = this;
     const { content } = scrollButtonsTemplate();
-    return [...this.host.ownerDocument.importNode(content, true).children];
+    const buttons = [...host.ownerDocument.importNode(content, true).children];
+    const [start, end] = buttons;
+    const forward = () => host.matches(':dir(rtl)') ? -1 : 1;
+    const scroller = new HoverScroller(host, 'left');
+    this.state.tabScroller = scroller;
+    scroller.bind(start, () => -forward(), () => hasTabsBefore(host));
+    scroller.bind(end, forward, () => hasTabsAfter(host));
+    return buttons;
 };
 
 ScrollControls.attachScrollButtons = function() {
     this.state.scrollButtons ||= this.createScrollButtons();
-    const [start, end] = this.state.scrollButtons;
-    this.host.prepend(start);
-    this.host.append(end);
+    this.host.append(...this.state.scrollButtons);
 };
 
-ScrollControls.scrollFromButton = function(target) {
-    const step = SCROLL_STEPS.get(target.dataset?.slot);
-    if (!step || target.parentNode !== this.host) return;
-    const direction = this.host.matches(':dir(rtl)') ? -1 : 1;
-    this.host.scrollBy({ left: step * direction * this.host.clientWidth });
+ScrollControls.stopScrolling = function() {
+    this.state.tabScroller?.stop();
 };
 
 ScrollControls.afterBuild = function() {
-    if (!this.state.built || !this.state.scrollControlsWanted) return;
+    if (!this.state.built) return;
     const attached = this.state.scrollButtons?.[0].parentNode === this.host;
     if (!this.noScrollControls && !attached) this.attachScrollButtons();
     if (this.noScrollControls && attached)
