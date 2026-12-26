@@ -148,6 +148,26 @@
             }
         }
 
+        > [data-slot="prefix"],
+        > [data-slot="suffix"] {
+            flex: none;
+            align-self: center;
+            display: inline-flex;
+            align-items: center;
+
+            &[hidden] {
+                display: none;
+            }
+        }
+
+        > [data-slot="prefix"]:not(.ltc-button[variant="icon"]) {
+            margin-inline-start: var(--ltc-input-spacing);
+        }
+
+        > [data-slot="suffix"]:not(.ltc-button[variant="icon"]) {
+            margin-inline-end: var(--ltc-input-spacing);
+        }
+
         > .ltc-input-clear {
             flex: none;
             align-self: center;

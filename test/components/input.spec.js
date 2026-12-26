@@ -392,4 +392,52 @@ describe('ltc-input', () => {
         expect(parseFloat(getComputedStyle(box).borderTopLeftRadius)).toBeGreaterThan(squared);
         style.remove();
     });
+
+    describe('prefix and suffix layout', () => {
+        const SPACING = 12;
+
+        function mountSlotted(markup) {
+            const el = document.createElement('ltc-input');
+            el.style.cssText = `--ltc-input-spacing: ${SPACING}px; --ltc-color-neutral-400: gray;`;
+            el.innerHTML = markup;
+            document.body.append(el);
+            hosts.push(el);
+            const box = el.querySelector('.ltc-input-box').getBoundingClientRect();
+            const [prefix, suffix] = ['prefix', 'suffix'].map(slot =>
+                el.querySelector(`[data-slot="${slot}"]`).getBoundingClientRect());
+            return { box, prefix, suffix };
+        }
+
+        function centerOf(rect) {
+            return rect.top + rect.height / 2;
+        }
+
+        it('centers content and insets it from the edges', () => {
+            const { box, prefix, suffix } = mountSlotted(`
+                <span data-slot="prefix">$</span>
+                <ltc-icon data-slot="suffix" library="core" name="check"></ltc-icon>`);
+
+            expect(centerOf(prefix)).toBeCloseTo(centerOf(box), 0);
+            expect(centerOf(suffix)).toBeCloseTo(centerOf(box), 0);
+            expect(prefix.left - box.left).toBeCloseTo(SPACING + 1, 0);
+            expect(box.right - suffix.right).toBeCloseTo(SPACING + 1, 0);
+        });
+
+        it('leaves the inset of icon buttons to their own padding', () => {
+            const { box, prefix, suffix } = mountSlotted(`
+                <ltc-button data-slot="prefix" variant="icon">x</ltc-button>
+                <ltc-button data-slot="suffix" variant="icon">x</ltc-button>`);
+
+            expect(centerOf(suffix)).toBeCloseTo(centerOf(box), 0);
+            expect(prefix.left - box.left).toBeCloseTo(1, 0);
+            expect(box.right - suffix.right).toBeCloseTo(1, 0);
+        });
+
+        it('hides hidden content', () => {
+            const { prefix } = mountSlotted(`
+                <span data-slot="prefix" hidden>$</span>
+                <span data-slot="suffix">USD</span>`);
+            expect(prefix.width).toBe(0);
+        });
+    });
 });
