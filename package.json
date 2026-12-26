@@ -92,6 +92,7 @@
     "test:browsers": "node tasks/test.js --browser all",
     "test:coverage": "node tasks/test.js --coverage",
     "test:package": "node tasks/test-package.js",
+    "test:templates": "node tasks/test-templates.js",
     "test:types": "node tasks/test-types.js",
     "validate:package": "node tasks/validate-package.js",
     "test:docs": "node tasks/docs/test.js",

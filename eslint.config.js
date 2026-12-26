@@ -7,14 +7,19 @@ const NODE_FILES = ['tasks/**/*.js', 'eslint.config.js'];
 const TEST_FILES = ['test/**/*.js', 'bench/**/*.js'];
 const BROWSER_DRIVER_FILES = [
     'tasks/bench.js', 'tasks/browser.js', 'tasks/capacity.js', 'tasks/test.js',
-    'tasks/test-package.js', 'tasks/test-types.js',
+    'tasks/test-package.js', 'tasks/test-templates.js', 'tasks/test-types.js',
+    'tasks/templates/**/*.js',
     'tasks/docs/test.js', 'tasks/docs/capacityChecks.js',
     'tasks/docs/review.js', 'tasks/docs/review/**/*.js'
 ];
 const ALL_FILES = [...SOURCE_FILES, ...NODE_FILES, ...TEST_FILES];
 
 export default [
-    { ignores: ['build/', 'dist/', 'coverage/', 'benchmark-results/', '.ai/'] },
+    {
+        ignores: [
+            'build/', 'dist/', 'coverage/', 'benchmark-results/', '.ai/', 'templates/'
+        ]
+    },
     { linterOptions: { reportUnusedDisableDirectives: 'error' } },
     {
         files: SOURCE_FILES,

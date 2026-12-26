@@ -22,11 +22,11 @@ const StatusProperty = {
     reflectedProps: ['status'],
 
     get status() {
-        return this.el.getAttribute('status') || 'online';
+        return this.host.getAttribute('status') || 'online';
     },
 
     set status(value) {
-        this.el.setAttribute('status', String(value || 'online'));
+        this.host.setAttribute('status', String(value || 'online'));
     },
 };
 
@@ -37,19 +37,19 @@ export class StatusBadgePresenter extends BadgePresenter.with(StatusProperty) {
         return ['cycle'];
     }
 
-    init() {
-        super.init();
+    constructor(host) {
+        super(host);
         this.watch('status', () => this.syncStatus());
     }
 
     build() {
         if (this.state.built) return;
-        this.el.classList.add('ltc-badge');
+        this.host.classList.add('ltc-badge');
         super.build();
         this.state.dot = document.createElement('span');
         this.state.dot.className = 'status-dot';
         this.state.dot.setAttribute('aria-hidden', 'true');
-        this.el.prepend(this.state.dot);
+        this.host.prepend(this.state.dot);
         this.syncStatus();
     }
 
