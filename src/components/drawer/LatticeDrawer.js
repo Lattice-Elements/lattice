@@ -38,6 +38,13 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  *
  * @method show() - Opens the drawer. Returns a promise that resolves after it opens.
  * @method hide() - Closes the drawer. Returns a promise that resolves after it closes.
+ * @event ltc-show - Emitted when the drawer opens.
+ * @event ltc-after-show - Emitted after the drawer opens and its transitions finish.
+ * @event ltc-hide - Emitted when the drawer closes.
+ * @event ltc-after-hide - Emitted after the drawer closes and its transitions finish.
+ * @event {{ source: 'close-button' | 'keyboard' | 'overlay' }} ltc-request-close -
+ * Emitted when the user tries to close the drawer with the close button, Escape, or,
+ * with `light-dismiss`, a click outside it. Call `preventDefault()` to keep it open.
  */
 class LatticeDrawer extends LatticeComponent.present(DrawerPresenter) {
     static defaultTagName = 'ltc-drawer';

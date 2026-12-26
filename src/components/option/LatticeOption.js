@@ -4,7 +4,6 @@ import OptionPresenter from './OptionPresenter.js';
 /*
  * @name Option
  * @tag ltc-option
- * @page menu-item
  * @description Options are the choices inside a select. They share their layout,
  * slots, and behavior with menu items, but are announced as options and use
  * `selected` instead of `checked`.
@@ -20,6 +19,8 @@ import OptionPresenter from './OptionPresenter.js';
  * @prop {string} value - The value associated with the option.
  *
  * @method getTextLabel() - Returns the option's label text without prefix or suffix.
+ * @event {{ item: LatticeOption }} ltc-select - Emitted when the user chooses the
+ * option.
  */
 class LatticeOption extends LatticeComponent.present(OptionPresenter) {
     static defaultTagName = 'ltc-option';

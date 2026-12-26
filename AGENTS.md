@@ -160,7 +160,7 @@ Before completing a code-changing task:
 
 **10.1.** Do not use comments to explain code. Express intent through names, small functions, and structure.
 
-**10.2.** Every component class exported from `src/components.js` must have a doc block immediately before the class. The docs build parses it, so keep it accurate when slots, properties, values, or methods change. Use only `@name`, `@tag`, `@description`, `@slot`, `@default-slot`, `@prop`, `@values`, and `@method`; unknown tags fail the docs build.
+**10.2.** Every component class exported from `src/components.js` must have a doc block immediately before the class. The docs build parses it, so keep it accurate when slots, properties, values, events, or methods change. Use only `@name`, `@tag`, `@description`, `@slot`, `@default-slot`, `@prop`, `@values`, `@method`, and `@event`; unknown tags fail the docs build. Document each event the component emits, and each native event it guarantees, with `@event <name> - <description>` or `@event {{ <detail> }} <name> - <description>`, and describe events there rather than in `@description`.
 
 **10.3.** Use JSDoc on other code to document extension-facing APIs when explicitly requested. You may suggest documentation for a specific API and explain why it would help.
 

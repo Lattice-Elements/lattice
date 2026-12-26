@@ -34,6 +34,8 @@ import TooltipPresenter from './TooltipPresenter.js';
  *
  * @method show() - Shows the tooltip.
  * @method hide() - Hides the tooltip.
+ * @event ltc-show - Emitted when the tooltip opens.
+ * @event ltc-hide - Emitted when the tooltip closes.
  */
 class LatticeTooltip extends LatticeComponent.present(TooltipPresenter) {
     static defaultTagName = 'ltc-tooltip';

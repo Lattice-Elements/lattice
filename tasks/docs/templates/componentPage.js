@@ -4,18 +4,21 @@ const MISSING_VALUE = '&mdash;';
 const INLINE_CODE_PATTERN = /`([^`]+)`/g;
 const TAG_PREFIX_PATTERN = /^ltc-/;
 
+function proseHtml(text) {
+    return escapeHtml(text)
+        .replaceAll(INLINE_CODE_PATTERN, (match, code) => `<code>${code}</code>`);
+}
+
 function codeOrMissing(value) {
     return value == null ? MISSING_VALUE : `<code>${escapeHtml(value)}</code>`;
 }
 
-const PAGE_SECTION = { level: 2, prefix: '' };
-
-function companionSection(slug) {
-    return { level: 3, prefix: `${slug}-` };
-}
-
 function heading(level, id, html) {
     return `<h${level} id="${id}">${html}</h${level}>`;
+}
+
+function sectionHeading(id, title) {
+    return heading(2, id, title);
 }
 
 function renderSubheader({ tag, className }) {
@@ -30,38 +33,26 @@ function renderHeader(component) {
         `<header class="page-heading">\n`
         + `<h1 id="root">${escapeHtml(component.name)}</h1>\n`
         + `${renderSubheader(component)}\n`
-        + `<p class="component-description">${escapeHtml(component.description)}</p>\n`
+        + `<p class="component-description">${proseHtml(component.description)}</p>\n`
         + `</header>`
     );
 }
 
-function renderCompanionHeader(component) {
-    const slug = component.tag.replace(TAG_PREFIX_PATTERN, '');
+function renderExample({ id, component, name, description, source }) {
     return (
-        `${heading(2, slug, escapeHtml(component.name))}\n`
-        + `${renderSubheader(component)}\n`
-        + `<p>${escapeHtml(component.description)}</p>`
-    );
-}
-
-function renderExample({ id, component, name, description, source }, level) {
-    const descriptionHtml = escapeHtml(description).replaceAll(
-        INLINE_CODE_PATTERN,
-        (value, g1) => `<code>${g1}</code>`);
-    return (
-        `${heading(level, `${id}-heading`, escapeHtml(name))}
-        <p>${descriptionHtml}</p>
+        `${heading(3, `${id}-heading`, escapeHtml(name))}
+        <p>${proseHtml(description)}</p>
         <ltc-playground class="example" data-playground="${component}" id="${id}">
             <pre><code class="language-html">${escapeHtml(source)}</code></pre>
         </ltc-playground>`
     );
 }
 
-function renderExamples(examples, { level, prefix }) {
-    if (!examples.length && prefix) return '';
+function renderExamples(examples) {
+    if (!examples.length) return '';
     return (
-        `${heading(level, `${prefix}examples`, 'Examples')}\n`
-        + examples.map((example) => renderExample(example, level + 1)).join('\n')
+        `${sectionHeading('examples', 'Examples')}\n`
+        + examples.map(renderExample).join('\n')
     );
 }
 
@@ -72,7 +63,7 @@ function renderSlotsTable(slots) {
         return (
             `<tr><td><code>${escapeHtml(slot.name)}</code></td>`
             + `<td>${defaultMarker}</td>`
-            + `<td>${escapeHtml(slot.description)}</td></tr>`
+            + `<td>${proseHtml(slot.description)}</td></tr>`
         );
     });
 
@@ -84,10 +75,10 @@ function renderSlotsTable(slots) {
     );
 }
 
-function renderSlots(slots, { level, prefix }) {
+function renderSlots(slots) {
     if (!slots.length) return '';
 
-    return `${heading(level, `${prefix}slots`, 'Slots')}\n${renderSlotsTable(slots)}`;
+    return `${sectionHeading('slots', 'Slots')}\n${renderSlotsTable(slots)}`;
 }
 
 function renderPropertiesTable(properties) {
@@ -96,7 +87,7 @@ function renderPropertiesTable(properties) {
         + `<td>${codeOrMissing(property.type)}</td>`
         + `<td>${codeOrMissing(property.default)}</td>`
         + `<td>${codeOrMissing(property.values)}</td>`
-        + `<td>${escapeHtml(property.description)}</td></tr>`
+        + `<td>${proseHtml(property.description)}</td></tr>`
     ));
 
     return (
@@ -108,17 +99,17 @@ function renderPropertiesTable(properties) {
     );
 }
 
-function renderProperties(properties, { level, prefix }) {
+function renderProperties(properties) {
     if (!properties.length) return '';
 
-    const title = heading(level, `${prefix}properties`, 'Properties');
+    const title = sectionHeading('properties', 'Properties');
     return `${title}\n${renderPropertiesTable(properties)}`;
 }
 
 function renderMethodsTable(methods) {
     const rows = methods.map((method) => (
         `<tr><td><code>${escapeHtml(method.signature)}</code></td>`
-        + `<td>${escapeHtml(method.description)}</td></tr>`
+        + `<td>${proseHtml(method.description)}</td></tr>`
     ));
 
     return (
@@ -129,18 +120,17 @@ function renderMethodsTable(methods) {
     );
 }
 
-function renderMethods(methods, { level, prefix }) {
+function renderMethods(methods) {
     if (!methods.length) return '';
-    const title = heading(level, `${prefix}methods`, 'Methods');
-    return `${title}\n${renderMethodsTable(methods)}`;
+    return `${sectionHeading('methods', 'Methods')}\n${renderMethodsTable(methods)}`;
 }
 
-function renderPerformance({ tag, name }, { level, prefix }) {
+function renderPerformance({ tag, name }) {
     const component = tag.replace(TAG_PREFIX_PATTERN, '');
     return (
         `<section class="component-performance" data-capacity-embed `
         + `data-capacity-component="${escapeHtml(component)}">\n`
-        + `${heading(level, `${prefix}performance`, 'Performance')}\n`
+        + `${sectionHeading('performance', 'Performance')}\n`
         + `<p>See how many ${escapeHtml(name)} components each library can `
         + `render in under one second. `
         + `<a href="./capacity.html">Explore the full benchmark</a>.</p>\n`
@@ -150,28 +140,34 @@ function renderPerformance({ tag, name }, { level, prefix }) {
     );
 }
 
-function renderSections(component, section) {
-    return [
-        renderExamples(component.examples ?? [], section),
-        renderPerformance(component, section),
-        renderSlots(component.slots, section),
-        renderProperties(component.properties, section),
-        renderMethods(component.methods, section),
-    ];
+function renderEventsTable(events) {
+    const rows = events.map((event) => (
+        `<tr><td><code>${escapeHtml(event.name)}</code></td>`
+        + `<td>${codeOrMissing(event.detail)}</td>`
+        + `<td>${proseHtml(event.description)}</td></tr>`
+    ));
+
+    return (
+        `<div class="table-scroll">\n<table>\n`
+        + `<thead><tr><th>Name</th><th>Detail</th><th>Description</th></tr></thead>\n`
+        + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
+        + `</table>\n</div>`
+    );
 }
 
-function renderCompanion(component) {
-    const slug = component.tag.replace(TAG_PREFIX_PATTERN, '');
-    return [
-        renderCompanionHeader(component),
-        ...renderSections(component, companionSection(slug)),
-    ].filter(Boolean).join('\n');
+function renderEvents(events) {
+    if (!events.length) return '';
+    return `${sectionHeading('events', 'Events')}\n${renderEventsTable(events)}`;
 }
 
 export function renderComponentPage(component) {
     return [
         renderHeader(component),
-        ...renderSections(component, PAGE_SECTION),
-        ...(component.companions ?? []).map(renderCompanion),
+        renderExamples(component.examples),
+        renderPerformance(component),
+        renderSlots(component.slots),
+        renderProperties(component.properties),
+        renderEvents(component.events),
+        renderMethods(component.methods),
     ].filter(Boolean).join('\n');
 }

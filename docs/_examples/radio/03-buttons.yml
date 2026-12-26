@@ -1,0 +1,10 @@
+name: Buttons
+description: |-
+  Set `variant="button"` to draw a radio as a button. Adjacent button radios join into
+  a segmented row, and `pill` rounds the row's ends.
+source: |-
+  <ltc-radio-group label="View" value="grid">
+    <ltc-radio variant="button" pill value="list">List</ltc-radio>
+    <ltc-radio variant="button" pill value="grid">Grid</ltc-radio>
+    <ltc-radio variant="button" pill value="table">Table</ltc-radio>
+  </ltc-radio-group>

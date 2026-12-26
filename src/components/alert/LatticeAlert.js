@@ -26,6 +26,10 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  *
  * @method show() - Shows the alert.
  * @method hide() - Hides the alert.
+ * @event ltc-show - Emitted when the alert opens.
+ * @event ltc-after-show - Emitted after the alert opens and its animations finish.
+ * @event ltc-hide - Emitted when the alert closes.
+ * @event ltc-after-hide - Emitted after the alert closes and its animations finish.
  */
 class LatticeAlert extends LatticeComponent.present(AlertPresenter) {
     static defaultTagName = 'ltc-alert';

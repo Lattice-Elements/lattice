@@ -1,0 +1,9 @@
+name: Closable
+description: |-
+  Add `closable` to show a close button. Delete on the focused tab closes it too.
+source: |-
+  <ltc-tabs value="draft">
+    <ltc-tab value="notes" closable>Notes</ltc-tab>
+    <ltc-tab value="draft" closable>Draft</ltc-tab>
+    <ltc-tab value="pinned">Pinned</ltc-tab>
+  </ltc-tabs>

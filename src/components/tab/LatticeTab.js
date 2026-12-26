@@ -4,7 +4,6 @@ import TabPresenter from './TabPresenter.js';
 /**
  * @name Tab
  * @tag ltc-tab
- * @page tabs
  * @description Tabs are the choices inside `ltc-tabs`. Their value is what the tabs
  * publish when the tab is chosen.
  *
@@ -16,6 +15,8 @@ import TabPresenter from './TabPresenter.js';
  * navigation.
  * @prop {string} value - The value the tabs take when this tab is chosen.
  * @prop {boolean} [closable=false] - Adds a button that closes the tab.
+ * @event {{ source: 'pointer' | 'keyboard' }} ltc-close - Emitted when the user closes a
+ * closable tab. Call `preventDefault()` to keep the tab; otherwise the tabs remove it.
  */
 class LatticeTab extends LatticeComponent.present(TabPresenter) {
     static defaultTagName = 'ltc-tab';

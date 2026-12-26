@@ -33,6 +33,8 @@ import DropdownPresenter from './DropdownPresenter.js';
  * @method hide() - Hides the dropdown.
  * @method reposition() - Repositions the panel. Useful when the trigger's position or
  * size changes while the dropdown is open.
+ * @event ltc-show - Emitted when the dropdown opens.
+ * @event ltc-hide - Emitted when the dropdown closes.
  */
 class LatticeDropdown extends LatticeComponent.present(DropdownPresenter) {
     static defaultTagName = 'ltc-dropdown';

@@ -55,6 +55,12 @@ import SelectPresenter from './SelectPresenter.js';
  * @method provision(provision) - Replaces the choices with ones built from data:
  * `{ items, render(element, item), isDivider(item) }`. Items with nested `items` make
  * the select a nested menu whose submenus are created when first opened.
+ * @event ltc-show - Emitted when the list opens.
+ * @event ltc-hide - Emitted when the list closes.
+ * @event input - Emitted when the user chooses, removes, or clears a value.
+ * @event change - Emitted after `input` when the user chooses, removes, or clears a
+ * value.
+ * @event ltc-clear - Emitted when the user clears the value with the clear button.
  */
 class LatticeSelect extends LatticeComponent.present(SelectPresenter) {
     static defaultTagName = 'ltc-select';

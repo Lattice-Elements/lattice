@@ -8,6 +8,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  *
  * @prop {string} [library=default] - The icon library to resolve the icon from.
  * @prop {string} name - The name of the icon within the library.
+ * @event ltc-load - Emitted when the icon's SVG loads and renders.
+ * @event {{ error: Error }} ltc-error - Emitted when the icon can't load, such as when
+ * its library or name doesn't exist.
  */
 class LatticeIcon extends LatticeComponent.present(IconPresenter) {
     static defaultTagName = 'ltc-icon';

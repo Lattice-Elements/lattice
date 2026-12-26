@@ -20,6 +20,8 @@ import TreeItemPresenter from './TreeItemPresenter.js';
  * @method select() - Selects the item.
  * @method deselect() - Deselects the item.
  * @method getTextLabel() - Returns the item's label text without its child items.
+ * @event ltc-expand - Emitted when the item expands.
+ * @event ltc-collapse - Emitted when the item collapses.
  */
 class LatticeTreeItem extends LatticeComponent.present(TreeItemPresenter) {
     static defaultTagName = 'ltc-tree-item';

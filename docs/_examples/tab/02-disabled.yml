@@ -1,0 +1,9 @@
+name: Disabled
+description: |-
+  Add `disabled` to make a tab unavailable. Keyboard navigation skips it.
+source: |-
+  <ltc-tabs>
+    <ltc-tab value="cards">Cards</ltc-tab>
+    <ltc-tab value="sets" disabled>Sets</ltc-tab>
+    <ltc-tab value="decks">Decks</ltc-tab>
+  </ltc-tabs>

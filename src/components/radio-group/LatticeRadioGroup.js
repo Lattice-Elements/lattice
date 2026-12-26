@@ -7,8 +7,7 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  * @tag ltc-radio-group
  * @description Radio groups let users choose one value from a set of `ltc-radio`
  * choices. The radios wrap native inputs that share one name, so arrow keys, form
- * submission, validation, and the native `input` and `change` events work like
- * native radios.
+ * submission, and validation work like native radios.
  *
  * @slot label - The group's label. Alternatively, use the `label` attribute.
  * @default-slot body - The `ltc-radio` choices.
@@ -24,6 +23,10 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  * @prop {boolean} [disabled=false] - Disables every radio in the group.
  * @prop {string} [size=medium] - The size of the group's label and radios.
  * @values size: small, medium, large
+ * @event input - The native event from the radio the user checks. It bubbles through the
+ * group.
+ * @event change - The native event from the radio the user checks. It bubbles through
+ * the group.
  */
 class LatticeRadioGroup extends LatticeComponent.present(RadioGroupPresenter) {
     static defaultTagName = 'ltc-radio-group';

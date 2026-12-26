@@ -23,7 +23,7 @@ const SLOT_TAG_PATTERN = /^@(default-)?slot\s+([\w-]+)\s+-\s+(.+)$/;
 const PROP_TAG_PATTERN = /^@prop\s+\{([^}]+)}\s+(\S+)\s+-\s+(.+)$/;
 const VALUES_TAG_PATTERN = /^@values\s+([\w-]+)\s*:\s*(.+)$/;
 const METHOD_TAG_PATTERN = /^@method\s+(\S+)\s+-\s+(.+)$/;
-const PAGE_TAG_PATTERN = /^@page\s+([\w-]+)$/;
+const EVENT_TAG_PATTERN = /^@event\s+(?:\{(.+)}\s+)?(\S+)\s+-\s+(.+)$/;
 
 function parsePropertyToken(token, className) {
     const defaultMatch = token.match(PROP_DEFAULT_PATTERN);
@@ -77,8 +77,12 @@ const Strategies = [
     tagStrategy(METHOD_TAG_PATTERN, (doc, match) => {
         doc.methods.push({ signature: match[1], description: match[2] });
     }),
-    tagStrategy(PAGE_TAG_PATTERN, (doc, match) => {
-        doc.page = match[1];
+    tagStrategy(EVENT_TAG_PATTERN, (doc, match) => {
+        doc.events.push({
+            name: match[2],
+            detail: match[1] ?? null,
+            description: match[3],
+        });
     }),
 ];
 

@@ -4,7 +4,6 @@ import RadioPresenter from './RadioPresenter.js';
 /**
  * @name Radio
  * @tag ltc-radio
- * @page radio-group
  * @description Radios are the choices inside `ltc-radio-group`. Each wraps a native
  * radio input, so radios that share a name also work without a group. Set
  * `variant="button"` to draw the radio as a button; adjacent button radios join into
@@ -31,6 +30,8 @@ import RadioPresenter from './RadioPresenter.js';
  * Use it for native APIs such as setCustomValidity(), checkValidity(), reportValidity(),
  * and form.
  * @method click() - Checks the radio as a user's click would.
+ * @event input - The native event, emitted when the user checks the radio.
+ * @event change - The native event, emitted when the user checks the radio.
  */
 class LatticeRadio extends LatticeComponent.present(RadioPresenter) {
     static defaultTagName = 'ltc-radio';

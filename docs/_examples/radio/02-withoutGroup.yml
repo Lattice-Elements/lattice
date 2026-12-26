@@ -1,0 +1,7 @@
+name: Without a Group
+description: |-
+  Each radio wraps a native radio input, so radios that share a `name` work together
+  without a group.
+source: |-
+  <ltc-radio name="radio-finish" value="regular" checked>Regular</ltc-radio>
+  <ltc-radio name="radio-finish" value="foil">Foil</ltc-radio>

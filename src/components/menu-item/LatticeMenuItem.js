@@ -28,6 +28,8 @@ import LatticePopup from '../popup/LatticePopup.js';
  * @method hideSubmenu() - Closes the item's submenu and any submenus nested in it.
  * @method provision(provision) - Builds the item's submenu from data when it first
  * opens. Takes the same object as the menu's `provision()`.
+ * @event {{ item: LatticeMenuItem }} ltc-select - Emitted when the user chooses the
+ * item.
  */
 class LatticeMenuItem extends LatticeComponent.present(MenuItemPresenter) {
     static defaultTagName = 'ltc-menu-item';

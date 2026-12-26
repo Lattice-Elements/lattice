@@ -7,8 +7,7 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @name Tag
  * @tag ltc-tag
  * @description Tags label items, such as keywords or selected values. A removable tag
- * shows a remove button that emits `ltc-remove`; the tag stays in place until you
- * remove it.
+ * shows a remove button.
  *
  * @slot prefix - An icon, image, or icon button before the label.
  * @default-slot body - The tag's label.
@@ -23,6 +22,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @values size: small, medium, large
  * @prop {boolean} [pill=false] - Rounds the tag's ends.
  * @prop {boolean} [removable=false] - Shows a remove button.
+ * @event ltc-remove - Emitted when the user clicks the remove button. The tag stays
+ * until you remove it.
  */
 class LatticeTag extends LatticeComponent.present(TagPresenter) {
     static defaultTagName = 'ltc-tag';

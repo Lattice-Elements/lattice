@@ -30,6 +30,13 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  *
  * @method show() - Opens the dialog. Returns a promise that resolves after it opens.
  * @method hide() - Closes the dialog. Returns a promise that resolves after it closes.
+ * @event ltc-show - Emitted when the dialog opens.
+ * @event ltc-after-show - Emitted after the dialog opens and its transitions finish.
+ * @event ltc-hide - Emitted when the dialog closes.
+ * @event ltc-after-hide - Emitted after the dialog closes and its transitions finish.
+ * @event {{ source: 'close-button' | 'keyboard' | 'overlay' }} ltc-request-close -
+ * Emitted when the user tries to close the dialog with the close button, Escape, or,
+ * with `light-dismiss`, a click outside it. Call `preventDefault()` to keep it open.
  */
 class LatticeDialog extends LatticeComponent.present(DialogPresenter) {
     static defaultTagName = 'ltc-dialog';

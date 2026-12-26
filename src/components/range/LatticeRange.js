@@ -38,6 +38,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @method blur() - Removes focus from the range.
  * @method stepUp() - Increases the value by the step.
  * @method stepDown() - Decreases the value by the step.
+ * @event input - The native event, emitted continuously as the user moves the thumb.
+ * @event change - The native event, emitted when the user releases the thumb or commits
+ * a keyboard change.
  */
 class LatticeRange extends LatticeComponent.present(RangePresenter) {
     static defaultTagName = 'ltc-range';

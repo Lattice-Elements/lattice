@@ -59,6 +59,7 @@ import PopupPresenter from './PopupPresenter.js';
  * with an invisible element, so the pointer can travel between them without leaving.
  *
  * @method reposition() - Forces the popup to recalculate and reposition itself.
+ * @event ltc-reposition - Emitted each time the popup is positioned.
  */
 export default class LatticePopup extends LatticeComponent.present(PopupPresenter) {
     static defaultTagName = 'ltc-popup';

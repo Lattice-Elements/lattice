@@ -1,7 +1,6 @@
 name: Closing with a Form
 description: |-
-  A `<form method="dialog">` inside the dialog closes it when submitted, and the
-  dialog emits `ltc-hide` and `ltc-after-hide` as usual.
+  A `<form method="dialog">` inside the dialog closes it when submitted.
 source: |-
   <ltc-dialog class="dialog-form" label="New set">
     <form method="dialog" style="display: grid; gap: var(--ltc-spacing-medium);">

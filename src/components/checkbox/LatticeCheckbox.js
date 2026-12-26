@@ -30,6 +30,10 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @method click() - Simulates a click on the checkbox.
  * @method focus(options) - Sets focus on the checkbox.
  * @method blur() - Removes focus from the checkbox.
+ * @event input - The native event, emitted when the user checks or unchecks the
+ * checkbox.
+ * @event change - The native event, emitted when the user checks or unchecks the
+ * checkbox.
  */
 class LatticeCheckbox extends LatticeComponent.present(CheckboxPresenter) {
     static defaultTagName = 'ltc-checkbox';

@@ -63,6 +63,11 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @method stepDown() - Decrements the value of a numeric input type by the value of the
  * step attribute.
  * @method showPicker() - Displays the browser picker for an input element if supported.
+ * @event input - The native event, emitted as the user changes the input's value.
+ * @event change - The native event, emitted when the user commits a change to the
+ * input's value.
+ * @event ltc-clear - Emitted when the clear button empties the input, before the `input`
+ * and `change` events it also fires.
  */
 class LatticeInput extends LatticeComponent.present(InputPresenter) {
     static defaultTagName = 'ltc-input';

@@ -53,6 +53,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @method setSelectionRange() - Sets the start and end positions of the text selection
  * (0-based).
  * @method setRangeText() - Replaces a range of text with a new string.
+ * @event input - The native event, emitted as the user changes the textarea's value.
+ * @event change - The native event, emitted when the user commits a change to the
+ * textarea's value.
  */
 class LatticeTextarea extends LatticeComponent.present(TextareaPresenter) {
     static defaultTagName = 'ltc-textarea';

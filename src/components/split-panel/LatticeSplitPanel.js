@@ -31,6 +31,10 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * pixels, or null to leave it unsnapped.
  * @prop {number} [snapThreshold=12] - How close, in pixels, the divider must be to a snap
  * position before it snaps.
+ * @event {{ source: 'pointer' | 'keyboard' | 'resize' | 'api' }} ltc-reposition -
+ * Emitted when the divider's position changes. `source` says whether the user dragged
+ * it, moved it with the keyboard, the split panel resized, or the `position` property
+ * changed.
  */
 class LatticeSplitPanel extends LatticeComponent.present(SplitPanelPresenter) {
     static defaultTagName = 'ltc-split-panel';

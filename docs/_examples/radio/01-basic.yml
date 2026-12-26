@@ -1,0 +1,10 @@
+name: Basic
+description: |-
+  Radios usually sit in an `ltc-radio-group`, which names them and tracks the checked
+  value.
+source: |-
+  <ltc-radio-group label="Finish" value="regular">
+    <ltc-radio value="regular">Regular</ltc-radio>
+    <ltc-radio value="foil">Foil</ltc-radio>
+    <ltc-radio value="etched" disabled>Etched</ltc-radio>
+  </ltc-radio-group>

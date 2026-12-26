@@ -8,12 +8,10 @@ import TabsPresenter from './TabsPresenter.js';
  * @description Tabs choose one value from a row or column of `ltc-tab` elements.
  * Give them a `publish` key and list it in a router's `subscribe` to show the
  * matching `ltc-view`, wherever the router sits in the document. Tabs label the
- * views they control as tab panels for assistive technology. Every change to the
- * chosen tab emits ltc-selection-change whose detail.source is pointer, keyboard, or
- * api. A closable tab's close button, or Delete on the focused tab, emits a cancelable
- * ltc-close on the tab. Unless it is canceled, the tabs remove the tab, choose the
- * next enabled tab if it was chosen, and routers remove its view. When a pointer is
- * over a tab bar that overflows, buttons at its edges scroll it.
+ * views they control as tab panels for assistive technology. A closable tab's close
+ * button, or Delete on the focused tab, removes the tab: the tabs choose the next
+ * enabled tab if it was chosen, and routers remove its view. When a pointer is over a
+ * tab bar that overflows, buttons at its edges scroll it.
  *
  * @default-slot body - The `ltc-tab` choices, plus any other content for the tab bar.
  *
@@ -29,6 +27,9 @@ import TabsPresenter from './TabsPresenter.js';
  * the chosen tab.
  * @prop {boolean} [no-scroll-controls=false] - Hides the buttons that scroll an
  * overflowing tab bar.
+ * @event {{ selection: string[], source: 'pointer' | 'keyboard' | 'api' }}
+ * ltc-selection-change - Emitted when the selected tab changes. `selection` holds the
+ * selected tab's value.
  */
 class LatticeTabs extends LatticeComponent.present(TabsPresenter) {
     static defaultTagName = 'ltc-tabs';

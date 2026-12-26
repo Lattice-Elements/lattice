@@ -3,7 +3,7 @@
  *
  * This module traverses the named re-exports in src/components.js and
  * builds one docs page per exported component. Pages are purely derived: the component's
- * name, tag, description, slots, properties, and methods all come from
+ * name, tag, description, slots, properties, events, and methods all come from
  * the JSDoc block on the component class.
  *
  * Supported JSDoc tags:
@@ -14,8 +14,8 @@
  *   \@prop {<type>} [<name>=<default>] - <description>
  *   @values <name>: <value>, ...
  *   @method <signature> - <description>
- *   @page <slug> - document this component as a section of another
- *                  component's page; its navigation link points there
+ *   @event <name> - <description>
+ *   @event {<detail>} <name> - <description>
  *
  * A line that does not start with a tag continues the previous tag's text.
  *
@@ -100,7 +100,7 @@ function parseComponentDoc(source, className, fallbackTag) {
         slots: [],
         properties: [],
         methods: [],
-        page: null,
+        events: [],
     };
     const context = { propertiesByName: new Map(), className };
 
@@ -115,49 +115,26 @@ function parseComponentDoc(source, className, fallbackTag) {
     return { ...doc, className };
 }
 
-function toPageEntry(doc, examplesBySlug, companions) {
-    const withExamples = (entry) => ({
-        ...entry,
-        examples: examplesBySlug.get(slugOf(entry)) ?? [],
-    });
+function toPageEntry(doc, examplesBySlug) {
     return {
         slug: slugOf(doc),
         title: doc.name,
-        description: doc.description,
+        description: doc.description.replaceAll('`', ''),
         group: COMPONENTS_GROUP,
         tag: doc.tag,
         scripts: ['capacity'],
         content: renderComponentPage({
-            ...withExamples(doc),
-            companions: companions.map(withExamples),
+            ...doc,
+            examples: examplesBySlug.get(slugOf(doc)) ?? [],
         }),
     };
-}
-
-function toNavigationEntry(doc) {
-    return {
-        slug: slugOf(doc),
-        title: doc.name,
-        group: COMPONENTS_GROUP,
-        tag: doc.tag,
-        href: `${doc.page}.html#${slugOf(doc)}`,
-    };
-}
-
-function companionsOf(doc, docs) {
-    return docs.filter((candidate) => candidate.page === slugOf(doc));
-}
-
-function toEntry(doc, docs, examplesBySlug) {
-    if (doc.page) return toNavigationEntry(doc);
-    return toPageEntry(doc, examplesBySlug, companionsOf(doc, docs));
 }
 
 function slugOf(doc) {
     return doc.tag.replace(TAG_PREFIX_PATTERN, '');
 }
 
-export async function loadComponentPages() {
+export async function loadComponentDocs() {
     const indexPath = resolve(COMPONENTS_INDEX_PATH);
     const indexSource = await readFile(indexPath, 'utf8');
     const { filesByClass, classNames } = parseComponentIndex(indexSource);
@@ -170,8 +147,12 @@ export async function loadComponentPages() {
         const source = await readFile(resolve(dirname(indexPath), specifier), 'utf8');
         docs.push(parseComponentDoc(source, className));
     }
+    return docs;
+}
 
+export async function loadComponentPages() {
+    const docs = await loadComponentDocs();
     const examplesBySlug = await loadExamplesBySlug(docs.map(slugOf));
 
-    return docs.map((doc) => toEntry(doc, docs, examplesBySlug));
+    return docs.map((doc) => toPageEntry(doc, examplesBySlug));
 }

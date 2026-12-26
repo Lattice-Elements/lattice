@@ -21,6 +21,10 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @method click() - Simulates a click on the details.
  * @method focus(options) - Sets focus on the details.
  * @method blur() - Removes focus from the details.
+ * @event ltc-show - Emitted when the details open.
+ * @event ltc-after-show - Emitted after the details open and its animations finish.
+ * @event ltc-hide - Emitted when the details close.
+ * @event ltc-after-hide - Emitted after the details close and its animations finish.
  */
 class LatticeDetails extends LatticeComponent.present(DetailsPresenter) {
     static defaultTagName = 'ltc-details';

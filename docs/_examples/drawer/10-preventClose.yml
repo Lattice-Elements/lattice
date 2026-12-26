@@ -1,8 +1,7 @@
 name: Preventing the Drawer from Closing
 description: |-
   The close button, Escape, and light-dismiss clicks emit a cancelable
-  `ltc-request-close` whose `detail.source` is `close-button`, `keyboard`, or `overlay`.
-  Call `preventDefault()` to keep the drawer open; it pulses to show the request was
+  `ltc-request-close`. Call `preventDefault()` to keep the drawer open; it pulses to show the request was
   refused. Only do this when closing would lose the user's work.
 source: |-
   <ltc-drawer class="drawer-prevent-close" label="Unsaved changes">

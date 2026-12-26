@@ -26,6 +26,9 @@ import TreePresenter from './TreePresenter.js';
  *
  * @method provision(provision) - Replaces the items with ones built from data:
  * `{ items, render(element, item) }`. An item's `items` become its child items.
+ * @event {{ selection: string[], source: 'pointer' | 'keyboard' | 'api' }}
+ * ltc-selection-change - Emitted when the selection changes. `selection` holds the
+ * selected items' values.
  */
 class LatticeTree extends LatticeComponent.present(TreePresenter) {
     static defaultTagName = 'ltc-tree';

@@ -1,0 +1,10 @@
+name: Basic
+description: |-
+  Put tabs inside `ltc-tabs`. Each tab's `value` is what the tabs publish when it is
+  chosen.
+source: |-
+  <ltc-tabs>
+    <ltc-tab value="cards">Cards</ltc-tab>
+    <ltc-tab value="sets">Sets</ltc-tab>
+    <ltc-tab value="decks">Decks</ltc-tab>
+  </ltc-tabs>
