@@ -94,4 +94,82 @@ describe('ltc-button', () => {
         button.autofocus = false;
         expect(controlOf(button).autofocus).toBeFalse();
     });
+
+    describe('variant styles', () => {
+        const COLORS = `
+            --ltc-color-neutral-0: rgb(0, 0, 1);
+            --ltc-color-primary-600: rgb(0, 0, 2);
+            --ltc-color-primary-500: rgb(0, 0, 3);
+            --ltc-color-danger-600: rgb(0, 0, 4);
+            --ltc-color-neutral-300: rgb(0, 0, 5);
+            --ltc-color-neutral-700: rgb(0, 0, 6);
+            --ltc-color-primary-50: rgb(0, 0, 7);
+            --ltc-color-primary-300: rgb(0, 0, 8);
+            --ltc-color-primary-700: rgb(0, 0, 9);`;
+
+        function mountStyled(attributes) {
+            const button = mount(`<ltc-button ${attributes}>Text</ltc-button>`);
+            button.parentElement.style.cssText = COLORS;
+            return controlOf(button);
+        }
+
+        it('gives default text buttons the primary color', () => {
+            for (const attributes of ['variant="text"', 'variant="text" color="default"']) {
+                const control = mountStyled(attributes);
+                expect(getComputedStyle(control).color).toBe('rgb(0, 0, 2)');
+                control.setAttribute('aria-expanded', 'true');
+                expect(getComputedStyle(control).color).toBe('rgb(0, 0, 3)');
+            }
+        });
+
+        it('keeps the semantic color of colored text buttons', () => {
+            const control = mountStyled('variant="text" color="danger"');
+            expect(getComputedStyle(control).color).toBe('rgb(0, 0, 4)');
+        });
+
+        it('gives default outline buttons a visible border and text', () => {
+            for (const attributes of ['variant="outline"', 'variant="outline" color="default"']) {
+                const control = mountStyled(attributes);
+                const style = getComputedStyle(control);
+                expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+                expect(style.borderColor).toBe('rgb(0, 0, 5)');
+                expect(style.color).toBe('rgb(0, 0, 6)');
+                control.setAttribute('aria-expanded', 'true');
+                expect(style.backgroundColor).toBe('rgb(0, 0, 7)');
+                expect(style.borderColor).toBe('rgb(0, 0, 8)');
+                expect(style.color).toBe('rgb(0, 0, 9)');
+            }
+        });
+
+        it('keeps the semantic color of colored outline buttons', () => {
+            const control = mountStyled('variant="outline" color="danger"');
+            const style = getComputedStyle(control);
+            expect(style.borderColor).toBe('rgb(0, 0, 4)');
+            expect(style.color).toBe('rgb(0, 0, 4)');
+            control.setAttribute('aria-expanded', 'true');
+            expect(style.backgroundColor).toBe('rgb(0, 0, 4)');
+            expect(style.color).toBe('rgb(0, 0, 1)');
+        });
+
+        it('sizes text buttons like solid buttons', () => {
+            const text = mountStyled('variant="text"');
+            const solid = mountStyled('variant="solid"');
+            expect(getComputedStyle(text).borderWidth).toBe('1px');
+            expect(text.offsetWidth).toBe(solid.offsetWidth);
+            expect(text.offsetHeight).toBe(solid.offsetHeight);
+        });
+
+        it('sizes icon buttons to their content and padding at every size', () => {
+            for (const size of ['small', 'medium', 'large']) {
+                const control = mountStyled(`variant="icon" size="${size}"`);
+                const button = control.parentElement;
+                button.style.setProperty('--ltc-button-icon-padding', '3px');
+                const content = document.createElement('div');
+                content.style.cssText = 'width: 10px; height: 10px';
+                button.querySelector('[data-slot="body"]').replaceChildren(content);
+                expect(control.offsetHeight).toBe(16);
+                expect(control.offsetWidth).toBe(16);
+            }
+        });
+    });
 });

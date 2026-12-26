@@ -122,7 +122,6 @@
     }
 
     > .ltc-button[variant="icon"] {
-        --ltc-button-height: auto;
         --ltc-button-icon-padding: 0;
         --ltc-button-icon-hover-color: currentColor;
         flex: none;

@@ -53,7 +53,8 @@
 
     /* VARIANT */
     &[variant="solid"] > button,
-    &:not([variant]) > button {
+    &:not([variant]) > button,
+    &[variant="outline"]:is([color="default"], :not([color])) > button {
         &:hover:not(:disabled),
         &[aria-expanded="true"] {
             background-color: var(--ltc-button-hover-color);
@@ -84,10 +85,20 @@
         }
     }
 
+    &[variant="outline"]:is([color="default"], :not([color])) > button {
+        border-color: var(--ltc-button-border-color);
+        color: var(--ltc-button-font-color);
+    }
+
+    &[variant="text"]:is([color="default"], :not([color])) {
+        --ltc-button-text-color: var(--ltc-color-primary-600);
+        --ltc-button-hover-color: var(--ltc-color-primary-500);
+    }
+
     &[variant="text"] > button {
         background-color: transparent;
-        border-color: transparent;
-        color: var(--ltc-button-background-color);
+        border: 1px solid transparent;
+        color: var(--ltc-button-text-color, var(--ltc-button-background-color));
 
         &:hover:not(:disabled),
         &[aria-expanded="true"] {
@@ -102,6 +113,7 @@
     &[variant="icon"] > button {
         display: flex;
         align-items: center;
+        min-height: 0;
         background: none;
         border: none;
         color: inherit;
