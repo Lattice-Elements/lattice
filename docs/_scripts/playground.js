@@ -52,6 +52,10 @@ export class Playground extends HTMLElement {
         return this.querySelector('.source-toggle');
     }
 
+    get toggleIcon() {
+        return this.toggle.querySelector('ltc-icon');
+    }
+
     get copyButton() {
         return this.querySelector('.copy-button');
     }
@@ -79,8 +83,8 @@ export class Playground extends HTMLElement {
             + `<ltc-button class="source-toggle"
                 aria-expanded="false"
                 aria-controls="${this.id}-source"
-                caret
-            >Source</ltc-button>
+            >Source<ltc-icon data-slot="suffix" name="chevron-down"
+                aria-hidden="true"></ltc-icon></ltc-button>
             <div class="source-container" id="${this.id}-source" hidden>
                 <div id="${this.id}-markup" class="codejar-editor hljs"
                     spellcheck="false">
@@ -136,6 +140,7 @@ export class Playground extends HTMLElement {
     setExpanded(open) {
         this.sourceContainer.hidden = !open;
         this.toggle.setAttribute('aria-expanded', String(open));
+        this.toggleIcon.name = open ? 'chevron-up' : 'chevron-down';
         if (open) return this.actions.prepend(this.toggle);
         this.previewElement.after(this.toggle);
     }
