@@ -191,7 +191,8 @@ The runner warns when that override replaces a scenario-specific value; large
 overrides can make frame-bound scenarios take minutes.
 `--filter` selects scenario names by case-sensitive substring; no matches fail
 the command. Sample and iteration counts must be positive integers; warmup may
-be zero. Timing uses browser `performance.now()`, excludes setup, teardown,
+be zero. `--timeout` limits the whole browser run in milliseconds and defaults
+to 1,800,000 (30 minutes). Timing uses browser `performance.now()`, excludes setup, teardown,
 warmup, and Playwright round trips, and includes invocation/await overhead. One
 operation normally means one call to `run`; scenarios with `operationsPerRun`
 normalize one call across that many operations. DOM work does not implicitly
@@ -274,6 +275,9 @@ runs near the configured time threshold.
 
 Separate GitHub Actions workflows run unit tests with coverage and benchmarks
 on pushes, pull requests, and manual dispatch. Both use Node.js 22 and Chromium,
-and upload their respective reports as workflow artifacts. A third workflow publishes
+and upload their respective reports as workflow artifacts. On pushes and pull
+requests the benchmark workflow runs a one-sample smoke pass that only checks
+every scenario still runs; shared runners are too noisy for useful timings. The
+full benchmark suite runs on manual dispatch. A third workflow publishes
 the docs; see [Publishing](#publishing). Generated reports,
 build outputs, and dependencies are ignored by Git.

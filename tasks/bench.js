@@ -20,7 +20,8 @@ function parseConfig() {
             filter: { type: 'string' },
             samples: { type: 'string', default: '20' },
             iterations: { type: 'string' },
-            warmup: { type: 'string', default: '5' }
+            warmup: { type: 'string', default: '5' },
+            timeout: { type: 'string', default: '1800000' }
         },
         strict: true,
         allowPositionals: false
@@ -31,9 +32,10 @@ function parseConfig() {
         samples: parseInteger('samples', values.samples, 1),
         warmup: parseInteger('warmup', values.warmup, 0),
     };
+    const timeout = parseInteger('timeout', values.timeout, 1);
     if (values.iterations !== undefined)
         config.iterations = parseInteger('iterations', values.iterations, 1);
-    return config;
+    return { config, timeout };
 }
 
 function buildSource(files) {
@@ -55,8 +57,8 @@ function buildSource(files) {
     ].join('\n');
 }
 
-async function runInBrowser(source, config) {
-    return withBrowser({ source }, async page => {
+async function runInBrowser(source, config, timeout) {
+    return withBrowser({ source, timeout }, async page => {
         const data = await page.evaluate(options => {
             return globalThis.runBenchmarks(options);
         }, config);
@@ -141,11 +143,11 @@ function printReport(results, config) {
 }
 
 async function main() {
-    const config = parseConfig();
+    const { config, timeout } = parseConfig();
     const files = selectRunnable(await discover('bench/scenarios', '.bench.js'));
     if (!files.length) throw new Error('No benchmark scenarios found');
     const startedAt = new Date().toISOString();
-    const result = await runInBrowser(buildSource(files), config);
+    const result = await runInBrowser(buildSource(files), config, timeout);
     for (const entry of result.results)
         summarize(entry);
     await writeReport(result, config, startedAt);

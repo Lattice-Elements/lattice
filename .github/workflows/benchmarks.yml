@@ -9,9 +9,28 @@ permissions:
   contents: read
 
 jobs:
-  benchmarks:
+  smoke:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            bench/package-lock.json
+      - run: npm ci
+      - run: npm run bench:install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run bench -- --samples 1 --warmup 0 --timeout 300000
+
+  full:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
