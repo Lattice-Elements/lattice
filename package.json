@@ -62,6 +62,9 @@
     "lint": "eslint . --max-warnings 0",
     "test": "node tasks/test.js",
     "test:unit": "node tasks/test.js",
+    "test:firefox": "node tasks/test.js --browser firefox",
+    "test:webkit": "node tasks/test.js --browser webkit",
+    "test:browsers": "node tasks/test.js --browser all",
     "test:coverage": "node tasks/test.js --coverage",
     "test:package": "node tasks/test-package.js",
     "test:types": "node tasks/test-types.js",
@@ -75,7 +78,7 @@
     "bench:capacity:publish": "npm run bench:capacity:summary && node tasks/capacity-publish.js",
     "docs": "node tasks/docs/serve.js",
     "dev:docs": "node tasks/docs/dev.js",
-    "test:install": "playwright install chromium",
+    "test:install": "playwright install chromium firefox webkit",
     "prepack": "npm run build && npm run validate:package && npm run test:types"
   },
   "devDependencies": {

@@ -2,12 +2,23 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createServer } from 'node:http';
 import { build } from 'esbuild';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { discoverFiles } from './discover.js';
 import { textAssetLoaders } from './esbuild.js';
 
 const RUNNER_HTML = '<!doctype html><html><head><title>Lattice runner</title>'
     + '</head><body><script src="/runner.js"></script></body></html>';
+
+export const BROWSERS = Object.freeze({ chromium, firefox, webkit });
+export const BROWSER_NAMES = Object.freeze(Object.keys(BROWSERS));
+
+export function getBrowserType(name = 'chromium') {
+    const browserType = BROWSERS[name];
+    if (browserType) return browserType;
+    throw new Error(
+        `Unknown browser "${name}". Expected one of: ${BROWSER_NAMES.join(', ')}`
+    );
+}
 
 export function discover(directory, suffix) {
     return discoverFiles(resolve(directory), suffix);
@@ -66,14 +77,21 @@ function pageFailure(page, timeout, onTimer) {
 }
 
 export async function withBrowser(options, run) {
-    const { source, plugins = [], staticFiles = {}, timeout = 120_000 } = options;
+    const {
+        source,
+        plugins = [],
+        staticFiles = {},
+        timeout = 120_000,
+        browser: browserName = 'chromium',
+    } = options;
+    const browserType = getBrowserType(browserName);
     const runner = await bundleRunner(source, plugins);
     const server = createRunnerServer(await createRoutes(runner, staticFiles));
     let browser;
     let timer;
     try {
         await listen(server);
-        browser = await chromium.launch();
+        browser = await browserType.launch();
         const page = await browser.newPage();
         return await Promise.race([
             pageFailure(page, timeout, value => { timer = value; }),

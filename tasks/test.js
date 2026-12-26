@@ -8,11 +8,11 @@ import coverage from 'istanbul-lib-coverage';
 import report from 'istanbul-lib-report';
 import reports from 'istanbul-reports';
 import jasmineCore from 'jasmine-core';
-import { discover, withBrowser } from './browser.js';
+import { BROWSER_NAMES, discover, getBrowserType, withBrowser } from './browser.js';
 import { textAssetLoaders } from './esbuild.js';
 import { createDeclarations } from './types/declarations.js';
 
-async function verifyModuleContracts() {
+async function verifyModuleContracts(browser) {
     await createDeclarations();
     const selectiveBundle = await esbuild.build({
         stdin: {
@@ -41,6 +41,7 @@ async function verifyModuleContracts() {
     ]);
 
     const registeredOnImport = await withBrowser({
+        browser,
         source: `
             import { LatticeDivider } from './src/index.js';
             window.importedComponent = LatticeDivider;
@@ -124,7 +125,7 @@ function buildRunnerSource(specs) {
     `;
 }
 
-function printResults(result) {
+function printResults(browser, result) {
     for (const spec of result.specs) {
         console.log(`${spec.status}: ${spec.name}`);
         for (const failure of spec.failures) console.error(failure);
@@ -132,11 +133,12 @@ function printResults(result) {
     for (const failure of [...result.suiteFailures, ...result.failures])
         console.error(failure);
     if (result.incompleteReason) console.error(result.incompleteReason);
-    console.log(`${result.specs.length} specs; ${result.status}; seed ${result.seed}`);
+    console.log(
+        `[${browser}] ${result.specs.length} specs; ${result.status}; seed ${result.seed}`
+    );
 }
 
-function writeCoverage(coverageMap, result) {
-    coverageMap.merge(result.coverage);
+function writeCoverage(coverageMap) {
     const context = report.createContext({ dir: resolve('coverage'), coverageMap });
     for (const format of ['text', 'html', 'lcovonly', 'json'])
         reports.create(format).execute(context);
@@ -148,21 +150,38 @@ function hasFailed(result) {
         || result.suiteFailures.length > 0;
 }
 
+function resolveBrowsers(value) {
+    if (value === 'all') return [...BROWSER_NAMES];
+    const names = value.split(',').map(name => name.trim()).filter(Boolean);
+    if (!names.length) getBrowserType(value);
+    for (const name of names) getBrowserType(name);
+    return names;
+}
+
 async function main() {
-    await verifyModuleContracts();
     const { values } = parseArgs({
-        options: { coverage: { type: 'boolean', default: false } }
+        options: {
+            browser: { type: 'string', default: 'chromium' },
+            coverage: { type: 'boolean', default: false },
+        }
     });
+    const browsers = resolveBrowsers(values.browser);
+    await verifyModuleContracts(browsers[0]);
     const specs = await discover('test', '.spec.js');
     if (!specs.length) throw new Error('No Jasmine specs found in test/');
     const { coverageMap, plugins } = await prepareCoverage(values.coverage);
-    const result = await withBrowser({
-        source: buildRunnerSource(specs),
-        plugins,
-    }, page => page.evaluate(() => window.runTests()));
-    printResults(result);
-    if (values.coverage) writeCoverage(coverageMap, result);
-    if (hasFailed(result)) process.exitCode = 1;
+    const source = buildRunnerSource(specs);
+    for (const browser of browsers) {
+        const result = await withBrowser({
+            browser,
+            source,
+            plugins,
+        }, page => page.evaluate(() => window.runTests()));
+        printResults(browser, result);
+        if (values.coverage) coverageMap.merge(result.coverage);
+        if (hasFailed(result)) process.exitCode = 1;
+    }
+    if (values.coverage) writeCoverage(coverageMap);
 }
 
 main().catch(error => {

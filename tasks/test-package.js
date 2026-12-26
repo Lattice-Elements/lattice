@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
-import { chromium } from 'playwright';
+import { parseArgs } from 'node:util';
+import { getBrowserType } from './browser.js';
 import { validatePackage } from './validate-package.js';
 
 const contentTypes = {
@@ -37,6 +38,10 @@ async function serveFile(request, response) {
 }
 
 async function main() {
+    const { values } = parseArgs({
+        options: { browser: { type: 'string', default: 'chromium' } }
+    });
+    const browserType = getBrowserType(values.browser);
     await validatePackage();
     const server = createServer((request, response) => {
         serveFile(request, response).catch(error => {
@@ -50,7 +55,7 @@ async function main() {
             server.listen(0, '127.0.0.1', resolvePromise);
         });
         const origin = `http://127.0.0.1:${server.address().port}`;
-        browser = await chromium.launch();
+        browser = await browserType.launch();
 
         const esmPage = await browser.newPage();
         await esmPage.goto(origin);
@@ -115,7 +120,9 @@ async function main() {
             await page.close();
         }
 
-        console.log('[package] browser ESM, theme, and IIFE smoke tests passed');
+        console.log(
+            `[package:${values.browser}] browser ESM, theme, and IIFE smoke tests passed`
+        );
     } finally {
         await browser?.close();
         await new Promise(resolvePromise => {

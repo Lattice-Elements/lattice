@@ -14,7 +14,15 @@ export default class DividerDrag {
         if (this.presenter.disabled || event.button !== 0) return;
         event.preventDefault();
         this.#pointerId = event.pointerId;
-        event.currentTarget.setPointerCapture(event.pointerId);
+        this.capture(event.currentTarget, event.pointerId);
+    }
+
+    capture(target, pointerId) {
+        try {
+            target.setPointerCapture(pointerId);
+        } catch (error) {
+            if (error?.name !== 'NotFoundError') throw error;
+        }
     }
 
     move(event) {

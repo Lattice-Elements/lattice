@@ -2,7 +2,7 @@
 
 ## Setup
 
-Use Node.js 22 or newer. Install dependencies and the Playwright Chromium browser:
+Use Node.js 22 or newer. Install dependencies and the Playwright browsers:
 
 ```sh
 npm ci
@@ -10,7 +10,7 @@ npm run test:install
 npm run build
 ```
 
-On Linux machines missing browser libraries, use `npx playwright install --with-deps chromium`.
+On Linux machines missing browser libraries, use `npx playwright install --with-deps chromium firefox webkit`.
 
 The build also writes TypeScript declarations next to the ESM files. They come from
 the component doc blocks and the hand-written `.d.ts` files in `src/`, and the build
@@ -58,11 +58,16 @@ leaves the charts unavailable, and the Docs workflow fails.
 ```sh
 npm test
 npm run test:unit
+npm run test:firefox
+npm run test:webkit
+npm run test:browsers
 npm run test:coverage
 ```
 
 The runner discovers `test/**/*.spec.js`, bundles source imports with esbuild,
-and executes Jasmine in headless Playwright Chromium. Jasmine globals such as
+and executes Jasmine in headless Playwright (Chromium by default; pass
+`--browser chromium`, `--browser firefox`, `--browser webkit`, a comma-separated
+list, or `--browser all`). Jasmine globals such as
 `describe`, `it`, `expect`, and `jasmine` are available in specs. Tests can use
 the real browser DOM; clean up fixtures in `afterEach`. See
 `test/core/shared.spec.js` for property and method forwarding examples.

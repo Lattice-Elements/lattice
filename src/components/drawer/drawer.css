@@ -67,10 +67,7 @@
         font-family: var(--ltc-font-sans);
         font-size: var(--ltc-font-size-medium);
         translate: var(--ltc-drawer-offset);
-        transition:
-            translate var(--ltc-transition-medium) ease,
-            display var(--ltc-transition-medium) allow-discrete,
-            overlay var(--ltc-transition-medium) allow-discrete;
+        transition: translate var(--ltc-transition-medium) ease;
 
         &:dir(rtl) {
             --ltc-drawer-direction: -1;
@@ -78,11 +75,6 @@
 
         &[open] {
             display: flex;
-            translate: none;
-
-            @starting-style {
-                translate: var(--ltc-drawer-offset);
-            }
         }
 
         &:focus-visible {
@@ -91,18 +83,7 @@
 
         &::backdrop {
             background-color: transparent;
-            transition:
-                background-color var(--ltc-transition-medium) ease,
-                display var(--ltc-transition-medium) allow-discrete,
-                overlay var(--ltc-transition-medium) allow-discrete;
-        }
-
-        &[open]::backdrop {
-            background-color: var(--ltc-overlay-background-color);
-
-            @starting-style {
-                background-color: transparent;
-            }
+            transition: background-color var(--ltc-transition-medium) ease;
         }
 
         > header {
@@ -154,6 +135,22 @@
 
             &:empty {
                 display: none;
+            }
+        }
+    }
+
+    &[open] > dialog[open] {
+        translate: none;
+
+        @starting-style {
+            translate: var(--ltc-drawer-offset);
+        }
+
+        &::backdrop {
+            background-color: var(--ltc-overlay-background-color);
+
+            @starting-style {
+                background-color: transparent;
             }
         }
     }

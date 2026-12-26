@@ -91,6 +91,7 @@ export default class ModalPresenter extends ComponentPresenter.with(
         dialog.addEventListener('click', event => this.handleClick(event));
         Object.assign(this.state, {
             dialog, title, labelText, headerActions, body, footer, closeButton,
+            closing: false, transition: 0,
         });
     }
 
@@ -130,6 +131,8 @@ export default class ModalPresenter extends ComponentPresenter.with(
     }
 
     disconnected() {
+        this.state.transition++;
+        this.state.closing = false;
         this.releaseMode();
         if (this.dialog.open) this.dialog.close();
     }
@@ -166,26 +169,42 @@ export default class ModalPresenter extends ComponentPresenter.with(
     }
 
     async openDialog() {
-        if (this.dialog.open) return;
+        if (this.dialog.open && !this.state.closing) return;
+        const id = ++this.state.transition;
+        this.state.closing = false;
         this.emit('ltc-show');
-        this.releaseMode();
-        this.state.mode = new this.Mode(this);
-        this.state.mode.open();
+        if (!this.dialog.open) this.openMode();
         await this.transitionsFinished();
+        if (this.state.transition !== id || !this.host.isConnected) return;
         this.emit('ltc-after-show');
     }
 
-    closeDialog() {
-        if (!this.dialog.open) return;
+    openMode() {
+        this.releaseMode();
+        this.state.mode = new this.Mode(this);
+        this.state.mode.open();
+    }
+
+    async closeDialog() {
+        if (!this.dialog.open || this.state.closing) return;
+        const id = ++this.state.transition;
+        this.state.closing = true;
         this.emit('ltc-hide');
+        await this.transitionsFinished();
+        if (this.state.transition !== id || !this.dialog.open) return;
+        this.state.closing = false;
         this.dialog.close();
     }
 
     async handleClose() {
         if (this.dialog.open || !this.host.isConnected) return;
+        const id = ++this.state.transition;
+        this.state.closing = false;
         this.releaseMode();
+        const nativeClose = this.open;
         this.adoptNativeClose();
-        await this.transitionsFinished();
+        if (nativeClose) await this.transitionsFinished();
+        if (this.state.transition !== id || !this.host.isConnected) return;
         this.emit('ltc-after-hide');
     }
 
