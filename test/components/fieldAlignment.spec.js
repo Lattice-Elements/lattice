@@ -70,4 +70,27 @@ describe('field alignment on the last baseline', () => {
         expect(help.getBoundingClientRect().height).toBeGreaterThan(
             parseFloat(getComputedStyle(help).fontSize) * 2);
     });
+
+    const selectOptions = '<ltc-option value="a">Alpha</ltc-option>';
+
+    for (const [tag, boxSelector, clearSelector, options] of [
+        ['ltc-input', '.ltc-input-box', '.ltc-input-clear', ''],
+        ['ltc-select', '.ltc-select-combobox', '.ltc-select-clear', selectOptions],
+    ]) {
+        it(`gives the ${tag} clear button a 1.25em target without growing the field`, () => {
+            row = document.createElement('div');
+            row.innerHTML = `
+                <${tag} label="Plain" value="a">${options}</${tag}>
+                <${tag} label="Clearable" value="a" clearable>${options}</${tag}>`;
+            document.body.append(row);
+            const [plain, clearable] = row.querySelectorAll(boxSelector);
+            const clear = row.querySelector(`[clearable] ${clearSelector}`).getBoundingClientRect();
+            const fontSize = parseFloat(getComputedStyle(clearable).fontSize);
+
+            expect(clearable.getBoundingClientRect().height).toBeCloseTo(
+                plain.getBoundingClientRect().height, 0);
+            expect(clear.width).toBeCloseTo(fontSize * 1.25, 0);
+            expect(clear.height).toBeCloseTo(fontSize * 1.25, 0);
+        });
+    }
 });
