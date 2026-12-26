@@ -1,0 +1,14 @@
+{
+  "name": "lattice-template-htmx",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@lattice-elements/lattice": "^1.0.0",
+    "htmx.org": "^2.0.4"
+  }
+}

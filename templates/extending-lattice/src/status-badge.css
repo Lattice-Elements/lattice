@@ -1,0 +1,11 @@
+.app-status-badge {
+    gap: 0.45em;
+
+    & > .status-dot {
+        width: 0.5em;
+        height: 0.5em;
+        border-radius: 50%;
+        background-color: currentColor;
+        opacity: 0.9;
+    }
+}

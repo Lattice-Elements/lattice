@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="ltc-theme-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Extending Lattice — Custom Presenter &amp; Element</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="row">
+        <h1>Extending Lattice</h1>
+        <app-status-badge id="service-status" status="online" pill>API Online</app-status-badge>
+      </header>
+
+      <ltc-card>
+        <div data-slot="header">
+          <strong>Custom <code>&lt;app-status-badge&gt;</code></strong>
+        </div>
+
+        <p>
+          This element subclasses Lattice's <code>BadgePresenter</code>, adds a custom
+          <code>status</code> attribute mixin, exposes a <code>cycle()</code> method, and wraps it
+          with <code>LatticeComponent.present(...)</code>.
+        </p>
+
+        <div data-slot="footer" class="row">
+          <ltc-button id="cycle-btn" color="primary">Cycle status</ltc-button>
+          <span id="status-readout">Current status: online</span>
+        </div>
+      </ltc-card>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
