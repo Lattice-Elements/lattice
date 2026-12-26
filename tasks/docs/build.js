@@ -42,6 +42,7 @@ import {
 } from './templates/tableOfContents.js';
 
 const PAGES_INDEX_PATH = 'docs/_pages/pages.json';
+const PACKAGE_JSON_PATH = 'package.json';
 const LAYOUT_PATH = 'docs/_layout.html';
 const PAGE_FRAGMENT_PATH = (slug) => `docs/_pages/${slug}.html`;
 const OUTPUT_PAGE_PATH = (slug) => `build/docs/${slug}.html`;
@@ -180,7 +181,7 @@ function renderPageScripts(scripts = []) {
     }).join('\n    ');
 }
 
-async function buildPage(page, allPages, neighbors, layoutHtml) {
+async function buildPage(page, allPages, neighbors, layoutHtml, version) {
     const rawContent = page.content
         ?? await readFile(PAGE_FRAGMENT_PATH(page.slug), 'utf8');
 
@@ -192,6 +193,7 @@ async function buildPage(page, allPages, neighbors, layoutHtml) {
     const layoutValues = {
         title: escapeHtml(page.title),
         description: escapeHtml(page.description),
+        version: escapeHtml(version),
         navigation,
         content: withLiveExamples,
         toc: tableOfContents,
@@ -206,6 +208,7 @@ async function buildPage(page, allPages, neighbors, layoutHtml) {
 
 async function buildAllPages() {
     await mkdir(OUTPUT_DIR, { recursive: true });
+    const pkg = JSON.parse(await readFile(PACKAGE_JSON_PATH, 'utf8'));
     const staticPages = JSON.parse(await readFile(PAGES_INDEX_PATH, 'utf8'));
     const componentPages = await loadComponentPages();
     const pages = [...staticPages, ...componentPages];
@@ -216,7 +219,7 @@ async function buildAllPages() {
             previousPage: builtPages[index - 1] ?? null,
             nextPage: builtPages[index + 1] ?? null,
         };
-        await buildPage(page, pages, neighbors, layoutHtml);
+        await buildPage(page, pages, neighbors, layoutHtml, pkg.version);
     }
 
     const markdownCount = await buildLlmsDocs({

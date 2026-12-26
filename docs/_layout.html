@@ -16,7 +16,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="mobile-header">
-        <a class="docs-logo mobile-logo" href="./index.html" aria-label="Lattice documentation home">
+        <a class="docs-logo mobile-logo" href="./" aria-label="Lattice documentation home">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
                 <g fill="none" stroke="currentColor" stroke-width="2.2">
                     <path d="m20 3 17 10v14L20 37 3 27V13Z" />
@@ -35,15 +35,32 @@
 
     <aside id="sidebar" aria-label="Documentation navigation">
         <header class="sidebar-header">
-            <a class="docs-logo" href="./index.html" aria-label="Lattice documentation home">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
-                    <g fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m20 3 17 10v14L20 37 3 27V13Z" />
-                        <path d="m3 13 17 10 17-10M20 23v14M20 3v13M3 27l17-11 17 11" />
-                    </g>
-                </svg>
-                <span class="docs-wordmark">lattice<span class="brand-dot">.</span></span>
-            </a>
+            <div class="sidebar-brand-row">
+                <a class="docs-logo" href="./" aria-label="Lattice documentation home">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true">
+                        <g fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m20 3 17 10v14L20 37 3 27V13Z" />
+                            <path d="m3 13 17 10 17-10M20 23v14M20 3v13M3 27l17-11 17 11" />
+                        </g>
+                    </svg>
+                    <span class="docs-wordmark">lattice<span class="brand-dot">.</span></span>
+                </a>
+                <span class="docs-version">v{{version}}</span>
+            </div>
+            <div class="sidebar-links" aria-label="Project links">
+                <a href="https://github.com/Lattice-Elements/lattice" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.04 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.71 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" /></svg>
+                    Code
+                </a>
+                <a href="https://github.com/Lattice-Elements/lattice/stargazers" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.93 5.94 6.56.95-4.75 4.63 1.12 6.53L12 17.46l-5.86 3.09 1.12-6.53L2.5 9.39l6.56-.95L12 2.5Z" /></svg>
+                    Star
+                </a>
+                <a href="https://github.com/Lattice-Elements/lattice/issues" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" /></svg>
+                    Issues
+                </a>
+            </div>
         </header>
         <div class="search-box">
             <input id="nav-search"
@@ -75,8 +92,12 @@
                 {{content}}
                 {{pagination}}
                 <footer class="page-footer">
-                    <a class="footer-brand" href="./index.html">lattice<span class="brand-dot">.</span></a>
-                    <a href="#top">Back to top &#8593;</a>
+                    <a class="footer-brand" href="./">lattice<span class="brand-dot">.</span></a>
+                    <div class="footer-links">
+                        <a href="https://github.com/Lattice-Elements/lattice" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://github.com/Lattice-Elements/lattice/issues" rel="noopener noreferrer">Issues</a>
+                        <a href="#top">Back to top &#8593;</a>
+                    </div>
                 </footer>
             </div>
         </article>

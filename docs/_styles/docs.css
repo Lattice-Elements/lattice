@@ -477,7 +477,62 @@ td {
 
 .sidebar-header {
     flex: none;
-    padding: var(--ltc-spacing-large) var(--ltc-spacing-small) var(--ltc-spacing-x-small);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ltc-spacing-small);
+    padding: var(--ltc-spacing-large) var(--ltc-spacing-x-small) var(--ltc-spacing-x-small);
+}
+
+.sidebar-brand-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ltc-spacing-x-small);
+    padding: 0 var(--ltc-spacing-2x-small);
+}
+
+.docs-version {
+    font-family: var(--ltc-font-mono);
+    font-size: var(--ltc-font-size-x-small);
+    color: var(--ltc-color-neutral-500);
+}
+
+.sidebar-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ltc-spacing-2x-small);
+
+    > a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.35rem var(--ltc-spacing-x-small);
+        border: 1px solid var(--ltc-color-neutral-200);
+        border-radius: var(--ltc-border-radius-medium);
+        background-color: var(--docs-panel-background);
+        color: var(--ltc-color-neutral-700);
+        font-size: var(--ltc-font-size-x-small);
+        font-weight: var(--ltc-font-weight-medium);
+        transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+
+        > svg {
+            width: 0.875rem;
+            height: 0.875rem;
+            flex: none;
+            color: var(--ltc-color-neutral-500);
+        }
+
+        &:hover {
+            text-decoration: none;
+            border-color: var(--ltc-color-primary-600);
+            color: var(--ltc-color-neutral-950);
+
+            > svg {
+                color: var(--ltc-color-primary-600);
+            }
+        }
+    }
 }
 
 .docs-logo {
@@ -825,6 +880,12 @@ main article:has(.capacity-dashboard) {
         &:hover {
             text-decoration: none;
         }
+    }
+
+    .footer-links {
+        display: flex;
+        align-items: center;
+        gap: var(--ltc-spacing-medium);
     }
 }
 
