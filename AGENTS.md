@@ -154,7 +154,7 @@ Before completing a code-changing task:
 
 **9.3.** Give each documented component examples in `docs/_examples/<slug>/`, one YAML file per example with `name`, `description`, and `source`. Examples must use only attributes, slots, and icons that exist.
 
-**9.4.** When a component has reasonably equivalent counterparts in the comparison libraries, add a Lattice fixture to `bench/support/component-fixtures.js`, a scenario under `bench/scenarios/components/lattice/`, and update the benchmark table in `README.md`.
+**9.4.** When a component has reasonably equivalent counterparts in the comparison libraries, add a Lattice fixture to `bench/support/component-fixtures.js`, a scenario under `bench/scenarios/components/lattice/`, and update the benchmark table in `DEVELOPMENT.md`.
 
 ## 10. JSDoc and Comments
 
