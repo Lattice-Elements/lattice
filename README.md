@@ -10,7 +10,7 @@ performance and customization.
   against Shoelace, Web Awesome, Spectrum, UI5, and Lion, with roughly 3× the median
   capacity of Shoelace.
 - **Easy to style.** Components render ordinary elements in the light DOM, so normal
-  CSS selectors work and your unlayered rules always take precedence.
+  CSS selectors work and CSS `@layer` keeps global resets and overrides predictable.
 - **Themeable.** Light and dark themes define `--ltc-*` tokens for color, spacing,
   radii, and typography.
 - **Tree-shakable.** Importing a component has no side effects until you register it,
@@ -67,20 +67,46 @@ Ready-made starters live in [`templates/`](templates/):
 | [`extending-lattice`](templates/extending-lattice) | Vite + Custom Presenter | `npx degit Lattice-Elements/lattice/templates/extending-lattice my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/extending-lattice)) |
 | [`react-19`](templates/react-19) | Vite + React 19 + TS | `npx degit Lattice-Elements/lattice/templates/react-19 my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/react-19)) |
 
-## Styling
+## Styling & light-DOM tradeoff
+
+Because Lattice renders native controls in light DOM, normal CSS selectors work—and
+unlayered global resets (Tailwind Preflight, Bootstrap Reboot, or bare `button { ... }`
+rules) can reach into components too. Lattice puts its styles in
+`@layer lattice.components, lattice.states`, giving you three clean paths:
+
+1. **CSS `@layer` (recommended):** Declare layer order once so resets stay below Lattice
+   and utilities/overrides sit above it:
+   ```css
+   /* Tailwind CSS v4 */
+   @layer theme, base, lattice.components, lattice.states, components, utilities;
+   @import "tailwindcss";
+   @import "@lattice-elements/lattice/theme/lattice-dark.css";
+   ```
+   Unlayered resets like Bootstrap can be imported directly into a lower layer with
+   `@import "bootstrap/dist/css/bootstrap.min.css" layer(base);`.
+2. **Scoped selectors:** In unlayered stylesheets, use `>` direct-child combinators and
+   explicit classes instead of bare tag descendants, and guard host `display` rules with
+   `:not([hidden])`.
+3. **`<ltc-shadow>` (escape hatch):** When embedding Lattice on a page whose global CSS
+   you cannot control, wrap the region in `<ltc-shadow><template>...</template></ltc-shadow>`.
 
 Override theme tokens to restyle every component, or target a component's elements
-directly:
+directly inside `@layer overrides`:
 
 ```css
 .ltc-theme-dark {
   --ltc-color-primary-600: mediumseagreen;
 }
 
-ltc-button > button {
-  text-transform: uppercase;
+@layer overrides {
+  .ltc-button > button {
+    text-transform: uppercase;
+  }
 }
 ```
+
+See [`docs/_pages/styling-and-light-dom.html`](docs/_pages/styling-and-light-dom.html)
+for the full guide and Tailwind Preflight test results.
 
 ## Icons
 

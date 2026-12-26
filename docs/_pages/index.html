@@ -17,7 +17,8 @@
             <p>
                 With Lattice, you don't need to learn framework-specific
                 <code>::part</code> selectors to style components. Normal
-                CSS selectors work, and your rules always take precedence.
+                CSS selectors work, and CSS <code>@layer</code> keeps global
+                resets and overrides predictable.
             </p>
         </div>
         <div>
@@ -103,12 +104,14 @@ register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
         <div class="docs-feature-card">
             <h3>Light DOM by default</h3>
             <p>
-                Controls render ordinary native elements in the document tree.
-                Forms, labels, developer tools, and stylesheets work as expected.
-                Component styles sit in <code>@layer lattice.components</code>,
-                so unlayered rules override them cleanly. When encapsulation is
-                wanted, <a href="./shadow.html"><code>ltc-shadow</code></a> is
-                available on demand.
+                Controls render ordinary native elements in the document tree,
+                so forms, labels, developer tools, and stylesheets work as
+                expected. The tradeoff: unlayered global resets (Tailwind
+                Preflight, Bootstrap, or bare <code>button</code> rules) can
+                reach into components unless ordered with CSS
+                <code>@layer</code>, scoped with direct-child selectors, or
+                isolated with <a href="./shadow.html"><code>ltc-shadow</code></a>.
+                See <a href="./styling-and-light-dom.html">Styling &amp; Light DOM</a>.
             </p>
         </div>
         <div class="docs-feature-card">
