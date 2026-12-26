@@ -1,10 +1,11 @@
-import { fixtures as centralFixtures } from './component-fixtures.js';
-import { icons } from '@lion/ui/icon.js';
-
+import '@lion/ui/define/lion-button.js';
+import '@lion/ui/define/lion-checkbox.js';
+import '@lion/ui/define/lion-collapsible.js';
 import '@lion/ui/define/lion-dialog.js';
 import '@lion/ui/define/lion-drawer.js';
 import '@lion/ui/define/lion-icon.js';
 import '@lion/ui/define/lion-input-range.js';
+import '@lion/ui/define/lion-input.js';
 import '@lion/ui/define/lion-option.js';
 import '@lion/ui/define/lion-radio-group.js';
 import '@lion/ui/define/lion-radio.js';
@@ -14,6 +15,9 @@ import '@lion/ui/define/lion-switch.js';
 import '@lion/ui/define/lion-tabs.js';
 import '@lion/ui/define/lion-textarea.js';
 import '@lion/ui/define/lion-tooltip.js';
+
+import { icons } from '@lion/ui/icon.js';
+import { litReady, litUpdate } from './fixture-helpers.js';
 
 const iconTemplates = {
     check: tag => tag`<svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor"></path></svg>`,
@@ -27,7 +31,7 @@ icons.addIconResolver('benchmark-lion', (iconset, name) => {
     return iconTemplates[name];
 });
 
-async function litReady(element) {
+async function lionReady(element) {
     const elements = [element, ...element.querySelectorAll('*')];
     for (let pass = 0; pass < 2; pass++) {
         await Promise.all(elements.flatMap(child => [
@@ -39,16 +43,16 @@ async function litReady(element) {
 }
 
 async function drawerReady(element) {
-    await litReady(element);
+    await lionReady(element);
     await new Promise(resolve => { setTimeout(resolve); });
 }
 
 function fixture(markup, property, value) {
     return {
         markup,
-        ready: litReady,
+        ready: lionReady,
         update: element => { element[property] = value; },
-        updateReady: litReady
+        updateReady: lionReady
     };
 }
 
@@ -59,7 +63,25 @@ function initializeChoices(element) {
     for (const choice of choices) choice.choiceValue = choice.dataset.choiceValue;
 }
 
-export const lionFixtures = {
+export const fixtures = {
+    button: {
+        markup: '<lion-button>Save</lion-button>',
+        ready: litReady,
+        ...litUpdate('disabled', true)
+    },
+    checkbox: {
+        markup: '<lion-checkbox name="notifications" value="enabled">Enable notifications</lion-checkbox>',
+        ready: litReady,
+        ...litUpdate('checked', true)
+    },
+    details: {
+        markup: `<lion-collapsible opened>
+            <button slot="invoker">More information</button>
+            <p slot="content">Supplementary content.</p>
+        </lion-collapsible>`,
+        ready: litReady,
+        ...litUpdate('opened', false)
+    },
     dialog: {
         markup: `<lion-dialog>
             <button slot="invoker">Edit profile</button>
@@ -68,9 +90,9 @@ export const lionFixtures = {
                 <button>Save changes</button>
             </section>
         </lion-dialog>`,
-        ready: litReady,
+        ready: lionReady,
         update: element => element.open(),
-        updateReady: litReady,
+        updateReady: lionReady,
         variant: 'popup-open',
         throughput: false,
         capacity: false,
@@ -88,9 +110,14 @@ export const lionFixtures = {
     },
     icon: {
         markup: '<lion-icon icon-id="benchmark-lion:core:check"></lion-icon>',
-        ready: litReady,
+        ready: lionReady,
         update: element => { element.iconId = 'benchmark-lion:core:circle'; },
-        updateReady: litReady
+        updateReady: lionReady
+    },
+    input: {
+        markup: '<lion-input name="email"><label slot="label">Email address</label></lion-input>',
+        ready: litReady,
+        ...litUpdate('modelValue', 'next@example.com')
     },
     'multi-select': {
         ...fixture(
@@ -175,10 +202,3 @@ export const lionFixtures = {
         false
     )
 };
-
-export function installLionFixtures() {
-    for (const [component, fixtureObject] of Object.entries(lionFixtures)) {
-        centralFixtures[component] ??= {};
-        centralFixtures[component].lion = fixtureObject;
-    }
-}

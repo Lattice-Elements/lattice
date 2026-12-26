@@ -1,6 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
-import { installUi5Fixtures } from '../../../support/component-fixtures-ui5.js';
+import { fixtures } from '../../../support/component-fixtures-ui5.js';
 
-installUi5Fixtures();
-export default componentLifecycle('dropdown', 'ui5', fixtures.dropdown.ui5);
+export default componentLifecycle('dropdown', 'ui5', fixtures.dropdown);

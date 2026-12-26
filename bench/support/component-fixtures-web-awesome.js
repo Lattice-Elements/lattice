@@ -1,29 +1,40 @@
 import '@awesome.me/webawesome/dist/components/badge/badge.js';
+import '@awesome.me/webawesome/dist/components/button-group/button-group.js';
+import '@awesome.me/webawesome/dist/components/button/button.js';
 import '@awesome.me/webawesome/dist/components/callout/callout.js';
+import '@awesome.me/webawesome/dist/components/card/card.js';
+import '@awesome.me/webawesome/dist/components/checkbox/checkbox.js';
+import '@awesome.me/webawesome/dist/components/details/details.js';
 import '@awesome.me/webawesome/dist/components/dialog/dialog.js';
+import '@awesome.me/webawesome/dist/components/divider/divider.js';
 import '@awesome.me/webawesome/dist/components/drawer/drawer.js';
+import '@awesome.me/webawesome/dist/components/dropdown-item/dropdown-item.js';
+import '@awesome.me/webawesome/dist/components/dropdown/dropdown.js';
+import '@awesome.me/webawesome/dist/components/icon/icon.js';
+import '@awesome.me/webawesome/dist/components/input/input.js';
 import '@awesome.me/webawesome/dist/components/option/option.js';
 import '@awesome.me/webawesome/dist/components/popup/popup.js';
 import '@awesome.me/webawesome/dist/components/progress-bar/progress-bar.js';
-import '@awesome.me/webawesome/dist/components/radio/radio.js';
 import '@awesome.me/webawesome/dist/components/radio-group/radio-group.js';
+import '@awesome.me/webawesome/dist/components/radio/radio.js';
 import '@awesome.me/webawesome/dist/components/select/select.js';
 import '@awesome.me/webawesome/dist/components/slider/slider.js';
 import '@awesome.me/webawesome/dist/components/split-panel/split-panel.js';
 import '@awesome.me/webawesome/dist/components/switch/switch.js';
-import '@awesome.me/webawesome/dist/components/tab/tab.js';
 import '@awesome.me/webawesome/dist/components/tab-group/tab-group.js';
 import '@awesome.me/webawesome/dist/components/tab-panel/tab-panel.js';
+import '@awesome.me/webawesome/dist/components/tab/tab.js';
 import '@awesome.me/webawesome/dist/components/tag/tag.js';
 import '@awesome.me/webawesome/dist/components/textarea/textarea.js';
 import '@awesome.me/webawesome/dist/components/tooltip/tooltip.js';
-import '@awesome.me/webawesome/dist/components/tree/tree.js';
 import '@awesome.me/webawesome/dist/components/tree-item/tree-item.js';
+import '@awesome.me/webawesome/dist/components/tree/tree.js';
 
-async function litReady(element) {
-    const elements = [element, ...element.querySelectorAll('*')];
-    await Promise.all(elements.map(child => child.updateComplete).filter(Boolean));
-}
+import { registerIconLibrary } from '@awesome.me/webawesome/dist/components/icon/library.js';
+import { benchmarkIconUrl } from './benchmark-icons.js';
+import { litReady, litUpdate, nextEvent } from './fixture-helpers.js';
+
+registerIconLibrary('benchmark', { resolver: benchmarkIconUrl });
 
 function fixture(markup, property, value) {
     return {
@@ -43,7 +54,7 @@ function tooltipHost() {
     return host;
 }
 
-export const webAwesomeFixtures = {
+export const fixtures = {
     alert: fixture(
         `<wa-callout variant="brand" appearance="accent">
             <strong>Project saved.</strong> Your changes are now available.
@@ -56,6 +67,49 @@ export const webAwesomeFixtures = {
         'pill',
         true
     ),
+    button: {
+        markup: `<wa-button variant="brand" appearance="filled">
+            <span slot="start">+</span>
+            Save
+            <span slot="end">Ctrl+S</span>
+        </wa-button>`,
+        ready: litReady,
+        ...litUpdate('disabled', true)
+    },
+    'button-group': {
+        markup: `<wa-button-group label="Text alignment">
+            <wa-button>Left</wa-button>
+            <wa-button>Center</wa-button>
+            <wa-button>Right</wa-button>
+        </wa-button-group>`,
+        ready: litReady,
+        ...litUpdate('label', 'Paragraph alignment')
+    },
+    card: {
+        markup: `<wa-card>
+            <div slot="media">Preview</div>
+            <strong slot="header">Project</strong>
+            <p>Project summary and status.</p>
+            <small slot="footer">Updated today</small>
+        </wa-card>`,
+        ready: litReady
+    },
+    checkbox: {
+        markup: `<wa-checkbox name="notifications" value="enabled" required>
+            Enable notifications
+            <span slot="hint">You can change this later</span>
+        </wa-checkbox>`,
+        ready: litReady,
+        ...litUpdate('checked', true)
+    },
+    details: {
+        markup: `<wa-details open>
+            <span slot="summary">More information</span>
+            <p>Supplementary content.</p>
+        </wa-details>`,
+        ready: litReady,
+        ...litUpdate('disabled', true)
+    },
     dialog: fixture(
         `<wa-dialog label="Edit profile" with-footer>
             <p>Update the details for this account.</p>
@@ -64,6 +118,11 @@ export const webAwesomeFixtures = {
         'label',
         'Edit account profile'
     ),
+    divider: {
+        markup: '<wa-divider></wa-divider>',
+        ready: litReady,
+        ...litUpdate('orientation', 'vertical')
+    },
     drawer: fixture(
         `<wa-drawer label="Filters" placement="end" with-footer>
             <p>Choose the filters to apply.</p>
@@ -72,6 +131,73 @@ export const webAwesomeFixtures = {
         'placement',
         'start'
     ),
+    dropdown: {
+        variant: 'customized',
+        markup: `<wa-dropdown size="small" placement="bottom-end" distance="8" skidding="4">
+            <wa-button slot="trigger" variant="brand" appearance="filled" with-caret>Edit</wa-button>
+            <wa-dropdown-item value="cut">
+                <wa-icon slot="icon" library="benchmark" name="check"></wa-icon>
+                Cut
+                <span slot="details">Ctrl+X</span>
+            </wa-dropdown-item>
+            <wa-dropdown-item type="checkbox" value="autosave" checked>Autosave</wa-dropdown-item>
+            <wa-dropdown-item disabled value="paste">Paste</wa-dropdown-item>
+            <wa-divider></wa-divider>
+            <wa-dropdown-item value="export">
+                Export
+                <wa-dropdown-item slot="submenu" value="pdf">PDF</wa-dropdown-item>
+                <wa-dropdown-item slot="submenu" value="image">Image</wa-dropdown-item>
+            </wa-dropdown-item>
+            <wa-dropdown-item variant="danger" value="delete">Delete</wa-dropdown-item>
+        </wa-dropdown>`,
+        ready: litReady,
+        update: element => {
+            element.size = 'large';
+            element.querySelector('[value="autosave"]').checked = false;
+        },
+        async updateReady(element) {
+            await element.updateComplete;
+            await litReady(element);
+        }
+    },
+    icon: {
+        markup: '<wa-icon library="benchmark" name="check"></wa-icon>',
+        beforeConnect: element => nextEvent(element, 'wa-load'),
+        async update(element) {
+            const loaded = nextEvent(element, 'wa-load');
+            element.name = 'circle';
+            await loaded;
+            await element.updateComplete;
+        }
+    },
+    input: {
+        markup: `<wa-input type="email" name="email" placeholder="name@example.com" value="first@example.com" required>
+            <span slot="label">Email address</span>
+            <span slot="start">@</span>
+            <span slot="end">Required</span>
+            <span slot="hint">Used for account notices</span>
+        </wa-input>`,
+        ready: litReady,
+        ...litUpdate('value', 'next@example.com')
+    },
+    menu: {
+        markup: `<wa-dropdown>
+            <button slot="trigger">Editing actions</button>
+            <wa-dropdown-item value="cut">Cut</wa-dropdown-item>
+            <wa-dropdown-item value="copy">Copy</wa-dropdown-item>
+            <wa-dropdown-item type="checkbox" value="wrap" checked>Wrap text</wa-dropdown-item>
+        </wa-dropdown>`,
+        ready: litReady
+    },
+    'menu-item': {
+        markup: `<wa-dropdown-item type="checkbox" value="notifications">
+            <span slot="icon">N</span>
+            Notifications
+            <span slot="details">On</span>
+        </wa-dropdown-item>`,
+        ready: litReady,
+        ...litUpdate('checked', true)
+    },
     'multi-select': {
         ...fixture(
             `<wa-select label="Notification channels" name="channels" multiple>
@@ -160,6 +286,11 @@ export const webAwesomeFixtures = {
         'active',
         true
     ),
+    'tab-panel': fixture(
+        '<wa-tab-panel name="overview" active>Project overview</wa-tab-panel>',
+        'active',
+        false
+    ),
     tabs: fixture(
         `<wa-tab-group active="overview">
             <wa-tab panel="overview">Overview</wa-tab>
@@ -169,11 +300,6 @@ export const webAwesomeFixtures = {
         </wa-tab-group>`,
         'active',
         'activity'
-    ),
-    'tab-panel': fixture(
-        '<wa-tab-panel name="overview" active>Project overview</wa-tab-panel>',
-        'active',
-        false
     ),
     tag: fixture(
         '<wa-tag variant="neutral" appearance="outlined" with-remove>Design</wa-tag>',

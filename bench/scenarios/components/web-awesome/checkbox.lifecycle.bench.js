@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
+import { fixtures } from '../../../support/component-fixtures-web-awesome.js';
 
-export default componentLifecycle('checkbox', 'web-awesome', fixtures.checkbox['web-awesome']);
+export default componentLifecycle('checkbox', 'web-awesome', fixtures.checkbox);

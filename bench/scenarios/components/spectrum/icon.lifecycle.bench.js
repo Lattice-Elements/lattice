@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
+import { fixtures } from '../../../support/component-fixtures-spectrum.js';
 
-export default componentLifecycle('icon', 'spectrum', fixtures.icon.spectrum);
+export default componentLifecycle('icon', 'spectrum', fixtures.icon);

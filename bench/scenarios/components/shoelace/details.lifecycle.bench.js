@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
+import { fixtures } from '../../../support/component-fixtures-shoelace.js';
 
-export default componentLifecycle('details', 'shoelace', fixtures.details.shoelace);
+export default componentLifecycle('details', 'shoelace', fixtures.details);

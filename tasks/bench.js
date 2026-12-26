@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 import { parseArgs } from 'node:util';
+import { selectRunnable } from './benchmark-targets.js';
 import { discover, withBrowser } from './browser.js';
 
 const INTEGER_PATTERN = /^\d+$/;
@@ -141,7 +142,7 @@ function printReport(results, config) {
 
 async function main() {
     const config = parseConfig();
-    const files = await discover('bench/scenarios', '.bench.js');
+    const files = selectRunnable(await discover('bench/scenarios', '.bench.js'));
     if (!files.length) throw new Error('No benchmark scenarios found');
     const startedAt = new Date().toISOString();
     const result = await runInBrowser(buildSource(files), config);

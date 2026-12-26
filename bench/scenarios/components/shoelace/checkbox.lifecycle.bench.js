@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
+import { fixtures } from '../../../support/component-fixtures-shoelace.js';
 
-export default componentLifecycle('checkbox', 'shoelace', fixtures.checkbox.shoelace);
+export default componentLifecycle('checkbox', 'shoelace', fixtures.checkbox);

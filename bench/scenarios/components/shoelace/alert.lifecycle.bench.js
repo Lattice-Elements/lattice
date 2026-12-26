@@ -1,6 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
-import { installShoelaceFixtures } from '../../../support/component-fixtures-shoelace.js';
+import { fixtures } from '../../../support/component-fixtures-shoelace.js';
 
-installShoelaceFixtures();
-export default componentLifecycle('alert', 'shoelace', fixtures.alert.shoelace);
+export default componentLifecycle('alert', 'shoelace', fixtures.alert);

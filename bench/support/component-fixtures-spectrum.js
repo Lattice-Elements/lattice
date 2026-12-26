@@ -1,30 +1,37 @@
+import '@spectrum-web-components/accordion/sp-accordion-item.js';
+import '@spectrum-web-components/accordion/sp-accordion.js';
 import '@spectrum-web-components/badge/sp-badge.js';
 import '@spectrum-web-components/button-group/sp-button-group.js';
 import '@spectrum-web-components/button/sp-button.js';
+import '@spectrum-web-components/card/sp-card.js';
+import '@spectrum-web-components/checkbox/sp-checkbox.js';
 import '@spectrum-web-components/dialog/sp-dialog.js';
-import '@spectrum-web-components/menu/sp-menu.js';
+import '@spectrum-web-components/divider/sp-divider.js';
+import '@spectrum-web-components/icon/sp-icon.js';
 import '@spectrum-web-components/menu/sp-menu-item.js';
+import '@spectrum-web-components/menu/sp-menu.js';
 import '@spectrum-web-components/overlay/sync/overlay-trigger.js';
 import '@spectrum-web-components/picker/sync/sp-picker.js';
 import '@spectrum-web-components/popover/sp-popover.js';
 import '@spectrum-web-components/progress-bar/sp-progress-bar.js';
-import '@spectrum-web-components/radio/sp-radio.js';
 import '@spectrum-web-components/radio/sp-radio-group.js';
+import '@spectrum-web-components/radio/sp-radio.js';
 import '@spectrum-web-components/slider/sp-slider.js';
 import '@spectrum-web-components/switch/sp-switch.js';
-import '@spectrum-web-components/tabs/sp-tab.js';
 import '@spectrum-web-components/tabs/sp-tab-panel.js';
+import '@spectrum-web-components/tabs/sp-tab.js';
 import '@spectrum-web-components/tabs/sp-tabs.js';
 import '@spectrum-web-components/tags/sp-tag.js';
 import '@spectrum-web-components/textfield/sp-textfield.js';
-import '@spectrum-web-components/theme/sp-theme.js';
 import '@spectrum-web-components/theme/scale-medium.js';
+import '@spectrum-web-components/theme/sp-theme.js';
 import '@spectrum-web-components/theme/theme-light.js';
 import '@spectrum-web-components/toast/sp-toast.js';
 import '@spectrum-web-components/tooltip/sp-tooltip.js';
-import { fixtures as centralFixtures } from './component-fixtures.js';
 
-async function litReady(element) {
+import { litReady, litUpdate } from './fixture-helpers.js';
+
+async function spectrumReady(element) {
     // A parent update can schedule work in its slotted Lit children, so settle both waves.
     for (let pass = 0; pass < 2; pass++) {
         const elements = [element, ...element.querySelectorAll('*')];
@@ -44,14 +51,14 @@ function fixture(markup, property, value) {
     return {
         markup,
         createHost: spectrumHost,
-        hostReady: litReady,
-        ready: litReady,
+        hostReady: spectrumReady,
+        ready: spectrumReady,
         update: element => { element[property] = value; },
-        updateReady: litReady
+        updateReady: spectrumReady
     };
 }
 
-export const spectrumFixtures = {
+export const fixtures = {
     alert: fixture(
         '<sp-toast open variant="info">Account settings were updated.</sp-toast>',
         'variant',
@@ -62,6 +69,13 @@ export const spectrumFixtures = {
         'variant',
         'positive'
     ),
+    button: {
+        markup: '<sp-button variant="accent">Save</sp-button>',
+        createHost: spectrumHost,
+        ready: litReady,
+        hostReady: host => host.updateComplete,
+        ...litUpdate('disabled', true)
+    },
     'button-group': fixture(
         `<sp-button-group>
             <sp-button variant="secondary">Left</sp-button>
@@ -71,6 +85,32 @@ export const spectrumFixtures = {
         'vertical',
         true
     ),
+    card: {
+        markup: `<sp-card heading="Project" subheading="Project summary and status.">
+            <div slot="preview">Preview</div>
+            <small slot="footer">Updated today</small>
+        </sp-card>`,
+        createHost: spectrumHost,
+        hostReady: host => host.updateComplete,
+        ready: litReady
+    },
+    checkbox: {
+        markup: '<sp-checkbox name="notifications" value="enabled" required>Enable notifications</sp-checkbox>',
+        createHost: spectrumHost,
+        ready: litReady,
+        hostReady: host => host.updateComplete,
+        ...litUpdate('checked', true)
+    },
+    details: {
+        markup: `<sp-accordion>
+            <sp-accordion-item open label="More information"><p>Supplementary content.</p></sp-accordion-item>
+        </sp-accordion>`,
+        createHost: spectrumHost,
+        hostReady: host => host.updateComplete,
+        ready: litReady,
+        update: element => { element.querySelector('sp-accordion-item').disabled = true; },
+        updateReady: element => element.querySelector('sp-accordion-item').updateComplete
+    },
     dialog: fixture(
         `<sp-dialog size="s" dismissable>
             <h2 slot="heading">Edit profile</h2>
@@ -80,6 +120,13 @@ export const spectrumFixtures = {
         'size',
         'm'
     ),
+    divider: {
+        markup: '<sp-divider></sp-divider>',
+        createHost: spectrumHost,
+        ready: litReady,
+        hostReady: host => host.updateComplete,
+        ...litUpdate('vertical', true)
+    },
     dropdown: fixture(
         `<overlay-trigger triggered-by="click" placement="bottom-start">
             <sp-button slot="trigger" variant="accent">Edit</sp-button>
@@ -94,6 +141,37 @@ export const spectrumFixtures = {
         'placement',
         'top-start'
     ),
+    icon: {
+        markup: `<sp-icon label="Check"><svg viewBox="0 0 16 16"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor"></path></svg></sp-icon>`,
+        createHost: spectrumHost,
+        ready: litReady,
+        hostReady: host => host.updateComplete,
+        ...litUpdate('label', 'Circle')
+    },
+    input: {
+        markup: '<sp-textfield type="email" name="email" placeholder="name@example.com" value="first@example.com" required></sp-textfield>',
+        createHost: spectrumHost,
+        ready: litReady,
+        hostReady: host => host.updateComplete,
+        ...litUpdate('value', 'next@example.com')
+    },
+    menu: {
+        markup: `<sp-menu label="Editing actions" selects="multiple">
+            <sp-menu-item value="cut">Cut</sp-menu-item>
+            <sp-menu-item value="copy">Copy</sp-menu-item>
+            <sp-menu-item value="wrap" selected>Wrap text</sp-menu-item>
+        </sp-menu>`,
+        createHost: spectrumHost,
+        hostReady: host => host.updateComplete,
+        ready: litReady
+    },
+    'menu-item': {
+        markup: '<sp-menu-item value="notifications">Notifications</sp-menu-item>',
+        createHost: spectrumHost,
+        ready: litReady,
+        hostReady: host => host.updateComplete,
+        ...litUpdate('selected', true)
+    },
     option: fixture(
         '<sp-menu-item value="project">Project</sp-menu-item>',
         'disabled',
@@ -152,6 +230,11 @@ export const spectrumFixtures = {
         'selected',
         true
     ),
+    'tab-panel': fixture(
+        '<sp-tab-panel value="overview" selected>Project overview</sp-tab-panel>',
+        'selected',
+        false
+    ),
     tabs: fixture(
         `<sp-tabs selected="overview" label="Project sections">
             <sp-tab label="Overview" value="overview"></sp-tab>
@@ -161,11 +244,6 @@ export const spectrumFixtures = {
         </sp-tabs>`,
         'selected',
         'activity'
-    ),
-    'tab-panel': fixture(
-        '<sp-tab-panel value="overview" selected>Project overview</sp-tab-panel>',
-        'selected',
-        false
     ),
     tag: fixture(
         '<sp-tag deletable>Design</sp-tag>',
@@ -183,12 +261,3 @@ export const spectrumFixtures = {
         'bottom'
     )
 };
-
-export function installSpectrumFixtures() {
-    for (const [component, fixtureObject] of Object.entries(spectrumFixtures)) {
-        centralFixtures[component] ??= {};
-        centralFixtures[component].spectrum = fixtureObject;
-    }
-}
-
-installSpectrumFixtures();

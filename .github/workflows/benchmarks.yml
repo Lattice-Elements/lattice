@@ -18,7 +18,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            bench/package-lock.json
       - run: npm ci
+      - run: npm run bench:install
       - run: npx playwright install --with-deps chromium
       - run: npm run bench
       - uses: actions/upload-artifact@v4

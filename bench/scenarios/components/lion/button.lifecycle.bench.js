@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
+import { fixtures } from '../../../support/component-fixtures-lion.js';
 
-export default componentLifecycle('button', 'lion', fixtures.button.lion);
+export default componentLifecycle('button', 'lion', fixtures.button);

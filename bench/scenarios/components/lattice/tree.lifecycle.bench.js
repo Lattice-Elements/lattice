@@ -1,6 +1,6 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
 import { treeMarkup, treeReady } from '../../../support/tree-fixtures.js';
-import { fixtures } from '../../../support/component-fixtures.js';
+import { fixtures } from '../../../support/component-fixtures-lattice.js';
 
 const shapes = [
     { variant: 'empty', markup: treeMarkup(0) },
@@ -10,7 +10,7 @@ const shapes = [
 ];
 
 export default [
-    ...componentLifecycle('tree', 'lattice', fixtures.tree.lattice),
+    ...componentLifecycle('tree', 'lattice', fixtures.tree),
     ...shapes.flatMap(shape => componentLifecycle('tree', 'lattice', {
         ...shape,
         batchSize: 20,

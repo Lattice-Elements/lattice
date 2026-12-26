@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { spectrumFixtures } from '../../../support/component-fixtures-spectrum.js';
+import { fixtures } from '../../../support/component-fixtures-spectrum.js';
 
-export default componentLifecycle('select', 'spectrum', spectrumFixtures.select);
+export default componentLifecycle('select', 'spectrum', fixtures.select);

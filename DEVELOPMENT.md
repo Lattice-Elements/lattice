@@ -89,6 +89,19 @@ npm run bench -- --filter /ui5
 npm run bench -- --filter /spectrum
 ```
 
+The comparison libraries have their own `bench/package.json` and lockfile, so
+`npm ci` in the repository root does not install them. Install them once before
+comparing libraries, and again whenever `bench/package-lock.json` changes:
+
+```sh
+npm run bench:install
+```
+
+Without them, `npm run bench` and `npm run bench:capacity` run the Lattice
+scenarios and skip the rest with a warning. Each library has its own fixtures
+module, `bench/support/component-fixtures-<library>.js`, which registers that
+library's components and nothing else.
+
 The component lifecycle scenarios compare Lattice with several
 framework-agnostic custom element libraries. Each fixture produces two distinct
 metrics:

@@ -2,6 +2,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { findCapacity } from '../bench/support/capacity-search.js';
+import { selectRunnable } from './benchmark-targets.js';
 import { discover, withBrowser } from './browser.js';
 
 const INTEGER_PATTERN = /^\d+$/;
@@ -124,7 +125,8 @@ function toTarget(file) {
 async function discoverTargets(filter) {
     const directory = resolve('bench/scenarios/components');
     const files = await discover(directory, '.lifecycle.bench.js');
-    const targets = files.map(toTarget).filter(target => target.id.includes(filter));
+    const matching = files.filter(file => toTarget(file).id.includes(filter));
+    const targets = selectRunnable(matching).map(toTarget);
     if (!targets.length)
         throw new Error(`No capacity targets match ${JSON.stringify(filter)}`);
     return targets;
@@ -154,19 +156,23 @@ function adoptEnvironment(metadata, source) {
     }
 }
 
+function fixturesModule(target) {
+    return `./bench/support/component-fixtures-${target.implementation}.js`;
+}
+
 function targetSource(target) {
     const component = JSON.stringify(target.component);
     const implementation = JSON.stringify(target.implementation);
     return `
         import lifecycleScenarios from ${JSON.stringify(target.scenarioModule)};
         import { componentCapacity } from './bench/support/component-capacity.js';
-        import { fixtures } from './bench/support/component-fixtures.js';
+        import { fixtures } from ${JSON.stringify(fixturesModule(target))};
         if (!lifecycleScenarios)
             throw new Error('Capacity adapter did not export lifecycle scenarios');
         globalThis.capacityTarget = componentCapacity(
             ${component},
             ${implementation},
-            fixtures[${component}][${implementation}]
+            fixtures[${component}]
         );
     `;
 }

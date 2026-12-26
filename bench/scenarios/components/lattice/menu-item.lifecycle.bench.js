@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
+import { fixtures } from '../../../support/component-fixtures-lattice.js';
 
-export default componentLifecycle('menu-item', 'lattice', fixtures['menu-item'].lattice);
+export default componentLifecycle('menu-item', 'lattice', fixtures['menu-item']);

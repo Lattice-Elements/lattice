@@ -1,4 +1,4 @@
 import { componentLifecycle } from '../../../support/component-lifecycle.js';
-import { fixtures } from '../../../support/component-fixtures.js';
+import { fixtures } from '../../../support/component-fixtures-ui5.js';
 
-export default componentLifecycle('card', 'ui5', fixtures.card.ui5);
+export default componentLifecycle('card', 'ui5', fixtures.card);
