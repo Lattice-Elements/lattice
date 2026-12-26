@@ -1,0 +1,29 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Lattice",
+  "description": "Fast, light-DOM web component library of 34 browser-native custom elements with a Shoelace-compatible API.",
+  "excludeFolders": [
+    "bench",
+    "benchmark-results",
+    "coverage",
+    "sandbox",
+    "tasks",
+    "test",
+    ".ai",
+    ".github"
+  ],
+  "excludeFiles": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "DEVELOPMENT.md",
+    "LICENSE"
+  ],
+  "rules": [
+    "Install @lattice-elements/lattice. Importing components has no side effects; call register(LatticeButton, ...) once at startup (dependencies are registered recursively) or import @lattice-elements/lattice/all.",
+    "Import @lattice-elements/lattice/theme/lattice-dark.css or lattice-light.css and add the matching class (ltc-theme-dark or ltc-theme-light) to <html> or <body>.",
+    "Lattice renders in light DOM. Use data-slot=\"...\" (not slot=\"...\") for named slots, and style internal native elements directly instead of ::part() or .shadowRoot.",
+    "Component styles live in @layer lattice.components, lattice.states;. Declare @layer app, lattice.components, lattice.states, overrides; at the top of your CSS so unlayered rules do not override component states.",
+    "Register icon libraries with registerIconLibrary('default', new UrlIconLibrary(name => `/assets/icons/${name}.svg`)) before calling register(...).",
+    "Do not overwrite .textContent, .innerHTML, or call .replaceChildren() on an already-connected ltc-* host; update labels via .text and dynamic item lists via .provision(...)."
+  ]
+}
