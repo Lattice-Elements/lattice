@@ -1657,6 +1657,15 @@ ltc-playground {
     .source-toggle {
         width: 100%;
         flex: 1;
+
+        > button[aria-expanded="true"] {
+            --ltc-button-hover-color: var(--ltc-color-primary-100);
+            --ltc-button-border-hover-color: var(--ltc-color-primary-400);
+
+            &:hover:not(:disabled) {
+                --ltc-button-hover-color: var(--ltc-color-primary-200);
+            }
+        }
     }
 
     .source-actions {
