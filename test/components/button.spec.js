@@ -110,6 +110,13 @@ describe('ltc-button', () => {
         style.remove();
     });
 
+    it('shows a pointer cursor over an enabled native button', () => {
+        const enabled = controlOf(mount('<ltc-button>Save</ltc-button>'));
+        expect(getComputedStyle(enabled).cursor).toBe('pointer');
+        const disabled = controlOf(mount('<ltc-button disabled>Save</ltc-button>'));
+        expect(getComputedStyle(disabled).cursor).toBe('not-allowed');
+    });
+
     it('forwards autofocus to the native button', () => {
         const button = mount('<ltc-button autofocus>Save</ltc-button>');
         expect(button.autofocus).toBeTrue();

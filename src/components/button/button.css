@@ -152,6 +152,8 @@
 
     /* CONTROL */
     > button {
+        cursor: inherit;
+
         &:focus-visible {
             outline: var(--ltc-focus-ring-width, 2px) solid;
             outline-color: var(--ltc-focus-ring-color, Highlight);
