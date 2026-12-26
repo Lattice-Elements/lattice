@@ -1,0 +1,714 @@
+<section class="case-study-hero">
+    <p class="docs-eyebrow">Case Study &middot; Real-World Migration</p>
+    <h1>Card Magician: Shoelace 2.20.1 to Lattice</h1>
+    <p class="docs-lead">
+        Migrating a 411-file production Electron desktop application from
+        <code>@shoelace-style/shoelace</code> 2.20.1 to Lattice made card
+        switching up to <strong>3.13&times; faster</strong>, cut settings tab
+        layout times by up to <strong>8.55&times;</strong>, and reduced the
+        full end-to-end smoke suite wall-clock time by <strong>24.2%</strong>
+        with zero regressions.
+    </p>
+    <div class="case-study-tags">
+        <ltc-tag size="small" color="primary" pill>411 files migrated</ltc-tag>
+        <ltc-tag size="small" pill>Electron 1280&times;720</ltc-tag>
+        <ltc-tag size="small" pill>13 parity screenshots</ltc-tag>
+        <ltc-tag size="small" color="success" pill>1,971 tests passing</ltc-tag>
+    </div>
+    <div class="case-study-metrics">
+        <div class="case-study-metric">
+            <span class="case-study-metric-value">3.13&times;</span>
+            <span class="case-study-metric-label">Faster card switching</span>
+            <span class="case-study-metric-detail">159.23 ms &rarr; 50.84 ms layout (&minus;68.1%)</span>
+        </div>
+        <div class="case-study-metric">
+            <span class="case-study-metric-value">8.55&times;</span>
+            <span class="case-study-metric-label">Peak settings tab gain</span>
+            <span class="case-study-metric-detail"><code>cm-hotkey-settings</code>: 98.33 ms &rarr; 11.50 ms (&minus;88.3%)</span>
+        </div>
+        <div class="case-study-metric">
+            <span class="case-study-metric-value">&minus;31.2%</span>
+            <span class="case-study-metric-label">Workspace smoke suite</span>
+            <span class="case-study-metric-detail">74.958 s &rarr; 51.583 s (&minus;23.4 s across 80 specs)</span>
+        </div>
+        <div class="case-study-metric">
+            <span class="case-study-metric-value">0</span>
+            <span class="case-study-metric-label">Regressions</span>
+            <span class="case-study-metric-detail">86 native &middot; 1,254 unit &middot; 492 template &middot; 139 smoke</span>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 id="context-and-methodology">Context and methodology</h2>
+    <p>
+        Card Magician is a production Electron desktop application with a dense
+        card editor, nested option menus, multi-tab settings panels, an art
+        library, and workspace statistics. Across the migration,
+        <strong>411 files</strong> were converted from
+        <code>@shoelace-style/shoelace</code> 2.20.1 to Lattice and Shoelace was
+        completely uninstalled.
+    </p>
+    <p>
+        All benchmarks were recorded in headless Electron at
+        <code>1280&times;720</code> using the same benchmark harness and
+        workload:
+    </p>
+    <ul>
+        <li>
+            <strong>Baseline:</strong> <code>master</code> branch running
+            <code>@shoelace-style/shoelace</code> 2.20.1.
+        </li>
+        <li>
+            <strong>After migration:</strong>
+            <code>feature/migrate-to-lattice</code> branch running Lattice with
+            Shoelace uninstalled.
+        </li>
+        <li>
+            <strong>Visual parity:</strong> Verified across 13 screenshots
+            covering dark and light themes, the card editor, open nested menus,
+            statistics, the art library, settings tabs, and modals.
+        </li>
+        <li>
+            <strong>Functional verification:</strong> Zero regressions across
+            all 86 native tests, 1,254 unit tests, 492 template tests, and 139
+            end-to-end smoke specs.
+        </li>
+    </ul>
+    <p>
+        For the concrete code changes behind this migration, see the
+        <a href="./migration-card-magician.html">Card Magician migration guide</a>.
+        For synthetic single-component measurements across six libraries, see
+        the <a href="./capacity.html">capacity benchmark</a>.
+    </p>
+</section>
+
+<section>
+    <h2 id="card-switching">Card switching performance</h2>
+    <p>
+        Switching cards in the editor re-renders card fields including three
+        nested-menu fields (<code>faceSymbol</code>, <code>cardStamp</code>, and
+        <code>watermarkStyle</code>, with two actively displayed). Moving these
+        fields from nested Shoelace dropdown menus to Lattice's
+        <a href="./select.html"><code>ltc-select</code></a> menu mode with
+        <code>provision()</code> cut both layout and paint times by roughly
+        two-thirds.
+    </p>
+
+    <div class="case-study-panel">
+        <div class="case-study-panel-header">
+            <h3>Card switch mean duration (ms, lower is better)</h3>
+            <ul class="case-study-legend" aria-label="Chart legend">
+                <li><span class="case-study-swatch case-study-swatch-shoelace"></span> Shoelace 2.20.1</li>
+                <li><span class="case-study-swatch case-study-swatch-lattice"></span> Lattice</li>
+            </ul>
+        </div>
+        <div class="case-study-bars">
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <strong>Nested &rarr; Nested &middot; Layout</strong>
+                    <ltc-tag size="small" color="success" pill>3.13&times; faster (&minus;68.1%)</ltc-tag>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 98.5%"></span>
+                    </div>
+                    <span class="case-study-bar-value">159.23 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 31.5%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>50.84 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <strong>Nested &rarr; Nested &middot; Paint</strong>
+                    <ltc-tag size="small" color="success" pill>2.96&times; faster (&minus;66.2%)</ltc-tag>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 100%"></span>
+                    </div>
+                    <span class="case-study-bar-value">161.65 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 33.8%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>54.64 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <strong>Nested &harr; Plain &middot; Layout</strong>
+                    <ltc-tag size="small" color="success" pill>2.74&times; faster (&minus;63.6%)</ltc-tag>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 77.7%"></span>
+                    </div>
+                    <span class="case-study-bar-value">125.63 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 28.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>45.79 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <strong>Nested &harr; Plain &middot; Paint</strong>
+                    <ltc-tag size="small" color="success" pill>2.64&times; faster (&minus;62.1%)</ltc-tag>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 78.8%"></span>
+                    </div>
+                    <span class="case-study-bar-value">127.35 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 29.9%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>48.26 ms</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="case-study-table">
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Phase</th>
+                    <th class="num">Mean (SL &rarr; LTC)</th>
+                    <th class="num">Median (SL &rarr; LTC)</th>
+                    <th class="num">p95 (SL &rarr; LTC)</th>
+                    <th class="num">Speedup</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nested &rarr; Nested (20 switches)</td>
+                    <td>Layout</td>
+                    <td class="num">159.23 &rarr; <strong>50.84 ms</strong></td>
+                    <td class="num">157.95 &rarr; 49.85 ms</td>
+                    <td class="num">181.0 &rarr; 78.1 ms</td>
+                    <td class="num"><strong>3.13&times;</strong> (&minus;68.1%)</td>
+                </tr>
+                <tr>
+                    <td>Nested &rarr; Nested (20 switches)</td>
+                    <td>Paint</td>
+                    <td class="num">161.65 &rarr; <strong>54.64 ms</strong></td>
+                    <td class="num">159.65 &rarr; 53.55 ms</td>
+                    <td class="num">192.3 &rarr; 78.7 ms</td>
+                    <td class="num"><strong>2.96&times;</strong> (&minus;66.2%)</td>
+                </tr>
+                <tr>
+                    <td>Nested &harr; Plain (16 switches)</td>
+                    <td>Layout</td>
+                    <td class="num">125.63 &rarr; <strong>45.79 ms</strong></td>
+                    <td class="num">125.35 &rarr; 44.75 ms</td>
+                    <td class="num">159.7 &rarr; 69.8 ms</td>
+                    <td class="num"><strong>2.74&times;</strong> (&minus;63.6%)</td>
+                </tr>
+                <tr>
+                    <td>Nested &harr; Plain (16 switches)</td>
+                    <td>Paint</td>
+                    <td class="num">127.35 &rarr; <strong>48.26 ms</strong></td>
+                    <td class="num">126.60 &rarr; 47.45 ms</td>
+                    <td class="num">166.1 &rarr; 70.4 ms</td>
+                    <td class="num"><strong>2.64&times;</strong> (&minus;62.1%)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 id="settings-tabs">Settings tabs performance</h2>
+    <p>
+        Settings views mount dense forms of inputs, switches, selects, buttons,
+        and tree controls when opened. Every one of the ten slowest settings
+        tabs—ordered below by baseline warm layout mean—improved substantially,
+        with <code>cm-hotkey-settings</code> dropping from nearly 100 ms to
+        11.50 ms (<strong>8.55&times; faster</strong>, &minus;88.3%).
+    </p>
+
+    <div class="case-study-panel">
+        <div class="case-study-panel-header">
+            <h3>Top 10 slowest settings tabs &mdash; warm layout mean (ms, lower is better)</h3>
+            <ul class="case-study-legend" aria-label="Chart legend">
+                <li><span class="case-study-swatch case-study-swatch-shoelace"></span> Shoelace 2.20.1</li>
+                <li><span class="case-study-swatch case-study-swatch-lattice"></span> Lattice</li>
+            </ul>
+        </div>
+        <div class="case-study-bars case-study-bars-compact">
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-magic-inspection-settings</code>
+                    <span class="case-study-delta">2.84&times; (&minus;64.8%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 100%"></span>
+                    </div>
+                    <span class="case-study-bar-value">108.00 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 35.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>38.07 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-hotkey-settings</code>
+                    <span class="case-study-delta">8.55&times; (&minus;88.3%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 91.0%"></span>
+                    </div>
+                    <span class="case-study-bar-value">98.33 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 10.6%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>11.50 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-card-defaults-settings</code>
+                    <span class="case-study-delta">3.53&times; (&minus;71.7%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 70.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value">75.97 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 19.9%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>21.50 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-configure-exporters</code>
+                    <span class="case-study-delta">4.01&times; (&minus;75.1%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 22.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value">24.07 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 5.6%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>6.00 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-custom-color-settings</code>
+                    <span class="case-study-delta">4.88&times; (&minus;79.5%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 21.1%"></span>
+                    </div>
+                    <span class="case-study-bar-value">22.80 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 4.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>4.67 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-edit-packs</code>
+                    <span class="case-study-delta">1.96&times; (&minus;49.0%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 19.8%"></span>
+                    </div>
+                    <span class="case-study-bar-value">21.37 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 10.1%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>10.90 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-mechanic-settings</code>
+                    <span class="case-study-delta">2.06&times; (&minus;51.4%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 18.4%"></span>
+                    </div>
+                    <span class="case-study-bar-value">19.83 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 8.9%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>9.63 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-magic-project-details</code>
+                    <span class="case-study-delta">1.54&times; (&minus;35.0%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 18.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value">19.73 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 11.9%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>12.83 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-card-list-settings</code>
+                    <span class="case-study-delta">1.43&times; (&minus;30.0%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 13.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value">14.33 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 9.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>10.03 ms</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <code>cm-extension-settings</code>
+                    <span class="case-study-delta">1.72&times; (&minus;41.9%)</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 9.6%"></span>
+                    </div>
+                    <span class="case-study-bar-value">10.37 ms</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 5.6%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>6.03 ms</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="case-study-table">
+            <thead>
+                <tr>
+                    <th>Settings tab</th>
+                    <th class="num">Cold (SL &rarr; LTC)</th>
+                    <th class="num">Warm layout (SL &rarr; LTC)</th>
+                    <th class="num">Warm paint (SL &rarr; LTC)</th>
+                    <th class="num">Layout speedup</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>cm-magic-inspection-settings</code></td>
+                    <td class="num">121.7 &rarr; 53.2 ms</td>
+                    <td class="num">108.00 &rarr; <strong>38.07 ms</strong></td>
+                    <td class="num">111.57 &rarr; 40.73 ms</td>
+                    <td class="num"><strong>2.84&times;</strong> (&minus;64.8%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-hotkey-settings</code></td>
+                    <td class="num">111.0 &rarr; 13.5 ms</td>
+                    <td class="num">98.33 &rarr; <strong>11.50 ms</strong></td>
+                    <td class="num">100.40 &rarr; 16.37 ms</td>
+                    <td class="num"><strong>8.55&times;</strong> (&minus;88.3%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-card-defaults-settings</code></td>
+                    <td class="num">73.5 &rarr; 27.8 ms</td>
+                    <td class="num">75.97 &rarr; <strong>21.50 ms</strong></td>
+                    <td class="num">80.57 &rarr; 23.70 ms</td>
+                    <td class="num"><strong>3.53&times;</strong> (&minus;71.7%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-configure-exporters</code></td>
+                    <td class="num">18.9 &rarr; 6.6 ms</td>
+                    <td class="num">24.07 &rarr; <strong>6.00 ms</strong></td>
+                    <td class="num">25.73 &rarr; 9.47 ms</td>
+                    <td class="num"><strong>4.01&times;</strong> (&minus;75.1%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-custom-color-settings</code></td>
+                    <td class="num">23.7 &rarr; 4.9 ms</td>
+                    <td class="num">22.80 &rarr; <strong>4.67 ms</strong></td>
+                    <td class="num">28.33 &rarr; 10.40 ms</td>
+                    <td class="num"><strong>4.88&times;</strong> (&minus;79.5%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-edit-packs</code></td>
+                    <td class="num">23.6 &rarr; 17.0 ms</td>
+                    <td class="num">21.37 &rarr; <strong>10.90 ms</strong></td>
+                    <td class="num">24.07 &rarr; 16.67 ms</td>
+                    <td class="num"><strong>1.96&times;</strong> (&minus;49.0%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-mechanic-settings</code></td>
+                    <td class="num">20.9 &rarr; 20.0 ms</td>
+                    <td class="num">19.83 &rarr; <strong>9.63 ms</strong></td>
+                    <td class="num">25.53 &rarr; 17.33 ms</td>
+                    <td class="num"><strong>2.06&times;</strong> (&minus;51.4%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-magic-project-details</code></td>
+                    <td class="num">21.2 &rarr; 14.7 ms</td>
+                    <td class="num">19.73 &rarr; <strong>12.83 ms</strong></td>
+                    <td class="num">22.53 &rarr; 16.63 ms</td>
+                    <td class="num"><strong>1.54&times;</strong> (&minus;35.0%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-card-list-settings</code></td>
+                    <td class="num">15.4 &rarr; 11.3 ms</td>
+                    <td class="num">14.33 &rarr; <strong>10.03 ms</strong></td>
+                    <td class="num">17.67 &rarr; 16.67 ms</td>
+                    <td class="num"><strong>1.43&times;</strong> (&minus;30.0%)</td>
+                </tr>
+                <tr>
+                    <td><code>cm-extension-settings</code></td>
+                    <td class="num">10.8 &rarr; 8.3 ms</td>
+                    <td class="num">10.37 &rarr; <strong>6.03 ms</strong></td>
+                    <td class="num">16.80 &rarr; 16.80 ms</td>
+                    <td class="num"><strong>1.72&times;</strong> (&minus;41.9%)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 id="end-to-end-smoke-suite">End-to-end workflow smoke suite</h2>
+    <p>
+        Beyond targeted microbenchmarks, the full <code>npm run smoke</code>
+        suite exercises 139 real user workflows end-to-end in Electron—including
+        app build, project creation, MSE import, card editing, inspections,
+        settings, and extension browsing. Total wall-clock runtime dropped from
+        <strong>1m 43.7s (103.7s)</strong> to <strong>1m 18.6s (78.6s)</strong>,
+        saving <strong>25.1 seconds (&minus;24.2%)</strong> on every run.
+    </p>
+
+    <div class="case-study-panel">
+        <div class="case-study-panel-header">
+            <h3>End-to-end smoke duration (seconds, lower is better)</h3>
+            <ul class="case-study-legend" aria-label="Chart legend">
+                <li><span class="case-study-swatch case-study-swatch-shoelace"></span> Shoelace 2.20.1</li>
+                <li><span class="case-study-swatch case-study-swatch-lattice"></span> Lattice</li>
+            </ul>
+        </div>
+        <div class="case-study-bars">
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <strong>Total wall-clock (including build)</strong>
+                    <ltc-tag size="small" color="success" pill>&minus;24.2% (&minus;25.1 s)</ltc-tag>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 100%"></span>
+                    </div>
+                    <span class="case-study-bar-value">103.7 s</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 75.8%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>78.6 s</strong></span>
+                </div>
+            </div>
+
+            <div class="case-study-bar-group">
+                <div class="case-study-bar-label">
+                    <strong>Workspace suite (80 specs)</strong>
+                    <ltc-tag size="small" color="success" pill>&minus;31.2% (&minus;23.4 s)</ltc-tag>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-shoelace" style="width: 72.3%"></span>
+                    </div>
+                    <span class="case-study-bar-value">74.958 s</span>
+                </div>
+                <div class="case-study-bar-pair">
+                    <div class="case-study-bar-track">
+                        <span class="case-study-bar-fill case-study-bar-lattice" style="width: 49.7%"></span>
+                    </div>
+                    <span class="case-study-bar-value"><strong>51.583 s</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-scroll">
+        <table class="case-study-table">
+            <thead>
+                <tr>
+                    <th>Suite</th>
+                    <th class="num">Specs</th>
+                    <th class="num">Shoelace 2.20.1</th>
+                    <th class="num">Lattice</th>
+                    <th class="num">Change</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Total wall-clock (incl. build)</strong></td>
+                    <td class="num">139</td>
+                    <td class="num">103.7 s (1m 43.7s)</td>
+                    <td class="num"><strong>78.6 s (1m 18.6s)</strong></td>
+                    <td class="num"><strong>&minus;24.2%</strong> (&minus;25.1 s)</td>
+                </tr>
+                <tr>
+                    <td><code>Workspace</code></td>
+                    <td class="num">80</td>
+                    <td class="num">74.958 s</td>
+                    <td class="num"><strong>51.583 s</strong></td>
+                    <td class="num"><strong>&minus;31.2%</strong> (&minus;23.4 s)</td>
+                </tr>
+                <tr>
+                    <td><code>Extensions browser</code></td>
+                    <td class="num">53</td>
+                    <td class="num">1.968 s</td>
+                    <td class="num"><strong>1.311 s</strong></td>
+                    <td class="num"><strong>&minus;33.4%</strong></td>
+                </tr>
+                <tr>
+                    <td><code>Inspections</code></td>
+                    <td class="num">4</td>
+                    <td class="num">1.725 s</td>
+                    <td class="num"><strong>1.277 s</strong></td>
+                    <td class="num"><strong>&minus;26.0%</strong></td>
+                </tr>
+                <tr>
+                    <td><code>Project lifecycle</code></td>
+                    <td class="num">1</td>
+                    <td class="num">2.465 s</td>
+                    <td class="num"><strong>2.183 s</strong></td>
+                    <td class="num"><strong>&minus;11.4%</strong></td>
+                </tr>
+                <tr>
+                    <td><code>Start screen MSE import</code></td>
+                    <td class="num">1</td>
+                    <td class="num">1.386 s</td>
+                    <td class="num"><strong>1.277 s</strong></td>
+                    <td class="num"><strong>&minus;7.9%</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 id="why-lattice-is-faster">Why Lattice delivers these gains</h2>
+    <p>
+        These speedups come directly from Lattice's architecture rather than
+        application-specific caching or reduced functionality:
+    </p>
+    <div class="docs-feature-grid">
+        <div class="docs-feature-card">
+            <h3>Light DOM without per-instance shadow roots</h3>
+            <p>
+                Every Shoelace control allocates a shadow root, attaches adopted
+                stylesheets, runs slot assignment, and schedules a Lit reactive
+                template pass. Dense views like <code>cm-hotkey-settings</code>
+                (8.55&times; faster) and <code>cm-custom-color-settings</code>
+                (4.88&times; faster) mount dozens of controls at once; rendering
+                ordinary light-DOM elements with shared layered stylesheets
+                removes that per-instance tax.
+            </p>
+        </div>
+        <div class="docs-feature-card">
+            <h3>Synchronous construction and minimal lifecycle</h3>
+            <p>
+                Lattice elements are thin facades over presenters. Each instance
+                builds once in a single microtask with no
+                <code>MutationObserver</code> watching child mutations and no
+                multi-tick <code>updateComplete</code> cycle. Updates write
+                directly to the underlying native DOM nodes.
+            </p>
+        </div>
+        <div class="docs-feature-card">
+            <h3>Lazy <code>provision()</code>-driven selects and menus</h3>
+            <p>
+                Card switching previously mounted full nested
+                <code>sl-dropdown</code>, <code>sl-menu</code>, and
+                <code>sl-menu-item</code> trees on every switch. Lattice's
+                <a href="./select.html"><code>ltc-select</code></a> menu mode
+                with <code>provision()</code> defers creating nested submenu
+                popups and items until a submenu is opened or holds the active
+                selection—cutting card-switch layout time by 68.1%.
+            </p>
+        </div>
+        <div class="docs-feature-card">
+            <h3>Native controls and top-layer popovers</h3>
+            <p>
+                Wrapping native <code>&lt;button&gt;</code>,
+                <code>&lt;input&gt;</code>, <code>&lt;details&gt;</code>,
+                <code>&lt;dialog&gt;</code>, and the Popover API
+                (<code>popover="manual"</code>) eliminates synthetic event
+                wrappers, hoisting DOM reparenting, and modal focus-restoration
+                workarounds—accelerating both interactive UI and the 139-spec
+                smoke suite.
+            </p>
+        </div>
+    </div>
+    <aside class="case-study-callout">
+        <strong>Planning a similar migration?</strong>
+        Start with the <a href="./migration-guide.html">general Shoelace migration guide</a>
+        for API mappings and light-DOM patterns, review the
+        <a href="./migration-card-magician.html">Card Magician migration notes</a>
+        for concrete before-and-after diffs, or explore component-level numbers
+        in the <a href="./capacity.html">capacity benchmark</a>.
+    </aside>
+</section>

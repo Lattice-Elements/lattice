@@ -1,11 +1,10 @@
 <section class="docs-hero">
     <p class="docs-eyebrow">Web Component Library</p>
-    <h1>Fast, light-DOM web components.</h1>
+    <h1>Light DOM for a faster web.</h1>
     <p class="docs-lead">
-        Lattice is a library of 34 browser-native custom elements with a
-        Shoelace-compatible API. Components render directly in light DOM with no
-        shadow DOM or rendering framework, so pages stay fast at scale and style
-        with ordinary CSS.
+        Lattice is an open source library of 34 browser-native custom elements.
+        It builds on the patterns and success of the Shoelace library,
+        with improvements on performance and customization.
     </p>
     <div class="docs-actions">
         <a class="docs-primary-link" href="#quick-start">Quick Start</a>
@@ -14,29 +13,29 @@
     </div>
     <div class="docs-pillars">
         <div>
-            <span class="docs-pillar-label">Light DOM</span>
-            <h3>Standard CSS and native controls</h3>
+            <span class="docs-pillar-label">Customization</span>
             <p>
-                Styles sit in a cascade layer and read
-                <code class="nowrap">--ltc-*</code> tokens, so overrides use
-                ordinary CSS without <code class="nowrap">::part()</code>.
+                With Lattice, you don't need to learn framework-specific
+                <code>::part</code> selectors to style components. Normal
+                CSS selectors work, and your rules always take precedence.
             </p>
         </div>
         <div>
             <span class="docs-pillar-label">Performance</span>
-            <h3>Built for dense interfaces</h3>
             <p>
-                Leads or ties in 34 of 36 components in the
-                <a href="./capacity.html">capacity benchmark</a> across six web
-                component libraries.
+                Lattice offers superior performance relative to its peers. See
+                the <a href="./capacity.html">capacity benchmark</a> and the
+                <a href="./card-magician-case-study.html">Card Magician case study</a>
+                to see how it performs in both synthetic and production workloads.
             </p>
         </div>
         <div>
             <span class="docs-pillar-label">Architecture</span>
-            <h3>Familiar API, easy to extend</h3>
             <p>
-                Mirrors Shoelace attributes, slots, and events while separating
-                element facades, presenters, and reusable mixins.
+                Latice mirrors Shoelace attributes, slots, and events
+                while also publishing highly extensible and composable
+                mixins and presenters that you can use to build your own
+                components.
             </p>
         </div>
     </div>
@@ -96,16 +95,16 @@ register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
     <h2 id="why-lattice">Why Lattice</h2>
     <p>
         Most web component libraries wrap every control in a shadow root and a
-        reactive templating layer. That overhead adds up quickly on data-heavy
-        screens and makes styling harder than it needs to be. Lattice takes a
-        direct path on top of the browser DOM.
+        reactive templating layer. That overhead adds up quickly and makes styling
+        difficult and unintuitive. Lattice makes your pages run faster and makes
+        customization painless.
     </p>
     <div class="docs-feature-grid">
         <div class="docs-feature-card">
             <h3>Light DOM by default</h3>
             <p>
                 Controls render ordinary native elements in the document tree.
-                Forms, labels, dev tools, and stylesheets work as expected.
+                Forms, labels, developer tools, and stylesheets work as expected.
                 Component styles sit in <code>@layer lattice.components</code>,
                 so unlayered rules override them cleanly. When encapsulation is
                 wanted, <a href="./shadow.html"><code>ltc-shadow</code></a> is
