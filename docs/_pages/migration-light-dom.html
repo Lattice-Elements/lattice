@@ -1,0 +1,238 @@
+<h1>Light DOM &amp; Styling</h1>
+<p class="component-description">
+    Every Lattice component except <a href="./shadow.html"><code>ltc-shadow</code></a> renders in
+    light DOM and adds its canonical class (such as <code>.ltc-button</code>) on connect. These
+    patterns prevent the most common styling, DOM, and event pitfalls.
+</p>
+
+<h2 id="css-layer-architecture">CSS cascade layers</h2>
+<p>
+    Lattice injects component styles lazily into <code>&lt;style data-lattice&gt;</code> under two
+    cascade layers: <code>@layer lattice.components, lattice.states;</code>. Because
+    <strong>unlayered CSS beats every layered rule regardless of specificity</strong>, an unlayered
+    <code>div</code> or host <code>display</code> rule can break hidden tooltips, inactive router
+    views, or the <code>hidden</code> attribute.
+</p>
+<p>
+    Declare your layer order at the top of your main CSS entry point before any components connect:
+</p>
+
+<pre data-label="main.css"><code class="language-css">/* Declare order first — before any other rules or imports */
+@layer app, lattice.components, lattice.states, overrides;
+
+@layer app {
+    /* Normal app styles stay below Lattice component internals */
+    .heading &gt; div { display: flex; }
+}
+
+@layer overrides {
+    /* Intentional overrides beat Lattice defaults.
+       Always guard host display rules with :not([hidden]). */
+    .ltc-view[active]:not([hidden]) {
+        display: flex;
+    }
+
+    .ltc-input &gt; .ltc-input-box {
+        background-color: var(--app-field-surface);
+        border-color: var(--app-field-border);
+    }
+}</code></pre>
+
+<div class="docs-callout">
+    <p>
+        Keep <code>overrides</code> a top-level layer: a dotted name like <code>app.overrides</code>
+        is a sublayer of <code>app</code> and stays below Lattice.
+    </p>
+</div>
+
+<h3 id="broad-descendant-selectors">Tightening broad descendant selectors</h3>
+<p>
+    If you cannot wrap all app CSS in <code>@layer app</code> right away, tighten descendant
+    selectors targeting bare tags (<code>div</code>, <code>button</code>, <code>label</code>,
+    <code>span</code>, <code>input</code>, <code>summary</code>) or <code>[role=...]</code> so they
+    do not reach into light-DOM component internals:
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Avoid"><code class="language-css">/* Leaks into nested ltc-tooltip / ltc-button internals */
+.heading div { display: flex; }
+.toolbar button { padding: 0; }
+ltc-view { display: flex; }</code></pre>
+    <pre data-label="Use"><code class="language-css">/* Direct-child combinators and state guards */
+.heading &gt; div { display: flex; }
+.toolbar &gt; .action-btn { padding: 0; }
+.ltc-view[active]:not([hidden]) { display: flex; }</code></pre>
+</div>
+
+<h2 id="slots-and-dom-writes">Slots and post-build DOM writes</h2>
+<p>
+    HTML <code>slot="..."</code> has no effect outside shadow roots—replace it with
+    <code>data-slot="..."</code>. Unslotted children move into <code>body</code> once during the
+    queued <code>build()</code> microtask, and Lattice attaches no <code>MutationObserver</code>.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-dropdown&gt;
+  &lt;sl-button slot="trigger" caret&gt;Actions&lt;/sl-button&gt;
+  &lt;sl-menu&gt;
+    &lt;sl-menu-item value="edit"&gt;
+      &lt;sl-icon slot="prefix" name="pencil"&gt;&lt;/sl-icon&gt;
+      Edit
+    &lt;/sl-menu-item&gt;
+  &lt;/sl-menu&gt;
+&lt;/sl-dropdown&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-dropdown&gt;
+  &lt;ltc-button data-slot="trigger" caret&gt;Actions&lt;/ltc-button&gt;
+  &lt;ltc-menu&gt;
+    &lt;ltc-menu-item value="edit"&gt;
+      &lt;ltc-icon data-slot="prefix" name="pencil"&gt;&lt;/ltc-icon&gt;
+      Edit
+    &lt;/ltc-menu-item&gt;
+  &lt;/ltc-menu&gt;
+&lt;/ltc-dropdown&gt;</code></pre>
+</div>
+
+<h3 id="updating-after-build">Updating content after build</h3>
+<p>
+    Never assign <code>.textContent =</code>, <code>.innerHTML =</code>, or
+    <code>.replaceChildren()</code> on an already-built host—it wipes Lattice's generated light-DOM
+    controls. Populate new elements before inserting them, and use <code>.text</code>,
+    <code>.provision()</code>, or the slot container for post-build updates:
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Avoid (wipes internals)"><code class="language-javascript">button.textContent = 'Save';
+select.replaceChildren(...options);
+input.append(lateSuffixButton);</code></pre>
+    <pre data-label="Use"><code class="language-javascript">// Updates only default-slot text (button, badge, tag,
+// tab, menu-item, option, tree-item)
+button.text = 'Save';
+
+// Replaces items cleanly (select, menu, menu-item, tree)
+select.provision({ items, render });
+
+// Append late slotted nodes into the internal wrapper
+const box = input.querySelector(':scope &gt; .ltc-input-box') ?? input;
+box.append(lateSuffixButton);</code></pre>
+</div>
+
+<p>
+    On components without a <code>text</code> property (such as <code>ltc-alert</code>), update
+    <code>host.querySelector('[data-slot="body"]')</code> instead.
+</p>
+
+<h2 id="events-and-focus">Events, focus, and activeElement</h2>
+<p>
+    Lattice wraps real native controls (<code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>,
+    <code>&lt;textarea&gt;</code>) in light DOM instead of dispatching synthetic host events.
+    That means <code>event.target</code> and <code>document.activeElement</code> are the inner native
+    control (except <code>ltc-select</code>, which emits <code>input</code> and <code>change</code>
+    on the host), and native <code>focus</code>/<code>blur</code> do not bubble.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-javascript">container.addEventListener('sl-change', event =&gt; {
+    saveSetting(event.target.dataset.setting, event.target.checked);
+});
+
+input.addEventListener('sl-blur', () =&gt; commit(input.value));
+
+const hasFocus = document.activeElement === input;</code></pre>
+    <pre data-label="Lattice"><code class="language-javascript">container.addEventListener('change', event =&gt; {
+    const toggle = event.target.closest('ltc-checkbox');
+    if (!toggle) return;
+    saveSetting(toggle.dataset.setting, event.target.checked);
+});
+
+// Bind blur on .control, or listen for focusout on the host
+input.control.addEventListener('blur', () =&gt; commit(input.value));
+
+const hasFocus = input.contains(document.activeElement);</code></pre>
+</div>
+
+<h2 id="styling-without-part">Styling without ::part()</h2>
+<p>
+    <code>::part()</code> and <code>exportparts</code> do nothing in light DOM. Replace them with
+    direct-child selectors scoped under the host or <code>.ltc-&lt;slug&gt;</code> (see the full
+    <a href="./migration-reference.html#part-selectors">::part() selector reference table</a>).
+    In tests, replace <code>el.shadowRoot.querySelector('[part=...]')</code> with
+    <code>el.querySelector(':scope &gt; ...')</code>.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-css">sl-input::part(base) {
+    background: var(--app-surface);
+}
+
+sl-dialog::part(panel) {
+    max-width: 40rem;
+}</code></pre>
+    <pre data-label="Lattice"><code class="language-css">.ltc-input &gt; .ltc-input-box {
+    background: var(--app-surface);
+}
+
+.ltc-dialog &gt; dialog {
+    max-width: 40rem;
+}</code></pre>
+</div>
+
+<h3 id="button-label-display-contents">The button label display: contents trap</h3>
+<p>
+    <code>ltc-button &gt; button &gt; [data-slot="body"]</code> uses <code>display: contents</code>
+    so icons and text participate directly in the button's flex layout. Box-model properties
+    (<code>padding</code>, <code>flex</code>, <code>overflow</code>, <code>text-overflow</code>) on
+    that element are silently ignored unless you move them to <code>ltc-button &gt; button</code> or
+    opt into <code>display: block</code> for truncation:
+</p>
+
+<pre data-label="Truncating a button label"><code class="language-css">.toolbar-button &gt; button &gt; [data-slot="body"] {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}</code></pre>
+
+<h2 id="dom-query-traps">DOM queries and synchronous updates</h2>
+<p>
+    Because icon buttons and dialog close buttons are now real light-DOM <code>ltc-button</code>
+    elements, scope queries carefully and use <code>.text</code> for labels:
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Avoid"><code class="language-javascript">// Matches icon buttons too
+form.querySelectorAll('ltc-button');
+
+// Matches the header close button first
+dialog.querySelector('ltc-button');
+
+// Includes prefix icons, whitespace, and nested items
+const label = treeItem.textContent.trim();</code></pre>
+    <pre data-label="Use"><code class="language-javascript">// Exclude icon buttons (or use a semantic selector)
+form.querySelectorAll('ltc-button:not([variant="icon"])');
+
+// Scope dialog action queries to the footer
+dialog.querySelectorAll('[data-slot="footer"] ltc-button');
+
+// Reads only the trimmed default-slot label
+const label = treeItem.text;</code></pre>
+</div>
+
+<div class="docs-callout">
+    <p>
+        <strong>Synchronous tab activation:</strong> Setting <code>tabs.value = 'settings'</code>
+        updates <code>active</code> on <code>ltc-tab</code> and subscribed <code>ltc-view</code>
+        elements and dispatches <code>ltc-selection-change</code> immediately—no
+        <code>updateComplete</code> microtask delay.
+    </p>
+</div>
+
+<h2 id="design-tokens">Design tokens</h2>
+<p>
+    Core palette, spacing, radius, typography, motion, shadow, and focus-ring tokens map 1:1 by
+    renaming <code>--sl-*</code> to <code>--ltc-*</code>. Global <code>--sl-input-*</code> and
+    <code>--sl-panel-*</code> tokens are intentionally omitted—style light-DOM fields and panels
+    directly inside <code>@layer overrides</code>. See the
+    <a href="./migration-reference.html#component-tokens">component token reference table</a> for
+    per-component custom property renames.
+</p>

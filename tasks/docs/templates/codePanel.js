@@ -1,3 +1,5 @@
+import { escapeHtml } from './html.js';
+
 const LANGUAGE_LABELS = {
     html: 'HTML',
     javascript: 'JavaScript',
@@ -5,12 +7,14 @@ const LANGUAGE_LABELS = {
     bash: 'Shell',
 };
 
-export function renderCodePanel({ language, highlightedCode }) {
-    const label = LANGUAGE_LABELS[language] ?? language.toUpperCase();
+export function renderCodePanel({ language, highlightedCode, label }) {
+    const heading = label
+        ? escapeHtml(label)
+        : LANGUAGE_LABELS[language] ?? language.toUpperCase();
     return (
         `<div class="code-panel">`
         + `<div class="code-heading">`
-        + `<span class="code-language">${label}</span>`
+        + `<span class="code-language">${heading}</span>`
         + `<button class="copy" type="button">Copy</button>`
         + `</div>`
         + `<pre><code class="hljs language-${language}">${highlightedCode}</code></pre>`

@@ -1,0 +1,305 @@
+<h1>Component Patterns</h1>
+<p class="component-description">
+    Before-and-after code recipes for components where Lattice intentionally diverges from Shoelace.
+    For a complete tag-by-tag inventory, see <a href="./migration-reference.html">Reference Tables</a>.
+</p>
+
+<h2 id="form-conventions">Shared form control conventions</h2>
+<p>
+    Native-wrapped controls (<code>ltc-button</code>, <code>ltc-checkbox</code>, <code>ltc-input</code>,
+    <code>ltc-radio</code>, <code>ltc-range</code>, <code>ltc-textarea</code>) expose their inner
+    element via read-only <code>.control</code> instead of duplicating native form and validity
+    methods. <code>ltc-select</code> is form-associated via <code>ElementInternals</code> and exposes
+    those APIs directly on the host.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-javascript">input.reportValidity();
+input.setCustomValidity('Required');
+const form = input.getForm();
+textarea.input.scrollTop = 0;</code></pre>
+    <pre data-label="Lattice"><code class="language-javascript">input.control.reportValidity();
+input.control.setCustomValidity('Required');
+const form = input.control.form;
+textarea.control.scrollTop = 0;
+
+// ltc-select exposes validity directly on the host
+select.reportValidity();</code></pre>
+</div>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace help text"><code class="language-html">&lt;sl-input label="Email" help-text="We never share it."&gt;&lt;/sl-input&gt;</code></pre>
+    <pre data-label="Lattice help text"><code class="language-html">&lt;ltc-input label="Email"&gt;
+  &lt;span data-slot="help-text"&gt;We never share it.&lt;/span&gt;
+&lt;/ltc-input&gt;</code></pre>
+</div>
+
+<h2 id="buttons">Buttons and icon buttons</h2>
+<p>
+    <a href="./button.html"><code>ltc-button</code></a> splits <code>variant</code>
+    (<code>solid|outline|text|icon</code>) from <code>color</code>, consolidates
+    <code>sl-icon-button</code> into <code>variant="icon"</code>, and omits <code>href</code> in favor
+    of a real anchor. <code>aria-label</code>, <code>aria-describedby</code>, <code>aria-expanded</code>,
+    and <code>aria-haspopup</code> forward to the inner <code>&lt;button&gt;</code>.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-button variant="primary" outline&gt;Save&lt;/sl-button&gt;
+
+&lt;sl-icon-button name="gear" label="Settings"&gt;&lt;/sl-icon-button&gt;
+
+&lt;sl-button href="/docs"&gt;Read docs&lt;/sl-button&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-button variant="outline" color="primary"&gt;Save&lt;/ltc-button&gt;
+
+&lt;ltc-button variant="icon" aria-label="Settings"&gt;
+  &lt;ltc-icon name="gear"&gt;&lt;/ltc-icon&gt;
+&lt;/ltc-button&gt;
+
+&lt;a href="/docs"&gt;
+  &lt;ltc-button inert&gt;Read docs&lt;/ltc-button&gt;
+&lt;/a&gt;</code></pre>
+</div>
+
+<h2 id="inputs-and-toggles">Inputs, textareas, toggles, and radios</h2>
+<p>
+    Boolean <code>filled</code> becomes <code>variant="filled"</code>; <code>sl-switch</code> and
+    <code>sl-radio-button</code> consolidate into <code>ltc-checkbox</code> and <code>ltc-radio</code>.
+    On <code>ltc-input</code> and <code>ltc-textarea</code>, unset <code>maxlength</code> /
+    <code>minlength</code> return <code>null</code> (Shoelace returns <code>undefined</code>).
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-input label="Name" filled clearable&gt;&lt;/sl-input&gt;
+&lt;sl-textarea label="Bio" filled&gt;&lt;/sl-textarea&gt;
+&lt;sl-switch checked&gt;Dark mode&lt;/sl-switch&gt;
+&lt;sl-radio-group&gt;
+  &lt;sl-radio-button value="a"&gt;A&lt;/sl-radio-button&gt;
+&lt;/sl-radio-group&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-input label="Name" variant="filled" clearable&gt;&lt;/ltc-input&gt;
+&lt;ltc-textarea label="Bio" variant="filled"&gt;&lt;/ltc-textarea&gt;
+&lt;ltc-checkbox variant="switch" checked&gt;Dark mode&lt;/ltc-checkbox&gt;
+&lt;ltc-radio-group&gt;
+  &lt;ltc-radio variant="button" value="a"&gt;A&lt;/ltc-radio&gt;
+&lt;/ltc-radio-group&gt;</code></pre>
+</div>
+
+<h2 id="select-and-provisioning">Select and dynamic provisioning</h2>
+<p>
+    <a href="./select.html"><code>ltc-select</code></a> renders a compact comma summary for
+    <code>multiple</code> by default—add <code>tags</code> for removable chips, and use kebab-case
+    HTML attributes (<code>max-options-visible="5"</code>).
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-select multiple max-options-visible="3"&gt;
+  &lt;sl-option value="js"&gt;JavaScript&lt;/sl-option&gt;
+  &lt;sl-option value="css"&gt;CSS&lt;/sl-option&gt;
+&lt;/sl-select&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-select multiple tags max-options-visible="3"&gt;
+  &lt;ltc-option value="js"&gt;JavaScript&lt;/ltc-option&gt;
+  &lt;ltc-option value="css"&gt;CSS&lt;/ltc-option&gt;
+&lt;/ltc-select&gt;</code></pre>
+</div>
+
+<h3 id="select-provision">Provisioning nested menus</h3>
+<p>
+    Replace hand-rolled <code>sl-dropdown</code> + <code>sl-menu</code> pickers with
+    <code>ltc-select</code> and <code>provision()</code>. When items have nested <code>items</code>,
+    <code>ltc-select</code> switches to <code>MenuMode</code> automatically, displays
+    <code>Parent / Child</code>, and mirrors the chosen item's <code>data-slot="prefix"</code>
+    (adjust <code>--ltc-menu-prefix-size</code> if prefixes are wider than <code>1em</code>).
+    <code>provision()</code> also works on <code>ltc-menu</code>, <code>ltc-menu-item</code>, and
+    <code>ltc-tree</code> to populate or refresh dynamic items without a <code>MutationObserver</code>.
+</p>
+
+<pre><code class="language-javascript">const select = document.createElement('ltc-select');
+select.size = 'small';
+select.label = 'Category';
+select.placeholder = 'No selection';
+
+select.provision({
+    items: options,
+    render(element, option) {
+        element.value = option.id ?? '';
+        // Guard for lists that can be flat (&lt;ltc-option&gt;) or nested (&lt;ltc-menu-item&gt;)
+        if (element.localName === 'ltc-menu-item' &amp;&amp; !option.items)
+            element.type = 'radio';
+        element.innerHTML = `${renderPrefixIcon(option)}${option.name}`;
+    },
+    isDivider: option =&gt; Boolean(option.separator),
+});</code></pre>
+
+<h2 id="dialogs-and-overlays">Dialogs, drawers, dropdowns, and menus</h2>
+<p>
+    <a href="./dialog.html"><code>ltc-dialog</code></a> and
+    <a href="./drawer.html"><code>ltc-drawer</code></a> wrap native <code>&lt;dialog&gt;</code>.
+    Overlay clicks are <strong>denied by default</strong> (add <code>light-dismiss</code> to opt in),
+    and native <code>autofocus</code> replaces <code>sl-initial-focus</code>.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-dialog label="Edit item"&gt;
+  &lt;sl-input id="name" label="Name"&gt;&lt;/sl-input&gt;
+  &lt;sl-button slot="footer" data-dialog="close"&gt;Close&lt;/sl-button&gt;
+&lt;/sl-dialog&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-dialog label="Edit item" light-dismiss&gt;
+  &lt;ltc-input label="Name" autofocus&gt;&lt;/ltc-input&gt;
+  &lt;ltc-button data-slot="footer" data-dialog="close"&gt;Close&lt;/ltc-button&gt;
+&lt;/ltc-dialog&gt;</code></pre>
+</div>
+
+<p>
+    Popovers (<a href="./dropdown.html"><code>ltc-dropdown</code></a>,
+    <a href="./tooltip.html"><code>ltc-tooltip</code></a>, <a href="./popup.html"><code>ltc-popup</code></a>)
+    always render in the top layer via <code>popover="manual"</code>—drop <code>hoist</code> and
+    <code>strategy</code>, and map <code>sl-after-show</code> to <code>ltc-show</code>. Animated
+    modals and disclosures (<code>ltc-dialog</code>, <code>ltc-drawer</code>, <code>ltc-alert</code>,
+    <code>ltc-details</code>) still emit <code>ltc-after-show</code> / <code>ltc-after-hide</code>.
+    For submenus, place child items directly inside the parent <code>ltc-menu-item</code> with
+    <code>data-slot="submenu"</code>:
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-dropdown hoist&gt;
+  &lt;sl-button slot="trigger"&gt;File&lt;/sl-button&gt;
+  &lt;sl-menu&gt;
+    &lt;sl-menu-item&gt;
+      Export
+      &lt;sl-menu slot="submenu"&gt;
+        &lt;sl-menu-item value="pdf"&gt;PDF&lt;/sl-menu-item&gt;
+      &lt;/sl-menu&gt;
+    &lt;/sl-menu-item&gt;
+  &lt;/sl-menu&gt;
+&lt;/sl-dropdown&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-dropdown&gt;
+  &lt;ltc-button data-slot="trigger"&gt;File&lt;/ltc-button&gt;
+  &lt;ltc-menu&gt;
+    &lt;ltc-menu-item&gt;
+      Export
+      &lt;ltc-menu-item data-slot="submenu" value="pdf"&gt;PDF&lt;/ltc-menu-item&gt;
+    &lt;/ltc-menu-item&gt;
+  &lt;/ltc-menu&gt;
+&lt;/ltc-dropdown&gt;</code></pre>
+</div>
+
+<h2 id="tabs-and-router">Tabs, routers, and publish-subscribe</h2>
+<p>
+    Replace <code>sl-tab-group</code> + <code>sl-tab-panel</code> with
+    <a href="./tabs.html"><code>ltc-tabs</code></a> + <a href="./router.html"><code>ltc-router</code></a>
+    + <a href="./view.html"><code>ltc-view</code></a> wired via <code>publish</code> and
+    <code>subscribe</code>. Add <code>ltc-scope</code> on a container in repeating templates to keep
+    keys local.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-tab-group&gt;
+  &lt;sl-tab slot="nav" panel="overview"&gt;Overview&lt;/sl-tab&gt;
+  &lt;sl-tab slot="nav" panel="settings"&gt;Settings&lt;/sl-tab&gt;
+  &lt;sl-tab-panel name="overview"&gt;...&lt;/sl-tab-panel&gt;
+  &lt;sl-tab-panel name="settings"&gt;...&lt;/sl-tab-panel&gt;
+&lt;/sl-tab-group&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;section ltc-scope&gt;
+  &lt;ltc-tabs publish="workspace" no-scroll-controls&gt;
+    &lt;ltc-tab value="overview"&gt;Overview&lt;/ltc-tab&gt;
+    &lt;ltc-tab value="settings"&gt;Settings&lt;/ltc-tab&gt;
+  &lt;/ltc-tabs&gt;
+  &lt;ltc-router subscribe="workspace" transition="fade"&gt;
+    &lt;ltc-view value="overview"&gt;...&lt;/ltc-view&gt;
+    &lt;ltc-view value="settings"&gt;...&lt;/ltc-view&gt;
+  &lt;/ltc-router&gt;
+&lt;/section&gt;</code></pre>
+</div>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace JS"><code class="language-javascript">tabGroup.addEventListener('sl-tab-show', event =&gt; {
+    activatePanel(event.detail.name);
+});
+tabGroup.show('settings');</code></pre>
+    <pre data-label="Lattice JS"><code class="language-javascript">tabs.addEventListener('ltc-selection-change', event =&gt; {
+    if (event.target !== tabs) return;
+    activatePanel(event.detail.selection[0]);
+});
+tabs.value = 'settings';</code></pre>
+</div>
+
+<p>
+    Both <code>ltc-tabs</code> and <code>ltc-tree</code> publish their <code>selection</code> array;
+    any custom element with a matching <code>subscribe="key"</code> receives
+    <code>onSelectionChange(selection, publisher)</code> and <code>onRemoval(values, publisher)</code>.
+</p>
+
+<h2 id="trees">Tree API and DOM structure</h2>
+<p>
+    <a href="./tree.html"><code>ltc-tree</code></a> uses <code>selection-mode</code>
+    (<code>single|multiple|leaf</code>) and emits value strings in
+    <code>event.detail.selection</code> instead of DOM nodes. After build, nested items live inside
+    <code>&lt;div data-slot="nodes"&gt;</code> and labels/icons live inside
+    <code>&lt;div data-slot="body"&gt;</code>—use <code>item.parentTreeItem</code>,
+    <code>item.childTreeItems</code>, and <code>item.text</code> instead of raw DOM traversal.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-tree selection="single"&gt;
+  &lt;sl-tree-item&gt;
+    Docs
+    &lt;sl-tree-item&gt;Intro&lt;/sl-tree-item&gt;
+  &lt;/sl-tree-item&gt;
+&lt;/sl-tree&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-tree selection-mode="single"&gt;
+  &lt;ltc-tree-item value="docs"&gt;
+    Docs
+    &lt;ltc-tree-item value="intro"&gt;Intro&lt;/ltc-tree-item&gt;
+  &lt;/ltc-tree-item&gt;
+&lt;/ltc-tree&gt;</code></pre>
+</div>
+
+<pre data-label="Selection, traversal, and dynamic badges"><code class="language-javascript">tree.addEventListener('ltc-selection-change', event =&gt; {
+    if (event.target !== tree) return;
+    selectItemById(event.detail.selection[0]);
+});
+
+function selectItemById(id) {
+    const item = tree.querySelector(`ltc-tree-item[value="${CSS.escape(id)}"]`);
+    if (!item) return;
+    for (let parent = item.parentTreeItem; parent; parent = parent.parentTreeItem)
+        parent.expanded = true;
+    heading.textContent = item.text;
+}
+
+function attachBadge(item, count) {
+    const body = item.querySelector(':scope &gt; [data-slot="body"]') ?? item;
+    body.querySelector(':scope &gt; ltc-badge')?.remove();
+    if (!count) return;
+    const badge = document.createElement('ltc-badge');
+    badge.color = 'primary';
+    badge.pill = true;
+    badge.text = String(count);
+    body.append(badge);
+}</code></pre>
+
+<div class="code-comparison">
+    <pre data-label="Avoid (breaks after build)"><code class="language-css">ltc-tree-item:has(&gt; ltc-tree-item) {
+    font-weight: 600;
+}</code></pre>
+    <pre data-label="Use"><code class="language-css">ltc-tree-item[aria-expanded] {
+    font-weight: 600;
+}</code></pre>
+</div>
+
+<h2 id="quick-renames">Alerts, badges, tags, cards, details, and icons</h2>
+<p>
+    Most remaining components only need small attribute or slot renames:
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-alert variant="warning" open&gt;Check inputs.&lt;/sl-alert&gt;
+&lt;sl-badge variant="primary" pill&gt;4&lt;/sl-badge&gt;
+&lt;sl-tag variant="success" removable&gt;Ready&lt;/sl-tag&gt;
+&lt;sl-icon name="info" label="Info"&gt;&lt;/sl-icon&gt;
+&lt;sl-card&gt;&lt;img slot="image" src="cover.jpg" alt=""&gt;&lt;/sl-card&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-alert color="warning" open&gt;Check inputs.&lt;/ltc-alert&gt;
+&lt;ltc-badge color="primary" pill&gt;4&lt;/ltc-badge&gt;
+&lt;ltc-tag color="success" variant="filled-outline" removable&gt;Ready&lt;/ltc-tag&gt;
+&lt;ltc-icon name="info" role="img" aria-label="Info"&gt;&lt;/ltc-icon&gt;
+&lt;ltc-card&gt;&lt;img data-slot="media" src="cover.jpg" alt=""&gt;&lt;/ltc-card&gt;</code></pre>
+</div>

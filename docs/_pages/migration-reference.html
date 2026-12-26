@@ -1,0 +1,404 @@
+<h1>Reference Tables</h1>
+<p class="component-description">
+    Quick-lookup tables for Shoelace and Web Awesome 3 tag mappings, <code>::part()</code>
+    replacements, and component CSS custom properties.
+</p>
+
+<h2 id="shoelace-to-lattice-tags">Shoelace to Lattice tags</h2>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Shoelace tag</th>
+                <th>Lattice equivalent</th>
+                <th>Key differences</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>sl-alert</code></td>
+                <td><a href="./alert.html"><code>ltc-alert</code></a></td>
+                <td><code>variant</code> &rarr; <code>color</code>; no <code>toast()</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-badge</code></td>
+                <td><a href="./badge.html"><code>ltc-badge</code></a></td>
+                <td><code>variant</code> &rarr; <code>color</code>; no <code>pulse</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-button</code></td>
+                <td><a href="./button.html"><code>ltc-button</code></a></td>
+                <td>Splits <code>variant</code> (<code>solid|outline|text|icon</code>) and <code>color</code>; no <code>href</code> or <code>circle</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-icon-button</code></td>
+                <td><a href="./button.html"><code>ltc-button</code></a> (<code>variant="icon"</code>)</td>
+                <td>Consolidated; put <code>&lt;ltc-icon&gt;</code> inside and set <code>aria-label</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-button-group</code></td>
+                <td><a href="./button-group.html"><code>ltc-button-group</code></a></td>
+                <td>1:1 API.</td>
+            </tr>
+            <tr>
+                <td><code>sl-card</code></td>
+                <td><a href="./card.html"><code>ltc-card</code></a></td>
+                <td><code>image</code> slot &rarr; <code>data-slot="media"</code>; adds <code>size</code>, <code>variant</code>; <code>--ltc-card-padding</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-checkbox</code></td>
+                <td><a href="./checkbox.html"><code>ltc-checkbox</code></a></td>
+                <td>Native <code>input</code>/<code>change</code>; adds <code>default-checked</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-switch</code></td>
+                <td><a href="./checkbox.html"><code>ltc-checkbox</code></a> (<code>variant="switch"</code>)</td>
+                <td>Consolidated; sets <code>role="switch"</code> on the native input.</td>
+            </tr>
+            <tr>
+                <td><code>sl-details</code></td>
+                <td><a href="./details.html"><code>ltc-details</code></a></td>
+                <td>Wraps native <code>&lt;details&gt;</code>; adds <code>name</code> for exclusive accordions.</td>
+            </tr>
+            <tr>
+                <td><code>sl-dialog</code></td>
+                <td><a href="./dialog.html"><code>ltc-dialog</code></a></td>
+                <td>Wraps native <code>&lt;dialog&gt;</code>; overlay dismiss is opt-in via <code>light-dismiss</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-divider</code></td>
+                <td><a href="./divider.html"><code>ltc-divider</code></a></td>
+                <td>1:1 API (<code>vertical</code>).</td>
+            </tr>
+            <tr>
+                <td><code>sl-drawer</code></td>
+                <td><a href="./drawer.html"><code>ltc-drawer</code></a></td>
+                <td>Shares <code>ModalPresenter</code> with dialog; opt-in <code>light-dismiss</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-dropdown</code></td>
+                <td><a href="./dropdown.html"><code>ltc-dropdown</code></a></td>
+                <td>Always top-layer (no <code>hoist</code>); <code>ltc-show</code>/<code>ltc-hide</code> only; <code>sync</code> defaults to <code>min-width</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-icon</code></td>
+                <td><a href="./icon.html"><code>ltc-icon</code></a></td>
+                <td>Same <code>name</code>, <code>library</code>, and <code>src</code>; no <code>label</code> prop.</td>
+            </tr>
+            <tr>
+                <td><code>sl-input</code></td>
+                <td><a href="./input.html"><code>ltc-input</code></a></td>
+                <td><code>filled</code> &rarr; <code>variant="filled"</code>; native events; adds <code>label-position</code>; no password toggle.</td>
+            </tr>
+            <tr>
+                <td><code>sl-menu</code></td>
+                <td><a href="./menu.html"><code>ltc-menu</code></a></td>
+                <td>Adds <code>provision()</code>; auto-closes sibling submenus; no <code>getAllItems</code>/<code>getCurrentItem</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-menu-item</code></td>
+                <td><a href="./menu-item.html"><code>ltc-menu-item</code></a></td>
+                <td>Adds <code>type="radio"</code>, <code>provision()</code>, and flat <code>data-slot="submenu"</code> items.</td>
+            </tr>
+            <tr>
+                <td><code>sl-option</code></td>
+                <td><a href="./option.html"><code>ltc-option</code></a></td>
+                <td>Adds reflected <code>selected</code> and <code>current</code> attributes.</td>
+            </tr>
+            <tr>
+                <td><code>sl-popup</code></td>
+                <td><a href="./popup.html"><code>ltc-popup</code></a></td>
+                <td>Always top-layer via <code>popover="manual"</code>; single <code>boundary="viewport|scroll"</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-progress-bar</code></td>
+                <td><a href="./progress-bar.html"><code>ltc-progress-bar</code></a></td>
+                <td>Adds <code>color</code>; tokens prefixed with <code>--ltc-progress-bar-*</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-radio</code></td>
+                <td><a href="./radio.html"><code>ltc-radio</code></a></td>
+                <td>Native radio events; adds <code>variant="button"</code>, <code>pill</code>, <code>prefix</code>/<code>suffix</code> slots.</td>
+            </tr>
+            <tr>
+                <td><code>sl-radio-button</code></td>
+                <td><a href="./radio.html"><code>ltc-radio</code></a> (<code>variant="button"</code>)</td>
+                <td>Consolidated; supports <code>pill</code>, <code>prefix</code>, and <code>suffix</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-radio-group</code></td>
+                <td><a href="./radio-group.html"><code>ltc-radio-group</code></a></td>
+                <td>Adds group-level <code>disabled</code>; native <code>input</code>/<code>change</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-range</code></td>
+                <td><a href="./range.html"><code>ltc-range</code></a></td>
+                <td>Adds <code>size</code>, <code>label-position</code>, and <code>data-slot="reference"</code>; native events.</td>
+            </tr>
+            <tr>
+                <td><code>sl-select</code></td>
+                <td><a href="./select.html"><code>ltc-select</code></a></td>
+                <td>Native <code>input</code>/<code>change</code>; <code>tags</code> opt-in with <code>multiple</code>; nested <code>MenuMode</code> &amp; <code>provision()</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-split-panel</code></td>
+                <td><a href="./split-panel.html"><code>ltc-split-panel</code></a></td>
+                <td><code>ltc-reposition</code> includes <code>detail.source</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tab-group</code> + <code>sl-tab-panel</code></td>
+                <td><a href="./tabs.html"><code>ltc-tabs</code></a>, <a href="./router.html"><code>ltc-router</code></a>, <a href="./view.html"><code>ltc-view</code></a></td>
+                <td>Decoupled tablist and view switcher wired via <code>publish</code> / <code>subscribe</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tab</code></td>
+                <td><a href="./tab.html"><code>ltc-tab</code></a></td>
+                <td><code>panel</code> &rarr; <code>value</code>; no <code>slot="nav"</code> needed.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tag</code></td>
+                <td><a href="./tag.html"><code>ltc-tag</code></a></td>
+                <td>Splits <code>color</code> and <code>variant</code>; adds <code>data-slot="prefix"</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-textarea</code></td>
+                <td><a href="./textarea.html"><code>ltc-textarea</code></a></td>
+                <td><code>filled</code> &rarr; <code>variant="filled"</code>; native events; use <code>.control</code> (not <code>.input</code>).</td>
+            </tr>
+            <tr>
+                <td><code>sl-tooltip</code></td>
+                <td><a href="./tooltip.html"><code>ltc-tooltip</code></a></td>
+                <td>Always top-layer (no <code>hoist</code>); lazy popup creation; <code>ltc-show</code>/<code>ltc-hide</code> only.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tree</code></td>
+                <td><a href="./tree.html"><code>ltc-tree</code></a></td>
+                <td><code>selection</code> &rarr; <code>selection-mode</code>; emits value strings; adds <code>publish</code>, <code>size</code>, <code>provision()</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-tree-item</code></td>
+                <td><a href="./tree-item.html"><code>ltc-tree-item</code></a></td>
+                <td>Wraps children in <code>[data-slot="nodes"]</code> and label in <code>[data-slot="body"]</code>; no <code>lazy</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-visually-hidden</code></td>
+                <td><a href="./visually-hidden.html"><code>ltc-visually-hidden</code></a></td>
+                <td>1:1 API.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="components-without-counterpart">Components without a Lattice counterpart</h2>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Shoelace components</th>
+                <th>Recommended replacement</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>sl-spinner</code></td>
+                <td>Use <code>&lt;ltc-icon library="core" name="spinner"&gt;&lt;/ltc-icon&gt;</code> directly.</td>
+            </tr>
+            <tr>
+                <td><code>sl-color-picker</code></td>
+                <td>Planned in Lattice; use native <code>&lt;input type="color"&gt;</code> in the meantime.</td>
+            </tr>
+            <tr>
+                <td><code>sl-qr-code</code></td>
+                <td>Out of scope; render a <code>&lt;canvas role="img"&gt;</code> with a zero-dependency library such as <code>lean-qr</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-format-bytes</code>, <code>sl-format-date</code>, <code>sl-format-number</code>, <code>sl-relative-time</code></td>
+                <td>Use native <code>Intl.NumberFormat</code>, <code>Intl.DateTimeFormat</code>, and <code>Intl.RelativeTimeFormat</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-mutation-observer</code>, <code>sl-resize-observer</code></td>
+                <td>Use the browser's <code>MutationObserver</code> and <code>ResizeObserver</code> APIs directly.</td>
+            </tr>
+            <tr>
+                <td><code>sl-animated-image</code>, <code>sl-animation</code>, <code>sl-avatar</code>, <code>sl-breadcrumb</code>, <code>sl-carousel</code>, <code>sl-copy-button</code>, <code>sl-image-comparer</code>, <code>sl-include</code>, <code>sl-menu-label</code>, <code>sl-progress-ring</code>, <code>sl-rating</code>, <code>sl-skeleton</code></td>
+                <td>Use native HTML/CSS (Web Animations API, <code>navigator.clipboard</code>, semantic headings in menus) or small app-specific components.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="lattice-only-and-web-awesome">Lattice-only primitives and Web Awesome 3</h2>
+<p>
+    Lattice adds three primitives without direct Shoelace equivalents:
+    <a href="./tabs.html"><code>ltc-tabs</code></a> (standalone WAI-ARIA tablist),
+    <a href="./router.html"><code>ltc-router</code></a> + <a href="./view.html"><code>ltc-view</code></a>
+    (subscribed view switcher with optional <code>fade</code>/<code>carousel</code> transitions), and
+    <a href="./shadow.html"><code>ltc-shadow</code></a> (opt-in shadow root wrapping a direct
+    <code>&lt;template&gt;</code> child when CSS encapsulation is needed).
+</p>
+<p>
+    Web Awesome 3.x already shares native form events, <code>media</code> slots on cards, native
+    <code>name</code> on details, and opt-in <code>light-dismiss</code>. Key deltas:
+</p>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Web Awesome 3</th>
+                <th>Lattice</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>wa-callout</code> / <code>wa-slider</code> / <code>wa-dropdown-item</code></td>
+                <td><code>ltc-alert</code> / <code>ltc-range</code> / <code>ltc-menu-item</code></td>
+            </tr>
+            <tr>
+                <td><code>slot="start|end"</code></td>
+                <td><code>data-slot="prefix|suffix"</code></td>
+            </tr>
+            <tr>
+                <td><code>slot="hint"</code></td>
+                <td><code>data-slot="help-text"</code></td>
+            </tr>
+            <tr>
+                <td><code>appearance</code> + <code>variant</code></td>
+                <td><code>variant</code> + <code>color</code></td>
+            </tr>
+            <tr>
+                <td><code>--wa-*</code> / <code>wa-*</code></td>
+                <td><code>--ltc-*</code> / <code>ltc-*</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="part-selectors">Replacing ::part() selectors</h2>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Shoelace selector</th>
+                <th>Lattice light-DOM selector</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>sl-button::part(base)</code></td>
+                <td><code>ltc-button &gt; button</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-button::part(label)</code></td>
+                <td><code>ltc-button &gt; button</code> (box styles) or <code>ltc-button &gt; button &gt; [data-slot="body"]</code> with <code>display: block</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-button::part(prefix)</code></td>
+                <td><code>ltc-button &gt; button &gt; [data-slot="prefix"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-icon-button::part(base)</code></td>
+                <td><code>ltc-button[variant="icon"] &gt; button</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-input::part(base)</code> / <code>::part(input)</code> / <code>::part(clear-button)</code></td>
+                <td><code>ltc-input &gt; .ltc-input-box</code> / <code>&gt; input</code> / <code>&gt; .ltc-input-clear</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-input::part(form-control-label)</code></td>
+                <td><code>ltc-input &gt; label</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-textarea::part(textarea)</code></td>
+                <td><code>ltc-textarea &gt; textarea</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-checkbox::part(base)</code> / <code>::part(control)</code></td>
+                <td><code>ltc-checkbox &gt; label</code> / <code>ltc-checkbox &gt; label &gt; .ltc-checkbox-box</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-radio-group::part(form-control-label)</code> / <code>sl-radio-button::part(button)</code></td>
+                <td><code>ltc-radio-group &gt; [data-slot="label"]</code> / <code>ltc-radio[variant="button"] &gt; label</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-select::part(combobox)</code> / <code>::part(display-input)</code> / <code>::part(listbox)</code></td>
+                <td><code>ltc-select &gt; .ltc-select-combobox</code> / <code>&gt; .ltc-select-display</code> / <code>ltc-select &gt; .ltc-popup &gt; [popover] &gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-details::part(base)</code> / <code>::part(header)</code> / <code>::part(content)</code></td>
+                <td><code>ltc-details &gt; details</code> / <code>&gt; details &gt; summary</code> / <code>&gt; details &gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-dialog::part(panel)</code> / <code>::part(overlay)</code></td>
+                <td><code>ltc-dialog &gt; dialog</code> / <code>ltc-dialog &gt; dialog::backdrop</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-dialog::part(header)</code> / <code>::part(body)</code> / <code>::part(footer)</code></td>
+                <td><code>ltc-dialog &gt; dialog &gt; header</code> / <code>&gt; [data-slot="body"]</code> / <code>&gt; [data-slot="footer"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-popup::part(popup)</code></td>
+                <td><code>ltc-popup &gt; [popover]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-menu-item::part(base)</code> / <code>::part(label)</code></td>
+                <td><code>ltc-menu-item</code> / <code>ltc-menu-item &gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-tree-item::part(expand-button)</code> / <code>::part(label)</code></td>
+                <td><code>ltc-tree-item &gt; [data-slot="body"] &gt; .ltc-icon[name="chevron-right"]</code> / <code>&gt; [data-slot="body"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-tag::part(base)</code> / <code>::part(remove-button__base)</code></td>
+                <td><code>ltc-tag</code> / <code>ltc-tag &gt; [data-slot="remove"] &gt; button</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-split-panel::part(divider)</code></td>
+                <td><code>ltc-split-panel &gt; [role="separator"]</code></td>
+            </tr>
+            <tr>
+                <td><code>sl-tab-group::part(tabs)</code> / <code>sl-tab::part(base)</code> / <code>sl-tab-panel::part(base)</code></td>
+                <td><code>ltc-tabs</code> / <code>ltc-tab</code> / <code>ltc-view</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="component-tokens">Component CSS custom properties</h2>
+<div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Shoelace custom property</th>
+                <th>Lattice custom property</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="./card.html"><code>ltc-card</code></a></td>
+                <td><code>--padding</code>, <code>--border-color</code>, <code>--border-radius</code></td>
+                <td><code>--ltc-card-padding</code>, <code>--ltc-card-border-color</code>, <code>--ltc-card-border-radius</code>, <code>--ltc-card-background</code>, <code>--ltc-card-gap</code></td>
+            </tr>
+            <tr>
+                <td><a href="./progress-bar.html"><code>ltc-progress-bar</code></a></td>
+                <td><code>--height</code>, <code>--indicator-color</code>, <code>--track-color</code>, <code>--label-color</code></td>
+                <td><code>--ltc-progress-bar-height</code>, <code>--ltc-progress-bar-indicator-color</code>, <code>--ltc-progress-bar-track-color</code>, <code>--ltc-progress-bar-label-color</code></td>
+            </tr>
+            <tr>
+                <td><a href="./tree.html"><code>ltc-tree</code></a></td>
+                <td><code>--indent-size</code>, <code>--indent-guide-*</code></td>
+                <td><code>--ltc-tree-indent</code>, <code>--ltc-tree-indent-guide-color</code>, <code>--ltc-tree-indent-guide-width</code>, <code>--ltc-tree-indent-guide-style</code>, <code>--ltc-tree-indent-guide-offset</code></td>
+            </tr>
+            <tr>
+                <td><a href="./icon.html"><code>ltc-icon</code></a> (<code>name="spinner"</code>)</td>
+                <td><code>--indicator-color</code>, <code>--track-color</code>, <code>--track-width</code>, <code>--speed</code></td>
+                <td><code>--ltc-icon-spinner-indicator-color</code>, <code>--ltc-icon-spinner-track-color</code>, <code>--ltc-icon-spinner-track-width</code>, <code>--ltc-icon-spinner-speed</code></td>
+            </tr>
+            <tr>
+                <td><a href="./tooltip.html"><code>ltc-tooltip</code></a></td>
+                <td><code>--max-width</code>, <code>--show-delay</code>, <code>--hide-delay</code></td>
+                <td><code>--ltc-tooltip-max-width</code>, <code>--ltc-tooltip-show-delay</code>, <code>--ltc-tooltip-hide-delay</code>, <code>--ltc-tooltip-background</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

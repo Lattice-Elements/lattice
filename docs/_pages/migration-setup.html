@@ -1,0 +1,137 @@
+<h1>Setup, Themes &amp; Icons</h1>
+<p class="component-description">
+    Install Lattice, register components explicitly, wire TypeScript and themes, and replace
+    Shoelace's bundled Bootstrap Icons.
+</p>
+
+<h2 id="install-and-registration">Install and explicit registration</h2>
+<p>
+    Lattice's only runtime dependency is <code>@floating-ui/dom</code>. Importing a component module
+    never registers it; call <code>register()</code> explicitly. It recursively registers each
+    component's <code>static dependencies</code> (for example, <code>LatticeDialog</code> also
+    registers <code>LatticeButton</code> and <code>LatticeIcon</code>).
+</p>
+
+<pre><code class="language-bash">npm install @lattice-elements/lattice</code></pre>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-javascript">import '@shoelace-style/shoelace/dist/components/button/button.js';
+import '@shoelace-style/shoelace/dist/components/dialog/dialog.js';
+import '@shoelace-style/shoelace/dist/components/input/input.js';</code></pre>
+    <pre data-label="Lattice"><code class="language-javascript">import {
+    LatticeButton,
+    LatticeDialog,
+    LatticeInput,
+    register,
+} from '@lattice-elements/lattice';
+
+register(LatticeButton, LatticeDialog, LatticeInput);</code></pre>
+</div>
+
+<p>Other registration options:</p>
+<pre><code class="language-javascript">// Single component module (tree-shakable)
+import { LatticeButton } from '@lattice-elements/lattice/components/button/LatticeButton.js';
+LatticeButton.register('my-button'); // custom tag name
+
+// Register every component at once
+import '@lattice-elements/lattice/all';
+
+// Or load the prebuilt IIFE bundle: @lattice-elements/lattice/lattice.min.js</code></pre>
+
+<h2 id="typescript">TypeScript declarations</h2>
+<p>
+    Lattice ships its own type declarations—delete any hand-written <code>shoelace.d.ts</code> files.
+    Importing from <code>@lattice-elements/lattice</code> types component classes,
+    <code>HTMLElementTagNameMap</code>, <code>ltc-*</code> events, and helper types like
+    <code>Provision</code> and <code>LatticeSelectionChangeEvent</code>.
+</p>
+
+<pre><code class="language-javascript">// In files that use &lt;ltc-*&gt; tags without a value import:
+import type {} from '@lattice-elements/lattice';</code></pre>
+
+<h2 id="themes">Themes</h2>
+<p>
+    Swap Shoelace's theme imports and <code>.sl-theme-*</code> classes to Lattice's exports and
+    <code>.ltc-theme-*</code> classes (supported on either <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>).
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-css">@import '@shoelace-style/shoelace/dist/themes/light.css';
+@import '@shoelace-style/shoelace/dist/themes/dark.css';</code></pre>
+    <pre data-label="Lattice"><code class="language-css">@import '@lattice-elements/lattice/theme/lattice-light.css';
+@import '@lattice-elements/lattice/theme/lattice-dark.css';</code></pre>
+</div>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;html lang="en" class="sl-theme-dark"&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;html lang="en" class="ltc-theme-dark"&gt;</code></pre>
+</div>
+
+<h2 id="icons">Icon libraries</h2>
+<p>
+    Only Lattice's internal <code>core</code> library (chevrons, checkmarks, close buttons, spinners)
+    is pre-registered. Register a <code>default</code> icon library at startup.
+</p>
+
+<pre><code class="language-javascript">import { registerIconLibrary, UrlIconLibrary } from '@lattice-elements/lattice';
+
+registerIconLibrary(
+    'default',
+    new UrlIconLibrary(name =&gt; `/assets/icons/${name}.svg`)
+);</code></pre>
+
+<p>
+    One-off SVGs keep their <code>src</code> attribute (the server must send <code>image/svg+xml</code>,
+    and <code>name</code> wins if both are set). Register a second named library when many custom icons
+    share a folder.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-icon src="/assets/custom/spark.svg"&gt;&lt;/sl-icon&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-icon src="/assets/custom/spark.svg"&gt;&lt;/ltc-icon&gt;</code></pre>
+</div>
+
+<h3 id="copying-bootstrap-icons">Copying Bootstrap Icons</h3>
+<p>
+    Lattice does not bundle an icon set. To keep Shoelace's icon names after uninstalling Shoelace,
+    install <code>bootstrap-icons</code> and copy its SVGs into the folder your
+    <code>default</code> library serves:
+</p>
+
+<pre><code class="language-bash">npm install --save-dev bootstrap-icons</code></pre>
+
+<pre data-label="scripts/copy-icons.js"><code class="language-javascript">import { cp, rm } from 'node:fs/promises';
+
+const source = 'node_modules/bootstrap-icons/icons';
+const target = 'public/assets/icons';
+
+await rm(target, { recursive: true, force: true });
+await cp(source, target, { recursive: true });</code></pre>
+
+<pre data-label="package.json"><code class="language-javascript">{
+  "type": "module",
+  "scripts": {
+    "copy-icons": "node scripts/copy-icons.js",
+    "predev": "npm run copy-icons",
+    "prebuild": "npm run copy-icons"
+  }
+}</code></pre>
+
+<pre data-label=".gitignore"><code class="language-bash"># Generated from node_modules
+/public/assets/icons/</code></pre>
+
+<div class="docs-callout">
+    <p>
+        Keep <code>target</code>, <code>.gitignore</code>, and your <code>UrlIconLibrary</code> path
+        in sync. Because the script deletes <code>target</code> first, store custom SVGs in a separate
+        folder. Bootstrap Icons contains ~2,000 files, so only precache the icons your app uses in
+        service workers or CDNs.
+    </p>
+</div>
+
+<h2 id="uninstall-checklist">Cleanup when uninstalling Shoelace</h2>
+<ul>
+    <li><strong>Icons &amp; caches:</strong> Switch icon copies from <code>@shoelace-style/shoelace/dist/assets/icons</code> to <code>bootstrap-icons</code>, and update <code>.gitignore</code> and service-worker precache URLs.</li>
+    <li><strong>Shell &amp; config:</strong> Remove <code>data-shoelace</code> attributes, third-party license entries for Shoelace, and hand-written <code>shoelace.d.ts</code> files.</li>
+    <li><strong>Obsolete workarounds:</strong> Delete <code>await el.updateComplete</code> waits, manual overlay-deny <code>sl-request-close</code> handlers (now default), post-dialog focus timeouts, and sibling-submenu closing patches.</li>
+</ul>

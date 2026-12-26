@@ -30,11 +30,7 @@ import { textAssetLoaders } from '../esbuild.js';
 import { loadComponentPages } from './components.js';
 import { escapeHtml, renderPreviewShell } from './templates/html.js';
 import { renderCodePanel } from './templates/codePanel.js';
-import {
-    renderNavigation,
-    renderNavigationGroup,
-    renderNavigationLink,
-} from './templates/navigation.js';
+import { buildNavigation } from './templates/navigation.js';
 import {
     renderPagination,
 } from './templates/pagination.js';
@@ -71,8 +67,11 @@ const ICONS_SOURCE = 'node_modules/lucide-static/icons';
 const ICONS_DEST = 'build/docs/assets/icons';
 
 const HEADING_PATTERN = /<h([123])\s+id="([^"]+)">([^<]+)<\/h[123]>/g;
-const CODE_BLOCK_PATTERN
-    = /<pre>\s*<code class="language-([a-z]+)">([\s\S]*?)<\/code>\s*<\/pre>/g;
+const CODE_BLOCK_PATTERN = new RegExp(
+    '<pre(?:\\s+data-label="([^"]+)")?>\\s*<code class="language-([a-z]+)">'
+        + '([\\s\\S]*?)<\\/code>\\s*<\\/pre>',
+    'g'
+);
 const LIVE_EXAMPLE_OPEN_TAG_PATTERN = new RegExp(
     '<ltc-playground\\s+class="example"\\s+data-playground="([a-z-]+)"'
         + '\\s+id="([^"]+)"\\s*>',
@@ -111,11 +110,6 @@ function decodeHtmlEntities(value) {
     return value.replace(ENTITY_PATTERN, (_, entity) => HTML_ENTITIES[entity]);
 }
 
-function getDistinctGroups(pages) {
-    const groupNames = pages.map((page) => page.group);
-    return [...new Set(groupNames)];
-}
-
 function extractHeadings(htmlContent) {
     const matches = [...htmlContent.matchAll(HEADING_PATTERN)];
     return matches.map(([, level, id, title]) => ({
@@ -130,7 +124,7 @@ function buildTableOfContents(htmlContent) {
     return renderTableOfContents(headings);
 }
 
-function highlightOneCodeBlock(language, escapedCode) {
+function highlightOneCodeBlock(label, language, escapedCode) {
     const highlightLanguage = HIGHLIGHT_LANGUAGE_NAMES[language];
     if (!highlightLanguage)
         throw new Error(`Unknown code language: ${language}`);
@@ -140,13 +134,15 @@ function highlightOneCodeBlock(language, escapedCode) {
         .highlight(rawCode, { language: highlightLanguage })
         .value;
 
-    return renderCodePanel({ language, highlightedCode });
+    return renderCodePanel({ language, highlightedCode, label });
 }
 
 function highlightCodeBlocks(htmlContent) {
     return htmlContent.replace(
         CODE_BLOCK_PATTERN,
-        (_, language, escapedCode) => highlightOneCodeBlock(language, escapedCode),
+        (_, label, language, escapedCode) => {
+            return highlightOneCodeBlock(label, language, escapedCode);
+        },
     );
 }
 
@@ -158,29 +154,6 @@ function enhanceLiveExamples(htmlContent) {
             return `${openingTag}${innerHtml}`;
         },
     );
-}
-
-function buildNavigation(pages, currentSlug) {
-    const groups = getDistinctGroups(pages);
-
-    const groupsHtml = groups.map((groupName) => {
-        const pagesInGroup = pages.filter((page) => page.group === groupName);
-        const linksHtml = pagesInGroup
-            .map((page) => renderNavigationLink({
-                href: page.href ?? `${page.slug}.html`,
-                title: escapeHtml(page.title),
-                tag: page.tag ?? '',
-                isCurrentPage: page.slug === currentSlug,
-            }))
-            .join('\n');
-
-        return renderNavigationGroup({
-            groupName: escapeHtml(groupName),
-            linksHtml,
-        });
-    });
-
-    return renderNavigation(groupsHtml);
 }
 
 function renderLayout(layoutHtml, values) {

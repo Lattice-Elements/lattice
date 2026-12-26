@@ -13,6 +13,34 @@
     "group": "Guide"
   },
   {
+    "slug": "migration-setup",
+    "title": "Setup, Themes & Icons",
+    "description": "Install Lattice, register components explicitly, wire TypeScript and themes, and replace Bootstrap Icons.",
+    "group": "Guide",
+    "parent": "migration-guide"
+  },
+  {
+    "slug": "migration-light-dom",
+    "title": "Light DOM & Styling",
+    "description": "CSS cascade layers, data-slot, post-build DOM writes, native events, focus, and replacing ::part().",
+    "group": "Guide",
+    "parent": "migration-guide"
+  },
+  {
+    "slug": "migration-components",
+    "title": "Component Patterns",
+    "description": "Before-and-after code recipes for buttons, forms, select, dialogs, menus, tabs, routers, and trees.",
+    "group": "Guide",
+    "parent": "migration-guide"
+  },
+  {
+    "slug": "migration-reference",
+    "title": "Reference Tables",
+    "description": "Quick-lookup tables for Shoelace and Web Awesome 3 tag mappings, ::part() selectors, and component tokens.",
+    "group": "Guide",
+    "parent": "migration-guide"
+  },
+  {
     "slug": "capacity",
     "title": "Capacity benchmark",
     "description": "Interactive comparisons of component capacity across web component libraries.",
