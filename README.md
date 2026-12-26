@@ -53,6 +53,20 @@ For the light theme, use `@lattice-elements/lattice/theme/lattice-light.css` wit
 `@lattice-elements/lattice/all` or load the bundled
 `@lattice-elements/lattice/lattice.min.js` script.
 
+## Starter templates
+
+Ready-made starters live in [`templates/`](templates/):
+
+| Template | Stack | Quick start |
+| --- | --- | --- |
+| [`vite-ts`](templates/vite-ts) | Vite + TypeScript | `npx degit Lattice-Elements/lattice/templates/vite-ts my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/vite-ts)) |
+| [`tailwind`](templates/tailwind) | Vite + Tailwind CSS v4 | `npx degit Lattice-Elements/lattice/templates/tailwind my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/tailwind)) |
+| [`astro`](templates/astro) | Astro 5 + View Transitions | `npx degit Lattice-Elements/lattice/templates/astro my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/astro)) |
+| [`html-cdn`](templates/html-cdn) | Zero-build HTML + CDN | `npx degit Lattice-Elements/lattice/templates/html-cdn my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/html-cdn)) |
+| [`htmx`](templates/htmx) | HTMX + Node HTTP | `npx degit Lattice-Elements/lattice/templates/htmx my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/htmx)) |
+| [`extending-lattice`](templates/extending-lattice) | Vite + Custom Presenter | `npx degit Lattice-Elements/lattice/templates/extending-lattice my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/extending-lattice)) |
+| [`react-19`](templates/react-19) | Vite + React 19 + TS | `npx degit Lattice-Elements/lattice/templates/react-19 my-app` ([StackBlitz](https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/react-19)) |
+
 ## Styling
 
 Override theme tokens to restyle every component, or target a component's elements

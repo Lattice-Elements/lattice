@@ -13,6 +13,12 @@
     "group": "Guide"
   },
   {
+    "slug": "starter-templates",
+    "title": "Starter Templates",
+    "description": "Ready-made project starters for Vite, Tailwind CSS v4, Astro, zero-build HTML, HTMX, React 19, and custom presenters.",
+    "group": "Guide"
+  },
+  {
     "slug": "migration-guide",
     "title": "Migrating from Shoelace",
     "description": "Move an application from Shoelace 2.x or Web Awesome 3.x to Lattice.",

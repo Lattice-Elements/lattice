@@ -1,0 +1,91 @@
+<h1>Starter Templates</h1>
+<p class="component-description">
+    Start a new project with Lattice using ready-made templates for Vite, Tailwind CSS v4, Astro,
+    zero-build HTML, HTMX, React 19, and custom presenter extensions.
+</p>
+
+<h2 id="templates">Available templates</h2>
+<p>
+    Every template lives in
+    <a href="https://github.com/Lattice-Elements/lattice/tree/master/templates"><code>templates/</code></a>
+    and is verified in CI against the packaged library with Playwright. Scaffold any template locally
+    with <code>degit</code> or open it directly in StackBlitz:
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Template</th>
+            <th>Stack</th>
+            <th>Highlights</th>
+            <th>Try it</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><a href="https://github.com/Lattice-Elements/lattice/tree/master/templates/vite-ts"><code>vite-ts</code></a></td>
+            <td>Vite + TypeScript</td>
+            <td>Tree-shakable <code>register()</code>, light/dark toggle, local <code>UrlIconLibrary</code>, typed elements</td>
+            <td><a href="https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/vite-ts">StackBlitz</a></td>
+        </tr>
+        <tr>
+            <td><a href="https://github.com/Lattice-Elements/lattice/tree/master/templates/tailwind"><code>tailwind</code></a></td>
+            <td>Vite + Tailwind CSS v4</td>
+            <td>CSS <code>@layer</code> ordering so Tailwind utilities override Lattice cleanly</td>
+            <td><a href="https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/tailwind">StackBlitz</a></td>
+        </tr>
+        <tr>
+            <td><a href="https://github.com/Lattice-Elements/lattice/tree/master/templates/astro"><code>astro</code></a></td>
+            <td>Astro 5</td>
+            <td>SSR <code>&lt;ltc-*&gt;</code> markup with <code>ClientRouter</code> View Transitions</td>
+            <td><a href="https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/astro">StackBlitz</a></td>
+        </tr>
+        <tr>
+            <td><a href="https://github.com/Lattice-Elements/lattice/tree/master/templates/html-cdn"><code>html-cdn</code></a></td>
+            <td>Plain HTML + CDN</td>
+            <td>Zero build step using <code>lattice.min.js</code> and <code>lattice-dark.css</code></td>
+            <td><a href="https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/html-cdn">StackBlitz</a></td>
+        </tr>
+        <tr>
+            <td><a href="https://github.com/Lattice-Elements/lattice/tree/master/templates/htmx"><code>htmx</code></a></td>
+            <td>HTMX + Node HTTP</td>
+            <td><code>hx-get</code> / <code>hx-post</code> swaps that auto-upgrade Lattice elements</td>
+            <td><a href="https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/htmx">StackBlitz</a></td>
+        </tr>
+        <tr>
+            <td><a href="https://github.com/Lattice-Elements/lattice/tree/master/templates/extending-lattice"><code>extending-lattice</code></a></td>
+            <td>Vite + Custom Presenter</td>
+            <td>Subclasses <code>BadgePresenter</code> with a custom mixin and <code>LatticeComponent.present()</code></td>
+            <td><a href="https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/extending-lattice">StackBlitz</a></td>
+        </tr>
+        <tr>
+            <td><a href="https://github.com/Lattice-Elements/lattice/tree/master/templates/react-19"><code>react-19</code></a></td>
+            <td>Vite + React 19 + TypeScript</td>
+            <td>Native custom element props, <code>onltc-*</code> events, and <code>LatticeIntrinsicElements</code></td>
+            <td><a href="https://stackblitz.com/github/Lattice-Elements/lattice/tree/master/templates/react-19">StackBlitz</a></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2 id="scaffolding">Scaffolding locally</h2>
+<p>
+    Clone any template directory without git history using <code>degit</code>:
+</p>
+
+<pre data-label="Terminal"><code class="language-bash">npx degit Lattice-Elements/lattice/templates/vite-ts my-lattice-app
+cd my-lattice-app
+npm install
+npm run dev</code></pre>
+
+<h2 id="tailwind-layers">Tailwind CSS v4 layer order</h2>
+<p>
+    Lattice injects component styles into <code>@layer lattice.components</code> and
+    <code>@layer lattice.states</code>. In Tailwind CSS v4, declare the layer order once at the top
+    of your main stylesheet so Tailwind Preflight stays beneath Lattice while Tailwind utilities
+    override Lattice component styles without <code>!important</code>:
+</p>
+
+<pre data-label="src/styles.css"><code class="language-css">@layer theme, base, lattice.components, lattice.states, components, utilities;
+
+@import "tailwindcss";
+@import "@lattice-elements/lattice/theme/lattice-dark.css";</code></pre>
