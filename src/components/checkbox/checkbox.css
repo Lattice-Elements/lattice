@@ -128,9 +128,8 @@
                 var(--ltc-transition-fast) box-shadow;
 
             > .ltc-icon {
-                width: var(--ltc-box-size);
-                height: var(--ltc-box-size);
-                display: inline-flex;
+                display: flex;
+                font-size: calc(var(--ltc-box-size) - 2px);
             }
         }
     }

@@ -315,6 +315,27 @@ describe('Checkbox layout', () => {
         expect(positions()).toEqual(uncheckedPositions);
     });
 
+    it('centers the check and indeterminate icons in the box at every size', async () => {
+        const states = [];
+        for (const size of ['small', 'medium', 'large']) {
+            for (const state of ['checked', 'indeterminate']) {
+                const el = mount();
+                el.size = size;
+                el[state] = true;
+                states.push({ el, label: `${size} ${state}` });
+            }
+        }
+        await new Promise(requestAnimationFrame);
+
+        for (const { el, label } of states) {
+            const box = el.querySelector('.ltc-checkbox-box').getBoundingClientRect();
+            const glyph = el.querySelector('.ltc-checkbox-box svg').getBoundingClientRect();
+            expect(glyph.top - box.top).withContext(label).toBeCloseTo(box.bottom - glyph.bottom, 5);
+            expect(glyph.left - box.left).withContext(label).toBeCloseTo(box.right - glyph.right, 5);
+            expect(glyph.height).withContext(label).toBeLessThan(box.height);
+        }
+    });
+
     it('slides the switch thumb without moving the switch', async () => {
         const el = mount();
         el.variant = 'switch';
