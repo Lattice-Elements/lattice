@@ -8,6 +8,7 @@ export default class DrawerPresenter extends ModalPresenter.with(
     Contained,
     DrawerPlacement,
 ) {
+    static marker = 'ltc-drawer';
     static styles = styles;
 
     get Mode() {

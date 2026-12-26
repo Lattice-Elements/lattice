@@ -32,13 +32,13 @@ export default class SelectPresenter extends PanelPresenter.with(
     Size,
     Tags,
 ) {
+    static marker = 'ltc-select';
     static styles = styles;
 
     static get methods() {
         return [
-            ...super.methods,
-            'focus', 'blur', 'checkValidity', 'reportValidity', 'setCustomValidity',
-            'provision',
+            ...super.methods, 'focus', 'blur', 'provision',
+            'checkValidity', 'reportValidity', 'setCustomValidity',
         ];
     }
 

@@ -35,6 +35,7 @@ export default class TextareaPresenter extends ComponentPresenter.with(
     'focus', 'blur',
     'select', 'setSelectionRange', 'setRangeText',
 ) {
+    static marker = 'ltc-textarea';
     static styles = styles;
 
     static get getters() {

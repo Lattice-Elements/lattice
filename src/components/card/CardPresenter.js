@@ -6,6 +6,7 @@ export default class CardPresenter extends ComponentPresenter.with(
     Size,
     Variant,
 ) {
+    static marker = 'ltc-card';
     static styles = styles;
 
     get slots() {

@@ -1,7 +1,13 @@
 export * from './components.js';
 export * from './presenters.js';
+export { default as ComponentPresenter } from './core/ComponentPresenter.js';
+export { default as LatticeComponent } from './core/LatticeComponent.js';
 export { default as register } from './core/register.js';
 export { default as IconLibrary } from './core/IconLibrary.js';
 export { registerIconLibrary } from './core/iconLibraryRegistry.js';
 export { refreshTranslations, registerTranslation } from './core/localization.js';
 export { default as UrlIconLibrary } from './core/UrlIconLibrary.js';
+export { default as Attribute } from './mixins/factories/Attribute.js';
+export { default as ControlAttribute } from './mixins/factories/ControlAttribute.js';
+export { default as ControlProperty } from './mixins/factories/ControlProperty.js';
+export { default as StateProperty } from './mixins/factories/StateProperty.js';

@@ -9,6 +9,7 @@ const TRIGGER_KEY_ITEMS = {
 const MENU_ITEM = '[role^="menuitem"]';
 
 export default class DropdownPresenter extends PanelPresenter.with(StayOpenOnSelect) {
+    static marker = 'ltc-dropdown';
     static styles = styles;
 
     constructor(host) {

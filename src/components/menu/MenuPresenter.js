@@ -21,6 +21,7 @@ function typeahead(menu, event) {
 }
 
 export default class MenuPresenter extends ComponentPresenter.with(RovingFocus) {
+    static marker = 'ltc-menu';
     static styles = styles;
 
     static get methods() {

@@ -6,6 +6,7 @@ import styles from './buttonGroup.css';
 export default class ButtonGroupPresenter extends ComponentPresenter.with(
     Label,
 ) {
+    static marker = 'ltc-button-group';
     static styles = styles;
 
     constructor(host) {

@@ -10,6 +10,7 @@ export default class DetailsPresenter extends ComponentPresenter.with(
     Open,
     Summary,
 ).proxy('focus', 'blur', 'click') {
+    static marker = 'ltc-details';
     static styles = styles;
 
     static get methods() {

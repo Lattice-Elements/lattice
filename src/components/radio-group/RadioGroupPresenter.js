@@ -22,6 +22,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     Size,
     Value,
 ) {
+    static marker = 'ltc-radio-group';
     static styles = [surfaceStyles, styles];
 
     constructor(host) {

@@ -46,6 +46,7 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Variant,
     ControlValue,
 ).proxy('focus', 'blur', 'click') {
+    static marker = 'ltc-button';
     static styles = [surfaceStyles, styles];
 
     static get getters() {

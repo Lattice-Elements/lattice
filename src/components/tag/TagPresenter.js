@@ -19,6 +19,7 @@ export default class TagPresenter extends ComponentPresenter.with(
     TagColor,
     TagVariant,
 ) {
+    static marker = 'ltc-tag';
     static styles = styles;
 
     get slots() {

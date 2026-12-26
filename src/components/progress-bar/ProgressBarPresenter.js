@@ -13,6 +13,7 @@ export default class ProgressBarPresenter extends ComponentPresenter.with(
     ProgressValue,
     ReflectedIndeterminate,
 ) {
+    static marker = 'ltc-progress-bar';
     static styles = styles;
 
     constructor(host) {

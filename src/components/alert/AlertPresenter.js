@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import BodyText from '../../mixins/BodyText.js';
 import Closable from '../../mixins/Closable.js';
 import Localized from '../../mixins/Localized.js';
 import {
@@ -10,6 +11,7 @@ import {
 import styles from './alert.css';
 
 export default class AlertPresenter extends ComponentPresenter.with(
+    BodyText,
     Closable,
     Countdown,
     Duration,
@@ -17,6 +19,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
     ProgressColor,
     ReflectedOpen,
 ) {
+    static marker = 'ltc-alert';
     static styles = styles;
 
     static get methods() {

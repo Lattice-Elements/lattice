@@ -36,6 +36,7 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
     Vertical,
     PositionInPixels,
 ) {
+    static marker = 'ltc-split-panel';
     static styles = styles;
 
     constructor(host) {

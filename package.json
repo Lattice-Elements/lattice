@@ -2,7 +2,7 @@
   "name": "@lattice-elements/lattice",
   "description": "A component library built for performance and extensibility.",
   "version": "1.0.0",
-  "homepage": "https://matortheeternal.github.io/lattice",
+  "homepage": "https://lattice-elements.github.io/lattice",
   "author": "mator",
   "license": "MIT",
   "customElements": "dist/custom-elements.json",
@@ -29,6 +29,10 @@
     "./core/*.js": {
       "types": "./dist/esm/core/*.d.ts",
       "default": "./dist/esm/core/*.js"
+    },
+    "./mixins/*.js": {
+      "types": "./dist/esm/mixins/*.d.ts",
+      "default": "./dist/esm/mixins/*.js"
     },
     "./presenters": {
       "types": "./dist/esm/presenters.d.ts",
@@ -61,10 +65,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/matortheeternal/lattice.git"
+    "url": "git+https://github.com/Lattice-Elements/lattice.git"
   },
   "bugs": {
-    "url": "https://github.com/matortheeternal/lattice/issues"
+    "url": "https://github.com/Lattice-Elements/lattice/issues"
   },
   "publishConfig": {
     "access": "public"

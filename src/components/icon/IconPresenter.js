@@ -12,6 +12,7 @@ export default class IconPresenter extends ComponentPresenter.with(
     IconName,
     Src,
 ) {
+    static marker = 'ltc-icon';
     static styles = styles;
 
     get source() {

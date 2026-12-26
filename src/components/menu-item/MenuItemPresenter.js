@@ -19,6 +19,7 @@ export default class MenuItemPresenter extends ItemPresenter.with(
     MenuItemType,
     Spinner,
 ) {
+    static marker = 'ltc-menu-item';
     static styles = [ItemPresenter.styles, styles];
 
     static get methods() {

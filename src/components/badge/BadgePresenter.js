@@ -11,6 +11,7 @@ export default class BadgePresenter extends ComponentPresenter.with(
     Pill,
     ProgressColor,
 ) {
+    static marker = 'ltc-badge';
     static styles = styles;
 
     get slots() {

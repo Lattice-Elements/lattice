@@ -3,6 +3,7 @@ import ItemPresenter from '../menu-item/ItemPresenter.js';
 import styles from './option.css';
 
 export default class OptionPresenter extends ItemPresenter.with(Current, Selected) {
+    static marker = 'ltc-option';
     static styles = [ItemPresenter.styles, styles];
 
     constructor(host) {

@@ -95,4 +95,29 @@ describe('ltc-alert', () => {
 
         expect(el.hasAttribute('open')).toBeTrue();
     });
+
+    it('reads and updates alert text without removing its close button or icon', () => {
+        const el = mount(
+            '<ltc-alert open closable><span data-slot="icon">!</span>Initial</ltc-alert>'
+        );
+
+        expect(el.text).toBe('Initial');
+        el.text = 'Updated message';
+        expect(el.text).toBe('Updated message');
+        expect(el.querySelector('[data-slot="close"] button')).not.toBeNull();
+        expect(el.querySelector('[data-slot="icon"]')?.textContent).toBe('!');
+    });
+
+    it('inherits presenter marker classes when subclassing a built-in presenter', () => {
+        const tag = 'ltc-test-custom-alert';
+        class CustomAlertPresenter extends AlertPresenter {}
+        class CustomAlert extends LatticeComponent.present(CustomAlertPresenter) {
+            static defaultTagName = tag;
+        }
+        CustomAlert.register();
+        const el = mount(`<${tag} open>Hello</${tag}>`);
+
+        expect(el.classList.contains('ltc-alert')).toBeTrue();
+        expect(el.classList.contains(tag)).toBeTrue();
+    });
 });

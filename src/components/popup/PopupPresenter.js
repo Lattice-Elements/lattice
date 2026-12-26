@@ -44,6 +44,7 @@ export default class PopupPresenter extends ComponentPresenter.with(
     Skidding,
     Sync,
 ) {
+    static marker = 'ltc-popup';
     static styles = styles;
 
     static get methods() {

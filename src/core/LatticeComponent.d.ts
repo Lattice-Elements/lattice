@@ -4,6 +4,7 @@ export default class LatticeComponent extends HTMLElement {
     static defaultTagName: string;
     static dependencies: (typeof LatticeComponent)[];
     static readonly observedAttributes: string[];
+    static readonly markerClasses: string[];
     static present(Presenter: typeof ComponentPresenter): typeof LatticeComponent;
     static register(tagName?: string): void;
 

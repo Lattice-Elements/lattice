@@ -22,6 +22,7 @@ export default class TooltipPresenter extends ComponentPresenter.with(
     TooltipDistance,
     TooltipTrigger,
 ) {
+    static marker = 'ltc-tooltip';
     static styles = styles;
 
     static get methods() {

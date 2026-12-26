@@ -2,6 +2,20 @@ import { createFacade } from './shared.js';
 import { registerStyles } from './componentStyleManager.js';
 import { queueBuild } from './queueBuild.js';
 
+function collectChainValues(ctor, key, stopAt) {
+    const values = [];
+    for (
+        let current = ctor;
+        current && current !== stopAt;
+        current = Object.getPrototypeOf(current)
+    ) {
+        if (!Object.hasOwn(current, key)) continue;
+        const value = current[key];
+        if (value) values.push(value);
+    }
+    return values.reverse();
+}
+
 export default class LatticeComponent extends HTMLElement {
     static dependencies = [];
     static properties = [];
@@ -33,6 +47,16 @@ export default class LatticeComponent extends HTMLElement {
         return Component;
     }
 
+    static get markerClasses() {
+        const markers = new Set([
+            ...collectChainValues(this.Presenter, 'marker', Function.prototype),
+            ...collectChainValues(this, 'defaultTagName', LatticeComponent),
+        ]);
+        const list = [...markers];
+        Object.defineProperty(this, 'markerClasses', { value: list });
+        return list;
+    }
+
     static register(tagName) {
         tagName ||= this.defaultTagName;
         if (!tagName || typeof tagName !== 'string')
@@ -49,7 +73,7 @@ export default class LatticeComponent extends HTMLElement {
     connectedCallback() {
         if (!this.isConnected) return;
         registerStyles(this);
-        this.classList.add(this.constructor.defaultTagName);
+        this.classList.add(...this.constructor.markerClasses);
         if (!this.presenter) return;
         if (!this.presenter.built) {
             this.presenter.replay(this.constructor.properties);

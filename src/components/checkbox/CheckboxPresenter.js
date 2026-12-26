@@ -24,6 +24,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     Variant,
     ControlValue,
 ).proxy('focus', 'blur', 'click') {
+    static marker = 'ltc-checkbox';
     static styles = styles;
 
     static get getters() {

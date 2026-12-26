@@ -27,6 +27,7 @@ export default class TabsPresenter extends ComponentPresenter.with(
     TabsPlacement,
     Value,
 ) {
+    static marker = 'ltc-tabs';
     static styles = styles;
 
     static get getters() {

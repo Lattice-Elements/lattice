@@ -22,6 +22,7 @@ export default class RangePresenter extends ComponentPresenter.with(
     TooltipFormatter,
     RangeValue,
 ).proxy('focus', 'blur') {
+    static marker = 'ltc-range';
     static styles = styles;
 
     static get getters() {

@@ -13,6 +13,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     Selected,
     Value
 ) {
+    static marker = 'ltc-tree-item';
     static styles = styles;
 
     static get methods() {

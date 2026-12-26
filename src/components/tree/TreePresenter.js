@@ -16,6 +16,7 @@ export default class TreePresenter extends ComponentPresenter.with(
     SelectionMode,
     Size
 ) {
+    static marker = 'ltc-tree';
     static styles = styles;
 
     static get methods() {

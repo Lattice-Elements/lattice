@@ -9,6 +9,7 @@ class RouterPresenter extends ComponentPresenter.with(
     Transition,
     Value,
 ) {
+    static marker = 'ltc-router';
     static styles = styles;
 
     static get methods() {

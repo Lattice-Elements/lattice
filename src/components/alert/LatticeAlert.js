@@ -9,6 +9,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @default-slot body - The alert's content.
  * @slot icon - An icon to show in the alert. Works best with `<ltc-icon>`.
  *
+ * @prop {string} text - The alert's text. Set it to change the text after the
+ * alert is built; setting `textContent` would remove the elements the alert generates.
  * @prop {string} [color=primary] - The alert's color.
  * @values color: neutral, primary, success, warning, danger
  * @prop {boolean} [open=false] - Reflects the alert's open state. You can toggle this

@@ -6,6 +6,7 @@ class ViewPresenter extends ComponentPresenter.with(
     Active,
     Value,
 ) {
+    static marker = 'ltc-view';
     static styles = styles;
 
     #activationVersion = 0;

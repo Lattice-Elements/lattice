@@ -13,6 +13,7 @@ export default class TabPresenter extends ComponentPresenter.with(
     Localized,
     Value,
 ) {
+    static marker = 'ltc-tab';
     static styles = styles;
 
     constructor(host) {

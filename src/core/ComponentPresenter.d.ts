@@ -10,6 +10,7 @@ export interface PresenterMixin {
 }
 
 export default class ComponentPresenter {
+    static marker?: string;
     static styles?: string | string[];
     static readonly properties: string[];
     static readonly methods?: string[];

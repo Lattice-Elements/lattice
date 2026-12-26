@@ -46,6 +46,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     'stepUp', 'stepDown',
     'showPicker',
 ) {
+    static marker = 'ltc-input';
     static styles = styles;
 
     static get getters() {
