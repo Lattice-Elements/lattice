@@ -117,6 +117,6 @@ documentation site.
 
 ## License
 
-Lattice is released under the MIT license. Its public API is modeled on
+Lattice is released under the [MIT license](LICENSE). Its public API is modeled on
 [Shoelace](https://shoelace.style/), and its light and dark palettes are derived from
 Shoelace's MIT-licensed themes (Copyright © 2020 A Beautiful Site, LLC).
