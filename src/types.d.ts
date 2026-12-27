@@ -23,6 +23,7 @@ export interface DataTableColumn<Item = any> {
     format?(value: any): string;
     compare?(a: DataTableRecord<Item>, b: DataTableRecord<Item>): number;
     sortedBySource?: boolean;
+    typeahead?: boolean;
     renderCell?(cell: HTMLTableCellElement, item: Item): void;
     renderHeader?(label: HTMLElement): void;
 }

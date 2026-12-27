@@ -538,6 +538,27 @@ describe('ltc-data-table', () => {
             expect(document.activeElement).toBe(rowFor(cards[position]));
         });
 
+        it('selects the next row whose first column starts with typed characters', () => {
+            mount();
+            table.virtualize({ items: cards.slice(0, 30) });
+            table.focus();
+            press('c');
+            expect(table.activeItem).toBe(cards[0]);
+            press('c');
+            expect(table.selection).toEqual([cards[1]]);
+        });
+
+        it('matches typed characters against the column marked typeahead', () => {
+            mount();
+            table.columns = [COLUMNS[0], { ...COLUMNS[1], typeahead: true, format: v => `x${v}` }];
+            table.virtualize({ items: cards.slice(0, 30) });
+            table.focus();
+            press('x');
+            press('5');
+            expect(table.activeItem).toBe(cards[5]);
+            expect(document.activeElement).toBe(rowFor(cards[5]));
+        });
+
         it('keeps the focused row rendered and focused while the table scrolls away', async () => {
             mount();
             table.virtualize({ items: cards });

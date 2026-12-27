@@ -328,6 +328,15 @@ describe('ltc-data-treegrid', () => {
             expect(grid.selection.length).toBe(6);
         });
 
+        it('selects the next visible row whose first column starts with a typed key', () => {
+            mount();
+            grid.virtualize({ items: plugins });
+            click(rowFor(plugins[0]));
+            grid.focus();
+            press('p');
+            expect(grid.selection).toEqual([plugins[1]]);
+        });
+
         it('moves and selects with the vertical arrows across levels', () => {
             mount();
             grid.virtualize({ items: plugins, expanded: p => p === plugins[0] });

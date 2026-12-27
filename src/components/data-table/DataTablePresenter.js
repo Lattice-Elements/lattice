@@ -9,6 +9,7 @@ import {
 import RowSelection from '../../mixins/RowSelection.js';
 import VirtualRows from '../../mixins/VirtualRows.js';
 import ColumnResizer from './ColumnResizer.js';
+import ColumnTypeahead from './ColumnTypeahead.js';
 import { dataTableKeyAction } from './dataTableKeyboard.js';
 import { nextSort } from './sortGestures.js';
 import { renderHeader, renderSortState } from './tableHeader.js';
@@ -19,6 +20,7 @@ import styles from './dataTable.css';
 
 const HEADER_ROWS = 1;
 const NO_POINTER_EVENT = {};
+const NO_MODIFIERS = {};
 
 function createTable(document) {
     const table = document.createElement('table');
@@ -90,6 +92,11 @@ export default class DataTablePresenter extends ComponentPresenter.with(
 
     get items() {
         return this.state.rows?.displayItems ?? [];
+    }
+
+    get typeaheadColumn() {
+        const { columns } = this.state;
+        return columns.find(column => column.typeahead) ?? columns[0] ?? null;
     }
 
     get sortSpecs() {
@@ -264,6 +271,20 @@ export default class DataTablePresenter extends ComponentPresenter.with(
         event.preventDefault();
         this.changeSelection('keyboard', () => action(this, event));
         this.revealActive(true);
+    }
+
+    focusMatching(key) {
+        if (!this.typeaheadColumn) return;
+        const textAt = position => this.typeaheadTextAt(position);
+        this.state.typeahead ??= new ColumnTypeahead(textAt);
+        const positions = Array.from({ length: this.rowCount }, (_, index) => index);
+        const match = this.state.typeahead.match(key, positions, this.activePosition);
+        if (match !== null) this.navigateTo(match, NO_MODIFIERS);
+    }
+
+    typeaheadTextAt(position) {
+        const column = this.typeaheadColumn;
+        return column.textOf(this.state.rows.valueAt(column, position));
     }
 
     keyActionFor(event) {

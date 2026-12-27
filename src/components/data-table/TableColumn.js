@@ -45,6 +45,10 @@ export default class TableColumn {
         return Boolean(this.definition.sortedBySource);
     }
 
+    get typeahead() {
+        return Boolean(this.definition.typeahead);
+    }
+
     get width() {
         return this.definition.width ?? '';
     }

@@ -5,36 +5,35 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
 /*
  * @name Data Treegrid
  * @tag ltc-data-treegrid
- * @description Data treegrids show hierarchical items as rows of columns that expand
- * and collapse, combining the data table's columns, sorting, resizing, and selection
- * with the data tree's expansion. Set `columns`, then pass the root items to
- * `virtualize()`, which renders only the rows near the visible area, or to
- * `provision()`, which renders every visible row. Give the treegrid a height so it can
- * scroll. The first column holds the indent and the expand chevron. Sorting orders each
- * branch's children among themselves. Rows are identified by `key(item)`, which defaults
- * to the item itself, so expansion and selection follow items through sorting and new
- * provisions. Collapsing a branch deselects the rows it hides, and makes the branch
- * active when it hid the active row; selecting a hidden item expands its ancestors.
+ * @description Data treegrids show hierarchical items as rows of columns that expand and
+ * collapse, combining the data table's columns, sorting, resizing, and selection with the
+ * data tree's expansion. Set `columns`, then pass the root items to `virtualize()`, which
+ * renders only the rows near the visible area, or to `provision()`, which renders every
+ * visible row. Give the treegrid a height so it can scroll. The first column holds the
+ * indent and the expand chevron. Sorting orders each branch's children among themselves.
+ * Rows are identified by `key(item)`, which defaults to the item itself, so expansion and
+ * selection follow items through sorting and new provisions. Collapsing a branch
+ * deselects the rows it hides, and makes the branch active when it hid the active row;
+ * selecting a hidden item expands its ancestors.
  * @accessibility Follows the WAI-ARIA Treegrid pattern with row focus. The native table
- * has `role="treegrid"` and is multiselectable in multiple mode. Rows report their
- * level, position among their siblings, expanded state, selection, and position among
- * all visible rows, so screen readers describe rows that are not rendered. A roving
- * tabindex keeps the focused row rendered while the treegrid scrolls. Supports arrow
- * keys (RTL-aware Left and Right expand, collapse, enter, and leave branches), Home,
- * End, Page Up, Page Down, Shift to extend, Ctrl to move without selecting, Space, and
- * Ctrl+A. Header buttons sort with Enter or Space. Give the treegrid an accessible name
- * with `aria-label`.
+ * has `role="treegrid"` and is multiselectable in multiple mode. Rows report their level,
+ * position among their siblings, expanded state, selection, and position among all
+ * visible rows, so screen readers describe rows that are not rendered. A roving tabindex
+ * keeps the focused row rendered while the treegrid scrolls. Supports arrow keys
+ * (RTL-aware Left and Right expand, collapse, enter, and leave branches), Home, End, Page
+ * Up, Page Down, Shift to extend, Ctrl to move without selecting, Space, typeahead on the
+ * first column or the column marked typeahead, and Ctrl+A. Header buttons sort with Enter
+ * or Space. Give the treegrid an accessible name with `aria-label`.
  *
  * @slot footer - Content after the rows, such as a button that adds a row.
  *
  * @prop {DataTreegridColumn[]} columns - The columns: `{ id, label, title, width, data,
- * format, compare, sortedBySource, renderCell, renderHeader }`, as in the data table.
- * In the first column, `renderCell` receives the element beside the chevron rather than
- * the cell. A
- * column sorted by source leaves each branch's children in the order you provide, and
- * later sort columns order runs of equal values within it. Columns sorted by source must
- * lead the sort: clicking a header drops the entries that conflict with it, and other
- * conflicting entries are ignored.
+ * format, compare, sortedBySource, typeahead, renderCell, renderHeader }`, as in the data
+ * table. In the first column, `renderCell` receives the element beside the chevron rather
+ * than the cell. A column sorted by source leaves each branch's children in the order you
+ * provide, and later sort columns order runs of equal values within it. Columns sorted by
+ * source must lead the sort: clicking a header drops the entries that conflict with it,
+ * and other conflicting entries are ignored.
  * @prop {DataTableSortEntry[]} sort - The sort, in priority order, as `{ column,
  * direction }` entries whose direction is `ascending` or `descending`. Entries naming
  * unknown columns are ignored.
@@ -55,9 +54,9 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * visible row: `{ items, key, children, hasChildren, expanded, render }`. Children
  * default to the item's `items` property and may be any iterable. With
  * `hasChildren(item)`, children load only when their branch first expands, and a branch
- * whose children turn out empty becomes a leaf. `expanded(item)` decides whether a
- * branch starts expanded the first time its key appears. The row renderer runs whenever
- * a row shows an item, so it must reset any attribute it sets.
+ * whose children turn out empty becomes a leaf. `expanded(item)` decides whether a branch
+ * starts expanded the first time its key appears. The row renderer runs whenever a row
+ * shows an item, so it must reset any attribute it sets.
  * @method virtualize<Item>(provision: DataTreegridProvision<Item>): void - Renders only
  * the rows near the visible area, reusing row elements as the treegrid scrolls. Accepts
  * the provision fields plus `itemSize`, the row height in pixels, which is otherwise
@@ -66,9 +65,9 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * @method select(items: readonly unknown[], options?: { active?: unknown; source?:
  * SelectionSource }): void - Selects the given items, expanding their ancestors, and
  * makes `active`, by default the last one, the active row.
- * @method moveActive(step: number, options?: { extend?: boolean; source?:
- * SelectionSource }): void - Moves the active row by `step` rows and selects it, or with
- * `extend` selects the range from the anchor. Focus moves only if a row had it.
+ * @method moveActive(step: number, options?: { extend?: boolean; source?: SelectionSource
+ * }): void - Moves the active row by `step` rows and selects it, or with `extend` selects
+ * the range from the anchor. Focus moves only if a row had it.
  * @method expand(item: unknown): void - Expands the item's branch.
  * @method collapse(item: unknown): void - Collapses the item's branch.
  * @method expandAll(): void - Expands every branch, loading all children.
@@ -82,10 +81,10 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * @method columnFor(node: Node): string | null - Returns the id of the column whose
  * header or body cell contains `node`, or null.
  * @method focus(options?: FocusOptions): void - Focuses the active row, or the first row.
- * @event {{ selection: unknown[], active: unknown, source: 'pointer' | 'keyboard' |
- * 'api' }} ltc-selection-change - Emitted when the selection or the active row changes,
- * including when a provision or a collapse removes them. `active` is the active row's
- * key or null.
+ * @event {{ selection: unknown[], active: unknown, source: 'pointer' | 'keyboard' | 'api'
+ * }} ltc-selection-change - Emitted when the selection or the active row changes,
+ * including when a provision or a collapse removes them. `active` is the active row's key
+ * or null.
  * @event {{ items: unknown[], source: 'pointer' | 'keyboard' | 'api' }} ltc-expand -
  * Emitted when branches expand.
  * @event {{ items: unknown[], source: 'pointer' | 'keyboard' | 'api' }} ltc-collapse -
