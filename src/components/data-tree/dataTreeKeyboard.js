@@ -1,8 +1,8 @@
 import { rowKeyAction } from '../../core/rowSelection/rowKeyboard.js';
 import Typeahead from '../../core/Typeahead.js';
 
-const INWARD = tree => tree.expandOrEnter();
-const OUTWARD = tree => tree.collapseOrLeave();
+const INWARD = tree => tree.expandOrEnter('keyboard');
+const OUTWARD = tree => tree.collapseOrLeave('keyboard');
 const CHOOSE = (tree, event) => tree.mode.space(tree, event);
 const TYPEAHEAD = (tree, event) => tree.focusMatching(event.key);
 

@@ -193,17 +193,15 @@ describe('ltc-data-tree', () => {
             expect(tree.isExpanded(folders[0])).toBeFalse();
         });
 
-        it('makes a collapsed branch active when it hid the active row', () => {
+        it('makes a collapsed branch active and deselects the rows it hid', () => {
             mount();
             tree.virtualize({ items: folders, expanded: () => true });
             tree.select([folders[0].items[5]]);
             const changes = record('ltc-selection-change');
             tree.collapse(folders[0]);
             expect(tree.activeItem).toBe(folders[0]);
-            expect(tree.selection).toEqual([folders[0].items[5]]);
-            expect(changes).toEqual([{
-                selection: [folders[0].items[5]], active: folders[0], source: 'api',
-            }]);
+            expect(tree.selection).toEqual([]);
+            expect(changes).toEqual([{ selection: [], active: folders[0], source: 'api' }]);
         });
 
         it('expands and collapses every branch at once', () => {
@@ -280,9 +278,7 @@ describe('ltc-data-tree', () => {
             click(rowFor(folders[1]), { ctrlKey: true });
             expect(tree.selection.includes(folders[1])).toBeFalse();
             tree.collapse(folders[1]);
-            expect(tree.selection).toEqual([
-                folders[0], folders[1].items[0], folders[1].items[1],
-            ]);
+            expect(tree.selection).toEqual([folders[0]]);
             tree.focus();
             press('a', { ctrlKey: true });
             expect(tree.selection).toEqual(folders.slice(0, 4));

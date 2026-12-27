@@ -11,7 +11,8 @@ import DataTreePresenter from './DataTreePresenter.js';
  * the tree a height so it can scroll. Use it for large or data-driven hierarchies; for
  * a tree written as markup, use the tree component. Rows are identified by `key(item)`,
  * which defaults to the item itself, so expansion and selection follow items through
- * new provisions. Collapsing a branch that holds the active row makes the branch active.
+ * new provisions. Collapsing a branch deselects the rows it hides, and makes the branch
+ * active when it hid the active row; selecting a hidden item expands its ancestors.
  * In multiple mode, Ctrl+click toggles a row and Shift+click selects a range of visible
  * rows. In leaf mode only leaves can be selected, and choosing a branch toggles it.
  * @accessibility Follows the WAI-ARIA Tree View pattern. The rows are flat treeitems
@@ -26,8 +27,7 @@ import DataTreePresenter from './DataTreePresenter.js';
  * @prop {string|null} ariaLabel - Names the tree.
  * @prop {unknown[]} items - The root items, read-only.
  * @prop {unknown[]} selection - The keys of the selected items in tree order, read-only.
- * With the default key, these are the items. Selected items stay selected while their
- * branch is collapsed.
+ * With the default key, these are the items. Only visible rows can be selected.
  * @prop {unknown[]} selectedItems - The selected items in tree order, read-only.
  * @prop {unknown|null} activeItem - The item of the focused row, read-only.
  *
