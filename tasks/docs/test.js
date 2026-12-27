@@ -106,12 +106,19 @@ async function checkStaticPages(ctx) {
     for (const entry of pageUrls(ctx.base))
         await checkStaticPage(ctx, entry);
     await checkBuildTimeHighlighting(ctx);
+    await checkEditorScriptHighlighting(ctx);
 }
 
 async function checkBuildTimeHighlighting({ staticPage, base }) {
     await staticPage.goto(`${base}/lattice/button`);
     const tags = staticPage.locator('pre code.language-html .hljs-tag');
     assert.ok(await tags.count(), 'Build-time html highlighting');
+}
+
+async function checkEditorScriptHighlighting({ page, base }) {
+    await page.goto(`${base}/lattice/data-treegrid`);
+    const keywords = page.locator('.codejar-editor .language-javascript .hljs-keyword');
+    assert.ok(await keywords.count(), 'Editor script highlighting');
 }
 
 async function checkLiveExample(example) {
