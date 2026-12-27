@@ -13,6 +13,7 @@ import {
 
 export const Activation = Attribute('activation', fallback('auto'));
 export const Active = Attribute('active', attributePresence);
+export const AriaControls = ControlAttribute('ariaControls', identity, 'aria-controls');
 export const AriaDescribedBy = ControlAttribute(
     'ariaDescribedBy',
     identity,

@@ -103,7 +103,8 @@ describe('ltc-select', () => {
             hosts.push(host);
             const select = host.querySelector('ltc-select');
 
-            expect(combobox(select).ariaLabelledByElements).toEqual([]);
+            expect(combobox(select).ariaLabelledByElements).toBeNull();
+            expect(combobox(select).hasAttribute('aria-labelledby')).toBeFalse();
         });
 
         it('updates external labels when moved into or out of a native label', () => {
@@ -116,11 +117,11 @@ describe('ltc-select', () => {
             hosts.push(host);
             const select = host.querySelector('ltc-select');
 
-            expect(combobox(select).ariaLabelledByElements).toEqual([]);
+            expect(combobox(select).ariaLabelledByElements).toBeNull();
             label.append(select);
             expect(combobox(select).ariaLabelledByElements).toEqual([label]);
             host.append(select);
-            expect(combobox(select).ariaLabelledByElements).toEqual([]);
+            expect(combobox(select).ariaLabelledByElements).toBeNull();
         });
 
         it('shows the placeholder until a value is selected', () => {

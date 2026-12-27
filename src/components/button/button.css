@@ -142,7 +142,10 @@
         cursor: wait;
 
         > button > [data-slot="body"] {
-            visibility: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: inherit;
+            opacity: 0;
         }
 
         > button:disabled {

@@ -130,7 +130,7 @@
             }
 
             &[data-placeholder] {
-                color: var(--ltc-color-neutral-500);
+                color: var(--ltc-color-neutral-600);
             }
         }
 

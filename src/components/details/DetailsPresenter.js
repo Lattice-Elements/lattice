@@ -31,9 +31,7 @@ export default class DetailsPresenter extends ComponentPresenter.with(
             this.announceToggle();
         });
 
-        this.watch('disabled', () => {
-            this.host.setAttribute('aria-disabled', String(this.disabled));
-        });
+        this.watch('disabled', () => this.updateDisabled());
 
         this.watch('summary', () => this.updateSummaryText());
     }
@@ -100,11 +98,18 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         await Promise.allSettled(animations.map(animation => animation.finished));
     }
 
+    updateDisabled() {
+        const value = String(this.disabled);
+        this.host.setAttribute('aria-disabled', value);
+        this.state.summary?.setAttribute('aria-disabled', value);
+    }
+
     build() {
         if (this.state.built) return;
         super.build();
         this.state.slottedSummary = this.state.summary.hasChildNodes();
         this.updateSummaryText();
+        this.updateDisabled();
         this.attachChevron();
         this.state.summary.addEventListener('click', this.handleSummaryClick.bind(this));
         this.host.append(this.control);

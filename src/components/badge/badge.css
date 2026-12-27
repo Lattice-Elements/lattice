@@ -21,7 +21,7 @@
     }
 
     &[color="success"] {
-        --ltc-badge-background-color: var(--ltc-color-success-600, green);
+        --ltc-badge-background-color: var(--ltc-color-success-700, green);
     }
 
     &[color="neutral"] {
@@ -29,7 +29,7 @@
     }
 
     &[color="warning"] {
-        --ltc-badge-background-color: var(--ltc-color-warning-600, gold);
+        --ltc-badge-background-color: var(--ltc-color-warning-700, gold);
     }
 
     &[color="danger"] {

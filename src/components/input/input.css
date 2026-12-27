@@ -157,6 +157,10 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+
         > [data-slot="prefix"],
         > [data-slot="suffix"] {
             flex: none;

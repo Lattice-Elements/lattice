@@ -37,6 +37,8 @@ export default class AlertPresenter extends ComponentPresenter.with(
 
         host.addEventListener('mouseenter', () => this.stopAutoHide());
         host.addEventListener('mouseleave', () => this.resumeAutoHide());
+        host.addEventListener('focusin', () => this.stopAutoHide());
+        host.addEventListener('focusout', () => this.resumeAutoHide());
     }
 
     get slots() {
@@ -85,6 +87,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
     build() {
         if (this.state.built) return;
         super.build();
+        this.host.setAttribute('role', 'alert');
         if (this.state.closeButton)
             this.body.after(this.state.closeButton);
         this.restartAutoHide();

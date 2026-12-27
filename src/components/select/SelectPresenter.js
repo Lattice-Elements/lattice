@@ -180,6 +180,7 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.state.mode = mode;
         this.prepareTrigger();
         mode.prepareTrigger();
+        this.linkLabels();
     }
 
     adoptInitialValues() {
@@ -259,9 +260,17 @@ export default class SelectPresenter extends PanelPresenter.with(
     }
 
     linkLabels() {
-        const { label, form } = this.state;
+        const { label, form, display } = this.state;
         const own = label.parentNode === this.host ? [label] : [];
-        this.trigger.ariaLabelledByElements = [...own, ...form.labels];
+        const labels = [...own, ...form.labels];
+        if (!labels.length) {
+            this.trigger.ariaLabelledByElements = null;
+            this.trigger.removeAttribute('aria-labelledby');
+            return;
+        }
+        const isMenuButton = this.mode?.triggerRole === 'button';
+        const elements = isMenuButton ? [...labels, display] : labels;
+        this.trigger.ariaLabelledByElements = elements;
     }
 
     updateForm() {

@@ -222,13 +222,12 @@ describe('ltc-tabs closing and scroll controls', () => {
 
     afterEach(() => container?.remove());
 
-    it('gives closable tabs a labelled close button outside the tab order', () => {
+    it('gives closable tabs a non-interactive close affordance outside the tab order', () => {
         mount();
         const button = closeButton('a');
 
-        expect(button.localName).toBe('button');
-        expect(button.tabIndex).toBe(-1);
-        expect(button.getAttribute('aria-label')).toBe('Close');
+        expect(button.localName).toBe('span');
+        expect(button.getAttribute('aria-hidden')).toBe('true');
 
         tab('a').closable = false;
         expect(closeButton('a')).toBeNull();

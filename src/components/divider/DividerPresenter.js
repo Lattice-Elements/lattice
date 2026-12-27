@@ -10,9 +10,18 @@ export default class DividerPresenter extends ComponentPresenter.with(
 
     constructor(host) {
         super(host);
-        this.watch('vertical', () => {
-            const orientation = this.vertical ? 'vertical' : 'horizontal';
-            this.host.setAttribute('aria-orientation', orientation);
-        });
+        this.watch('vertical', () => this.updateOrientation());
+    }
+
+    build() {
+        if (this.state.built) return;
+        super.build();
+        this.host.setAttribute('role', 'separator');
+        this.updateOrientation();
+    }
+
+    updateOrientation() {
+        const orientation = this.vertical ? 'vertical' : 'horizontal';
+        this.host.setAttribute('aria-orientation', orientation);
     }
 }

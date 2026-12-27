@@ -44,11 +44,9 @@ export default class TabPresenter extends ComponentPresenter.with(
     }
 
     createCloseButton() {
-        const button = this.host.ownerDocument.createElement('button');
-        button.type = 'button';
-        button.tabIndex = -1;
+        const button = this.host.ownerDocument.createElement('span');
         button.dataset.slot = 'close';
-        this.localize(button, 'close');
+        button.setAttribute('aria-hidden', 'true');
         return button;
     }
 

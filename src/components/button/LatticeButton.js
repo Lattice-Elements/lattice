@@ -31,6 +31,7 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * it.
  * @prop {string} value - The value submitted with the button's name.
  * @prop {string|null} ariaLabel - Names the native button. Give icon buttons one.
+ * @prop {string|null} ariaControls - The ids of elements controlled by the native button.
  * @prop {string|null} ariaDescribedBy - The ids of elements that describe the native
  * button.
  * @prop {string|null} ariaExpanded - Whether the element the native button controls is
