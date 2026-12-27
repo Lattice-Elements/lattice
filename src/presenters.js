@@ -6,6 +6,9 @@ export {
 } from './components/button-group/ButtonGroupPresenter.js';
 export { default as CardPresenter } from './components/card/CardPresenter.js';
 export { default as CheckboxPresenter } from './components/checkbox/CheckboxPresenter.js';
+export {
+    default as DataTablePresenter
+} from './components/data-table/DataTablePresenter.js';
 export { default as DetailsPresenter } from './components/details/DetailsPresenter.js';
 export { default as DialogPresenter } from './components/dialog/DialogPresenter.js';
 export { default as DrawerPresenter } from './components/drawer/DrawerPresenter.js';

@@ -17,7 +17,9 @@ import {
     registerIconLibrary,
     registerTranslation,
 } from '@lattice-elements/lattice';
-import type { Provision, SnapFunction } from '@lattice-elements/lattice';
+import type {
+    DataTableColumn, DataTableSortEntry, Provision, SnapFunction,
+} from '@lattice-elements/lattice';
 
 type Equal<A, B> =
     (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
@@ -60,7 +62,7 @@ icon.src = '/logo.svg';
 icon.addEventListener('ltc-error', event => console.error(event.detail.error));
 
 document.addEventListener('ltc-selection-change', ({ detail }) => {
-    assertType<Equal<typeof detail.selection, string[]>>();
+    assertType<Equal<typeof detail.selection, unknown[]>>();
     assertType<Equal<typeof detail.source, 'pointer' | 'keyboard' | 'api'>>();
 });
 button.addEventListener('ltc-select', ({ detail }) => detail.item.getTextLabel());
@@ -88,6 +90,30 @@ const treeProvision: Provision<LatticeTreeItem, Choice> = {
     render: (element, choice) => element.append(choice.name),
 };
 document.createElement('ltc-tree').provision(treeProvision);
+
+const table = document.createElement('ltc-data-table');
+const choiceColumns: DataTableColumn<Choice>[] = [
+    { label: 'Name', data: choice => choice.name, compare: (a, b) => a.item.id.localeCompare(b.item.id) },
+];
+table.columns = choiceColumns;
+table.sort = [{ column: 'name', direction: 'descending' }];
+table.selectionMode = 'multiple';
+table.virtualize({
+    items: choices,
+    key: choice => choice.id,
+    itemSize: 24,
+    render(row, choice) {
+        assertType<Equal<typeof row, HTMLTableRowElement>>();
+        row.dataset.id = choice.id;
+    },
+});
+table.select(choices, { active: choices[0], source: 'keyboard' });
+table.moveActive(1, { extend: true });
+table.scrollToItem(choices[0], { align: 'center' });
+table.addEventListener('ltc-sort-change', ({ detail }) => {
+    assertType<Equal<typeof detail.sort, DataTableSortEntry[]>>();
+});
+table.addEventListener('ltc-column-resize', ({ detail }) => detail.width.toFixed());
 
 const snap: SnapFunction = ({ pos, size }) => pos > size / 2 ? size : null;
 document.createElement('ltc-split-panel').snap = snap;

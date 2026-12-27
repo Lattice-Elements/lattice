@@ -9,6 +9,35 @@ export interface Provision<ItemElement extends HTMLElement, Item> {
     isDivider?(item: Item): boolean;
 }
 
+export interface DataTableRecord<Item = any> {
+    item: Item;
+    value: any;
+}
+
+export interface DataTableColumn<Item = any> {
+    id?: string;
+    label: string;
+    title?: string;
+    width?: string;
+    data?(item: Item): unknown;
+    format?(value: any): string;
+    compare?(a: DataTableRecord<Item>, b: DataTableRecord<Item>): number;
+    renderCell?(cell: HTMLTableCellElement, item: Item): void;
+}
+
+export interface DataTableSortEntry {
+    column: string;
+    direction: 'ascending' | 'descending';
+}
+
+export interface DataTableProvision<Item> {
+    items: Items<Item>;
+    key?(item: Item): unknown;
+    render?(row: HTMLTableRowElement, item: Item): void;
+    itemSize?: number;
+    overscan?: number;
+}
+
 export interface VirtualElement {
     getBoundingClientRect(): DOMRect | {
         x: number;
@@ -52,6 +81,8 @@ export type SelectionSource = 'pointer' | 'keyboard' | 'api';
 
 export type LatticeCloseEvent = CustomEvent<{ source: 'pointer' | 'keyboard' }>;
 
+export type LatticeColumnResizeEvent = CustomEvent<{ column: string; width: number }>;
+
 export type LatticeErrorEvent = CustomEvent<{ error: unknown }>;
 
 export type LatticeRepositionEvent = CustomEvent<{
@@ -65,7 +96,13 @@ export type LatticeRequestCloseEvent = CustomEvent<{
 export type LatticeSelectEvent = CustomEvent<{ item: LatticeMenuItem | LatticeOption }>;
 
 export type LatticeSelectionChangeEvent = CustomEvent<{
-    selection: string[];
+    selection: unknown[];
+    active?: unknown;
+    source: SelectionSource;
+}>;
+
+export type LatticeSortChangeEvent = CustomEvent<{
+    sort: DataTableSortEntry[];
     source: SelectionSource;
 }>;
 
@@ -75,6 +112,7 @@ export interface LatticeEventMap {
     'ltc-clear': CustomEvent<null>;
     'ltc-close': LatticeCloseEvent;
     'ltc-collapse': CustomEvent<null>;
+    'ltc-column-resize': LatticeColumnResizeEvent;
     'ltc-error': LatticeErrorEvent;
     'ltc-expand': CustomEvent<null>;
     'ltc-hide': CustomEvent<null>;
@@ -85,6 +123,7 @@ export interface LatticeEventMap {
     'ltc-select': LatticeSelectEvent;
     'ltc-selection-change': LatticeSelectionChangeEvent;
     'ltc-show': CustomEvent<null>;
+    'ltc-sort-change': LatticeSortChangeEvent;
 }
 
 export interface LatticeJSXAttributes<Element extends HTMLElement = HTMLElement> {

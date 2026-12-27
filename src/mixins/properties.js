@@ -43,6 +43,7 @@ export const Checked = ControlProperty('checked', booleanValue);
 export const ButtonType = ControlProperty('type', replaceNullish('button'));
 export { ControlDisabled };
 export const Color = Attribute('color', fallback('default'));
+export const Columns = StateProperty('columns', fallback([]));
 export const Content = Attribute('content');
 export const Contained = Attribute('contained', attributePresence);
 export const Current = Attribute('current', attributePresence);
@@ -116,6 +117,7 @@ export const Required = ControlAttribute('required', attributePresence);
 export const Resize = Attribute('resize', fallback('vertical'));
 export const Rows = ControlProperty('rows', replaceNullish(4));
 export const SelectPlaceholder = Attribute('placeholder');
+export const SelectAdded = Attribute('selectAdded', attributePresence, 'select-added');
 export const Selected = Attribute('selected', attributePresence);
 export const SelectionMode = Attribute(
     'selectionMode',
@@ -136,6 +138,7 @@ export const SnapThreshold = Attribute(
     numberValue(12),
     'snap-threshold'
 );
+export const Sort = StateProperty('sort', fallback([]));
 export const Src = Attribute('src');
 export const SplitPanelPosition = Attribute('position', percentValue(50));
 export const SplitPanelPrimary = Attribute('primary');

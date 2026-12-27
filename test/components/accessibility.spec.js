@@ -335,6 +335,22 @@ describe('Component WAI-ARIA & axe-core accessibility', () => {
         await expectAccessible();
     });
 
+    it('ltc-data-table passes axe while virtualized, sorted, and selected', async () => {
+        mount(`
+            <ltc-data-table aria-label="Cards" selection-mode="multiple" style="height: 160px">
+                <button data-slot="footer">Add a card</button>
+            </ltc-data-table>
+        `);
+        const table = stage.querySelector('ltc-data-table');
+        const cards = Array.from({ length: 200 }, (_, index) => ({ name: `Card ${index}`, cost: index % 5 }));
+        table.columns = [{ id: 'name', label: 'Name' }, { id: 'cost', label: 'Cost' }];
+        table.sort = [{ column: 'cost', direction: 'descending' }];
+        table.virtualize({ items: cards });
+        table.select([cards[4], cards[9]]);
+        expect(table.querySelector('table').getAttribute('aria-multiselectable')).toBe('true');
+        await expectAccessible();
+    });
+
     it('ltc-visually-hidden keeps accessible text while visually hidden', async () => {
         mount('<ltc-button><ltc-icon library="core" name="check"></ltc-icon><ltc-visually-hidden>Confirm</ltc-visually-hidden></ltc-button>');
         await expectAccessible();
