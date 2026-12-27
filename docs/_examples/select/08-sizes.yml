@@ -2,13 +2,13 @@ name: Sizes
 description: Use the `size` attribute to change a select's size.
 source: |-
   <div style="display: grid; gap: var(--ltc-spacing-medium); max-width: 300px;">
-    <ltc-select size="small" placeholder="Small">
+    <ltc-select size="small" label="Small" placeholder="Small">
       <ltc-option value="gold">Gold</ltc-option>
     </ltc-select>
-    <ltc-select size="medium" placeholder="Medium">
+    <ltc-select size="medium" label="Medium" placeholder="Medium">
       <ltc-option value="gold">Gold</ltc-option>
     </ltc-select>
-    <ltc-select size="large" placeholder="Large">
+    <ltc-select size="large" label="Large" placeholder="Large">
       <ltc-option value="gold">Gold</ltc-option>
     </ltc-select>
   </div>

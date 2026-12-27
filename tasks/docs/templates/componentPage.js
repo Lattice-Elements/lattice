@@ -68,7 +68,7 @@ function renderSlotsTable(slots) {
     });
 
     return (
-        `<div class="table-scroll">\n<table>\n`
+        `<div class="table-scroll" tabindex="0">\n<table>\n`
         + `<thead><tr><th>Name</th><th>Default</th><th>Description</th></tr></thead>\n`
         + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
         + `</table>\n</div>`
@@ -91,7 +91,7 @@ function renderPropertiesTable(properties) {
     ));
 
     return (
-        `<div class="table-scroll">\n<table>\n`
+        `<div class="table-scroll" tabindex="0">\n<table>\n`
         + `<thead><tr><th>Name</th><th>Type</th><th>Default</th>`
         + `<th>Values</th><th>Description</th></tr></thead>\n`
         + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
@@ -113,7 +113,7 @@ function renderMethodsTable(methods) {
     ));
 
     return (
-        `<div class="table-scroll">\n<table>\n`
+        `<div class="table-scroll" tabindex="0">\n<table>\n`
         + `<thead><tr><th>Signature</th><th>Description</th></tr></thead>\n`
         + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
         + `</table>\n</div>`
@@ -148,7 +148,7 @@ function renderEventsTable(events) {
     ));
 
     return (
-        `<div class="table-scroll">\n<table>\n`
+        `<div class="table-scroll" tabindex="0">\n<table>\n`
         + `<thead><tr><th>Name</th><th>Detail</th><th>Description</th></tr></thead>\n`
         + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
         + `</table>\n</div>`

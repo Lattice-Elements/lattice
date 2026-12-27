@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
+import { checkDocsAccessibility } from './accessibilityChecks.js';
 import { checkCapacityCharts, checkCapacityScenarioCoverage } from './capacityChecks.js';
 import { checkEventDocumentation } from './eventChecks.js';
 import { checkLlmsDocs } from './llmsChecks.js';
@@ -295,6 +296,7 @@ try {
     await checkEventDocumentation(ctx);
     await checkLlmsDocs(ctx);
     await checkAvailableCapacityCharts(ctx);
+    await checkDocsAccessibility(ctx, root);
     await checkChrome(ctx);
     console.log(
         `Docs passed: ${pages.length} pages at root and /lattice/, local links `

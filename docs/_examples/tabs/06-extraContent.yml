@@ -1,13 +1,15 @@
-name: Other Content in the Tab Bar
+name: Actions Beside the Tab Bar
 description: |-
-  Children other than `ltc-tab` stay in the tab bar without becoming tabs, which
-  leaves room for actions beside the tabs.
+  Place action buttons beside `ltc-tabs` in a shared flex row so the tab bar's
+  `tablist` role contains only `ltc-tab` children.
 source: |-
-  <ltc-tabs publish="actions-tabs" style="align-items: center;">
-    <ltc-tab value="errors">Errors</ltc-tab>
-    <ltc-tab value="warnings">Warnings</ltc-tab>
-    <ltc-button size="small" style="margin-inline-start: auto;">Clear all</ltc-button>
-  </ltc-tabs>
+  <div style="display: flex; align-items: center; gap: var(--ltc-spacing-medium);">
+    <ltc-tabs publish="actions-tabs" style="flex: 1;">
+      <ltc-tab value="errors">Errors</ltc-tab>
+      <ltc-tab value="warnings">Warnings</ltc-tab>
+    </ltc-tabs>
+    <ltc-button size="small">Clear all</ltc-button>
+  </div>
   <ltc-router subscribe="actions-tabs" style="padding: 1rem 0;">
     <ltc-view value="errors">No errors reported.</ltc-view>
     <ltc-view value="warnings">No warnings reported.</ltc-view>

@@ -17,7 +17,8 @@ export function renderCodePanel({ language, highlightedCode, label }) {
         + `<span class="code-language">${heading}</span>`
         + `<button class="copy" type="button">Copy</button>`
         + `</div>`
-        + `<pre><code class="hljs language-${language}">${highlightedCode}</code></pre>`
+        + `<pre><code class="hljs language-${language}" `
+        + `tabindex="0">${highlightedCode}</code></pre>`
         + `</div>`
     );
 }

@@ -5,7 +5,7 @@ description: |-
   initial placement. Scroll the container to see the popup move through its fallbacks.
 source: |-
   <div class="popup-flip-fallbacks">
-    <div class="overflow">
+    <div class="overflow" tabindex="0">
       <ltc-popup placement="top" boundary="scroll" flip flip-fallback-placements="right bottom"
         flip-fallback-strategy="initial" active>
         <span data-slot="anchor"></span>

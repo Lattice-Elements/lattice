@@ -6,7 +6,7 @@ description: |-
   container to see the popup flip.
 source: |-
   <div class="popup-flip">
-    <div class="overflow">
+    <div class="overflow" tabindex="0">
       <ltc-popup placement="top" boundary="scroll" flip active>
         <span data-slot="anchor"></span>
         <div class="box"></div>

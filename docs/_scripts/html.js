@@ -24,6 +24,7 @@ export function renderPreviewShell({ component, exampleId }) {
     return (
         `<div class="component-preview">
             <div class="preview-stage"
+                 role="region"
                  aria-label="Live ${component} example: ${exampleId}"></div>
         </div>`
     );

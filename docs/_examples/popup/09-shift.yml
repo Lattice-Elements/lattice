@@ -5,7 +5,7 @@ description: |-
   shift off to see the start of the popup clipped by the container instead.
 source: |-
   <div class="popup-shift">
-    <div class="overflow">
+    <div class="overflow" tabindex="0">
       <ltc-popup placement="top" boundary="scroll" shift shift-padding="10" active>
         <span data-slot="anchor"></span>
         <div class="box">This popup stays inside the container.</div>

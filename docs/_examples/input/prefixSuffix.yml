@@ -14,7 +14,7 @@ source: |-
         <ltc-icon name="settings"></ltc-icon>
       </ltc-button>
     </ltc-input>
-    <ltc-input size="large" type="number" value="20">
+    <ltc-input size="large" type="number" label="Amount" value="20">
       <span data-slot="prefix">$</span>
       <span data-slot="suffix">USD</span>
     </ltc-input>

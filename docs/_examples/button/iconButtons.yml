@@ -3,21 +3,21 @@ description: |-
   Use the icon `variant` with an `ltc-icon` to create an icon button. Icon buttons 
   inherit their parent element’s font-size.
 source: |-
-  <ltc-button variant="icon" style="font-size: 1.5rem;">
+  <ltc-button variant="icon" aria-label="Record (default)" style="font-size: 1.5rem;">
     <ltc-icon library="core" name="record-circle"></ltc-icon>
   </ltc-button>
-  <ltc-button variant="icon" color="primary" style="font-size: 1.5rem;">
+  <ltc-button variant="icon" color="primary" aria-label="Record (primary)" style="font-size: 1.5rem;">
     <ltc-icon library="core" name="record-circle"></ltc-icon>
   </ltc-button>
-  <ltc-button variant="icon" color="success" style="font-size: 2rem;">
+  <ltc-button variant="icon" color="success" aria-label="Record (success)" style="font-size: 2rem;">
     <ltc-icon library="core" name="record-circle"></ltc-icon>
   </ltc-button>
-  <ltc-button variant="icon" color="neutral" style="font-size: 2rem;">
+  <ltc-button variant="icon" color="neutral" aria-label="Record (neutral)" style="font-size: 2rem;">
     <ltc-icon library="core" name="record-circle"></ltc-icon>
   </ltc-button>
-  <ltc-button variant="icon" color="warning" style="font-size: 2.5rem;">
+  <ltc-button variant="icon" color="warning" aria-label="Record (warning)" style="font-size: 2.5rem;">
     <ltc-icon library="core" name="record-circle"></ltc-icon>
   </ltc-button>
-  <ltc-button variant="icon" color="danger" style="font-size: 2.5rem;">
+  <ltc-button variant="icon" color="danger" aria-label="Record (danger)" style="font-size: 2.5rem;">
     <ltc-icon library="core" name="record-circle"></ltc-icon>
   </ltc-button>
