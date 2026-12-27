@@ -11,7 +11,7 @@
     <p class="docs-eyebrow">Web Component Library</p>
     <h1>Light DOM for a faster web.</h1>
     <p class="docs-lead">
-        Lattice is an open source library of 36 browser-native custom elements.
+        Lattice is an open source library of 37 browser-native custom elements.
         It builds on the patterns and success of the Shoelace library,
         with improvements on performance and customization.
     </p>
@@ -141,8 +141,9 @@ register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
             <p>
                 Importing a component class has no side effects until you pass
                 it to <code>register()</code>. Unused components drop out of
-                production bundles, and <code>@floating-ui/dom</code> is the
-                library's only runtime dependency.
+                production bundles, <code>@floating-ui/dom</code> is the
+                library's only runtime dependency, and releases ship with zero
+                install scripts and npm provenance attestations.
             </p>
         </div>
         <div class="docs-feature-card">
@@ -217,6 +218,7 @@ register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
                 <a href="./card">Card</a>
                 <a href="./data-table">Data Table</a>
                 <a href="./data-tree">Data Tree</a>
+                <a href="./data-treegrid">Data Treegrid</a>
                 <a href="./details">Details</a>
                 <a href="./divider">Divider</a>
                 <a href="./router">Router</a>

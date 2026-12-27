@@ -1,0 +1,66 @@
+name: Selection and Custom Cells
+description: |-
+  Selection works as in the data table, with Ctrl+click to toggle and Shift+click for a
+  range of visible rows. Collapsing a branch deselects the rows it hides. In the first
+  column, `renderCell(cell, item)` receives the element beside the chevron. The
+  provision's `render(row, item)` sets row attributes such as a tone, so reset whatever
+  it sets. Here the tone gives way to the selection colors on selected rows.
+source: |-
+  <ltc-data-treegrid class="treegrid-cells" aria-label="Overrides" selection-mode="multiple"
+    style="height: 280px;">
+  </ltc-data-treegrid>
+  <p class="treegrid-cells-output">Nothing selected</p>
+
+  <style>
+    .treegrid-cells tbody > tr:not([aria-selected="true"])[data-tone="conflict"] { color: var(--ltc-color-red-700); }
+    .treegrid-cells tbody > tr:not([aria-selected="true"])[data-tone="override"] { color: var(--ltc-color-green-700); }
+  </style>
+
+  <script>
+    const cellsGrid = document.querySelector('.treegrid-cells');
+    const cellsOutput = document.querySelector('.treegrid-cells-output');
+    const tones = ['', 'override', 'conflict'];
+    cellsGrid.columns = [
+      {
+        id: 'name',
+        label: 'Record',
+        renderCell(content, record) {
+          content.textContent = record.items ? `${record.name} (${record.items.length})` : record.name;
+        },
+      },
+      {
+        id: 'files',
+        label: 'Files',
+        width: '110px',
+        renderCell(cell, record) {
+          if (record.items) return cell.replaceChildren();
+          const badge = cell.firstElementChild ?? document.createElement('ltc-badge');
+          badge.textContent = String(record.files);
+          badge.color = record.files > 2 ? 'warning' : 'neutral';
+          cell.replaceChildren(badge);
+        },
+      },
+    ];
+    cellsGrid.addEventListener('ltc-selection-change', ({ detail }) => {
+      const names = detail.selection.map(record => record.name);
+      cellsOutput.textContent = names.length ? `Selected: ${names.join(', ')}` : 'Nothing selected';
+    });
+    const cellsNouns = [['Armor', 'Helmet'], ['Weapons', 'Sword'], ['Spells', 'Ward']];
+    const cellsGroups = cellsNouns.map(([group, noun], groupIndex) => ({
+      name: group,
+      tone: '',
+      items: Array.from({ length: 8 }, (_, index) => ({
+        name: `${noun} ${index + 1}`,
+        files: 1 + ((index + groupIndex) % 4),
+        tone: tones[(index + groupIndex) % 3],
+      })),
+    }));
+    cellsGrid.virtualize({
+      items: cellsGroups,
+      expanded: () => true,
+      render(row, record) {
+        row.dataset.tone = record.tone;
+      },
+    });
+    cellsGrid.select([cellsGroups[0].items[1], cellsGroups[0].items[2]]);
+  </script>

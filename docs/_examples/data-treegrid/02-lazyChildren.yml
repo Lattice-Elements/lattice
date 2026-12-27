@@ -1,0 +1,37 @@
+name: Loading Children on Expand
+description: |-
+  Pass `hasChildren(item)` when children are expensive to produce. The grid then calls
+  `children(item)` only when a branch first expands, and a branch whose children turn out
+  empty becomes a leaf. `ltc-expand` and `ltc-collapse` report the items and what caused
+  the change.
+source: |-
+  <ltc-data-treegrid class="treegrid-lazy" aria-label="Directories" style="height: 280px;">
+  </ltc-data-treegrid>
+  <p class="treegrid-lazy-output"></p>
+
+  <script>
+    const lazyGrid = document.querySelector('.treegrid-lazy');
+    const lazyOutput = document.querySelector('.treegrid-lazy-output');
+    let lazyLoads = 0;
+    const showLoads = source => {
+      lazyOutput.textContent = `Directories with loaded children: ${lazyLoads}${source ? ` (last expanded by ${source})` : ''}`;
+    };
+    const directory = (path, depth) => ({ path, name: path.split('/').at(-1), depth });
+    lazyGrid.columns = [
+      { id: 'name', label: 'Name' },
+      { id: 'depth', label: 'Depth', width: '100px' },
+    ];
+    lazyGrid.addEventListener('ltc-expand', ({ detail }) => showLoads(detail.source));
+    lazyGrid.virtualize({
+      items: ['home', 'opt', 'usr', 'var'].map(name => directory(name, 1)),
+      key: entry => entry.path,
+      hasChildren: entry => entry.depth < 4,
+      expanded: entry => entry.path === 'usr',
+      children(entry) {
+        lazyLoads += 1;
+        return Array.from({ length: 5 }, (_, index) =>
+          directory(`${entry.path}/${entry.name}-${index + 1}`, entry.depth + 1));
+      },
+    });
+    showLoads();
+  </script>

@@ -364,6 +364,22 @@ describe('Component WAI-ARIA & axe-core accessibility', () => {
         await expectAccessible();
     });
 
+    it('ltc-data-treegrid passes axe while virtualized, sorted, expanded, and selected', async () => {
+        mount('<ltc-data-treegrid aria-label="Records" selection-mode="multiple" style="height: 160px"></ltc-data-treegrid>');
+        const grid = stage.querySelector('ltc-data-treegrid');
+        const plugins = Array.from({ length: 40 }, (_, index) => ({
+            name: `Plugin ${index}`,
+            formId: index,
+            items: [{ name: `Record ${index}`, formId: index }],
+        }));
+        grid.columns = [{ id: 'name', label: 'Name' }, { id: 'formId', label: 'Form ID' }];
+        grid.sort = [{ column: 'formId', direction: 'descending' }];
+        grid.virtualize({ items: plugins, expanded: plugin => plugin === plugins[39] });
+        grid.select([plugins[39].items[0], plugins[37]]);
+        expect(grid.querySelector('table').getAttribute('role')).toBe('treegrid');
+        await expectAccessible();
+    });
+
     it('ltc-visually-hidden keeps accessible text while visually hidden', async () => {
         mount('<ltc-button><ltc-icon library="core" name="check"></ltc-icon><ltc-visually-hidden>Confirm</ltc-visually-hidden></ltc-button>');
         await expectAccessible();

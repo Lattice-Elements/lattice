@@ -69,6 +69,10 @@ export default class TreeRows {
         return this.rows[position].key;
     }
 
+    valueAt(column, position) {
+        return this.valueOf(column, this.rows[position]);
+    }
+
     valueOf(column, entry) {
         return this.values.valueOf(column, entry.index, entry.item);
     }

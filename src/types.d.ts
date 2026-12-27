@@ -38,6 +38,16 @@ export interface DataTableProvision<Item> {
     overscan?: number;
 }
 
+export interface DataTreegridColumn<Item = any> extends Omit<DataTableColumn<Item>, 'renderCell'> {
+    renderCell?(cell: HTMLElement, item: Item): void;
+}
+
+export interface DataTreegridProvision<Item> extends DataTableProvision<Item> {
+    children?(item: Item): Iterable<Item> | null | undefined;
+    hasChildren?(item: Item): boolean;
+    expanded?(item: Item): boolean;
+}
+
 export interface DataTreeProvision<Item> {
     items: Items<Item>;
     key?(item: Item): unknown;

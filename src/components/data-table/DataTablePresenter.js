@@ -122,16 +122,24 @@ export default class DataTablePresenter extends ComponentPresenter.with(
     }
 
     renderRow(row, position) {
-        const { rows, columns } = this.state;
-        const index = rows.order[position];
-        const item = rows.items[index];
-        for (let cell = 0; cell < columns.length; cell++) {
-            const column = columns[cell];
-            column.renderCell(row.cells[cell], item, rows.valueAt(column, index));
-        }
+        const item = this.state.rows.itemAt(position);
+        this.renderCells(row, position, item);
         row.setAttribute('aria-rowindex', String(position + HEADER_ROWS + 1));
         this.updateRowState(row, position, this.tabPosition);
         this.state.provision.render?.(row, item);
+    }
+
+    renderCells(row, position, item) {
+        const { rows, columns } = this.state;
+        for (let index = 0; index < columns.length; index++) {
+            const column = columns[index];
+            const value = rows.valueAt(column, position);
+            column.renderCell(this.cellContentOf(row, index), item, value);
+        }
+    }
+
+    cellContentOf(row, index) {
+        return row.cells[index];
     }
 
     updateRowState(row, position, tabPosition) {
@@ -152,8 +160,12 @@ export default class DataTablePresenter extends ComponentPresenter.with(
         reconcileSelection(selection, previous?.displayKeys, rows, this.selectAdded);
         this.state.rows = rows;
         this.resetWindow();
-        writeAttribute(this.state.table, 'aria-rowcount', rows.count + HEADER_ROWS);
         if (previous && !selection.equals(before)) this.announceSelection('api');
+    }
+
+    resetWindow() {
+        super.resetWindow();
+        writeAttribute(this.state.table, 'aria-rowcount', this.rowCount + HEADER_ROWS);
     }
 
     applyColumns() {
@@ -229,11 +241,15 @@ export default class DataTablePresenter extends ComponentPresenter.with(
 
     handleKeyDown(event) {
         if (event.target.parentNode !== this.state.body || !this.rowCount) return;
-        const action = dataTableKeyAction(event);
+        const action = this.keyActionFor(event);
         if (!action) return;
         event.preventDefault();
         this.changeSelection('keyboard', () => action(this, event));
         this.revealActive(true);
+    }
+
+    keyActionFor(event) {
+        return dataTableKeyAction(event);
     }
 
     isSelectedAt(position) {

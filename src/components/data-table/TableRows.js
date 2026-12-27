@@ -56,15 +56,19 @@ export default class TableRows {
         return this.order.map(index => this.items[index]);
     }
 
-    valueAt(column, index) {
-        return this.#values.valueOf(column, index, this.items[index]);
+    valueAt(column, position) {
+        return this.#valueOf(column, this.order[position]);
     }
 
     sort(specs) {
-        const valueOf = (column, index) => this.valueAt(column, index);
+        const valueOf = (column, index) => this.#valueOf(column, index);
         const order = sortedOrder(this.items, specs, valueOf);
         this.order = order;
         const entries = order.map((index, position) => [this.keys[index], position]);
         this.positions = new Map(entries);
+    }
+
+    #valueOf(column, index) {
+        return this.#values.valueOf(column, index, this.items[index]);
     }
 }

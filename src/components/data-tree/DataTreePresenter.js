@@ -76,10 +76,6 @@ export default class DataTreePresenter extends ComponentPresenter.with(
         return this.state.roots ?? [];
     }
 
-    get direction() {
-        return this.host.matches(':dir(rtl)') ? 'rtl' : 'ltr';
-    }
-
     build() {
         if (this.state.built) return;
         super.build();

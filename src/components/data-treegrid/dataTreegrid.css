@@ -1,0 +1,47 @@
+.ltc-data-treegrid {
+    --ltc-data-treegrid-indent: 1.25em;
+    --ltc-data-treegrid-chevron-size: 1.5em;
+
+    > table > tbody > tr {
+        > td:first-child {
+            padding-inline-start: calc(
+                var(--ltc-data-treegrid-depth, 0) * var(--ltc-data-treegrid-indent)
+            );
+
+            > [data-chevron] {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                inline-size: var(--ltc-data-treegrid-chevron-size);
+                padding-inline: 0.35em;
+                vertical-align: middle;
+                color: var(--ltc-color-neutral-600);
+                cursor: pointer;
+
+                > svg {
+                    flex-shrink: 0;
+                    transition: transform 0.2s ease-in-out;
+                }
+            }
+
+            > [data-content] {
+                vertical-align: middle;
+            }
+        }
+
+        &:not([aria-expanded]) > td:first-child > [data-chevron] {
+            visibility: hidden;
+        }
+
+        &[aria-expanded="true"] > td:first-child > [data-chevron] > svg {
+            transform: rotate(90deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        > table > tbody > tr > td:first-child > [data-chevron] > svg {
+            transition: none;
+        }
+    }
+}

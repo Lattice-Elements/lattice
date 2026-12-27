@@ -18,7 +18,8 @@ import {
     registerTranslation,
 } from '@lattice-elements/lattice';
 import type {
-    DataTableColumn, DataTableSortEntry, DataTreeProvision, Provision, SnapFunction,
+    DataTableColumn, DataTableSortEntry, DataTreeProvision, DataTreegridColumn,
+    DataTreegridProvision, Provision, SnapFunction,
 } from '@lattice-elements/lattice';
 
 type Equal<A, B> =
@@ -140,6 +141,35 @@ const folderExpanded: boolean = dataTree.isExpanded(folders[0]);
 dataTree.scrollToItem(folders[0], { align: 'start' });
 dataTree.addEventListener('ltc-expand', ({ detail }) => detail?.items.length);
 
+const dataTreegrid = document.createElement('ltc-data-treegrid');
+const folderColumns: DataTreegridColumn<Folder>[] = [{
+    label: 'Path',
+    data: folder => folder.path,
+    renderCell(content, folder) {
+        assertType<Equal<typeof content, HTMLElement>>();
+        content.textContent = folder.path;
+    },
+}];
+const folderGridProvision: DataTreegridProvision<Folder> = {
+    items: folders,
+    key: folder => folder.path,
+    children: folder => folder.folders,
+    hasChildren: folder => folder.folders.length > 0,
+    expanded: () => false,
+    render(row, folder) {
+        assertType<Equal<typeof row, HTMLTableRowElement>>();
+        row.title = folder.path;
+    },
+};
+dataTreegrid.columns = folderColumns;
+dataTreegrid.sort = [{ column: 'path', direction: 'descending' }];
+dataTreegrid.virtualize(folderGridProvision);
+dataTreegrid.select(folders, { active: folders[0] });
+const folderGridExpanded: boolean = dataTreegrid.isExpanded(folders[0]);
+dataTreegrid.expandAll();
+dataTreegrid.addEventListener('ltc-collapse', ({ detail }) => detail?.items.length);
+dataTreegrid.addEventListener('ltc-sort-change', ({ detail }) => detail.sort.length);
+
 const snap: SnapFunction = ({ pos, size }) => pos > size / 2 ? size : null;
 document.createElement('ltc-split-panel').snap = snap;
 document.createElement('ltc-tooltip').trigger = 'hover focus';
@@ -166,4 +196,4 @@ register(Note);
 class PlainDivider extends LatticeComponent.present(DividerPresenter) {}
 class PlainButton extends LatticeComponent.present(ButtonPresenterModule) {}
 
-export { PlainButton, PlainDivider, folderExpanded, opened };
+export { PlainButton, PlainDivider, folderExpanded, folderGridExpanded, opened };

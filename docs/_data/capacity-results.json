@@ -1662,6 +1662,55 @@
             "resultFile": "benchmark-results/capacity/data-tree/lattice.json"
         },
         {
+            "id": "components/data-treegrid/lattice",
+            "component": "data-treegrid",
+            "implementation": "lattice",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 418,
+            "failingCountUpperBound": 423,
+            "passing": {
+                "count": 418,
+                "samples": 8,
+                "median": 896.3000000007451,
+                "p95": 1031,
+                "min": 850.5999999996275,
+                "max": 1031,
+                "phases": {
+                    "constructMs": 3.699999999254942,
+                    "connectMs": 589.2000000001863,
+                    "settleMs": 36.10000000055879,
+                    "layoutAndFramesMs": 264.1000000005588
+                },
+                "counts": {
+                    "fixtureRoots": 418,
+                    "customElements": 9614,
+                    "domElements": 70224
+                }
+            },
+            "failing": {
+                "count": 423,
+                "samples": 10,
+                "median": 1002.7999999988824,
+                "p95": 1099.300000000745,
+                "min": 938.8000000007451,
+                "max": 1099.300000000745,
+                "phases": {
+                    "constructMs": 3.7500000009313226,
+                    "connectMs": 673.7499999990687,
+                    "settleMs": 41.14999999944121,
+                    "layoutAndFramesMs": 280.04999999981374
+                },
+                "counts": {
+                    "fixtureRoots": 423,
+                    "customElements": 9729,
+                    "domElements": 71064
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/data-treegrid/lattice.json"
+        },
+        {
             "id": "components/details/lattice",
             "component": "details",
             "implementation": "lattice",

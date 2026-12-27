@@ -14,6 +14,10 @@ const RowExpansion = {
         return { expansion: new ExpansionState() };
     },
 
+    get direction() {
+        return this.host.matches(':dir(rtl)') ? 'rtl' : 'ltr';
+    },
+
     get activeEntry() {
         return this.state.rows?.entryAt(this.tabPosition) ?? null;
     },

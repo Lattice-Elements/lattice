@@ -52,6 +52,19 @@ function virtualizeDataTree(element) {
     element.virtualize({ items: DATA_TREE_ITEMS });
 }
 
+const DATA_TREEGRID_ITEMS = Array.from({ length: 50 }, (_, folder) => ({
+    name: `Folder ${folder + 1}`,
+    size: folder,
+    items: Array.from({ length: 20 }, (__, file) => ({ name: `File ${file + 1}`, size: file })),
+}));
+
+function virtualizeDataTreegrid(element) {
+    document.adoptNode(element);
+    customElements.upgrade(element);
+    element.columns = [{ id: 'name', label: 'Name' }, { id: 'size', label: 'Size' }];
+    element.virtualize({ items: DATA_TREEGRID_ITEMS });
+}
+
 function provisionNestedMenu(element) {
     document.adoptNode(element);
     customElements.upgrade(element);
@@ -109,6 +122,11 @@ export const fixtures = {
     'data-tree': {
         markup: '<ltc-data-tree aria-label="Files" style="height: 240px"></ltc-data-tree>',
         beforeConnect: virtualizeDataTree,
+        update: element => element.expandAll(),
+    },
+    'data-treegrid': {
+        markup: '<ltc-data-treegrid aria-label="Files" style="height: 240px"></ltc-data-treegrid>',
+        beforeConnect: virtualizeDataTreegrid,
         update: element => element.expandAll(),
     },
     details: {

@@ -12,6 +12,9 @@ export {
 export {
     default as DataTreePresenter
 } from './components/data-tree/DataTreePresenter.js';
+export {
+    default as DataTreegridPresenter
+} from './components/data-treegrid/DataTreegridPresenter.js';
 export { default as DetailsPresenter } from './components/details/DetailsPresenter.js';
 export { default as DialogPresenter } from './components/dialog/DialogPresenter.js';
 export { default as DrawerPresenter } from './components/drawer/DrawerPresenter.js';
