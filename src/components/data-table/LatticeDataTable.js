@@ -67,6 +67,8 @@ import DataTablePresenter from './DataTablePresenter.js';
  * | 'end' }): void - Scrolls the item's row into view.
  * @method itemFor(node: Node): unknown - Returns the item of the row containing `node`,
  * or null.
+ * @method columnFor(node: Node): string | null - Returns the id of the column whose
+ * header or body cell contains `node`, or null.
  * @method focus(options?: FocusOptions): void - Focuses the active row, or the first row.
  * @event {{ selection: unknown[], active: unknown, source: 'pointer' | 'keyboard' |
  * 'api' }} ltc-selection-change - Emitted when the selection or the active row changes,

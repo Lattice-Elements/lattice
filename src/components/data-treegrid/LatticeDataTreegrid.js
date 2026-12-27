@@ -78,6 +78,8 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * | 'end' }): void - Expands the item's ancestors and scrolls its row into view.
  * @method itemFor(node: Node): unknown - Returns the item of the row containing `node`,
  * or null.
+ * @method columnFor(node: Node): string | null - Returns the id of the column whose
+ * header or body cell contains `node`, or null.
  * @method focus(options?: FocusOptions): void - Focuses the active row, or the first row.
  * @event {{ selection: unknown[], active: unknown, source: 'pointer' | 'keyboard' |
  * 'api' }} ltc-selection-change - Emitted when the selection or the active row changes,

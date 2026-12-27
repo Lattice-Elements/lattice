@@ -440,6 +440,24 @@ describe('ltc-data-table', () => {
             expect(rowFor(cards[999])).toBeDefined();
         });
 
+        it('maps nodes in header and body cells to column ids', () => {
+            mount();
+            table.columns = [COLUMNS[0], {
+                ...COLUMNS[1],
+                renderCell(cell, card) {
+                    cell.innerHTML = `<b>${card.cost}</b>`;
+                },
+            }];
+            table.virtualize({ items: cards });
+            const [name, cost] = rows()[0].cells;
+            expect(table.columnFor(name.firstChild)).toBe('cardName');
+            expect(table.columnFor(cost.querySelector('b').firstChild)).toBe('cost');
+            expect(table.columnFor(headers()[1].querySelector('button'))).toBe('cost');
+            expect(table.columnFor(rows()[0])).toBeNull();
+            expect(table.columnFor(table.querySelector('[data-spacer] > td'))).toBeNull();
+            expect(table.columnFor(document.body)).toBeNull();
+        });
+
         it('maps nodes to items and scrolls items into view', () => {
             mount();
             table.virtualize({ items: cards });

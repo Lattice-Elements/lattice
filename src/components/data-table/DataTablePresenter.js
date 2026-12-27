@@ -45,7 +45,7 @@ export default class DataTablePresenter extends ComponentPresenter.with(
     static get methods() {
         return [
             'provision', 'virtualize', 'select', 'moveActive', 'scrollToItem', 'itemFor',
-            'focus',
+            'columnFor', 'focus',
         ];
     }
 
@@ -207,6 +207,18 @@ export default class DataTablePresenter extends ComponentPresenter.with(
         const position = this.state.rows?.positionOf(this.keyOf(item)) ?? -1;
         if (position < 0) return;
         this.state.window.scrollToIndex(position, align);
+    }
+
+    columnFor(node) {
+        let cell = node;
+        while (cell && !this.isTableCell(cell)) cell = cell.parentNode;
+        if (!cell || cell.parentNode.hasAttribute('data-spacer')) return null;
+        return this.state.columns[cell.cellIndex]?.id ?? null;
+    }
+
+    isTableCell(node) {
+        const row = node.parentNode;
+        return row === this.state.headerRow || row?.parentNode === this.state.body;
     }
 
     headerCellOf(node) {

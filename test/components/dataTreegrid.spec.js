@@ -122,6 +122,15 @@ describe('ltc-data-treegrid', () => {
             expect(rows().length).toBeLessThan(60);
         });
 
+        it('maps the content beside the chevron to the first column', () => {
+            mount();
+            grid.provision({ items: plugins.slice(0, 1) });
+            const [first, second] = rows()[0].cells;
+            expect(grid.columnFor(first.querySelector('[data-content]'))).toBe('name');
+            expect(grid.columnFor(first.querySelector('[data-chevron]'))).toBe('name');
+            expect(grid.columnFor(second)).toBe('formId');
+        });
+
         it('replays properties assigned before custom-element upgrade', () => {
             const tag = 'ltc-test-data-treegrid-replay';
             grid = document.createElement(tag);
