@@ -2,12 +2,10 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 
 const TRANSPARENT_COLOR_PATTERN = /rgba\([^)]*,\s*0\)/;
-const NOT_BENCHMARKED_PATTERN = /has not been benchmarked yet/;
 const COMPONENTS_DIR = 'src/components';
 const LATTICE_SCENARIOS_DIR = 'bench/scenarios/components/lattice';
 const CAPACITY_RESULTS_FILE = 'build/docs/assets/capacity-results.json';
 const SCENARIO_SUFFIX = '.lifecycle.bench.js';
-const COMPONENTS_WITHOUT_COUNTERPARTS = new Set(['router', 'shadow', 'view']);
 
 async function latticeScenarioNames() {
     const files = await readdir(LATTICE_SCENARIOS_DIR);
@@ -19,8 +17,7 @@ async function latticeScenarioNames() {
 export async function checkCapacityScenarioCoverage() {
     const scenarios = new Set(await latticeScenarioNames());
     const components = await readdir(COMPONENTS_DIR);
-    const missing = components.filter(component =>
-        !scenarios.has(component) && !COMPONENTS_WITHOUT_COUNTERPARTS.has(component));
+    const missing = components.filter(component => !scenarios.has(component));
     assert.deepEqual(missing, [], 'Components without a Lattice capacity scenario');
 }
 
@@ -82,9 +79,7 @@ async function checkCapacityEmbeds({ page, base }) {
     assert.equal(await capacityScriptCount(page), 1);
 
     await page.goto(`${base}/lattice/shadow`);
-    const unavailable = page.locator('.capacity-unavailable');
-    await unavailable.waitFor();
-    assert.match(await unavailable.textContent(), NOT_BENCHMARKED_PATTERN);
+    await page.locator('.component-capacity-chart .capacity-bars').waitFor();
 
     await page.goto(`${base}/lattice/`);
     await page.locator('.component-capacity-chart .capacity-bars').waitFor();

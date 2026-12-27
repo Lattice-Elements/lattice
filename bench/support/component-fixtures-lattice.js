@@ -250,6 +250,13 @@ export const fixtures = {
         </ltc-range>`,
         update: element => { element.value = 70; }
     },
+    router: {
+        markup: `<ltc-router>
+            <ltc-view value="overview">Project summary and status.</ltc-view>
+            <ltc-view value="activity">Recent project changes.</ltc-view>
+        </ltc-router>`,
+        update: element => { element.value = 'activity'; }
+    },
     select: {
         markup: `<ltc-select label="Project status" value="draft" clearable>
             <ltc-option value="draft">Draft</ltc-option>
@@ -257,6 +264,11 @@ export const fixtures = {
             <ltc-option value="published">Published</ltc-option>
         </ltc-select>`,
         update: element => { element.value = 'review'; }
+    },
+    shadow: {
+        markup: `<ltc-shadow>
+            <template><ltc-button>Details</ltc-button></template>
+        </ltc-shadow>`
     },
     'split-panel': {
         markup: `<ltc-split-panel position="40">
@@ -326,6 +338,12 @@ export const fixtures = {
         </ltc-tree-item>`,
         ready: treeReady,
         update: item => item.select(),
+    },
+    view: {
+        markup: `<ltc-view value="activity">
+            <template><p>Recent project changes.</p></template>
+        </ltc-view>`,
+        update: element => { element.active = true; }
     },
     'visually-hidden': {
         markup: '<ltc-visually-hidden>Opens in a new window</ltc-visually-hidden>'

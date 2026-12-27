@@ -5854,6 +5854,55 @@
             "resultFile": "benchmark-results/capacity/range/web-awesome.json"
         },
         {
+            "id": "components/router/lattice",
+            "component": "router",
+            "implementation": "lattice",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 26240,
+            "failingCountUpperBound": 26301,
+            "passing": {
+                "count": 26240,
+                "samples": 7,
+                "median": 994.5,
+                "p95": 1007.7999999998137,
+                "min": 940.3999999994412,
+                "max": 1007.7999999998137,
+                "phases": {
+                    "constructMs": 35.299999999813735,
+                    "connectMs": 571.7999999998137,
+                    "settleMs": 4,
+                    "layoutAndFramesMs": 364.90000000037253
+                },
+                "counts": {
+                    "fixtureRoots": 26240,
+                    "customElements": 78720,
+                    "domElements": 78720
+                }
+            },
+            "failing": {
+                "count": 26301,
+                "samples": 10,
+                "median": 1045.700000000652,
+                "p95": 1085.3999999994412,
+                "min": 930.2999999998137,
+                "max": 1085.3999999994412,
+                "phases": {
+                    "constructMs": 35.4499999997206,
+                    "connectMs": 595.6499999999069,
+                    "settleMs": 4.1000000005587935,
+                    "layoutAndFramesMs": 373.79999999981374
+                },
+                "counts": {
+                    "fixtureRoots": 26301,
+                    "customElements": 78903,
+                    "domElements": 78903
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/router/lattice.json"
+        },
+        {
             "id": "components/select/lattice",
             "component": "select",
             "implementation": "lattice",
@@ -6146,6 +6195,55 @@
             },
             "historyUsed": true,
             "resultFile": "benchmark-results/capacity/select/web-awesome.json"
+        },
+        {
+            "id": "components/shadow/lattice",
+            "component": "shadow",
+            "implementation": "lattice",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 14324,
+            "failingCountUpperBound": 14440,
+            "passing": {
+                "count": 14324,
+                "samples": 10,
+                "median": 983.0499999998137,
+                "p95": 1244.2999999998137,
+                "min": 853.9000000003725,
+                "max": 1244.2999999998137,
+                "phases": {
+                    "constructMs": 14.350000000093132,
+                    "connectMs": 422.20000000018626,
+                    "settleMs": 12.949999999720603,
+                    "layoutAndFramesMs": 519.6000000000931
+                },
+                "counts": {
+                    "fixtureRoots": 14324,
+                    "customElements": 14324,
+                    "domElements": 28648
+                }
+            },
+            "failing": {
+                "count": 14440,
+                "samples": 10,
+                "median": 1013.5,
+                "p95": 1191.7000000001863,
+                "min": 877.2999999998137,
+                "max": 1191.7000000001863,
+                "phases": {
+                    "constructMs": 14.049999999813735,
+                    "connectMs": 405.14999999990687,
+                    "settleMs": 12.199999999720603,
+                    "layoutAndFramesMs": 579.7000000001863
+                },
+                "counts": {
+                    "fixtureRoots": 14440,
+                    "customElements": 14440,
+                    "domElements": 28880
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/shadow/lattice.json"
         },
         {
             "id": "components/split-panel/lattice",
@@ -8444,6 +8542,37 @@
             },
             "historyUsed": true,
             "resultFile": "benchmark-results/capacity/tree/web-awesome.json"
+        },
+        {
+            "id": "components/view/lattice",
+            "component": "view",
+            "implementation": "lattice",
+            "status": "capped",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 50000,
+            "failingCountUpperBound": null,
+            "passing": {
+                "count": 50000,
+                "samples": 6,
+                "median": 315.09999999962747,
+                "p95": 349.3999999994412,
+                "min": 282.70000000018626,
+                "max": 349.3999999994412,
+                "phases": {
+                    "constructMs": 64.60000000009313,
+                    "connectMs": 195.3000000002794,
+                    "settleMs": 13.400000000372529,
+                    "layoutAndFramesMs": 37.84999999962747
+                },
+                "counts": {
+                    "fixtureRoots": 50000,
+                    "customElements": 50000,
+                    "domElements": 100000
+                }
+            },
+            "failing": null,
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/view/lattice.json"
         },
         {
             "id": "components/visually-hidden/lattice",
