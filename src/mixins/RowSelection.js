@@ -33,9 +33,9 @@ const RowSelection = {
     get selectedItems() {
         const rows = this.state.rows;
         if (!rows) return [];
-        const selection = this.state.selection;
-        const isSelected = (item, position) => selection.has(rows.keyAt(position));
-        return rows.displayItems.filter(isSelected);
+        const { selection } = this.state;
+        const keys = rows.displayKeys;
+        return rows.displayItems.filter((item, index) => selection.has(keys[index]));
     },
 
     get activeItem() {
