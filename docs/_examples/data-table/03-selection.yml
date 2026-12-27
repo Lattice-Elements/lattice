@@ -1,0 +1,30 @@
+name: Selecting Rows
+description: |-
+  With `selection-mode="multiple"`, Ctrl+click toggles a row, Shift+click selects a range,
+  and the arrow keys move with Shift to extend or Ctrl to move without selecting. The
+  `selection` holds the selected items, and `ltc-selection-change` reports each change and
+  what caused it.
+source: |-
+  <ltc-data-table class="table-selection" aria-label="Cards" selection-mode="multiple"
+    style="height: 260px;"></ltc-data-table>
+  <p class="table-selection-status">Nothing selected</p>
+
+  <script>
+    const selectionTable = document.querySelector('.table-selection');
+    const selectionStatus = document.querySelector('.table-selection-status');
+    selectionTable.columns = [
+      { id: 'name', label: 'Name' },
+      { id: 'power', label: 'Power', width: '90px' },
+    ];
+    selectionTable.virtualize({
+      items: Array.from({ length: 2000 }, (_, index) => ({
+        name: `Card ${index + 1}`,
+        power: (index * 3) % 10,
+      })),
+    });
+    selectionTable.addEventListener('ltc-selection-change', ({ detail }) => {
+      const active = detail.active ? `, active: ${detail.active.name}` : '';
+      selectionStatus.textContent
+        = `${detail.selection.length} selected by ${detail.source}${active}`;
+    });
+  </script>

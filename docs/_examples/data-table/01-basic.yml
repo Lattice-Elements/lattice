@@ -1,0 +1,30 @@
+name: Virtualized Rows
+description: |-
+  Set `columns`, then call `virtualize()` with the items. Only the rows near the visible
+  area exist in the document, and they are reused as the table scrolls, so ten thousand
+  rows stay fast. Drag the edge of a header to resize its column.
+source: |-
+  <ltc-data-table class="table-basic" aria-label="Cards" style="height: 320px;">
+  </ltc-data-table>
+
+  <script>
+    const basicTypes = ['Creature', 'Instant', 'Sorcery', 'Artifact', 'Land'];
+    const basicRarities = ['Common', 'Uncommon', 'Rare', 'Mythic'];
+    const basicTable = document.querySelector('.table-basic');
+    basicTable.columns = [
+      { id: 'number', label: '#', width: '70px' },
+      { id: 'name', label: 'Name' },
+      { id: 'type', label: 'Type', width: '120px' },
+      { id: 'cost', label: 'Cost', width: '70px' },
+      { id: 'rarity', label: 'Rarity', width: '110px' },
+    ];
+    basicTable.virtualize({
+      items: Array.from({ length: 10000 }, (_, index) => ({
+        number: index + 1,
+        name: `Card ${index + 1}`,
+        type: basicTypes[index % basicTypes.length],
+        cost: index % 8,
+        rarity: basicRarities[(index * 7) % basicRarities.length],
+      })),
+    });
+  </script>

@@ -1,0 +1,31 @@
+name: Adding and Removing Rows
+description: |-
+  Put controls after the rows with the `footer` slot. Call `virtualize()` again whenever
+  the items change: the table keeps its scroll position, sort, and surviving selection.
+  With `select-added`, a newly added item is selected, and when the active item is
+  removed, the nearest earlier row becomes active.
+source: |-
+  <ltc-data-table class="table-rows" aria-label="Cards" selection-mode="multiple"
+    select-added style="height: 260px;">
+    <ltc-button data-slot="footer" variant="text" class="table-rows-add">
+      Add a card
+    </ltc-button>
+  </ltc-data-table>
+  <ltc-button class="table-rows-remove">Remove selected</ltc-button>
+
+  <script>
+    const rowsTable = document.querySelector('.table-rows');
+    let rowCards = Array.from({ length: 12 }, (_, index) => ({ name: `Card ${index + 1}` }));
+    let nextCard = rowCards.length + 1;
+    rowsTable.columns = [{ id: 'name', label: 'Name' }];
+    rowsTable.virtualize({ items: rowCards });
+    document.querySelector('.table-rows-add').addEventListener('click', () => {
+      rowCards = [...rowCards, { name: `Card ${nextCard++}` }];
+      rowsTable.virtualize({ items: rowCards });
+    });
+    document.querySelector('.table-rows-remove').addEventListener('click', () => {
+      const selected = new Set(rowsTable.selection);
+      rowCards = rowCards.filter(card => !selected.has(card));
+      rowsTable.virtualize({ items: rowCards });
+    });
+  </script>

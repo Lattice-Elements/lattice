@@ -1,0 +1,44 @@
+name: Sorting by Several Columns
+description: |-
+  Click a header to sort by that column, and click it again to reverse or remove the
+  sort. Shift+click adds a column as the first sort and Ctrl+click adds it as the last;
+  the headers number their priority. Set `sort` to sort from code, and listen for
+  `ltc-sort-change` to follow it. A column's `compare(a, b)` receives each row's item and
+  value.
+source: |-
+  <ltc-data-table class="table-sorting" aria-label="Cards" style="height: 260px;">
+  </ltc-data-table>
+  <p class="table-sorting-status"></p>
+
+  <script>
+    const rarityOrder = ['Common', 'Uncommon', 'Rare', 'Mythic'];
+    const sortingTable = document.querySelector('.table-sorting');
+    const sortingStatus = document.querySelector('.table-sorting-status');
+    sortingTable.columns = [
+      { id: 'name', label: 'Name' },
+      { id: 'cost', label: 'Cost', width: '80px' },
+      {
+        id: 'rarity',
+        label: 'Rarity',
+        width: '120px',
+        compare: (a, b) => rarityOrder.indexOf(a.value) - rarityOrder.indexOf(b.value),
+      },
+    ];
+    sortingTable.sort = [
+      { column: 'rarity', direction: 'descending' },
+      { column: 'cost', direction: 'ascending' },
+    ];
+    function describeSort() {
+      const parts = sortingTable.sort.map(entry => `${entry.column} ${entry.direction}`);
+      sortingStatus.textContent = `Sorted by ${parts.join(', ') || 'nothing'}`;
+    }
+    sortingTable.addEventListener('ltc-sort-change', describeSort);
+    describeSort();
+    sortingTable.virtualize({
+      items: Array.from({ length: 500 }, (_, index) => ({
+        name: `Card ${index + 1}`,
+        cost: (index * 5) % 9,
+        rarity: rarityOrder[(index * 3) % rarityOrder.length],
+      })),
+    });
+  </script>

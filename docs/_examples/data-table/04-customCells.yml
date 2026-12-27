@@ -1,0 +1,44 @@
+name: Formatting Cells and Rows
+description: |-
+  A column's `format(value)` turns its value into text, and `renderCell(cell, item)` fills
+  a cell with elements instead. The provision's `render(row, item)` runs whenever a row
+  shows an item, so use it for row attributes such as a color tone, and reset whatever it
+  sets.
+source: |-
+  <ltc-data-table class="table-cells" aria-label="Cards" style="height: 260px;">
+  </ltc-data-table>
+
+  <style>
+    .table-cells tbody > tr[data-tone="red"] { color: var(--ltc-color-red-700); }
+    .table-cells tbody > tr[data-tone="blue"] { color: var(--ltc-color-sky-700); }
+  </style>
+
+  <script>
+    const cellsTable = document.querySelector('.table-cells');
+    cellsTable.columns = [
+      { id: 'name', label: 'Name' },
+      { id: 'price', label: 'Price', width: '100px', format: value => `$${value.toFixed(2)}` },
+      {
+        id: 'foil',
+        label: 'Finish',
+        width: '110px',
+        renderCell(cell, card) {
+          const badge = cell.firstElementChild ?? document.createElement('ltc-badge');
+          badge.textContent = card.foil ? 'Foil' : 'Regular';
+          badge.color = card.foil ? 'primary' : 'neutral';
+          cell.replaceChildren(badge);
+        },
+      },
+    ];
+    cellsTable.virtualize({
+      items: Array.from({ length: 300 }, (_, index) => ({
+        name: `Card ${index + 1}`,
+        price: ((index * 37) % 2000) / 100,
+        foil: index % 4 === 0,
+        color: index % 3 === 0 ? 'red' : 'blue',
+      })),
+      render(row, card) {
+        row.dataset.tone = card.color;
+      },
+    });
+  </script>
