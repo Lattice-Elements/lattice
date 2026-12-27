@@ -4,8 +4,8 @@ description: |-
   a server would. The grid then keeps each branch's children in the order you provide,
   and listening for `ltc-sort-change` lets you re-sort the source and provide the items
   again. Columns sorted by source lead the sort, and local columns after them order runs
-  of equal values. Here Form ID and Type come from the source and Name sorts locally, so
-  records of one type are ordered by name.
+  of equal values. Here Form ID and Type come from the source while Editor ID and Name
+  sort locally, so records of one type are ordered by name.
 source: |-
   <ltc-data-treegrid class="treegrid-source" aria-label="Records" style="height: 300px;">
   </ltc-data-treegrid>
@@ -14,19 +14,37 @@ source: |-
   <script>
     const sourceGrid = document.querySelector('.treegrid-source');
     const sourceOutput = document.querySelector('.treegrid-source-output');
-    const sourceTypes = ['WEAP', 'ARMO', 'BOOK', 'SPEL'];
-    const sourceNames = ['Iron', 'Steel', 'Elven', 'Glass', 'Ebony', 'Daedric'];
     const sourceKeys = { formId: record => record.formId, type: record => record.type };
-    const sourceFiles = Array.from({ length: 4 }, (_, file) => ({
-      formId: file * 0x1000000,
-      type: 'TES4',
-      name: `Module${file + 1}.esp`,
-      items: Array.from({ length: 24 }, (__, record) => ({
-        formId: file * 0x1000000 + 0x800 + ((record * 37) % 96),
-        type: sourceTypes[(record * 5) % sourceTypes.length],
-        name: `${sourceNames[(record * 7) % sourceNames.length]} ${record + 1}`,
-      })),
-    }));
+    const sourceRecords = [
+      ['WEAP', '0001CFCA', 'EnchEbonyMaceFrost06', 'Ebony Mace of Winter'],
+      ['WEAP', '000BEF98', 'EnchGlassWarAxeStamina05', 'Glass War Axe of Lethargy'],
+      ['WEAP', '000ACC46', 'EnchDwarvenSwordSoulTrap04', 'Dwarven Sword of Animus'],
+      ['WEAP', '0005BF09', 'EnchDraugrGreatswordFrost01', 'Ancient Nord Greatsword of Cold'],
+      ['ARMO', '0010DEF5', 'EnchArmorSteelCuirassConjuration01', 'Steel Armor of Minor Conjuring'],
+      ['ARMO', '000CF894', 'EnchArmorEbonyShieldResistFrost04', 'Ebony Shield of Frost Suppression'],
+      ['ARMO', '000BE03C', 'EnchArmorElvenBootsSneak04', 'Elven Boots of Eminent Sneaking'],
+      ['ARMO', '00080699', 'ClothesMinerBoots', 'Boots'],
+      ['BOOK', '000F4530', 'Book3ValuableBlades', 'The Rise and Fall of the Blades'],
+      ['BOOK', '0001AFEF', 'SkillDestruction4', 'The Art of War Magic'],
+      ['BOOK', '000A26E7', 'SpellTomeDetectLife', 'Spell Tome: Detect Life'],
+      ['BOOK', '0001B262', 'Book2CommonCakeandTheDiamond', 'The Cake and The Diamond'],
+      ['INGR', '000854FE', 'Pearl', 'Pearl'],
+      ['INGR', '0006BC04', 'SabrecatTooth', 'Sabre Cat Tooth'],
+      ['INGR', '000889A2', 'DragonsTongue', "Dragon's Tongue"],
+      ['INGR', '0003AD73', 'glowDust', 'Glow Dust'],
+      ['ALCH', '0003EAF7', 'FortifyMagicka01', 'Potion of Extra Magicka'],
+      ['ALCH', '000555E8', 'FreeformDragonBridgeMead', "Dragon's Breath Mead"],
+      ['ALCH', '00065C9B', 'FoodHorkerMeat', 'Horker Meat'],
+      ['ALCH', '00073F5E', 'Fear02', 'Fear Poison'],
+      ['SPEL', '0004D3F2', 'HealingHands', 'Healing Hands'],
+      ['SPEL', '000E40CE', 'PowerRedguardStaminaRegen', 'Adrenaline Rush'],
+      ['SPEL', '0007E58F', 'TrapIceSpike03', 'Ice Spike'],
+      ['SPEL', '000AF66A', 'PerkMerchant', 'Merchant'],
+    ].map(([type, formId, editorId, name]) => ({ type, formId: parseInt(formId, 16), editorId, name }));
+    const sourceFiles = [
+      { formId: '[00] Skyrim.esm', items: sourceRecords.slice(0, 18) },
+      { formId: '[01] Update.esm', items: sourceRecords.slice(18) },
+    ];
     let sourceProvisions = 0;
 
     function sourceCompare(a, b) {
@@ -55,10 +73,12 @@ source: |-
       sourceOutput.textContent = `Sort: ${sorted.join(', ') || 'none'} (provisions: ${sourceProvisions})`;
     }
 
-    const hex = value => value.toString(16).toUpperCase().padStart(8, '0');
+    const sourceFormId = value =>
+      typeof value === 'number' ? value.toString(16).toUpperCase().padStart(8, '0') : value;
     sourceGrid.columns = [
-      { id: 'formId', label: 'Form ID', width: '200px', format: hex, sortedBySource: true },
-      { id: 'type', label: 'Type', width: '110px', sortedBySource: true },
+      { id: 'formId', label: 'Form ID', width: '190px', format: sourceFormId, sortedBySource: true },
+      { id: 'type', label: 'Type', width: '90px', sortedBySource: true },
+      { id: 'editorId', label: 'Editor ID' },
       { id: 'name', label: 'Name' },
     ];
     sourceGrid.sort = [

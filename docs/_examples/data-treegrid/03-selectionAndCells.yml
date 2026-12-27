@@ -20,18 +20,48 @@ source: |-
     const cellsGrid = document.querySelector('.treegrid-cells');
     const cellsOutput = document.querySelector('.treegrid-cells-output');
     const tones = ['', 'override', 'conflict'];
+    const cellsRecords = {
+      Weapon: [
+        ['0001CFCA', 'Ebony Mace of Winter'], ['000BEF98', 'Glass War Axe of Lethargy'],
+        ['000ACC46', 'Dwarven Sword of Animus'], ['000ABB27', 'Orcish Bow of Despair'],
+        ['000A6982', 'Steel Battleaxe of Soul Snares'], ['0001DFFC', 'Holy Daedric Bow'],
+      ],
+      Armor: [
+        ['0010DEF5', 'Steel Armor of Minor Conjuring'], ['000CF894', 'Ebony Shield of Frost Suppression'],
+        ['00046DB5', 'Scaled Helmet of Eminent Destruction'], ['000BE03C', 'Elven Boots of Eminent Sneaking'],
+        ['000AD59D', 'Iron Shield of Waning Shock'], ['0008B6BB', 'Imperial Helmet of Restoration'],
+      ],
+      Spell: [
+        ['0004D3F2', 'Healing Hands'], ['000E40CE', 'Adrenaline Rush'], ['0007E58F', 'Ice Spike'],
+        ['0008E5BE', 'Fire Storm Cloak'], ['000EA078', 'Vampire Touch'], ['000AF66A', 'Merchant'],
+      ],
+    };
+    const cellsGroups = Object.entries(cellsRecords).map(([group, records], groupIndex) => ({
+      formId: group,
+      tone: '',
+      items: records.map(([formId, name], index) => ({
+        formId: parseInt(formId, 16),
+        name,
+        files: 1 + ((index + groupIndex) % 4),
+        tone: tones[(index + groupIndex) % 3],
+      })),
+    }));
     cellsGrid.columns = [
       {
-        id: 'name',
-        label: 'Record',
+        id: 'formId',
+        label: 'Form ID',
+        width: '170px',
         renderCell(content, record) {
-          content.textContent = record.items ? `${record.name} (${record.items.length})` : record.name;
+          content.textContent = record.items
+            ? `${record.formId} (${record.items.length})`
+            : record.formId.toString(16).toUpperCase().padStart(8, '0');
         },
       },
+      { id: 'name', label: 'Name' },
       {
         id: 'files',
         label: 'Files',
-        width: '110px',
+        width: '90px',
         renderCell(cell, record) {
           if (record.items) return cell.replaceChildren();
           const badge = cell.firstElementChild ?? document.createElement('ltc-badge');
@@ -42,19 +72,9 @@ source: |-
       },
     ];
     cellsGrid.addEventListener('ltc-selection-change', ({ detail }) => {
-      const names = detail.selection.map(record => record.name);
+      const names = detail.selection.map(record => record.name ?? record.formId);
       cellsOutput.textContent = names.length ? `Selected: ${names.join(', ')}` : 'Nothing selected';
     });
-    const cellsNouns = [['Armor', 'Helmet'], ['Weapons', 'Sword'], ['Spells', 'Ward']];
-    const cellsGroups = cellsNouns.map(([group, noun], groupIndex) => ({
-      name: group,
-      tone: '',
-      items: Array.from({ length: 8 }, (_, index) => ({
-        name: `${noun} ${index + 1}`,
-        files: 1 + ((index + groupIndex) % 4),
-        tone: tones[(index + groupIndex) % 3],
-      })),
-    }));
     cellsGrid.virtualize({
       items: cellsGroups,
       expanded: () => true,

@@ -1,37 +1,67 @@
 name: Loading Children on Expand
 description: |-
-  Pass `hasChildren(item)` when children are expensive to produce. The grid then calls
-  `children(item)` only when a branch first expands, and a branch whose children turn out
-  empty becomes a leaf. `ltc-expand` and `ltc-collapse` report the items and what caused
-  the change.
+  Pass `hasChildren(item)` when children are expensive to produce, and the grid calls
+  `children(item)` only when a branch first expands. Children may also arrive in a
+  promise, as from a server or the file system: the branch shows a spinner until they
+  load, a folder that turns out empty becomes a leaf, and a rejected promise collapses
+  the branch and emits `ltc-load-error`.
 source: |-
-  <ltc-data-treegrid class="treegrid-lazy" aria-label="Directories" style="height: 280px;">
+  <ltc-data-treegrid class="treegrid-lazy" aria-label="Files" style="height: 300px;">
   </ltc-data-treegrid>
   <p class="treegrid-lazy-output"></p>
 
   <script>
     const lazyGrid = document.querySelector('.treegrid-lazy');
     const lazyOutput = document.querySelector('.treegrid-lazy-output');
-    let lazyLoads = 0;
-    const showLoads = source => {
-      lazyOutput.textContent = `Directories with loaded children: ${lazyLoads}${source ? ` (last expanded by ${source})` : ''}`;
-    };
-    const directory = (path, depth) => ({ path, name: path.split('/').at(-1), depth });
+    const file = (name, size) => ({ name, size });
+    const folder = (name, ...items) => ({ name, items });
+    const lazyRoots = [
+      folder('etc',
+        folder('ssh', file('ssh_config', 1531), file('sshd_config', 3289)),
+        folder('systemd', file('journald.conf', 1393), file('logind.conf', 1544)),
+        file('fstab', 721), file('hostname', 8), file('hosts', 220), file('pacman.conf', 3214)),
+      folder('home',
+        folder('alex',
+          folder('Documents', file('Resume.pdf', 187392), file('Taxes 2025.xlsx', 48213), file('Meeting notes.md', 4120)),
+          folder('Downloads', file('archlinux-2026.12.01-x86_64.iso', 1245708288), file('inter-4.1.zip', 7301120), file('invoice-1042.pdf', 92160)),
+          folder('Music', folder('Field Recordings', file('01 Harbor at Dawn.flac', 26214400), file('02 Rain on Tin.flac', 41943040))),
+          folder('Pictures', folder('2026', file('IMG_0412.jpg', 4194304), file('IMG_0413.jpg', 3984588)), file('wallpaper.png', 8388608)),
+          folder('Projects', folder('lattice', folder('src', file('all.js', 1203), file('components.js', 3712)), file('package.json', 2734), file('README.md', 9216))),
+          file('.bashrc', 3771), file('.gitconfig', 312))),
+      folder('usr',
+        folder('bin', file('bash', 1112880), file('git', 4045320), file('node', 118489608), file('python3.13', 14328)),
+        folder('share', folder('fonts', file('DejaVuSans.ttf', 757076), file('Inter.ttc', 6815744)))),
+      folder('var',
+        folder('cache', folder('pacman', file('linux-6.18.1-1-x86_64.pkg.tar.zst', 147849216))),
+        folder('log', folder('journal'), file('Xorg.0.log', 61440), file('pacman.log', 2516582))),
+    ];
+    const lazyUnits = ['B', 'KB', 'MB', 'GB'];
+
+    function lazySize(size) {
+      if (size === undefined) return '';
+      let value = size;
+      let unit = 0;
+      while (value >= 1024 && unit < lazyUnits.length - 1) {
+        value /= 1024;
+        unit += 1;
+      }
+      return `${unit ? value.toFixed(1) : value} ${lazyUnits[unit]}`;
+    }
+
     lazyGrid.columns = [
       { id: 'name', label: 'Name' },
-      { id: 'depth', label: 'Depth', width: '100px' },
+      { id: 'size', label: 'Size', width: '120px', format: lazySize },
     ];
-    lazyGrid.addEventListener('ltc-expand', ({ detail }) => showLoads(detail.source));
     lazyGrid.virtualize({
-      items: ['home', 'opt', 'usr', 'var'].map(name => directory(name, 1)),
-      key: entry => entry.path,
-      hasChildren: entry => entry.depth < 4,
-      expanded: entry => entry.path === 'usr',
+      items: lazyRoots,
+      hasChildren: entry => Boolean(entry.items),
       children(entry) {
-        lazyLoads += 1;
-        return Array.from({ length: 5 }, (_, index) =>
-          directory(`${entry.path}/${entry.name}-${index + 1}`, entry.depth + 1));
+        lazyOutput.textContent = `Reading ${entry.name}…`;
+        return new Promise(resolve => setTimeout(() => {
+          lazyOutput.textContent = `Read ${entry.name}: ${entry.items.length} entries`;
+          resolve(entry.items);
+        }, 600));
       },
+      expanded: entry => entry === lazyRoots[1] || entry === lazyRoots[1].items[0],
     });
-    showLoads();
   </script>
