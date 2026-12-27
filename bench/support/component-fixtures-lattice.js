@@ -41,6 +41,17 @@ function virtualizeDataTable(element) {
     element.virtualize({ items: DATA_TABLE_ITEMS });
 }
 
+const DATA_TREE_ITEMS = Array.from({ length: 50 }, (_, folder) => ({
+    label: `Folder ${folder + 1}`,
+    items: Array.from({ length: 20 }, (__, file) => ({ label: `File ${file + 1}` })),
+}));
+
+function virtualizeDataTree(element) {
+    document.adoptNode(element);
+    customElements.upgrade(element);
+    element.virtualize({ items: DATA_TREE_ITEMS });
+}
+
 function provisionNestedMenu(element) {
     document.adoptNode(element);
     customElements.upgrade(element);
@@ -94,6 +105,11 @@ export const fixtures = {
         markup: '<ltc-data-table aria-label="Cards" style="height: 240px"></ltc-data-table>',
         beforeConnect: virtualizeDataTable,
         update: element => { element.sort = [{ column: 'cost', direction: 'ascending' }]; },
+    },
+    'data-tree': {
+        markup: '<ltc-data-tree aria-label="Files" style="height: 240px"></ltc-data-tree>',
+        beforeConnect: virtualizeDataTree,
+        update: element => element.expandAll(),
     },
     details: {
         markup: `<ltc-details open>

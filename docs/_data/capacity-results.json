@@ -1613,6 +1613,55 @@
             "resultFile": "benchmark-results/capacity/data-table/lattice.json"
         },
         {
+            "id": "components/data-tree/lattice",
+            "component": "data-tree",
+            "implementation": "lattice",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 567,
+            "failingCountUpperBound": 570,
+            "passing": {
+                "count": 567,
+                "samples": 10,
+                "median": 998.0499999998137,
+                "p95": 1081.5,
+                "min": 902.1000000014901,
+                "max": 1081.5,
+                "phases": {
+                    "constructMs": 2.700000001117587,
+                    "connectMs": 703.0999999996275,
+                    "settleMs": 39.15000000037253,
+                    "layoutAndFramesMs": 239.90000000037253
+                },
+                "counts": {
+                    "fixtureRoots": 567,
+                    "customElements": 10206,
+                    "domElements": 50463
+                }
+            },
+            "failing": {
+                "count": 570,
+                "samples": 8,
+                "median": 1033.2999999998137,
+                "p95": 1050.5,
+                "min": 924,
+                "max": 1050.5,
+                "phases": {
+                    "constructMs": 2.6499999994412065,
+                    "connectMs": 755.0999999996275,
+                    "settleMs": 39.14999999944121,
+                    "layoutAndFramesMs": 232.90000000037253
+                },
+                "counts": {
+                    "fixtureRoots": 570,
+                    "customElements": 10260,
+                    "domElements": 50730
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/data-tree/lattice.json"
+        },
+        {
             "id": "components/details/lattice",
             "component": "details",
             "implementation": "lattice",
