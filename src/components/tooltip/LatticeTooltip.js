@@ -5,12 +5,12 @@ import TooltipPresenter from './TooltipPresenter.js';
 /*
  * @name Tooltip
  * @tag ltc-tooltip
- * @description Tooltips display additional information based on a specific action. The
- * tooltip renders in the browser's top layer, so overflowing or transformed containers
- * never clip it, and its target is described by the tooltip text. Escape closes it.
- * Opening and closing emit ltc-show and ltc-hide. Adjust the hover timing with
- * --ltc-tooltip-show-delay and --ltc-tooltip-hide-delay, and the appearance with
- * --ltc-tooltip-max-width, --ltc-tooltip-background, and --ltc-tooltip-arrow-size.
+ * @description Tooltips display brief contextual information anchored to a target
+ * element on hover, focus, or click. They render in the browser's top layer so
+ * overflowing or transformed containers never clip them.
+ * @usage Adjust hover timing with `--ltc-tooltip-show-delay` and
+ * `--ltc-tooltip-hide-delay`, and appearance with `--ltc-tooltip-max-width`,
+ * `--ltc-tooltip-background`, and `--ltc-tooltip-arrow-size`.
  * @accessibility Follows the WAI-ARIA Tooltip pattern. Assigns `role="tooltip"` to the
  * popup text, links the trigger element via `aria-describedby`, opens on both hover and
  * keyboard focus, and dismisses on Escape. Place tooltips on focusable controls and avoid

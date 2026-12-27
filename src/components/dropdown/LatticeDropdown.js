@@ -5,10 +5,9 @@ import DropdownPresenter from './DropdownPresenter.js';
 /*
  * @name Dropdown
  * @tag ltc-dropdown
- * @description Dropdowns expose additional content that “drops down” in a panel. The
- * panel renders in the browser's top layer, so overflowing or transformed containers
- * never clip it. A tall panel fills the available height and scrolls. Opening and
- * closing emit ltc-show and ltc-hide.
+ * @description Dropdowns expose additional content in a floating panel anchored to a
+ * trigger. The panel renders in the browser's top layer so ancestors never clip it, and
+ * scrolls when taller than the available space.
  * @accessibility Follows the WAI-ARIA Menu Button pattern. Sets `aria-haspopup` and
  * `aria-expanded` on the trigger, opens with ArrowDown, ArrowUp, Enter, or Space and
  * moves focus into the menu, and closes on Escape or focus loss while returning focus to

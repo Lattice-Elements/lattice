@@ -6,10 +6,9 @@ import MenuPresenter from './MenuPresenter.js';
 /*
  * @name Menu
  * @tag ltc-menu
- * @description Menus contain a list of menu items. Arrow keys, Home, and End move
- * focus between items, and typing a label's first letters focuses the matching item.
- * When some items have a prefix, the labels of the others align with them. Prefixes
- * wider than `1em` need their width in `--ltc-menu-prefix-size`.
+ * @description Menus present a list of `ltc-menu-item` actions or choices with optional
+ * nested submenus. When items include prefixes, labels align across the menu (set
+ * `--ltc-menu-prefix-size` for prefixes wider than `1em`).
  * @accessibility Follows the WAI-ARIA Menu pattern with `role="menu"` and roving
  * tabindex. Supports ArrowUp, ArrowDown, Home, End, Enter, Space, typeahead search, and
  * ArrowRight/ArrowLeft for nested submenus.

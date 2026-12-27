@@ -6,16 +6,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
 /*
  * @name Drawer
  * @tag ltc-drawer
- * @description Drawers slide in from an edge of the page to show secondary content,
- * such as navigation, filters, or details. A drawer is a native modal dialog, so the
- * rest of the page is inert while it is open and focus returns to the previously
- * focused element when it closes. A contained drawer instead slides in from an edge of
- * its nearest positioned ancestor, without a backdrop, and leaves the rest of the page
- * usable. Opening emits ltc-show and ltc-after-show; closing emits ltc-hide and
- * ltc-after-hide. The close button, Escape while focus is inside the drawer, and clicks
- * outside a light-dismiss drawer first emit a cancelable ltc-request-close whose
- * detail.source is close-button, keyboard, or overlay. Any element with
- * data-drawer="close" inside the drawer closes it when clicked.
+ * @description Drawers slide in from an edge of the page (or a positioned ancestor when
+ * `contained`) to show secondary content such as navigation, filters, or details.
+ * Clicking any descendant with `data-drawer="close"` closes the drawer.
  * @accessibility Built on the native dialog element: modal drawers use `showModal()`
  * (inert background and focus restoration), while `contained` drawers open non-modally
  * and close on Escape while focus is inside. Links to the header title (or sets

@@ -5,16 +5,16 @@ import DataTreePresenter from './DataTreePresenter.js';
 /*
  * @name Data Tree
  * @tag ltc-data-tree
- * @description Data trees show hierarchical items as rows that expand and collapse, and
- * let users select them. Pass the root items to `virtualize()`, which renders only the
- * rows near the visible area, or to `provision()`, which renders every visible row. Give
- * the tree a height so it can scroll. Use it for large or data-driven hierarchies; for a
- * tree written as markup, use the tree component. Rows are identified by `key(item)`,
- * which defaults to the item itself, so expansion and selection follow items through new
- * provisions. Collapsing a branch deselects the rows it hides, and makes the branch
- * active when it hid the active row; selecting a hidden item expands its ancestors. In
- * multiple mode, Ctrl+click toggles a row and Shift+click selects a range of visible
- * rows. In leaf mode only leaves can be selected, and choosing a branch toggles it.
+ * @description Data trees display large or data-driven hierarchical items as
+ * expandable, selectable rows. For trees written directly as markup, use `ltc-tree`.
+ * @usage Give the tree a height so it can scroll, and pass root items to `virtualize()`
+ * to render only rows near the viewport, or to `provision()` to render every visible
+ * row. Rows are identified by `key(item)` (defaulting to the item itself) so expansion
+ * and selection follow items through new provisions.
+ * @usage Collapsing a branch deselects the rows it hides and makes the branch active if
+ * it hid the active row; selecting a hidden item expands its ancestors. In multiple
+ * mode, Ctrl+click toggles a row and Shift+click selects a range of visible rows; in
+ * leaf mode, only leaves can be selected and choosing a branch toggles it.
  * @accessibility Follows the WAI-ARIA Tree View pattern. The rows are flat treeitems that
  * report their level, position, and expanded state, so screen readers describe the
  * hierarchy even for rows that are not rendered. A roving tabindex keeps the focused row

@@ -270,6 +270,13 @@ function renderEvents(events, tag) {
     return parts.join('\n');
 }
 
+function renderUsage(usage) {
+    if (!usage?.length) return '';
+    const title = sectionHeading('usage', 'Usage');
+    const paragraphs = usage.map((text) => `<p>${proseHtml(text)}</p>`).join('\n');
+    return `${title}\n${paragraphs}`;
+}
+
 function renderAccessibility(accessibility) {
     if (!accessibility) return '';
     const title = sectionHeading('accessibility', 'Accessibility');
@@ -279,6 +286,7 @@ function renderAccessibility(accessibility) {
 export function renderComponentPage(component) {
     return [
         renderHeader(component),
+        renderUsage(component.usage),
         renderExamples(component.examples),
         renderPerformance(component),
         renderAccessibility(component.accessibility),

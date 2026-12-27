@@ -7,7 +7,7 @@
  * the JSDoc block on the component class.
  *
  * Supported JSDoc tags:
- *   @name, @tag, @description, @accessibility
+ *   @name, @tag, @description, @usage, @accessibility
  *   @slot <name> - <description>
  *   @default-slot <name> - <description>
  *   \@prop {<type>} <name> - <description>
@@ -97,6 +97,7 @@ function parseComponentDoc(source, className, fallbackTag) {
         name: null,
         tag: null,
         description: null,
+        usage: [],
         accessibility: null,
         slots: [],
         properties: [],

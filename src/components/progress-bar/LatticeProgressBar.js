@@ -4,9 +4,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
 /*
  * @name Progress Bar
  * @tag ltc-progress-bar
- * @description Progress bars show the status of an ongoing operation. The value is a
- * percentage from 0 to 100; values outside that range are clamped. Text inside the
- * progress bar is shown centered across it, so it stays readable at any value.
+ * @description Progress bars show the completion percentage (0 to 100) or indeterminate
+ * status of an ongoing operation. Optional label text inside the bar stays centered and
+ * readable at any value.
  * @accessibility Sets `role="progressbar"` with value range attributes (omitting
  * `aria-valuenow` while `indeterminate`) and an accessible name via `aria-label`
  * (defaulting to a localized "Progress" label when `label` is omitted).

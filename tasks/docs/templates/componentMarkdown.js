@@ -91,6 +91,11 @@ function renderMethods(methods) {
         .join('\n');
 }
 
+function renderUsage(usage) {
+    if (!usage?.length) return '';
+    return ['## Usage', ...usage].join('\n\n');
+}
+
 function renderAccessibility(accessibility) {
     if (!accessibility) return '';
     return ['## Accessibility', '', accessibility].join('\n');
@@ -99,6 +104,7 @@ function renderAccessibility(accessibility) {
 export function renderComponentMarkdown(component) {
     return [
         renderHeader(component),
+        renderUsage(component.usage),
         renderExample(component.examples),
         renderAccessibility(component.accessibility),
         renderSlots(component.slots),

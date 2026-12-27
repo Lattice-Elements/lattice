@@ -5,16 +5,17 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
 /*
  * @name Data Treegrid
  * @tag ltc-data-treegrid
- * @description Data treegrids show hierarchical items as rows of columns that expand and
- * collapse, combining the data table's columns, sorting, resizing, and selection with the
- * data tree's expansion. Set `columns`, then pass the root items to `virtualize()`, which
- * renders only the rows near the visible area, or to `provision()`, which renders every
- * visible row. Give the treegrid a height so it can scroll. The first column holds the
- * indent and the expand chevron. Sorting orders each branch's children among themselves.
- * Rows are identified by `key(item)`, which defaults to the item itself, so expansion and
- * selection follow items through sorting and new provisions. Collapsing a branch
- * deselects the rows it hides, and makes the branch active when it hid the active row;
- * selecting a hidden item expands its ancestors.
+ * @description Data treegrids display hierarchical items as expandable rows of
+ * sortable, resizable columns. They combine the data table's columns and sorting with
+ * the data tree's hierarchy.
+ * @usage Set `columns`, give the treegrid a height so it can scroll, and pass root
+ * items to `virtualize()` to render only rows near the viewport, or to `provision()` to
+ * render every visible row. The first column holds the indent and expand chevron, and
+ * sorting orders each branch's children among themselves.
+ * @usage Rows are identified by `key(item)` (defaulting to the item itself) so
+ * expansion and selection follow items through sorting and new provisions. Collapsing a
+ * branch deselects the rows it hides and makes the branch active if it hid the active
+ * row; selecting a hidden item expands its ancestors.
  * @accessibility Follows the WAI-ARIA Treegrid pattern with row focus. The native table
  * has `role="treegrid"` and is multiselectable in multiple mode. Rows report their level,
  * position among their siblings, expanded state, selection, and position among all

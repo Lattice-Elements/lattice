@@ -4,11 +4,9 @@ import RouterPresenter from './RouterPresenter.js';
 /**
  * @name Router
  * @tag ltc-router
- * @description Routers show the child `ltc-view` whose value matches their own and
- * can animate between views. A router follows the selection of any element whose
- * `publish` key it lists in `subscribe`, such as tabs or a tree, wherever that
- * element sits in the document. Mark an ancestor with `ltc-scope` to keep keys local
- * to a repeated fragment.
+ * @description Routers display the child `ltc-view` matching their current value, with
+ * optional view transitions. They can follow any element whose `publish` key they list
+ * in `subscribe` (scoped to an ancestor marked `ltc-scope` when needed).
  * @accessibility Neutral view switcher. When subscribed to `ltc-tabs`, its `ltc-view`
  * children automatically receive `role="tabpanel"` and `aria-labelledby` pointing to
  * their corresponding tabs.

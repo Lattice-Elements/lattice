@@ -4,8 +4,7 @@ import TreeItemPresenter from './TreeItemPresenter.js';
 /*
  * @name Tree Item
  * @tag ltc-tree-item
- * @description A tree item represents a hierarchical node in a tree. It emits
- * ltc-expand and ltc-collapse whenever it expands or collapses.
+ * @description Tree items represent hierarchical nodes inside `ltc-tree`.
  * @accessibility Exposes `role="treeitem"` with selected, disabled, and branch expanded
  * ARIA states (nested children sit inside `role="group"`), managed by its parent
  * `ltc-tree` roving tabindex.

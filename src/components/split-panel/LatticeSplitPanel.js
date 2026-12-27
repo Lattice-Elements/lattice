@@ -4,12 +4,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
 /*
  * @name Split Panel
  * @tag ltc-split-panel
- * @description Split panels display two adjacent panels and let the user resize them by
- * dragging the divider between them, or by focusing it and using the arrow keys, Home,
- * End, and Enter to collapse or restore the primary panel. Each panel is a single child
- * element. Hide a panel with the hidden attribute to let the other fill the split panel;
- * the divider position is kept for when it returns. Every change to the position emits
- * ltc-reposition whose detail.source is pointer, keyboard, resize, or api.
+ * @description Split panels display two adjacent panels separated by a draggable,
+ * keyboard-accessible divider. Each panel is a single child element, and hiding either
+ * with `hidden` lets the other fill the space while preserving the divider position.
  * @accessibility Follows the WAI-ARIA Window Splitter pattern. The focusable divider
  * exposes `role="separator"` with value range, orientation, primary-panel
  * `aria-controls`, and a localized `aria-label` (removed from the tab order when

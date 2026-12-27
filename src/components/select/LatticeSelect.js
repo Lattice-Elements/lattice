@@ -9,13 +9,13 @@ import SelectPresenter from './SelectPresenter.js';
 /*
  * @name Select
  * @tag ltc-select
- * @description Selects let users choose one or more values from a list of options.
- * With `ltc-option` children the select is a listbox; with `ltc-menu-item` children,
- * whose submenus nest choices, it opens a menu and shows the chosen item's path.
- * A single select precedes the chosen label with a copy of the choice's `prefix` unless
- * the select has its own.
- * To build a label from other elements, wrap the select in a native label element;
- * keep buttons and links outside it.
+ * @description Selects let users choose one or more values from a dropdown list. Use
+ * `ltc-option` children for a standard listbox, or `ltc-menu-item` children for nested
+ * submenu choices.
+ * @usage When using `ltc-menu-item` children, the trigger displays the chosen item's
+ * path. A single select precedes the chosen label with a copy of the choice's `prefix`
+ * unless the select provides its own. To build a label from other elements, wrap the
+ * select in a native label element; keep buttons and links outside it.
  * @accessibility Follows the WAI-ARIA Combobox pattern with `ltc-option` children
  * (`role="combobox"` with listbox popup and active-descendant tracking) and the Menu
  * Button pattern with `ltc-menu-item` children (`role="button"`, naming both label and

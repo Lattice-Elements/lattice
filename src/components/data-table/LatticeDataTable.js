@@ -5,15 +5,17 @@ import DataTablePresenter from './DataTablePresenter.js';
 /*
  * @name Data Table
  * @tag ltc-data-table
- * @description Data tables show items as rows of columns, sort them by one or more
- * columns, and let users select rows. Set `columns`, then pass the items to
- * `virtualize()`, which renders only the rows near the visible area, or to `provision()`,
- * which renders every row. Give the table a height so it can scroll. Clicking a header
- * sorts by that column alone, Shift+click adds it as the first sort, Ctrl+click adds it
- * as the last, and clicking a sorted header reverses it and then removes it. Rows are
- * identified by `key(item)`, which defaults to the item itself, so the selection follows
- * items through sorting and new provisions. When the active item disappears, the nearest
- * earlier survivor becomes active. Filter items before passing them in.
+ * @description Data tables display items as sortable, resizable rows of columns with
+ * row selection. Supports virtualized scrolling for large datasets or full rendering
+ * via `provision()`.
+ * @usage Set `columns`, give the table a height so it can scroll, and pass items to
+ * `virtualize()` to render only rows near the viewport, or to `provision()` to render
+ * every row. Filter items before passing them in.
+ * @usage Clicking a header sorts by that column alone, Shift+click adds it as the first
+ * sort, Ctrl+click adds it as the last, and clicking a sorted header reverses and then
+ * removes it. Rows are identified by `key(item)` (defaulting to the item itself) so
+ * selection follows items through sorting and new provisions; when the active item
+ * disappears, the nearest earlier survivor becomes active.
  * @accessibility Follows the WAI-ARIA Grid pattern with row focus. The native table has
  * `role="grid"` and is multiselectable in multiple mode. Rows report their selection and
  * their position among all items, so screen readers count rows that are not rendered, and

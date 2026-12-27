@@ -5,13 +5,13 @@ import TabsPresenter from './TabsPresenter.js';
 /**
  * @name Tabs
  * @tag ltc-tabs
- * @description Tabs choose one value from a row or column of `ltc-tab` elements.
- * Give them a `publish` key and list it in a router's `subscribe` to show the
- * matching `ltc-view`, wherever the router sits in the document. Tabs label the
- * views they control as tab panels for assistive technology. A closable tab's close
- * button, or Delete on the focused tab, removes the tab: the tabs choose the next
- * enabled tab if it was chosen, and routers remove its view. When a tab bar
- * overflows, hovering the arrows at its edges scrolls it.
+ * @description Tabs let users choose one value from a row or column of `ltc-tab`
+ * elements, scrolling automatically when the tab bar overflows. Pair them with
+ * `ltc-router` using `publish` and `subscribe` to switch between matching views.
+ * @usage Give `ltc-tabs` a `publish` key and list it in a router's `subscribe` to
+ * control `ltc-view` panels anywhere in the document. Closing a closable tab removes it,
+ * selects the next enabled tab if it was active, and removes its matching view from
+ * subscribed routers.
  * @accessibility Follows the WAI-ARIA Tabs pattern with `role="tablist"`, orientation
  * state, and roving tabindex, linking tabs to subscribed `ltc-view` panels automatically.
  * Supports arrow keys (respecting orientation and RTL), Home, End, Enter/Space in manual

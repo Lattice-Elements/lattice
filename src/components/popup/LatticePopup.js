@@ -4,11 +4,9 @@ import PopupPresenter from './PopupPresenter.js';
 /*
  * @name Popup
  * @tag ltc-popup
- * @description Popup is a utility that anchors floating content to another element. An
- * active popup renders in the top layer, so ancestors with overflow, transforms, or
- * stacking contexts never clip or cover it. When its content is taller than the space
- * available, it scrolls with the mouse wheel and with arrow buttons at its edges. While
- * its anchor is scrolled out of view, the popup is hidden.
+ * @description Popup is a positioning utility that anchors floating content to another
+ * element in the browser's top layer so ancestors never clip it. Oversized popups
+ * scroll automatically, and the popup hides while its anchor is scrolled out of view.
  * @accessibility Low-level positioning primitive with no imposed ARIA role. Its scroll
  * buttons and hover bridge are marked `aria-hidden="true"`. Higher-level widgets
  * (`ltc-dropdown`, `ltc-select`, `ltc-tooltip`) layer the appropriate roles and focus

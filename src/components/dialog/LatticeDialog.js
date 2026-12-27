@@ -6,13 +6,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
 /*
  * @name Dialog
  * @tag ltc-dialog
- * @description Dialogs appear above the page and require the user's immediate attention.
- * The dialog is a native modal dialog, so the rest of the page is inert while it is open
- * and focus returns to the previously focused element when it closes. Opening emits
- * ltc-show and ltc-after-show; closing emits ltc-hide and ltc-after-hide. The close
- * button, Escape, and clicks outside a light-dismiss dialog first emit a cancelable
- * ltc-request-close whose detail.source is close-button, keyboard, or overlay. Any
- * element with data-dialog="close" inside the dialog closes it when clicked.
+ * @description Dialogs appear above the page in a native modal layer for content that
+ * requires immediate attention. Clicking any descendant with `data-dialog="close"`
+ * closes the dialog.
  * @accessibility Built on the native dialog element via `showModal()`, making background
  * content inert and restoring focus to the opener on close. Links to its header title
  * (or sets `aria-label` when `no-header` is set), includes a localized close button, and
