@@ -481,33 +481,35 @@ pre code.hljs {
     margin: var(--ltc-spacing-medium) 0 var(--ltc-spacing-large);
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-}
+@layer docs {
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+    }
 
-th,
-td {
-    text-align: left;
-    vertical-align: top;
-    padding: var(--ltc-spacing-small) var(--ltc-spacing-small);
-    border-bottom: 1px solid var(--ltc-color-neutral-200);
-}
+    th,
+    td {
+        text-align: left;
+        vertical-align: top;
+        padding: var(--ltc-spacing-small) var(--ltc-spacing-small);
+        border-bottom: 1px solid var(--ltc-color-neutral-200);
+    }
 
-th:first-child,
-td:first-child {
-    padding-left: 0;
-}
+    th:first-child,
+    td:first-child {
+        padding-left: 0;
+    }
 
-th {
-    color: var(--ltc-color-neutral-900);
-    font-size: var(--ltc-font-size-small);
-    font-weight: 600;
-}
+    th {
+        color: var(--ltc-color-neutral-900);
+        font-size: var(--ltc-font-size-small);
+        font-weight: 600;
+    }
 
-td {
-    color: var(--ltc-color-neutral-700);
+    td {
+        color: var(--ltc-color-neutral-700);
+    }
 }
 
 td:first-child code {
