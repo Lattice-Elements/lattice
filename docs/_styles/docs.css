@@ -489,6 +489,10 @@ th {
 
 td {
     color: var(--ltc-color-neutral-700);
+
+    code {
+        white-space: nowrap;
+    }
 }
 
 .mobile-header {
