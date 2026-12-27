@@ -60,6 +60,12 @@ export default class TableColumn {
         return value == null ? '' : String(value);
     }
 
+    renderHeader(label) {
+        const { renderHeader } = this.definition;
+        if (renderHeader) return renderHeader(label);
+        label.textContent = this.label;
+    }
+
     renderCell(cell, item, value) {
         const { renderCell } = this.definition;
         if (renderCell) return renderCell(cell, item);

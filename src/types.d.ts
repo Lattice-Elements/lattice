@@ -24,6 +24,7 @@ export interface DataTableColumn<Item = any> {
     compare?(a: DataTableRecord<Item>, b: DataTableRecord<Item>): number;
     sortedBySource?: boolean;
     renderCell?(cell: HTMLTableCellElement, item: Item): void;
+    renderHeader?(label: HTMLElement): void;
 }
 
 export interface DataTableSortEntry {

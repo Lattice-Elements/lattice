@@ -207,6 +207,23 @@ describe('ltc-data-table', () => {
             expect(table.lastElementChild.textContent).toBe('Add a card');
         });
 
+        it('fills header labels from renderHeader inside the sort button', () => {
+            mount();
+            table.columns = [COLUMNS[0], {
+                ...COLUMNS[1],
+                renderHeader(label) {
+                    label.innerHTML = '<ltc-icon library="core" name="check"></ltc-icon> Cost';
+                },
+            }];
+            table.virtualize({ items: cards.slice(0, 5) });
+            const button = headers()[1].querySelector('button');
+            expect(button.querySelector('[data-label] > ltc-icon')).not.toBeNull();
+            expect(button.textContent.trim()).toBe('Cost');
+            expect(headers()[0].querySelector('[data-label]').textContent).toBe('Card Name');
+            click(button, { detail: 1 });
+            expect(table.sort).toEqual([{ column: 'cost', direction: 'ascending' }]);
+        });
+
         it('rebuilds rows when the columns change', () => {
             mount();
             table.virtualize({ items: cards });

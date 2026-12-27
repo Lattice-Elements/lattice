@@ -28,8 +28,9 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * @slot footer - Content after the rows, such as a button that adds a row.
  *
  * @prop {DataTreegridColumn[]} columns - The columns: `{ id, label, title, width, data,
- * format, compare, sortedBySource, renderCell }`, as in the data table. In the first
- * column, `renderCell` receives the element beside the chevron rather than the cell. A
+ * format, compare, sortedBySource, renderCell, renderHeader }`, as in the data table.
+ * In the first column, `renderCell` receives the element beside the chevron rather than
+ * the cell. A
  * column sorted by source leaves each branch's children in the order you provide, and
  * later sort columns order runs of equal values within it. Columns sorted by source must
  * lead the sort: clicking a header drops the entries that conflict with it, and other

@@ -15,10 +15,17 @@ function createSortIndicator(document) {
     return indicator;
 }
 
+function createLabel(document, column) {
+    const label = document.createElement('span');
+    label.setAttribute('data-label', '');
+    column.renderHeader(label);
+    return label;
+}
+
 function createSortButton(document, column) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.append(column.label, createSortIndicator(document));
+    button.append(createLabel(document, column), createSortIndicator(document));
     return button;
 }
 

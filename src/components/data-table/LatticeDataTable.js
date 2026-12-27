@@ -27,11 +27,13 @@ import DataTablePresenter from './DataTablePresenter.js';
  * @slot footer - Content after the rows, such as a button that adds a row.
  *
  * @prop {DataTableColumn[]} columns - The columns: `{ id, label, title, width, data,
- * format, compare, sortedBySource, renderCell }`. `id` defaults to the camel-cased
- * label, and `data` defaults to reading the item's `id` property. Other fields are
- * ignored. A column sorted by source leaves the items in the order you provide, so
- * re-sort them and provide them again when the sort changes. Its comparator only decides
- * which neighboring values are equal, so later sort columns can order those runs.
+ * format, compare, sortedBySource, renderCell, renderHeader }`. `id` defaults to the
+ * camel-cased label, and `data` defaults to reading the item's `id` property. Other
+ * fields are ignored. A header renderer fills the label inside the sort button instead
+ * of the label text, so keep an accessible name in what it renders. A column sorted by
+ * source leaves the items in the order you provide, so re-sort them and provide them
+ * again when the sort changes. Its comparator only decides which neighboring values are
+ * equal, so later sort columns can order those runs.
  * Columns sorted by source must lead the sort: clicking a header drops the entries that
  * conflict with it, and other conflicting entries are ignored.
  * @prop {DataTableSortEntry[]} sort - The sort, in priority order, as `{ column,
