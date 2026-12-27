@@ -112,11 +112,20 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         this.state.defaultValue = this.value;
     }
 
+    get hasSlottedLabel() {
+        return this.state.label.childElementCount > 0;
+    }
+
+    get hasLabel() {
+        const { label } = this.state;
+        return this.hasSlottedLabel || Boolean(label.textContent.trim());
+    }
+
     updateLabel() {
         const label = this.state.label;
         if (!label) return;
-        this.state.labelText.data = this.label ?? '';
-        label.hidden = !label.textContent.trim();
+        this.state.labelText.data = this.hasSlottedLabel ? '' : (this.label ?? '');
+        label.hidden = !this.hasLabel;
         writeAttribute(this.host, 'aria-labelledby', label.hidden ? null : label.id);
     }
 

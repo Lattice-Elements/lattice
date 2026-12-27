@@ -77,6 +77,20 @@ describe('ltc-input', () => {
         expect(el.firstElementChild.textContent).toBe('Name');
     });
 
+    it('lets the label slot take precedence over the label attribute', () => {
+        const el = document.createElement('ltc-input');
+        el.setAttribute('label', 'Fallback');
+        el.innerHTML = '<span data-slot="label">Email <em>(work)</em></span>';
+        document.body.append(el);
+        hosts.push(el);
+
+        const label = el.querySelector(':scope > label');
+        expect(label.textContent).toBe('Email (work)');
+
+        el.label = 'Updated';
+        expect(label.textContent).toBe('Email (work)');
+    });
+
     it('is named by a native label wrapped around it', () => {
         const label = document.createElement('label');
         label.append('Nickname ', document.createElement('ltc-input'));

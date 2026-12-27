@@ -255,8 +255,12 @@ export default class ModalPresenter extends ComponentPresenter.with(
         this.dialog.animate(DENIED_CLOSE_KEYFRAMES, { duration: 250 });
     }
 
+    get hasSlottedLabel() {
+        return this.state.title.childElementCount > 0;
+    }
+
     updateLabel() {
-        this.state.labelText.data = this.label ?? '';
+        this.state.labelText.data = this.hasSlottedLabel ? '' : (this.label ?? '');
         this.updateLabelling();
     }
 
@@ -268,6 +272,9 @@ export default class ModalPresenter extends ComponentPresenter.with(
 
     labelDirectly() {
         this.dialog.removeAttribute('aria-labelledby');
-        writeAttribute(this.dialog, 'aria-label', this.label);
+        const label = this.hasSlottedLabel
+            ? this.state.title.textContent.trim() || null
+            : this.label;
+        writeAttribute(this.dialog, 'aria-label', label);
     }
 };

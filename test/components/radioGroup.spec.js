@@ -48,6 +48,16 @@ describe('ltc-radio-group', () => {
         expect(help.textContent).toBe('Pick one.');
     });
 
+    it('lets the label slot take precedence over the label attribute', () => {
+        mount('label="Fallback"', `<span data-slot="label">Shirt size</span>${RADIOS}`);
+
+        const label = document.getElementById(group.getAttribute('aria-labelledby'));
+        expect(label.textContent.trim()).toBe('Shirt size');
+
+        group.label = 'Updated';
+        expect(label.textContent.trim()).toBe('Shirt size');
+    });
+
     it('leaves an unlabelled group without aria-labelledby', () => {
         mount();
 

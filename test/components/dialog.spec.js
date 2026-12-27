@@ -83,6 +83,20 @@ describe('ltc-dialog', () => {
         expect(dialog.hasAttribute('aria-label')).toBeFalse();
     });
 
+    it('lets the label slot take precedence over the label attribute', () => {
+        const el = mount(`<ltc-dialog label="Fallback">
+            <span data-slot="label">Rename <em>card</em></span>
+        </ltc-dialog>`);
+        const dialog = dialogOf(el);
+
+        expect(partOf(el, 'label').textContent).toBe('Rename card');
+        el.label = 'Updated';
+        expect(partOf(el, 'label').textContent).toBe('Rename card');
+
+        el.noHeader = true;
+        expect(dialog.getAttribute('aria-label')).toBe('Rename card');
+    });
+
     it('opens as a modal and closes, emitting show and hide events in order', async () => {
         const el = mount('<ltc-dialog label="Notice"></ltc-dialog>');
         const events = record(el, ['ltc-show', 'ltc-after-show', 'ltc-hide', 'ltc-after-hide']);

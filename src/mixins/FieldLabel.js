@@ -15,14 +15,18 @@ const FieldLabel = {
         return { label, labelText };
     },
 
+    get hasSlottedLabel() {
+        return this.state.label.childElementCount > 0;
+    },
+
     get hasLabel() {
         const { label } = this.state;
-        return label.childElementCount > 0 || Boolean(label.textContent.trim());
+        return this.hasSlottedLabel || Boolean(label.textContent.trim());
     },
 
     updateLabel() {
         if (!this.state.built) return;
-        this.state.labelText.data = this.label ?? '';
+        this.state.labelText.data = this.hasSlottedLabel ? '' : (this.label ?? '');
         this.placeLabel();
     },
 
