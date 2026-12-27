@@ -11,8 +11,8 @@ import MenuPresenter from './MenuPresenter.js';
  * When some items have a prefix, the labels of the others align with them. Prefixes
  * wider than `1em` need their width in `--ltc-menu-prefix-size`.
  * @accessibility Follows the WAI-ARIA Menu pattern with `role="menu"` and roving
- * `tabindex`. Supports `ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Space`, typeahead
- * search, and `ArrowRight`/`ArrowLeft` for nested submenus.
+ * tabindex. Supports ArrowUp, ArrowDown, Home, End, Enter, Space, typeahead search, and
+ * ArrowRight/ArrowLeft for nested submenus.
  *
  * @method provision<Item>(provision: Provision<LatticeMenuItem, Item>): void - Replaces
  * the items with ones built from data: `{ items, render(element, item), isDivider(item)

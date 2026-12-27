@@ -1,11 +1,9 @@
 name: Auto-size
 description: |-
-  Set `auto-size` to `vertical`, `horizontal`, or `both` to limit the popup to the space
+  Set `auto-size` to vertical, horizontal, or both to limit the popup to the space
   available. Content that no longer fits scrolls with the mouse wheel, and arrow buttons
-  appear at the top and bottom edges to scroll toward the hidden content while hovered.
-  Style the popup's surface with `--ltc-popup-background`, `--ltc-popup-border`,
-  `--ltc-popup-border-radius`, `--ltc-popup-shadow`, and `--ltc-popup-padding`. Scroll the
-  container to see the popup resize.
+  appear at the top and bottom edges while hovered. Style the surface with the
+  `--ltc-popup-*` custom properties. Scroll the container to see the popup resize.
 source: |-
   <div class="popup-auto-size">
     <div class="overflow" tabindex="0">

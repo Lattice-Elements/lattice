@@ -6,9 +6,9 @@
 <h2 id="approach">Approach</h2>
 <p>Lattice builds accessibility into the DOM structure of each component rather than bolting it on afterward:</p>
 <ul>
-    <li><strong>Native HTML controls first.</strong> Buttons, inputs, textareas, checkboxes, radios, range sliders, details disclosures, and modal dialogs wrap real native elements (<code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>) in light DOM so browser keyboard behavior, form association, validation, and screen-reader announcements work out of the box.</li>
-    <li><strong>WAI-ARIA Authoring Practices for composite widgets.</strong> Widgets without a native equivalent—menus, dropdowns, selects, tabs, trees, split panels, progress bars, alerts, and tooltips—implement the corresponding W3C WAI-ARIA Authoring Practices Guide (APG) roles, states, roving <code>tabindex</code>, and keyboard interactions.</li>
-    <li><strong>Light DOM relationships.</strong> Because components render in light DOM, standard <code>id</code> references (<code>aria-labelledby</code>, <code>aria-describedby</code>, <code>aria-controls</code>, <code>&lt;label for&gt;</code>) work across component boundaries without shadow-DOM ID isolation workarounds.</li>
+    <li><strong>Native HTML controls first.</strong> Buttons, inputs, textareas, checkboxes, radios, range sliders, details disclosures, and modal dialogs wrap real native HTML elements in light DOM so browser keyboard behavior, form association, validation, and screen-reader announcements work out of the box.</li>
+    <li><strong>WAI-ARIA Authoring Practices for composite widgets.</strong> Widgets without a native equivalent—menus, dropdowns, selects, tabs, trees, split panels, progress bars, alerts, and tooltips—implement the corresponding W3C WAI-ARIA Authoring Practices Guide (APG) roles, states, roving tabindex, and keyboard interactions.</li>
+    <li><strong>Light DOM relationships.</strong> Because components render in light DOM, standard ID references (such as <code>aria-labelledby</code>, <code>aria-describedby</code>, and <code>aria-controls</code>) work across component boundaries without shadow-DOM ID isolation workarounds.</li>
     <li><strong>Reduced motion.</strong> Animations and transitions honor <code>prefers-reduced-motion: reduce</code>.</li>
 </ul>
 
@@ -103,7 +103,7 @@
 <h2 id="author-responsibilities">Author Responsibilities</h2>
 <p>Components provide roles, states, and keyboard mechanics, while application authors remain responsible for page-level semantics and labels:</p>
 <ul>
-    <li><strong>Accessible names:</strong> Provide <code>label</code> on form controls, dialogs, and drawers; provide <code>aria-label</code> (or <code>&lt;ltc-visually-hidden&gt;</code> text) on icon-only buttons; provide <code>aria-label</code> or <code>aria-labelledby</code> on <code>ltc-tree</code> and standalone landmarks.</li>
+    <li><strong>Accessible names:</strong> Provide <code>label</code> on form controls, dialogs, and drawers; provide <code>aria-label</code> (or visually hidden text) on icon-only buttons; name <code>ltc-tree</code> and standalone landmarks with <code>aria-label</code> or <code>aria-labelledby</code>.</li>
     <li><strong>Valid children:</strong> Place action buttons beside <code>ltc-tabs</code> rather than inside it so <code>role="tablist"</code> contains only <code>role="tab"</code> children.</li>
     <li><strong>Color contrast:</strong> Default Lattice light and dark theme tokens meet WCAG 2.1 AA contrast ratios. When overriding <code>--ltc-color-*</code> tokens, verify foreground/background contrast meets at least 4.5:1 for normal text and 3:1 for large text and UI components.</li>
     <li><strong>Landmarks and headings:</strong> Structure your application with one <code>&lt;main&gt;</code> landmark, a skip link (<code>&lt;ltc-visually-hidden&gt;</code> works well for this), and sequential heading levels.</li>

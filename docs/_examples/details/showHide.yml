@@ -1,7 +1,7 @@
 name: Opening and Closing in Code
 description: |-
-  Call `show()` and `hide()`, or set `open`. Each change emits `ltc-show` or `ltc-hide`,
-  then `ltc-after-show` or `ltc-after-hide` once the expand animation finishes.
+  Call `show()` and `hide()`, or set `open`. Each change emits show/hide events followed
+  by `ltc-after-show` or `ltc-after-hide` once the expand animation finishes.
 source: |-
   <div class="details-show-hide" style="display: flex; flex-direction: column; gap: 1rem;">
     <div>

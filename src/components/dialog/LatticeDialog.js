@@ -13,11 +13,10 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * button, Escape, and clicks outside a light-dismiss dialog first emit a cancelable
  * ltc-request-close whose detail.source is close-button, keyboard, or overlay. Any
  * element with data-dialog="close" inside the dialog closes it when clicked.
- * @accessibility Built on native `<dialog>` via `showModal()`, making background content
- * inert and restoring focus to the opener on close. Links the dialog to its header title
- * with `aria-labelledby` (or `aria-label` when `no-header` is set), includes a localized
- * close button, and closes on `Escape`. Always provide a `label` attribute or `label`
- * slot.
+ * @accessibility Built on the native dialog element via `showModal()`, making background
+ * content inert and restoring focus to the opener on close. Links to its header title
+ * (or sets `aria-label` when `no-header` is set), includes a localized close button, and
+ * closes on Escape. Always provide a `label` attribute or slot.
  *
  * @default-slot body - The dialog's main content.
  * @slot label - The dialog's label. Use the label attribute for plain text.

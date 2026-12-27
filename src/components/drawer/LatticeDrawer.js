@@ -16,9 +16,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * outside a light-dismiss drawer first emit a cancelable ltc-request-close whose
  * detail.source is close-button, keyboard, or overlay. Any element with
  * data-drawer="close" inside the drawer closes it when clicked.
- * @accessibility Built on native `<dialog>`: modal drawers use `showModal()` (inert
- * background and focus restoration), while `contained` drawers open non-modally and close
- * on `Escape` while focus is inside. Links to the header title with `aria-labelledby` (or
+ * @accessibility Built on the native dialog element: modal drawers use `showModal()`
+ * (inert background and focus restoration), while `contained` drawers open non-modally
+ * and close on Escape while focus is inside. Links to the header title (or sets
  * `aria-label` when `no-header` is set) and includes a localized close button. Always
  * provide a `label`.
  *

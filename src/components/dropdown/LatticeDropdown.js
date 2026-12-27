@@ -10,9 +10,9 @@ import DropdownPresenter from './DropdownPresenter.js';
  * never clip it. A tall panel fills the available height and scrolls. Opening and
  * closing emit ltc-show and ltc-hide.
  * @accessibility Follows the WAI-ARIA Menu Button pattern. Sets `aria-haspopup` and
- * `aria-expanded` on the trigger, opens with `ArrowDown`/`ArrowUp`/`Enter`/`Space` and
- * moves focus into the menu, and closes on `Escape` or focus loss while returning focus
- * to the trigger.
+ * `aria-expanded` on the trigger, opens with ArrowDown, ArrowUp, Enter, or Space and
+ * moves focus into the menu, and closes on Escape or focus loss while returning focus to
+ * the trigger.
  *
  * @default-slot body - The content to show in the dropdown, usually an ltc-menu.
  * @slot trigger - The dropdown's trigger, usually an ltc-button.

@@ -7,6 +7,7 @@ import { checkDocsAccessibility } from './accessibilityChecks.js';
 import { checkCapacityCharts, checkCapacityScenarioCoverage } from './capacityChecks.js';
 import { checkEventDocumentation } from './eventChecks.js';
 import { checkLlmsDocs } from './llmsChecks.js';
+import { checkProseInlineCode } from './proseChecks.js';
 import { startDocsServer } from './server.js';
 
 const HOSTING_PREFIXES = ['/', '/lattice/'];
@@ -295,6 +296,7 @@ try {
     await checkCapacityScenarioCoverage();
     await checkEventDocumentation(ctx);
     await checkLlmsDocs(ctx);
+    await checkProseInlineCode(root);
     await checkAvailableCapacityCharts(ctx);
     await checkDocsAccessibility(ctx, root);
     await checkChrome(ctx);

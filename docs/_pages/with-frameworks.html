@@ -27,9 +27,8 @@ register(LatticeButton, LatticeInput, LatticeSelect, LatticeMenuItem);</code></p
     <p>
         Lattice uses light DOM, so named slots use <code>data-slot</code> (such as
         <code>data-slot="prefix"</code>) instead of <code>slot</code>. When updating the label of
-        a component that renders internal DOM (such as <code>&lt;ltc-button&gt;</code> or
-        <code>&lt;ltc-checkbox&gt;</code>) after mount, bind its <code>text</code> property instead
-        of replacing its text children directly. See
+        a component that renders internal DOM (such as buttons or checkboxes) after mount, bind
+        its <code>text</code> property instead of replacing its text children directly. See
         <a href="./migration-light-dom">Light DOM &amp; Styling</a> for more details.
     </p>
 </div>
@@ -233,8 +232,7 @@ export class ProfileFormComponent {
         <code>@lattice-elements/lattice</code> registers every component in
         <code>HTMLElementTagNameMap</code>, every <code>ltc-*</code> event in
         <code>GlobalEventHandlersEventMap</code>, and every element's attributes and event
-        handlers in <code>JSX.IntrinsicElements</code> (also exported as
-        <code>LatticeIntrinsicElements</code>).
+        handlers in <code>JSX.IntrinsicElements</code> automatically.
     </li>
     <li>
         <strong>Custom Elements Manifest</strong> — Published at

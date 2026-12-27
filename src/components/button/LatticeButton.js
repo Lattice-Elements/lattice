@@ -6,10 +6,10 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @name Button
  * @tag ltc-button
  * @description Buttons represent actions that are available to the user.
- * @accessibility Wraps a native `<button>` so keyboard activation (`Enter` and `Space`),
- * focus, and form submission work natively. Loading buttons set `aria-busy="true"` on the
- * host while keeping the button text in the accessibility tree. Always set `aria-label`
- * (or include `<ltc-visually-hidden>` text) on icon-only buttons.
+ * @accessibility Wraps a native button so keyboard activation (Enter and Space), focus,
+ * and form submission work natively. Loading buttons set `aria-busy="true"` on the host
+ * while keeping the button text in the accessibility tree. Always set `aria-label` (or
+ * include `ltc-visually-hidden` text) on icon-only buttons.
  *
  * @default-slot body - The button's label.
  * @slot prefix - Content shown before the label, such as an icon.

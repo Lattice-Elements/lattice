@@ -36,7 +36,7 @@
 <ol>
     <li><strong>Capture a baseline:</strong> Record passing tests and dark + light screenshots of representative screens before editing.</li>
     <li><strong>Set up CSS layers and tighten selectors:</strong> Declare cascade layers and audit broad descendant rules (<a href="./migration-light-dom#css-layer-architecture">Light DOM &amp; Styling</a>).</li>
-    <li><strong>Install and wire themes &amp; icons:</strong> Add <code>register()</code>, <code>UrlIconLibrary</code>, <code>.ltc-theme-*</code>, and <code>--ltc-*</code> tokens (<a href="./migration-setup">Setup, Themes &amp; Icons</a>).</li>
+    <li><strong>Install and wire themes &amp; icons:</strong> Call <code>register()</code>, configure <code>UrlIconLibrary</code>, and switch to <code>.ltc-theme-*</code> and <code>--ltc-*</code> tokens (<a href="./migration-setup">Setup, Themes &amp; Icons</a>).</li>
     <li><strong>Convert shared form fields first:</strong> Updating shared input, select, checkbox, switch, radio, and textarea wrappers migrates most of the UI at once.</li>
     <li><strong>Migrate overlays, tabs, and trees:</strong> Convert dialogs, replace nested-menu dropdowns with <code>ltc-select</code>, switch tabs to <code>ltc-tabs</code> + <code>ltc-router</code>, and adopt value-based <code>ltc-tree</code> (<a href="./migration-components">Component Patterns</a>).</li>
     <li><strong>Sweep remaining controls, CSS, and tests:</strong> Update buttons, icons, tooltips, alerts, badges, tags, details, cards, <code>::part()</code> rules, and <code>.shadowRoot</code> test queries (<a href="./migration-reference">Reference Tables</a>).</li>

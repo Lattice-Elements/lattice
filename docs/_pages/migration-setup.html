@@ -8,8 +8,8 @@
 <p>
     Lattice's only runtime dependency is <code>@floating-ui/dom</code>. Importing a component module
     never registers it; call <code>register()</code> explicitly. It recursively registers each
-    component's <code>static dependencies</code> (for example, <code>LatticeDialog</code> also
-    registers <code>LatticeButton</code> and <code>LatticeIcon</code>).
+    component's <code>static dependencies</code> (for example, registering <code>LatticeDialog</code>
+    automatically registers its button and icon dependencies).
 </p>
 
 <pre><code class="language-bash">npm install @lattice-elements/lattice</code></pre>
@@ -42,8 +42,8 @@ import '@lattice-elements/lattice/all';
 <p>
     Lattice ships its own type declarations—delete any hand-written <code>shoelace.d.ts</code> files.
     Importing from <code>@lattice-elements/lattice</code> types component classes,
-    <code>HTMLElementTagNameMap</code>, <code>ltc-*</code> events, and helper types like
-    <code>Provision</code> and <code>LatticeSelectionChangeEvent</code>.
+    <code>HTMLElementTagNameMap</code>, <code>ltc-*</code> events, and helper types such as
+    <code>Provision</code>.
 </p>
 
 <pre><code class="language-javascript">// In files that use &lt;ltc-*&gt; tags without a value import:

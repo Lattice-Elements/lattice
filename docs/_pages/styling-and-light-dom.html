@@ -20,11 +20,10 @@
 </p>
 <p>
     Lattice injects component styles lazily into <code>&lt;style data-lattice&gt;</code> under two
-    cascade layers: <code>@layer lattice.components, lattice.states;</code> (where
-    <code>lattice.states</code> handles <code>[hidden] { display: none; }</code>). Because
-    <strong>unlayered CSS beats every <code>@layer</code> rule regardless of specificity</strong>,
-    an unlayered reset or global element rule will override Lattice defaults and can even break
-    <code>hidden</code>.
+    cascade layers: <code>@layer lattice.components, lattice.states;</code> (where the states layer
+    handles the <code>hidden</code> attribute). Because <strong>unlayered CSS beats every
+    <code>@layer</code> rule regardless of specificity</strong>, an unlayered reset or global
+    element rule will override Lattice defaults and can even break hidden components.
 </p>
 
 <h2 id="choosing-a-strategy">Choosing a strategy</h2>
@@ -142,23 +141,18 @@
 <ul>
     <li>
         <strong>Unlayered Preflight (no <code>@layer</code>):</strong> Preflight's universal
-        <code>border: 0 solid; padding: 0; margin: 0;</code> and element resets for
-        <code>button</code>, <code>input</code>, <code>textarea</code>, and <code>summary</code>
-        override <code>@layer lattice.components</code>. Buttons lose their background, border,
-        radius, and padding; inputs and textareas lose borders and padding;
+        border, padding, and margin resets and element resets for buttons, inputs, textareas, and
+        summaries override <code>@layer lattice.components</code>. Buttons lose their background,
+        border, radius, and padding; inputs and textareas lose borders and padding;
         <code>ltc-details &gt; details &gt; summary</code> reverts to
         <code>display: list-item</code>; and cards, alerts, badges, tags, and dividers collapse to
         zero border and padding.
     </li>
     <li>
         <strong>Layered Preflight (<code>@layer base</code> before <code>lattice.components</code>):</strong>
-        Every tested component (<code>ltc-button</code>, <code>ltc-input</code>,
-        <code>ltc-textarea</code>, <code>ltc-select</code>, <code>ltc-checkbox</code>,
-        <code>ltc-radio-group</code>, <code>ltc-range</code>, <code>ltc-details</code>,
-        <code>ltc-alert</code>, <code>ltc-badge</code>, <code>ltc-tag</code>,
-        <code>ltc-card</code>, <code>ltc-tabs</code>, <code>ltc-divider</code>, and
-        <code>[hidden]</code>) retains 100% of its default computed styles while still allowing
-        Tailwind utilities in <code>@layer utilities</code> to override them.
+        Every tested Lattice component—including form controls, overlays, disclosures, tabs,
+        surfaces, and <code>[hidden]</code>—retains 100% of its default computed styles while still
+        allowing Tailwind utilities in <code>@layer utilities</code> to override them.
     </li>
 </ul>
 <p>
@@ -177,9 +171,8 @@
 </p>
 <ul>
     <li>Use direct-child combinators (<code>&gt;</code>) instead of open descendant selectors.</li>
-    <li>Target explicit classes rather than bare tags (<code>button</code>, <code>input</code>,
-        <code>label</code>, <code>div</code>, <code>span</code>, <code>summary</code>) or broad
-        <code>[role=...]</code> selectors.</li>
+    <li>Target explicit classes rather than bare HTML tags (buttons, inputs, labels, divs, spans,
+        summaries) or broad <code>[role=...]</code> selectors.</li>
     <li>Always guard host <code>display</code> rules with <code>:not([hidden])</code> so they do
         not override <code>@layer lattice.states</code>.</li>
 </ul>

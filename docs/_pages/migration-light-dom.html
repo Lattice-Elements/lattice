@@ -51,9 +51,8 @@
 <h3 id="broad-descendant-selectors">Tightening broad descendant selectors</h3>
 <p>
     If you cannot wrap all app CSS in <code>@layer app</code> right away, tighten descendant
-    selectors targeting bare tags (<code>div</code>, <code>button</code>, <code>label</code>,
-    <code>span</code>, <code>input</code>, <code>summary</code>) or <code>[role=...]</code> so they
-    do not reach into light-DOM component internals:
+    selectors targeting bare HTML tags (buttons, inputs, labels, divs, spans, summaries) or broad
+    <code>[role=...]</code> selectors so they do not reach into light-DOM component internals:
 </p>
 
 <div class="code-comparison">
@@ -126,11 +125,11 @@ box.append(lateSuffixButton);</code></pre>
 
 <h2 id="events-and-focus">Events, focus, and activeElement</h2>
 <p>
-    Lattice wraps real native controls (<code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>,
-    <code>&lt;textarea&gt;</code>) in light DOM instead of dispatching synthetic host events.
-    That means <code>event.target</code> and <code>document.activeElement</code> are the inner native
-    control (except <code>ltc-select</code>, which emits <code>input</code> and <code>change</code>
-    on the host), and native <code>focus</code>/<code>blur</code> do not bubble.
+    Lattice wraps real native controls (buttons, inputs, textareas) in light DOM instead of
+    dispatching synthetic host events. That means <code>event.target</code> and
+    <code>document.activeElement</code> are the inner native control (except
+    <code>ltc-select</code>, which emits input and change on the host), and native focus/blur
+    events do not bubble.
 </p>
 
 <div class="code-comparison">
@@ -183,9 +182,9 @@ sl-dialog::part(panel) {
 <p>
     <code>ltc-button &gt; button &gt; [data-slot="body"]</code> uses <code>display: contents</code>
     so icons and text participate directly in the button's flex layout. Box-model properties
-    (<code>padding</code>, <code>flex</code>, <code>overflow</code>, <code>text-overflow</code>) on
-    that element are silently ignored unless you move them to <code>ltc-button &gt; button</code> or
-    opt into <code>display: block</code> for truncation:
+    (padding, flex, overflow, text-overflow) on that element are silently ignored unless you move
+    them to <code>ltc-button &gt; button</code> or opt into <code>display: block</code> for
+    truncation:
 </p>
 
 <pre data-label="Truncating a button label"><code class="language-css">.toolbar-button &gt; button &gt; [data-slot="body"] {
@@ -224,9 +223,9 @@ const label = treeItem.text;</code></pre>
 <div class="docs-callout">
     <p>
         <strong>Synchronous tab activation:</strong> Setting <code>tabs.value = 'settings'</code>
-        updates <code>active</code> on <code>ltc-tab</code> and subscribed <code>ltc-view</code>
-        elements and dispatches <code>ltc-selection-change</code> immediately—no
-        <code>updateComplete</code> microtask delay.
+        updates <code>active</code> on the matching tab and subscribed view and dispatches
+        <code>ltc-selection-change</code> immediately—no <code>updateComplete</code> microtask
+        delay.
     </p>
 </div>
 
