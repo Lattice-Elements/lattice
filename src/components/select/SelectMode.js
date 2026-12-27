@@ -29,8 +29,8 @@ export default class SelectMode {
         return choice.getTextLabel();
     }
 
-    prefixesOf() {
-        return [];
+    prefixesOf(choice) {
+        return [...choice.querySelectorAll(':scope > [data-slot="prefix"]')];
     }
 
     prepareTrigger() {

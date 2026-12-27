@@ -448,6 +448,68 @@ describe('ltc-select', () => {
         });
     });
 
+    describe('with option prefixes', () => {
+        function elementChoices() {
+            return `
+                <ltc-option value="fire">
+                    <i id="fire-icon" data-slot="prefix">F</i>Fire
+                </ltc-option>
+                <ltc-option value="water">
+                    <i data-slot="prefix">W</i>Water
+                </ltc-option>
+                <ltc-option value="earth">
+                    <i data-slot="prefix">E</i>Earth
+                </ltc-option>
+                <ltc-option value="plain">Plain</ltc-option>`;
+        }
+
+        function shownPrefixes(select) {
+            const prefixes = combobox(select).querySelectorAll('[data-slot="prefix"]');
+            return [...prefixes].map(prefix => prefix.textContent);
+        }
+
+        it('shows a hidden-from-ARIA copy of the selected option prefix in listbox mode', () => {
+            const select = mount('value="fire"', elementChoices());
+            const copy = combobox(select).querySelector('[data-slot="prefix"]');
+
+            expect(shownPrefixes(select)).toEqual(['F']);
+            expect(copy.getAttribute('aria-hidden')).toBe('true');
+            expect(copy.id).toBe('');
+            expect(select.querySelector('[value="fire"] > #fire-icon')).not.toBeNull();
+            expect(displayText(select)).toBe('FFire');
+        });
+
+        it('updates and clears the option prefix as selection changes', () => {
+            const select = mount('value="fire" clearable placeholder="Element"', elementChoices());
+
+            options(select)[1].click();
+            expect(shownPrefixes(select)).toEqual(['W']);
+            select.value = 'plain';
+            expect(shownPrefixes(select)).toEqual([]);
+            expect(displayText(select)).toBe('Plain');
+            select.value = '';
+            expect(shownPrefixes(select)).toEqual([]);
+            expect(displayText(select)).toBe('Element');
+        });
+
+        it('keeps its own prefix instead of the selected option prefix', () => {
+            const own = '<b data-slot="prefix">Own</b>';
+            const select = mount('value="fire"', own + elementChoices());
+
+            expect(shownPrefixes(select)).toEqual(['Own']);
+            select.value = 'water';
+            expect(shownPrefixes(select)).toEqual(['Own']);
+            expect(displayText(select)).toBe('Water');
+        });
+
+        it('shows only labels by default when multiple', () => {
+            const select = mount('multiple value="fire water"', elementChoices());
+
+            expect(shownPrefixes(select)).toEqual([]);
+            expect(displayText(select)).toBe('Fire, Water');
+        });
+    });
+
     it('keeps one trigger and list across reconnects', () => {
         const select = mount('value="gold"');
         const parent = select.parentElement;
