@@ -124,7 +124,7 @@ must not be interpreted as single-component latency.
 
 | Library | Benchmarked components | Notes |
 | --- | --- | --- |
-| Lattice | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, nested menu, nested menu (provisioned), option, popup, progress bar, radio, radio button, radio group, range, select, split panel, switch, tab, tab panel, tabs, tag, textarea, tooltip, tree, tree item, visually hidden | Reference implementations that currently have lifecycle scenarios |
+| Lattice | alert, badge, button, button group, card, checkbox, data table, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, nested menu, nested menu (provisioned), option, popup, progress bar, radio, radio button, radio group, range, select, split panel, switch, tab, tab panel, tabs, tag, textarea, tooltip, tree, tree item, visually hidden | Reference implementations that currently have lifecycle scenarios |
 | Shoelace | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, nested menu, option, popup, progress bar, radio, radio button, radio group, range, select, split panel, switch, tab, tab panel, tabs, tag, textarea, tooltip, tree, tree item, visually hidden | All planned component names except `shadow`, plus a nested menu scenario |
 | Web Awesome | alert, badge, button, button group, card, checkbox, details, dialog, divider, drawer, dropdown, icon, input, menu, menu item, multi-select, option, popup, progress bar, radio, radio button, radio group, range, select, split panel, switch, tab, tab panel, tabs, tag, textarea, tooltip, tree, tree item | All planned component names except `shadow` and `visually-hidden`; `wa-dropdown` and `wa-dropdown-item` also represent menu and menu item |
 | Lion | button, checkbox, details, dialog, drawer, icon, input, multi-select, option, radio, radio group, range, select, switch, tabs, textarea, tooltip | Unstyled white-label components; only public visual primitives with reasonably matching behavior are included |
@@ -142,6 +142,9 @@ submenus instead: a dropdown whose menu holds three submenus of four checkbox
 items each, modelled on a nested select-like field. The provisioned variant builds
 the same menu from data with `provision()`, which creates each submenu's items
 only when that submenu first opens.
+The data table has no counterpart scenario: the comparison libraries either lack a
+table or, like UI5's experimental virtualizer, leave rendering visible rows to the
+consumer. Its Lattice scenario virtualizes 1,000 rows and then sorts them.
 Scenarios are named after Lattice components, so each component's docs page can
 show its results: the progress bar scenario compares each library's progress bar,
 and the tabs scenario compares each library's tab group. Lattice's tabs scenario is

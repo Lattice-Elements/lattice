@@ -22,6 +22,25 @@ const NESTED_MENU_PROVISION = {
     },
 };
 
+const DATA_TABLE_COLUMNS = [
+    { id: 'name', label: 'Name' },
+    { id: 'type', label: 'Type', width: '120px' },
+    { id: 'cost', label: 'Cost', width: '60px' },
+];
+
+const DATA_TABLE_ITEMS = Array.from({ length: 1000 }, (_, index) => ({
+    name: `Card ${index + 1}`,
+    type: ['Creature', 'Instant', 'Sorcery', 'Land'][index % 4],
+    cost: index % 8,
+}));
+
+function virtualizeDataTable(element) {
+    document.adoptNode(element);
+    customElements.upgrade(element);
+    element.columns = DATA_TABLE_COLUMNS;
+    element.virtualize({ items: DATA_TABLE_ITEMS });
+}
+
 function provisionNestedMenu(element) {
     document.adoptNode(element);
     customElements.upgrade(element);
@@ -70,6 +89,11 @@ export const fixtures = {
             <span data-slot="help-text">You can change this later</span>
         </ltc-checkbox>`,
         update: element => { element.checked = true; }
+    },
+    'data-table': {
+        markup: '<ltc-data-table aria-label="Cards" style="height: 240px"></ltc-data-table>',
+        beforeConnect: virtualizeDataTable,
+        update: element => { element.sort = [{ column: 'cost', direction: 'ascending' }]; },
     },
     details: {
         markup: `<ltc-details open>

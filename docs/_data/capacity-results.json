@@ -1564,6 +1564,55 @@
             "resultFile": "benchmark-results/capacity/checkbox/web-awesome.json"
         },
         {
+            "id": "components/data-table/lattice",
+            "component": "data-table",
+            "implementation": "lattice",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 540,
+            "failingCountUpperBound": 542,
+            "passing": {
+                "count": 540,
+                "samples": 10,
+                "median": 985.2499999962747,
+                "p95": 1069.3999999985099,
+                "min": 868.8999999985099,
+                "max": 1069.3999999985099,
+                "phases": {
+                    "constructMs": 4.300000000745058,
+                    "connectMs": 808.25,
+                    "settleMs": 7.649999998509884,
+                    "layoutAndFramesMs": 156.94999999925494
+                },
+                "counts": {
+                    "fixtureRoots": 540,
+                    "customElements": 2160,
+                    "domElements": 65340
+                }
+            },
+            "failing": {
+                "count": 542,
+                "samples": 10,
+                "median": 1009.5999999977648,
+                "p95": 1122.1000000014901,
+                "min": 835.1000000014901,
+                "max": 1122.1000000014901,
+                "phases": {
+                    "constructMs": 4.24999999627471,
+                    "connectMs": 824.75,
+                    "settleMs": 7.399999998509884,
+                    "layoutAndFramesMs": 152.5
+                },
+                "counts": {
+                    "fixtureRoots": 542,
+                    "customElements": 2168,
+                    "domElements": 65582
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/data-table/lattice.json"
+        },
+        {
             "id": "components/details/lattice",
             "component": "details",
             "implementation": "lattice",
