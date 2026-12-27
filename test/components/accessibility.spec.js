@@ -239,6 +239,10 @@ describe('Component WAI-ARIA & axe-core accessibility', () => {
                 <ltc-option value="a">Alpha</ltc-option>
                 <ltc-option value="b">Beta</ltc-option>
             </ltc-select>
+            <ltc-select label="Elements" multiple display="prefix" value="fire water">
+                <ltc-option value="fire"><span data-slot="prefix">F</span>Fire</ltc-option>
+                <ltc-option value="water"><span data-slot="prefix">W</span>Water</ltc-option>
+            </ltc-select>
             <ltc-select label="Category" value="apple">
                 <ltc-menu-item value="fruit">
                     Fruit

@@ -76,6 +76,7 @@ interface Choice {
 const choices: Choice[] = [{ id: 'a', name: 'A', items: [{ id: 'b', name: 'B' }] }];
 
 const select = document.createElement('ltc-select');
+select.display = 'prefix';
 select.provision({
     items: choices,
     render(element, choice) {

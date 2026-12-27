@@ -510,6 +510,130 @@ describe('ltc-select', () => {
         });
     });
 
+    describe('with display="prefix"', () => {
+        function elementChoices() {
+            return `
+                <ltc-option value="fire">
+                    <i id="fire-badge" data-slot="prefix">F</i>Fire
+                </ltc-option>
+                <ltc-option value="water">
+                    <i data-slot="prefix">W</i>Water
+                </ltc-option>
+                <ltc-option value="earth">
+                    <i data-slot="prefix">E</i>Earth
+                </ltc-option>
+                <ltc-option value="plain">Plain</ltc-option>`;
+        }
+
+        function prefixItems(select) {
+            return [...select.querySelectorAll('.ltc-select-display > .ltc-select-prefix-item')];
+        }
+
+        function srSummary(select) {
+            return select.querySelector('.ltc-select-display > .ltc-select-sr-only');
+        }
+
+        it('shows cloned prefixes in a compact row with tooltips and screen-reader labels', () => {
+            const select = mount('multiple display="prefix" value="fire water"', elementChoices());
+            const items = prefixItems(select);
+            const firstCopy = items[0].querySelector('[data-slot="prefix"]');
+
+            expect(select.display).toBe('prefix');
+            expect(items.length).toBe(2);
+            expect(items.map(item => item.title)).toEqual(['Fire', 'Water']);
+            expect(items.map(item => item.textContent)).toEqual(['F', 'W']);
+            expect(items.every(item => item.getAttribute('aria-hidden') === 'true')).toBeTrue();
+            expect(firstCopy.id).toBe('');
+            expect(firstCopy.getAttribute('aria-hidden')).toBe('true');
+            expect(srSummary(select).textContent).toBe('Fire, Water');
+        });
+
+        it('falls back to the label when a selected option has no prefix', () => {
+            const select = mount('multiple display="prefix" value="fire plain"', elementChoices());
+            const items = prefixItems(select);
+
+            expect(items.length).toBe(2);
+            expect(items[0].title).toBe('Fire');
+            expect(items[0].textContent).toBe('F');
+            expect(items[1].title).toBe('');
+            expect(items[1].textContent).toBe('Plain');
+            expect(srSummary(select).textContent).toBe('Fire, Plain');
+        });
+
+        it('preserves placeholder when empty and clears back to placeholder', () => {
+            const select = mount(
+                'multiple display="prefix" clearable placeholder="Pick elements"',
+                elementChoices()
+            );
+            const display = select.querySelector('.ltc-select-display');
+
+            expect(display.hasAttribute('data-placeholder')).toBeTrue();
+            expect(display.textContent).toBe('Pick elements');
+            expect(prefixItems(select)).toEqual([]);
+
+            select.value = ['fire', 'water'];
+            expect(display.hasAttribute('data-placeholder')).toBeFalse();
+            expect(prefixItems(select).length).toBe(2);
+
+            select.querySelector('.ltc-select-clear').click();
+            expect(select.value).toEqual([]);
+            expect(display.hasAttribute('data-placeholder')).toBeTrue();
+            expect(display.textContent).toBe('Pick elements');
+        });
+
+        it('respects maxOptionsVisible with an overflow indicator and 0 for unlimited', () => {
+            const select = mount(
+                'multiple display="prefix" max-options-visible="2" value="fire water earth"',
+                elementChoices()
+            );
+            const overflow = () => select.querySelector('.ltc-select-display > .ltc-select-overflow');
+
+            expect(prefixItems(select).length).toBe(2);
+            expect(overflow().textContent).toBe('+1');
+            expect(overflow().getAttribute('aria-hidden')).toBe('true');
+            expect(srSummary(select).textContent).toBe('Fire, Water, Earth');
+
+            select.maxOptionsVisible = 0;
+            expect(prefixItems(select).length).toBe(3);
+            expect(overflow()).toBeNull();
+        });
+
+        it('works in single select and menu mode and updates when display changes', () => {
+            const single = mount('display="prefix" value="fire"', elementChoices());
+            expect(prefixItems(single).map(item => item.title)).toEqual(['Fire']);
+            expect(srSummary(single).textContent).toBe('Fire');
+
+            single.display = 'default';
+            expect(prefixItems(single)).toEqual([]);
+            expect(displayText(single)).toBe('FFire');
+
+            const menu = mount('multiple display="prefix" value="dark light"', `
+                <ltc-menu-item type="checkbox" value="dark">
+                    <i data-slot="prefix">D</i>Dark
+                </ltc-menu-item>
+                <ltc-menu-item type="checkbox" value="light">
+                    <i data-slot="prefix">L</i>Light
+                </ltc-menu-item>`);
+            expect(prefixItems(menu).map(item => item.title)).toEqual(['Dark', 'Light']);
+            expect(srSummary(menu).textContent).toBe('Dark, Light');
+        });
+
+        it('applies display set before connecting', () => {
+            const select = document.createElement('ltc-select');
+            select.multiple = true;
+            select.display = 'prefix';
+            select.value = ['fire', 'water'];
+            select.innerHTML = elementChoices();
+            const host = document.createElement('div');
+            host.append(select);
+            document.body.append(host);
+            hosts.push(host);
+
+            expect(prefixItems(select).length).toBe(2);
+            expect(srSummary(select).textContent).toBe('Fire, Water');
+        });
+    });
+
     it('keeps one trigger and list across reconnects', () => {
         const select = mount('value="gold"');
         const parent = select.parentElement;

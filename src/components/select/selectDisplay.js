@@ -57,7 +57,48 @@ function labelNodes(select, [choice]) {
     return [...prefixNodes(select, choice), select.mode.labelOf(choice)];
 }
 
+function createPrefixItem(select, choice) {
+    const document = select.host.ownerDocument;
+    const label = select.mode.labelOf(choice);
+    const prefixes = select.mode.prefixesOf(choice);
+    const item = document.createElement('span');
+    item.className = 'ltc-select-prefix-item';
+    item.setAttribute('aria-hidden', 'true');
+    if (!prefixes.length) {
+        item.textContent = label;
+        return item;
+    }
+    item.title = label;
+    item.append(...prefixes.map(copyPrefix));
+    return item;
+}
+
+function createOverflow(select, hidden) {
+    const overflow = select.host.ownerDocument.createElement('span');
+    overflow.className = 'ltc-select-overflow';
+    overflow.setAttribute('aria-hidden', 'true');
+    overflow.textContent = `+${hidden}`;
+    return overflow;
+}
+
+function createScreenReaderSummary(select, choices) {
+    const summary = select.host.ownerDocument.createElement('span');
+    summary.className = 'ltc-select-sr-only';
+    summary.textContent = choices.map(choice => select.mode.labelOf(choice)).join(', ');
+    return summary;
+}
+
+function prefixDisplayNodes(select, choices) {
+    const limit = visibleCount(select, choices);
+    const items = choices.slice(0, limit).map(choice => createPrefixItem(select, choice));
+    const hidden = choices.length - limit;
+    if (hidden > 0) items.push(createOverflow(select, hidden));
+    items.push(createScreenReaderSummary(select, choices));
+    return items;
+}
+
 const DISPLAYS = [
+    { matches: select => select.display === 'prefix', render: prefixDisplayNodes },
     { matches: select => select.multiple && select.tags, render: tagNodes },
     { matches: select => select.multiple, render: summaryNodes },
     { matches: () => true, render: labelNodes },

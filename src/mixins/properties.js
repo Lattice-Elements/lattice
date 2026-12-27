@@ -118,6 +118,7 @@ export const Resize = Attribute('resize', fallback('vertical'));
 export const Rows = ControlProperty('rows', replaceNullish(4));
 export const SelectPlaceholder = Attribute('placeholder');
 export const SelectAdded = Attribute('selectAdded', attributePresence, 'select-added');
+export const SelectDisplay = Attribute('display', fallback('default'));
 export const Selected = Attribute('selected', attributePresence);
 export const SelectionMode = Attribute(
     'selectionMode',

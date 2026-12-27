@@ -42,6 +42,10 @@ import SelectPresenter from './SelectPresenter.js';
  * the rest are summarized as "+N". Use 0 to show all of them.
  * @prop {boolean} [tags=false] - With `multiple`, shows the selected labels as
  * removable `ltc-tag` elements that wrap onto more lines.
+ * @prop {string} [display=default] - How selected choices are shown in the control.
+ * With `prefix`, shows each selected choice's `prefix` in a compact single-line row,
+ * falling back to its label when it has no prefix.
+ * @values display: default, prefix
  * @prop {boolean} [clearable=false] - Adds a button that clears the value.
  * @prop {boolean} [disabled=false] - Disables the select.
  * @prop {boolean} [required=false] - Requires a value before the form can be submitted.

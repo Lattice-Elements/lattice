@@ -129,6 +129,18 @@
                 inline-size: auto;
             }
 
+            > .ltc-select-sr-only {
+                position: absolute;
+                inline-size: 1px;
+                block-size: 1px;
+                margin: -1px;
+                padding: 0;
+                border: none;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+
             &[data-placeholder] {
                 color: var(--ltc-color-neutral-600);
             }
@@ -156,7 +168,7 @@
         }
     }
 
-    &[multiple][tags] > .ltc-select-combobox {
+    &[multiple][tags]:not([display="prefix"]) > .ltc-select-combobox {
         height: auto;
         min-height: var(--ltc-select-height);
         padding-block: var(--ltc-spacing-3x-small);
@@ -172,6 +184,31 @@
             gap: var(--ltc-spacing-3x-small);
             height: auto;
             white-space: normal;
+        }
+    }
+
+    &[display="prefix"] > .ltc-select-combobox > .ltc-select-display:not([data-placeholder]) {
+        display: flex;
+        align-items: center;
+        align-self: center;
+        gap: var(--ltc-spacing-2x-small);
+
+        > .ltc-select-prefix-item {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--ltc-spacing-3x-small);
+
+            > img[data-slot="prefix"] {
+                block-size: 1.25em;
+                inline-size: auto;
+            }
+        }
+
+        > .ltc-select-overflow {
+            flex: none;
+            font-size: var(--ltc-font-size-small);
+            color: var(--ltc-color-neutral-600);
         }
     }
 
