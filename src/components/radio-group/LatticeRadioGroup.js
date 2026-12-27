@@ -8,6 +8,9 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  * @description Radio groups let users choose one value from a set of `ltc-radio`
  * choices. The radios wrap native inputs that share one name, so arrow keys, form
  * submission, and validation work like native radios.
+ * @accessibility Sets `role="radiogroup"` linked to its label via `aria-labelledby` and
+ * to `help-text` via `aria-describedby`. Native radio inputs handle `Arrow` key movement,
+ * `Space` selection, and form validation. Provide a `label` attribute or `label` slot.
  *
  * @slot label - The group's label. Alternatively, use the `label` attribute.
  * @default-slot body - The `ltc-radio` choices.

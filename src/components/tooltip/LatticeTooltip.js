@@ -11,6 +11,10 @@ import TooltipPresenter from './TooltipPresenter.js';
  * Opening and closing emit ltc-show and ltc-hide. Adjust the hover timing with
  * --ltc-tooltip-show-delay and --ltc-tooltip-hide-delay, and the appearance with
  * --ltc-tooltip-max-width, --ltc-tooltip-background, and --ltc-tooltip-arrow-size.
+ * @accessibility Follows the WAI-ARIA Tooltip pattern. Assigns `role="tooltip"` to the
+ * popup text, links the trigger element via `aria-describedby`, opens on both hover and
+ * keyboard focus, and dismisses on `Escape`. Place tooltips on focusable controls and
+ * avoid putting interactive elements inside tooltip content.
  *
  * @default-slot body - The tooltip's target element. Only the first element is used.
  * @slot content - Rich content for the tooltip. Overrides the content attribute.

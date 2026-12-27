@@ -91,10 +91,16 @@ function renderMethods(methods) {
         .join('\n');
 }
 
+function renderAccessibility(accessibility) {
+    if (!accessibility) return '';
+    return ['## Accessibility', '', accessibility].join('\n');
+}
+
 export function renderComponentMarkdown(component) {
     return [
         renderHeader(component),
         renderExample(component.examples),
+        renderAccessibility(component.accessibility),
         renderSlots(component.slots),
         renderProperties(component.properties),
         renderEvents(component.events),

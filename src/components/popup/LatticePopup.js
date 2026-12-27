@@ -9,6 +9,10 @@ import PopupPresenter from './PopupPresenter.js';
  * stacking contexts never clip or cover it. When its content is taller than the space
  * available, it scrolls with the mouse wheel and with arrow buttons at its edges. While
  * its anchor is scrolled out of view, the popup is hidden.
+ * @accessibility Low-level positioning primitive with no imposed ARIA role. Its scroll
+ * buttons and hover bridge are marked `aria-hidden="true"`. Higher-level widgets
+ * (`ltc-dropdown`, `ltc-select`, `ltc-tooltip`) layer the appropriate roles and focus
+ * management on top of it.
  *
  * @default-slot body - The popup's content.
  * @slot anchor - The element the popup is anchored to. If the anchor lives outside the

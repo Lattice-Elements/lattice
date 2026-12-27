@@ -13,6 +13,11 @@ import TreePresenter from './TreePresenter.js';
  * Space selects the focused item. The selection is the selected items in document
  * order, and every change to it emits ltc-selection-change whose detail.source is
  * pointer, keyboard, or api.
+ * @accessibility Follows the WAI-ARIA Tree View pattern with `role="tree"`,
+ * `aria-multiselectable` in `multiple` mode, and roving `tabindex`. Supports `ArrowUp`,
+ * `ArrowDown`, `ArrowRight`, `ArrowLeft` (RTL-aware), `Home`, `End`, `Enter`, `Space`,
+ * and typeahead search. Give the tree an accessible name via `aria-label` or
+ * `aria-labelledby`.
  *
  * @default-slot body - The tree's content.
  *

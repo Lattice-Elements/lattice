@@ -6,6 +6,10 @@ import TabPresenter from './TabPresenter.js';
  * @tag ltc-tab
  * @description Tabs are the choices inside `ltc-tabs`. Their value is what the tabs
  * publish when the tab is chosen.
+ * @accessibility Exposes `role="tab"` with `aria-selected`, `aria-disabled`, and
+ * `aria-controls` managed by `ltc-tabs`. For closable tabs, the close icon is marked
+ * `aria-hidden="true"` to avoid nested interactive controls inside `role="tab"`; keyboard
+ * users close the focused tab with `Delete`.
  *
  * @default-slot body - The tab's label.
  *

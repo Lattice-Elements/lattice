@@ -13,6 +13,12 @@
     "group": "Guide"
   },
   {
+    "slug": "accessibility",
+    "title": "Accessibility",
+    "description": "WAI-ARIA 1.2 patterns, automated axe-core testing, keyboard contracts, and author responsibilities.",
+    "group": "Guide"
+  },
+  {
     "slug": "with-frameworks",
     "title": "Using with Frameworks",
     "description": "Use Lattice custom elements with React, Vue, Svelte, and Angular, including TypeScript and editor setup.",

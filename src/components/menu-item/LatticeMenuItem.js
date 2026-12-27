@@ -9,6 +9,9 @@ import LatticePopup from '../popup/LatticePopup.js';
  * @tag ltc-menu-item
  * @description Menu items represent a single action or choice inside a menu. Options,
  * the choices inside a select, share their layout and slots and are documented below.
+ * @accessibility Exposes `role="menuitem"`, `menuitemcheckbox`, or `menuitemradio`
+ * according to `type`, maintaining `aria-checked`, `aria-disabled`, `aria-busy` while
+ * loading, and `aria-haspopup="menu"` / `aria-expanded` when a submenu is present.
  *
  * @slot prefix - Content rendered before the item's label.
  * @default-slot body - The item's label.

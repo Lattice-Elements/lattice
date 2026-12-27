@@ -19,6 +19,7 @@ const PROP_NAME_PATTERN = /^[\w-]+$/;
 const NAME_TAG_PATTERN = /^@name\s+(.+)$/;
 const TAG_TAG_PATTERN = /^@tag\s+(\S+)$/;
 const DESCRIPTION_TAG_PATTERN = /^@description\s+(.+)$/;
+const ACCESSIBILITY_TAG_PATTERN = /^@accessibility\s+(.+)$/;
 const SLOT_TAG_PATTERN = /^@(default-)?slot\s+([\w-]+)\s+-\s+(.+)$/;
 const PROP_TAG_PATTERN = /^@prop\s+\{([^}]+)}\s+(\S+)\s+-\s+(.+)$/;
 const VALUES_TAG_PATTERN = /^@values\s+([\w-]+)\s*:\s*(.+)$/;
@@ -42,6 +43,9 @@ const Strategies = [
     }),
     tagStrategy(DESCRIPTION_TAG_PATTERN, (doc, match) => {
         doc.description = match[1];
+    }),
+    tagStrategy(ACCESSIBILITY_TAG_PATTERN, (doc, match) => {
+        doc.accessibility = match[1];
     }),
     tagStrategy(SLOT_TAG_PATTERN, (doc, match) => {
         doc.slots.push({

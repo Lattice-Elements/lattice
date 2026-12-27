@@ -5,6 +5,9 @@ import ViewPresenter from './ViewPresenter.js';
  * @name View
  * @tag ltc-view
  * @description Content which can be lazily rendered.
+ * @accessibility Inactive views are hidden from both visual rendering and assistive
+ * technology. When controlled by `ltc-tabs` via `ltc-router`, active and inactive views
+ * receive `role="tabpanel"` and `aria-labelledby` automatically.
  *
  * @prop {boolean} [active=false] - Corresponds to the view's display state.
  * @prop {string|null} value - The value for the view, used to work with a parent

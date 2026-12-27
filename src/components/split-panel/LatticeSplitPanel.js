@@ -10,6 +10,11 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * element. Hide a panel with the hidden attribute to let the other fill the split panel;
  * the divider position is kept for when it returns. Every change to the position emits
  * ltc-reposition whose detail.source is pointer, keyboard, resize, or api.
+ * @accessibility Follows the WAI-ARIA Window Splitter pattern. The divider exposes
+ * `role="separator"`, `tabindex="0"` (removed when disabled), `aria-valuemin="0"`,
+ * `aria-valuemax="100"`, `aria-valuenow`, `aria-orientation`, `aria-controls` pointing to
+ * the primary panel, and a localized `aria-label`. Supports arrow keys (`Shift` for 10%
+ * steps), `Home`, `End`, and `Enter` to collapse or restore.
  *
  * @slot start - The start panel. Use one element.
  * @slot end - The end panel. Use one element.

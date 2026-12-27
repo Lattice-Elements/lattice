@@ -8,6 +8,9 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @tag ltc-tag
  * @description Tags label items, such as keywords or selected values. A removable tag
  * shows a remove button.
+ * @accessibility Static tags render inline text. Removable tags include a native
+ * `<button>` with a localized remove label (`aria-label`) that can be activated with
+ * `Enter` or `Space`.
  *
  * @slot prefix - An icon, image, or icon button before the label.
  * @default-slot body - The tag's label.

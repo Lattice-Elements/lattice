@@ -15,6 +15,12 @@ import SelectPresenter from './SelectPresenter.js';
  * preceded by a copy of the item's prefix unless the select has its own.
  * To build a label from other elements, wrap the select in a native label element;
  * keep buttons and links outside it.
+ * @accessibility Follows the WAI-ARIA Combobox pattern with `ltc-option` children
+ * (`role="combobox"`, `aria-haspopup="listbox"`, `aria-controls`,
+ * `aria-activedescendant`, `aria-multiselectable`) and the Menu Button pattern with
+ * `ltc-menu-item` children (`role="button"`, `aria-haspopup="menu"`, naming both label
+ * and selected value). Supports `ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Space`,
+ * `Escape`, and typeahead. Always provide a `label` or wrapping `<label>`.
  *
  * @slot label - The select's label. Use the label attribute for plain text.
  * @slot prefix - Content displayed inside the select before its value.

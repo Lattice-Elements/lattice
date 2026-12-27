@@ -7,6 +7,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @description Visually hidden content stays available to assistive technology without
  * being shown on the screen. It becomes visible while something inside it has focus, so
  * it also works for skip links.
+ * @accessibility Keeps text in the accessibility tree while clipping it visually until
+ * focus enters. Use it for skip links, screen-reader-only labels, and status context.
  *
  * @default-slot body - The content to hide visually.
  */

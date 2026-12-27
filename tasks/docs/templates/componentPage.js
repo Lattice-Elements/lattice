@@ -160,11 +160,18 @@ function renderEvents(events) {
     return `${sectionHeading('events', 'Events')}\n${renderEventsTable(events)}`;
 }
 
+function renderAccessibility(accessibility) {
+    if (!accessibility) return '';
+    const title = sectionHeading('accessibility', 'Accessibility');
+    return `${title}\n<p>${proseHtml(accessibility)}</p>`;
+}
+
 export function renderComponentPage(component) {
     return [
         renderHeader(component),
         renderExamples(component.examples),
         renderPerformance(component),
+        renderAccessibility(component.accessibility),
         renderSlots(component.slots),
         renderProperties(component.properties),
         renderEvents(component.events),

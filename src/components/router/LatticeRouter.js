@@ -9,6 +9,9 @@ import RouterPresenter from './RouterPresenter.js';
  * `publish` key it lists in `subscribe`, such as tabs or a tree, wherever that
  * element sits in the document. Mark an ancestor with `ltc-scope` to keep keys local
  * to a repeated fragment.
+ * @accessibility Neutral view switcher. When subscribed to `ltc-tabs`, its `ltc-view`
+ * children automatically receive `role="tabpanel"` and `aria-labelledby` pointing to
+ * their corresponding tabs.
  *
  * @prop {string|null} value - The value of the view to show. Defaults to the first view.
  * @prop {string|null} [transition=none] - The transition to use when the view changes.

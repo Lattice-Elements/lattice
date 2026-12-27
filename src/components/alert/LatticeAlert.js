@@ -5,6 +5,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @name Alert
  * @tag ltc-alert
  * @description Alerts display important messages inline.
+ * @accessibility Sets `role="alert"` on the host so assistive technology announces open
+ * messages. Closable alerts include a localized close button, and timed alerts pause
+ * auto-hide on both pointer hover and keyboard focus.
  *
  * @default-slot body - The alert's content.
  * @slot icon - An icon to show in the alert. Works best with `<ltc-icon>`.

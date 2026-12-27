@@ -12,6 +12,11 @@ import TabsPresenter from './TabsPresenter.js';
  * button, or Delete on the focused tab, removes the tab: the tabs choose the next
  * enabled tab if it was chosen, and routers remove its view. When a tab bar
  * overflows, hovering the arrows at its edges scrolls it.
+ * @accessibility Follows the WAI-ARIA Tabs pattern with `role="tablist"`,
+ * `aria-orientation`, and roving `tabindex`. Links tabs to subscribed `ltc-view` panels
+ * via `aria-controls` and `aria-labelledby`. Supports arrow keys (respecting orientation
+ * and RTL), `Home`, `End`, `Enter`/`Space` in manual activation mode, and `Delete` on
+ * closable tabs. Keep action buttons outside `ltc-tabs` so `tablist` contains only tabs.
  *
  * @default-slot body - The `ltc-tab` choices, plus any other content for the tab bar.
  *

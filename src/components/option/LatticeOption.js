@@ -7,6 +7,8 @@ import OptionPresenter from './OptionPresenter.js';
  * @description Options are the choices inside a select. They share their layout,
  * slots, and behavior with menu items, but are announced as options and use
  * `selected` instead of `checked`.
+ * @accessibility Exposes `role="option"` and maintains `aria-selected` and
+ * `aria-disabled` inside its parent `ltc-select` listbox.
  *
  * @slot prefix - Content rendered before the option's label.
  * @default-slot body - The option's label.

@@ -8,6 +8,9 @@ import RadioPresenter from './RadioPresenter.js';
  * radio input, so radios that share a name also work without a group. Set
  * `variant="button"` to draw the radio as a button; adjacent button radios join into
  * a segmented row.
+ * @accessibility Wraps a native `<input type="radio">` inside a `<label>` so screen
+ * readers announce the option name, checked state, position in set, and disabled state
+ * natively.
  *
  * @slot prefix - Content displayed before the label.
  * @default-slot body - The radio's label.

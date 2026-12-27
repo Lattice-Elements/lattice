@@ -5,6 +5,9 @@ import CardPresenter from './CardPresenter.js';
  * @name Card
  * @tag ltc-card
  * @description Cards group related content and actions in a contained surface.
+ * @accessibility Neutral container with no forced landmark role. Use semantic headings
+ * (`<h2>`, `<h3>`) inside the `header` slot to preserve document outline order, and give
+ * decorative images in `media` an empty `alt=""`.
  *
  * @slot media - Decorative media rendered above the card's content.
  * @slot header - Content rendered in the card's header area.

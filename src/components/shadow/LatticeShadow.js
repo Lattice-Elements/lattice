@@ -9,6 +9,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * root, and `--ltc-*` theme tokens inherit across the boundary. Prefer CSS `@layer`
  * ordering for apps where you control the stylesheet, since page utilities cannot style
  * inside `ltc-shadow` and outer `<form>` elements do not collect inputs inside it.
+ * @accessibility Projects template content into an open shadow root so assistive
+ * technology traverses it normally. Keep ID-based ARIA relationships (`aria-labelledby`,
+ * `aria-describedby`, `aria-controls`) within the same shadow root.
  */
 export default class LatticeShadow extends LatticeComponent {
     static defaultTagName = 'ltc-shadow';

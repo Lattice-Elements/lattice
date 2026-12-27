@@ -1,0 +1,110 @@
+<header class="page-heading">
+    <h1>Accessibility</h1>
+    <p class="component-description">How Lattice implements WAI-ARIA 1.2 and WCAG 2.1 AA across its components and documentation, what is verified automatically, and what remains the application author's responsibility.</p>
+</header>
+
+<h2 id="approach">Approach</h2>
+<p>Lattice builds accessibility into the DOM structure of each component rather than bolting it on afterward:</p>
+<ul>
+    <li><strong>Native HTML controls first.</strong> Buttons, inputs, textareas, checkboxes, radios, range sliders, details disclosures, and modal dialogs wrap real native elements (<code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>) in light DOM so browser keyboard behavior, form association, validation, and screen-reader announcements work out of the box.</li>
+    <li><strong>WAI-ARIA Authoring Practices for composite widgets.</strong> Widgets without a native equivalent—menus, dropdowns, selects, tabs, trees, split panels, progress bars, alerts, and tooltips—implement the corresponding W3C WAI-ARIA Authoring Practices Guide (APG) roles, states, roving <code>tabindex</code>, and keyboard interactions.</li>
+    <li><strong>Light DOM relationships.</strong> Because components render in light DOM, standard <code>id</code> references (<code>aria-labelledby</code>, <code>aria-describedby</code>, <code>aria-controls</code>, <code>&lt;label for&gt;</code>) work across component boundaries without shadow-DOM ID isolation workarounds.</li>
+    <li><strong>Reduced motion.</strong> Animations and transitions honor <code>prefers-reduced-motion: reduce</code>.</li>
+</ul>
+
+<h2 id="automated-verification">Automated Verification</h2>
+<p>Accessibility regressions are caught automatically on every test run using <a href="https://github.com/dequelabs/axe-core" rel="noopener noreferrer">axe-core</a> against WCAG 2.0/2.1 A &amp; AA and WAI-ARIA best-practice rules:</p>
+<ul>
+    <li><strong>Component suite (<code>npm test</code>):</strong> Every one of the 34 components is mounted in real Chromium DOM across its interactive states (default, open, closed, disabled, loading, checked, indeterminate, switch, closable, single/multiple/menu select, modal/contained drawer) and audited with axe-core alongside unit assertions for roles, states, roving focus, and keyboard navigation.</li>
+    <li><strong>Documentation site (<code>npm run test:docs</code>):</strong> Every generated HTML page on this documentation site—including live component previews, code blocks, tables, navigation, and both dark and light themes—is audited with axe-core for zero violations, including color contrast and link distinguishability.</li>
+</ul>
+
+<h2 id="composite-widgets">Composite Widget Reference</h2>
+<p>Each component page includes its own <strong>Accessibility</strong> section. The table below summarizes the WAI-ARIA patterns and keyboard contracts for Lattice's composite widgets:</p>
+<div class="table-scroll" tabindex="0">
+<table>
+    <thead>
+        <tr>
+            <th>Component</th>
+            <th>WAI-ARIA Pattern &amp; Roles</th>
+            <th>Keyboard Interaction</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><a href="./alert.html"><code>ltc-alert</code></a></td>
+            <td>Alert (<code>role="alert"</code>), localized close button</td>
+            <td><code>Enter</code> / <code>Space</code> on close button; focus pauses auto-hide</td>
+        </tr>
+        <tr>
+            <td><a href="./details.html"><code>ltc-details</code></a></td>
+            <td>Disclosure (native <code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code>, <code>aria-disabled</code>)</td>
+            <td><code>Enter</code> / <code>Space</code> toggles open state</td>
+        </tr>
+        <tr>
+            <td><a href="./dialog.html"><code>ltc-dialog</code></a></td>
+            <td>Modal Dialog (native <code>&lt;dialog&gt;</code>, <code>aria-labelledby</code> / <code>aria-label</code>)</td>
+            <td>Focus trapped via <code>showModal()</code>; <code>Escape</code> requests close and restores focus</td>
+        </tr>
+        <tr>
+            <td><a href="./drawer.html"><code>ltc-drawer</code></a></td>
+            <td>Dialog (modal via <code>showModal()</code> or non-modal <code>contained</code>)</td>
+            <td><code>Escape</code> requests close; modal mode traps and restores focus</td>
+        </tr>
+        <tr>
+            <td><a href="./dropdown.html"><code>ltc-dropdown</code></a></td>
+            <td>Menu Button (<code>aria-haspopup</code>, <code>aria-expanded</code> on trigger)</td>
+            <td><code>ArrowDown</code>, <code>ArrowUp</code>, <code>Enter</code>, <code>Space</code> open; <code>Escape</code> closes and restores focus</td>
+        </tr>
+        <tr>
+            <td><a href="./menu.html"><code>ltc-menu</code></a></td>
+            <td>Menu (<code>role="menu"</code>, <code>menuitem</code>, <code>menuitemcheckbox</code>, <code>menuitemradio</code>)</td>
+            <td><code>ArrowUp</code>, <code>ArrowDown</code>, <code>Home</code>, <code>End</code>, <code>ArrowRight</code>/<code>ArrowLeft</code> submenus, typeahead, <code>Enter</code>/<code>Space</code></td>
+        </tr>
+        <tr>
+            <td><a href="./progress-bar.html"><code>ltc-progress-bar</code></a></td>
+            <td>Progressbar (<code>role="progressbar"</code>, <code>aria-valuemin</code>/<code>max</code>/<code>now</code>, <code>aria-label</code>)</td>
+            <td>Read-only status indicator</td>
+        </tr>
+        <tr>
+            <td><a href="./radio-group.html"><code>ltc-radio-group</code></a></td>
+            <td>Radio Group (<code>role="radiogroup"</code>, <code>aria-labelledby</code>, native radios)</td>
+            <td>Arrow keys move and select; <code>Space</code> selects</td>
+        </tr>
+        <tr>
+            <td><a href="./select.html"><code>ltc-select</code></a></td>
+            <td>Combobox (<code>role="combobox"</code> + <code>listbox</code> + <code>option</code>) or Menu Button (with <code>ltc-menu-item</code>)</td>
+            <td><code>ArrowDown</code>, <code>ArrowUp</code>, <code>Home</code>, <code>End</code>, <code>Enter</code>, <code>Space</code>, <code>Escape</code>, typeahead</td>
+        </tr>
+        <tr>
+            <td><a href="./split-panel.html"><code>ltc-split-panel</code></a></td>
+            <td>Window Splitter (<code>role="separator"</code>, <code>aria-valuenow</code>, <code>aria-orientation</code>, <code>aria-controls</code>)</td>
+            <td>Arrow keys (<code>Shift</code> for 10% steps), <code>Home</code>, <code>End</code>, <code>Enter</code> collapse/restore</td>
+        </tr>
+        <tr>
+            <td><a href="./tabs.html"><code>ltc-tabs</code></a></td>
+            <td>Tabs (<code>role="tablist"</code>, <code>role="tab"</code>, <code>role="tabpanel"</code>, roving <code>tabindex</code>)</td>
+            <td>Arrow keys (orientation &amp; RTL aware), <code>Home</code>, <code>End</code>, <code>Enter</code>/<code>Space</code> (manual), <code>Delete</code> (closable)</td>
+        </tr>
+        <tr>
+            <td><a href="./tooltip.html"><code>ltc-tooltip</code></a></td>
+            <td>Tooltip (<code>role="tooltip"</code>, <code>aria-describedby</code> on trigger)</td>
+            <td>Opens on focus/hover; <code>Escape</code> dismisses</td>
+        </tr>
+        <tr>
+            <td><a href="./tree.html"><code>ltc-tree</code></a></td>
+            <td>Tree View (<code>role="tree"</code>, <code>role="treeitem"</code>, <code>role="group"</code>, <code>aria-expanded</code>, <code>aria-selected</code>)</td>
+            <td><code>ArrowUp</code>, <code>ArrowDown</code>, <code>ArrowRight</code>, <code>ArrowLeft</code> (RTL aware), <code>Home</code>, <code>End</code>, <code>Enter</code>/<code>Space</code>, typeahead</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<h2 id="author-responsibilities">Author Responsibilities</h2>
+<p>Components provide roles, states, and keyboard mechanics, while application authors remain responsible for page-level semantics and labels:</p>
+<ul>
+    <li><strong>Accessible names:</strong> Provide <code>label</code> on form controls, dialogs, and drawers; provide <code>aria-label</code> (or <code>&lt;ltc-visually-hidden&gt;</code> text) on icon-only buttons; provide <code>aria-label</code> or <code>aria-labelledby</code> on <code>ltc-tree</code> and standalone landmarks.</li>
+    <li><strong>Valid children:</strong> Place action buttons beside <code>ltc-tabs</code> rather than inside it so <code>role="tablist"</code> contains only <code>role="tab"</code> children.</li>
+    <li><strong>Color contrast:</strong> Default Lattice light and dark theme tokens meet WCAG 2.1 AA contrast ratios. When overriding <code>--ltc-color-*</code> tokens, verify foreground/background contrast meets at least 4.5:1 for normal text and 3:1 for large text and UI components.</li>
+    <li><strong>Landmarks and headings:</strong> Structure your application with one <code>&lt;main&gt;</code> landmark, a skip link (<code>&lt;ltc-visually-hidden&gt;</code> works well for this), and sequential heading levels.</li>
+</ul>

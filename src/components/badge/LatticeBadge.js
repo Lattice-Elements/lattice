@@ -5,6 +5,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @name Badge
  * @tag ltc-badge
  * @description Badges are used to draw attention and display statuses or counts.
+ * @accessibility Renders inline text without an implicit live region. When a badge
+ * represents a count or status next to an icon or label, pair it with visible context or
+ * `<ltc-visually-hidden>` text so screen readers announce its meaning.
  *
  * @default-slot body - The badge's content.
  *

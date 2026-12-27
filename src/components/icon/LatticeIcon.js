@@ -5,6 +5,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @name Icon
  * @tag ltc-icon
  * @description Icons render an SVG symbol from a registered icon library or from a URL.
+ * @accessibility Decorative by default; add `aria-hidden="true"` when adjacent to text.
+ * If an icon conveys meaning on its own without text, give it `role="img"` and an
+ * `aria-label`, or place it inside a labeled button.
  *
  * @prop {string} [library=default] - The icon library to resolve the icon from.
  * @prop {string|null} name - The name of the icon within the library.
