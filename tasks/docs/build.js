@@ -11,12 +11,12 @@
  *   5. Wraps the result in docs/_layout.html with navigation.
  *
  * Afterwards it bundles the client-side highlighter and docs chrome
- * script, copies the highlight.js theme and license, and keeps a
- * deployable copy of the component library inside build/docs/assets,
- * since GitHub Pages cannot serve the sibling dist/ directory.
+ * script, copies static assets (see ./assets.js), and keeps a deployable
+ * copy of the component library inside build/docs/assets, since GitHub
+ * Pages cannot serve the sibling dist/ directory.
  */
 
-import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import hljs from 'highlight.js/lib/core';
@@ -29,6 +29,7 @@ import json from 'highlight.js/lib/languages/json';
 
 import { build } from '../build.js';
 import { textAssetLoaders } from '../esbuild.js';
+import { copyStaticAssets } from './assets.js';
 import { renderBundleSizesHtml } from './bundleSizes.js';
 import { loadComponentPages } from './components.js';
 import { buildLlmsDocs } from './llms.js';
@@ -49,8 +50,6 @@ const PAGE_FRAGMENT_PATH = (slug) => `docs/_pages/${slug}.html`;
 const OUTPUT_PAGE_PATH = (slug) => `build/docs/${slug}.html`;
 
 const OUTPUT_DIR = 'build/docs';
-const NOJEKYLL_SOURCE = 'docs/.nojekyll';
-const NOJEKYLL_DEST = 'build/docs/.nojekyll';
 
 const HIGHLIGHT_ENTRYPOINT = 'docs/_scripts/highlight.js';
 const HIGHLIGHT_OUTFILE = 'build/docs/assets/highlight.js';
@@ -58,18 +57,9 @@ const DOCS_SCRIPT_ENTRYPOINT = 'docs/_scripts/docs.js';
 const DOCS_SCRIPT_OUTFILE = 'build/docs/assets/docs.js';
 const CAPACITY_SCRIPT_ENTRYPOINT = 'docs/_scripts/capacity.js';
 const CAPACITY_SCRIPT_OUTFILE = 'build/docs/assets/capacity.js';
-const CAPACITY_RESULTS_SOURCE = 'docs/_data/capacity-results.json';
-const CAPACITY_RESULTS_DEST = 'build/docs/assets/capacity-results.json';
-const HIGHLIGHT_LICENSE_SOURCE = 'node_modules/highlight.js/LICENSE';
-const HIGHLIGHT_LICENSE_DEST = 'build/docs/assets/highlightjs-LICENSE.txt';
-const HIGHLIGHT_THEMES = ['github-dark', 'github'];
-const DOCS_STYLESHEET_SOURCE = 'docs/_styles/docs.css';
-const DOCS_STYLESHEET_DEST = 'build/docs/assets/docs.css';
 const COMPONENT_SNAPSHOT_OUTDIR = 'build/docs/assets/components';
 const COMPONENTS_SCRIPT_ENTRYPOINT = 'docs/_scripts/components.js';
 const COMPONENTS_SCRIPT_OUTFILE = 'build/docs/assets/lattice.js';
-const ICONS_SOURCE = 'node_modules/lucide-static/icons';
-const ICONS_DEST = 'build/docs/assets/icons';
 
 const HEADING_PATTERN = /<h([123])\s+id="([^"]+)">([^<]+)<\/h[123]>/g;
 const CODE_BLOCK_PATTERN = new RegExp(
@@ -284,41 +274,6 @@ async function bundleComponentsScript() {
     });
 }
 
-async function copyIcons() {
-    await rm(ICONS_DEST, { recursive: true, force: true });
-    await cp(ICONS_SOURCE, ICONS_DEST, { recursive: true });
-}
-
-async function copyCapacityResults() {
-    await rm(CAPACITY_RESULTS_DEST, { force: true });
-    try {
-        await copyFile(CAPACITY_RESULTS_SOURCE, CAPACITY_RESULTS_DEST);
-    } catch (error) {
-        if (error.code !== 'ENOENT') throw error;
-        console.warn(`[docs] ${CAPACITY_RESULTS_SOURCE} is missing; `
-            + 'benchmark charts will be unavailable');
-    }
-}
-
-async function copyHighlightLicense() {
-    await copyFile(HIGHLIGHT_LICENSE_SOURCE, HIGHLIGHT_LICENSE_DEST);
-}
-
-async function copyHighlightThemes() {
-    await Promise.all(HIGHLIGHT_THEMES.map(theme => copyFile(
-        `node_modules/highlight.js/styles/${theme}.css`,
-        `build/docs/assets/highlightjs-${theme}.css`,
-    )));
-}
-
-async function copyDocsStylesheet() {
-    await copyFile(DOCS_STYLESHEET_SOURCE, DOCS_STYLESHEET_DEST);
-}
-
-async function copyNoJekyll() {
-    await copyFile(NOJEKYLL_SOURCE, NOJEKYLL_DEST);
-}
-
 async function snapshotComponentsForPages() {
     await build({ outdir: COMPONENT_SNAPSHOT_OUTDIR });
 }
@@ -329,14 +284,9 @@ export async function buildDocs() {
     await bundleHighlightScript();
     await bundleDocsScript();
     await bundleCapacityScript();
-    await copyCapacityResults();
-    await copyHighlightLicense();
-    await copyHighlightThemes();
-    await copyDocsStylesheet();
-    await copyNoJekyll();
     await snapshotComponentsForPages();
     await bundleComponentsScript();
-    await copyIcons();
+    await copyStaticAssets();
 
     console.log(
         `[docs] generated ${pageCount} HTML pages, ${markdownCount} Markdown pages, `
