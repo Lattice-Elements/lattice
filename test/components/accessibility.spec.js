@@ -351,6 +351,19 @@ describe('Component WAI-ARIA & axe-core accessibility', () => {
         await expectAccessible();
     });
 
+    it('ltc-data-tree passes axe while virtualized, expanded, and selected', async () => {
+        mount('<ltc-data-tree aria-label="Files" selection-mode="multiple" style="height: 160px"></ltc-data-tree>');
+        const tree = stage.querySelector('ltc-data-tree');
+        const folders = Array.from({ length: 40 }, (_, index) => ({
+            label: `Folder ${index}`,
+            items: [{ label: `File ${index}` }],
+        }));
+        tree.virtualize({ items: folders, expanded: folder => folder === folders[0] });
+        tree.select([folders[0].items[0], folders[2]]);
+        expect(tree.querySelector('[role="tree"]').getAttribute('aria-multiselectable')).toBe('true');
+        await expectAccessible();
+    });
+
     it('ltc-visually-hidden keeps accessible text while visually hidden', async () => {
         mount('<ltc-button><ltc-icon library="core" name="check"></ltc-icon><ltc-visually-hidden>Confirm</ltc-visually-hidden></ltc-button>');
         await expectAccessible();

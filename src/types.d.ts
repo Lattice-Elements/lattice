@@ -38,6 +38,18 @@ export interface DataTableProvision<Item> {
     overscan?: number;
 }
 
+export interface DataTreeProvision<Item> {
+    items: Items<Item>;
+    key?(item: Item): unknown;
+    children?(item: Item): Iterable<Item> | null | undefined;
+    label?(item: Item): string;
+    expanded?(item: Item): boolean;
+    renderLabel?(label: HTMLElement, item: Item): void;
+    render?(row: HTMLElement, item: Item): void;
+    itemSize?: number;
+    overscan?: number;
+}
+
 export interface VirtualElement {
     getBoundingClientRect(): DOMRect | {
         x: number;
@@ -101,6 +113,11 @@ export type LatticeSelectionChangeEvent = CustomEvent<{
     source: SelectionSource;
 }>;
 
+export type LatticeExpansionEvent = CustomEvent<{
+    items: unknown[];
+    source: SelectionSource;
+} | null>;
+
 export type LatticeSortChangeEvent = CustomEvent<{
     sort: DataTableSortEntry[];
     source: SelectionSource;
@@ -111,10 +128,10 @@ export interface LatticeEventMap {
     'ltc-after-show': CustomEvent<null>;
     'ltc-clear': CustomEvent<null>;
     'ltc-close': LatticeCloseEvent;
-    'ltc-collapse': CustomEvent<null>;
+    'ltc-collapse': LatticeExpansionEvent;
     'ltc-column-resize': LatticeColumnResizeEvent;
     'ltc-error': LatticeErrorEvent;
-    'ltc-expand': CustomEvent<null>;
+    'ltc-expand': LatticeExpansionEvent;
     'ltc-hide': CustomEvent<null>;
     'ltc-load': CustomEvent<null>;
     'ltc-remove': CustomEvent<null>;

@@ -18,7 +18,7 @@ import {
     registerTranslation,
 } from '@lattice-elements/lattice';
 import type {
-    DataTableColumn, DataTableSortEntry, Provision, SnapFunction,
+    DataTableColumn, DataTableSortEntry, DataTreeProvision, Provision, SnapFunction,
 } from '@lattice-elements/lattice';
 
 type Equal<A, B> =
@@ -115,6 +115,30 @@ table.addEventListener('ltc-sort-change', ({ detail }) => {
 });
 table.addEventListener('ltc-column-resize', ({ detail }) => detail.width.toFixed());
 
+interface Folder {
+    path: string;
+    folders: Folder[];
+}
+const folders: Folder[] = [{ path: 'src', folders: [{ path: 'src/core', folders: [] }] }];
+const dataTree = document.createElement('ltc-data-tree');
+const folderProvision: DataTreeProvision<Folder> = {
+    items: folders,
+    key: folder => folder.path,
+    children: folder => folder.folders,
+    label: folder => folder.path,
+    expanded: () => true,
+    renderLabel(label, folder) {
+        label.textContent = folder.path;
+    },
+};
+dataTree.selectionMode = 'leaf';
+dataTree.virtualize(folderProvision);
+dataTree.expand(folders[0]);
+dataTree.collapseAll();
+const folderExpanded: boolean = dataTree.isExpanded(folders[0]);
+dataTree.scrollToItem(folders[0], { align: 'start' });
+dataTree.addEventListener('ltc-expand', ({ detail }) => detail?.items.length);
+
 const snap: SnapFunction = ({ pos, size }) => pos > size / 2 ? size : null;
 document.createElement('ltc-split-panel').snap = snap;
 document.createElement('ltc-tooltip').trigger = 'hover focus';
@@ -141,4 +165,4 @@ register(Note);
 class PlainDivider extends LatticeComponent.present(DividerPresenter) {}
 class PlainButton extends LatticeComponent.present(ButtonPresenterModule) {}
 
-export { PlainButton, PlainDivider, opened };
+export { PlainButton, PlainDivider, folderExpanded, opened };

@@ -1,0 +1,89 @@
+.ltc-data-tree {
+    --ltc-data-tree-indent: 1.5em;
+    --ltc-data-tree-selection-background: var(--ltc-color-neutral-100);
+    --ltc-data-tree-selection-edge: var(--ltc-color-primary-600);
+    --ltc-data-tree-selection-edge-width: 3px;
+
+    display: block;
+    overflow: auto;
+    overflow-anchor: none;
+    line-height: var(--ltc-line-height-dense);
+    color: var(--ltc-color-neutral-700);
+
+    > [role="tree"] {
+        user-select: none;
+        cursor: default;
+
+        > [role="treeitem"] {
+            position: relative;
+            display: flex;
+            align-items: center;
+            box-sizing: border-box;
+            border-inline-start: var(--ltc-data-tree-selection-edge-width) solid transparent;
+            padding-block: 0.3em;
+            padding-inline-start: calc(
+                var(--ltc-data-tree-depth, 0) * var(--ltc-data-tree-indent) + 2em
+            );
+            white-space: nowrap;
+
+            > [data-chevron] {
+                position: absolute;
+                inset-block: 0;
+                inset-inline-start: calc(
+                    var(--ltc-data-tree-depth, 0) * var(--ltc-data-tree-indent)
+                );
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                box-sizing: border-box;
+                inline-size: 2em;
+                block-size: auto;
+                padding-inline: 0.5em;
+                cursor: pointer;
+
+                > svg {
+                    flex-shrink: 0;
+                    transition: transform 0.2s ease-in-out;
+                }
+            }
+
+            &:not([aria-expanded]) > [data-chevron] {
+                visibility: hidden;
+            }
+
+            &[aria-expanded="true"] > [data-chevron] > svg {
+                transform: rotate(90deg);
+            }
+
+            > [data-label] {
+                min-inline-size: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            &:focus {
+                outline: none;
+            }
+
+            &:focus-visible {
+                outline: var(--ltc-focus-ring);
+                outline-offset: calc(-1 * var(--ltc-focus-ring-width));
+            }
+
+            &[aria-selected="true"] {
+                border-inline-start-color: var(--ltc-data-tree-selection-edge);
+                background: var(--ltc-data-tree-selection-background);
+            }
+        }
+
+        > [data-spacer] {
+            display: block;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        > [role="tree"] > [role="treeitem"] > [data-chevron] > svg {
+            transition: none;
+        }
+    }
+}

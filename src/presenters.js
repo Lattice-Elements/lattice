@@ -9,6 +9,9 @@ export { default as CheckboxPresenter } from './components/checkbox/CheckboxPres
 export {
     default as DataTablePresenter
 } from './components/data-table/DataTablePresenter.js';
+export {
+    default as DataTreePresenter
+} from './components/data-tree/DataTreePresenter.js';
 export { default as DetailsPresenter } from './components/details/DetailsPresenter.js';
 export { default as DialogPresenter } from './components/dialog/DialogPresenter.js';
 export { default as DrawerPresenter } from './components/drawer/DrawerPresenter.js';
