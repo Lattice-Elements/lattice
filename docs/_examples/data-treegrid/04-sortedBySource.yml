@@ -1,0 +1,70 @@
+name: Sorting in the Data Source
+description: |-
+  Mark a column `sortedBySource` when your data source sorts it, as a plugin library or
+  a server would. The grid then keeps each branch's children in the order you provide,
+  and listening for `ltc-sort-change` lets you re-sort the source and provide the items
+  again. Columns sorted by source lead the sort, and local columns after them order runs
+  of equal values. Here Form ID and Type come from the source and Name sorts locally, so
+  records of one type are ordered by name.
+source: |-
+  <ltc-data-treegrid class="treegrid-source" aria-label="Records" style="height: 300px;">
+  </ltc-data-treegrid>
+  <p class="treegrid-source-output"></p>
+
+  <script>
+    const sourceGrid = document.querySelector('.treegrid-source');
+    const sourceOutput = document.querySelector('.treegrid-source-output');
+    const sourceTypes = ['WEAP', 'ARMO', 'BOOK', 'SPEL'];
+    const sourceNames = ['Iron', 'Steel', 'Elven', 'Glass', 'Ebony', 'Daedric'];
+    const sourceKeys = { formId: record => record.formId, type: record => record.type };
+    const sourceFiles = Array.from({ length: 4 }, (_, file) => ({
+      formId: file * 0x1000000,
+      type: 'TES4',
+      name: `Module${file + 1}.esp`,
+      items: Array.from({ length: 24 }, (__, record) => ({
+        formId: file * 0x1000000 + 0x800 + ((record * 37) % 96),
+        type: sourceTypes[(record * 5) % sourceTypes.length],
+        name: `${sourceNames[(record * 7) % sourceNames.length]} ${record + 1}`,
+      })),
+    }));
+    let sourceProvisions = 0;
+
+    function sourceCompare(a, b) {
+      return a < b ? -1 : Number(a > b);
+    }
+
+    function sortInSource(records) {
+      const entries = sourceGrid.sort.filter(entry => sourceKeys[entry.column]);
+      return [...records].sort((a, b) => {
+        for (const { column, direction } of entries) {
+          const diff = sourceCompare(sourceKeys[column](a), sourceKeys[column](b));
+          if (diff) return direction === 'ascending' ? diff : -diff;
+        }
+        return 0;
+      });
+    }
+
+    function provideSorted() {
+      sourceProvisions += 1;
+      sourceGrid.virtualize({
+        items: sortInSource(sourceFiles),
+        children: record => record.items && sortInSource(record.items),
+        expanded: file => file === sourceFiles[0],
+      });
+      const sorted = sourceGrid.sort.map(entry => `${entry.column} ${entry.direction}`);
+      sourceOutput.textContent = `Sort: ${sorted.join(', ') || 'none'} (provisions: ${sourceProvisions})`;
+    }
+
+    const hex = value => value.toString(16).toUpperCase().padStart(8, '0');
+    sourceGrid.columns = [
+      { id: 'formId', label: 'Form ID', width: '200px', format: hex, sortedBySource: true },
+      { id: 'type', label: 'Type', width: '110px', sortedBySource: true },
+      { id: 'name', label: 'Name' },
+    ];
+    sourceGrid.sort = [
+      { column: 'type', direction: 'ascending' },
+      { column: 'name', direction: 'ascending' },
+    ];
+    sourceGrid.addEventListener('ltc-sort-change', provideSorted);
+    provideSorted();
+  </script>
