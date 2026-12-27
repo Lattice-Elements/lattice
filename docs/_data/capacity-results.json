@@ -269,46 +269,15 @@
             "passing": {
                 "count": 50000,
                 "samples": 6,
-                "median": 860.2000000011176,
-                "p95": 950.3000000007451,
-                "min": 708.1999999992549,
-                "max": 950.3000000007451,
+                "median": 706.6500000022352,
+                "p95": 792.1999999992549,
+                "min": 583.7000000029802,
+                "max": 792.1999999992549,
                 "phases": {
-                    "constructMs": 25.75,
-                    "connectMs": 239.90000000037253,
-                    "settleMs": 10.650000000372529,
-                    "layoutAndFramesMs": 562.2000000011176
-                },
-                "counts": {
-                    "fixtureRoots": 50000,
-                    "customElements": 50000,
-                    "domElements": 100000
-                }
-            },
-            "failing": null,
-            "historyUsed": true,
-            "resultFile": "benchmark-results/capacity/badge/lattice.json"
-        },
-        {
-            "id": "components/badge/shoelace",
-            "component": "badge",
-            "implementation": "shoelace",
-            "status": "capped",
-            "thresholdMs": 1000,
-            "passingCountLowerBound": 50000,
-            "failingCountUpperBound": null,
-            "passing": {
-                "count": 50000,
-                "samples": 6,
-                "median": 261.09999999962747,
-                "p95": 309.79999999981374,
-                "min": 234.29999999981374,
-                "max": 309.79999999981374,
-                "phases": {
-                    "constructMs": 29.399999999906868,
-                    "connectMs": 14.850000000093132,
-                    "settleMs": 43.049999999813735,
-                    "layoutAndFramesMs": 171.10000000009313
+                    "constructMs": 27.550000000745058,
+                    "connectMs": 145.94999999925494,
+                    "settleMs": 11.700000001117587,
+                    "layoutAndFramesMs": 524.1000000014901
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -317,7 +286,56 @@
                 }
             },
             "failing": null,
-            "historyUsed": true,
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/badge/lattice.json"
+        },
+        {
+            "id": "components/badge/shoelace",
+            "component": "badge",
+            "implementation": "shoelace",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 27968,
+            "failingCountUpperBound": 28196,
+            "passing": {
+                "count": 27968,
+                "samples": 10,
+                "median": 966.8499999996275,
+                "p95": 1195.800000000745,
+                "min": 905.5,
+                "max": 1195.800000000745,
+                "phases": {
+                    "constructMs": 13.650000000372529,
+                    "connectMs": 134.44999999925494,
+                    "settleMs": 235.59999999962747,
+                    "layoutAndFramesMs": 582.3999999985099
+                },
+                "counts": {
+                    "fixtureRoots": 27968,
+                    "customElements": 27968,
+                    "domElements": 27968
+                }
+            },
+            "failing": {
+                "count": 28196,
+                "samples": 7,
+                "median": 1060.2000000029802,
+                "p95": 1113.699999999255,
+                "min": 966.1999999992549,
+                "max": 1113.699999999255,
+                "phases": {
+                    "constructMs": 14.600000001490116,
+                    "connectMs": 149,
+                    "settleMs": 260.3999999985099,
+                    "layoutAndFramesMs": 618.6999999992549
+                },
+                "counts": {
+                    "fixtureRoots": 28196,
+                    "customElements": 28196,
+                    "domElements": 28196
+                }
+            },
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/badge/shoelace.json"
         },
         {

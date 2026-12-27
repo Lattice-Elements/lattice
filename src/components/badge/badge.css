@@ -42,10 +42,6 @@
     }
 }
 
-.ltc-button:has(> button > [data-slot="body"] > .ltc-badge) {
-    position: relative;
-}
-
 .ltc-button > button > [data-slot="body"] > .ltc-badge {
     position: absolute;
     top: 0;

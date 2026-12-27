@@ -6,11 +6,26 @@ function nextFrame() {
     return new Promise(resolve => { requestAnimationFrame(resolve); });
 }
 
+function assertRegisteredCustomElements(id, fragment) {
+    const tags = new Set(
+        [...fragment.querySelectorAll('*')]
+            .map(element => element.localName)
+            .filter(tag => tag.includes('-'))
+    );
+    const missing = [...tags].filter(tag => !customElements.get(tag));
+    assert(
+        !missing.length,
+        `${id} fixture uses unregistered custom elements: ${missing.join(', ')}`
+    );
+}
+
 export function componentCapacity(component, implementation, fixture) {
     const id = `${component}/${implementation}`;
     const template = document.createElement('template');
     template.innerHTML = fixture.markup.trim();
     assert(template.content.childElementCount === 1, `${id} fixture must have one root element`);
+    if (fixture.capacity !== false)
+        assertRegisteredCustomElements(id, template.content);
 
     async function measure(count) {
         assert(Number.isSafeInteger(count) && count > 0, 'Capacity count must be a positive safe integer');

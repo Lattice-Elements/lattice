@@ -152,12 +152,6 @@ npm run bench:capacity -- --filter components/select --samples 20 --ignore-histo
             <td><strong>Lion</strong>: 11,006 (1.3&times;)</td>
             <td>Lattice's tabs fixture composes 6 custom elements (<code>ltc-tabs</code>, 2&times; <code>ltc-tab</code>, <code>ltc-router</code>, 2&times; <code>ltc-view</code>) wired via pub/sub. <code>lion-tabs</code> is a single unstyled host with plain <code>&lt;button&gt;</code> and <code>&lt;section&gt;</code> children.</td>
         </tr>
-        <tr>
-            <td><a href="./badge"><code>ltc-badge</code></a></td>
-            <td>50,000+ (860 ms)</td>
-            <td><strong>Shoelace</strong>: 50,000+ (261 ms)</td>
-            <td>Both reach the 50,000 cap, but Shoelace completes 50,000 badges 3.3&times; faster. <code>ltc-badge</code> wraps its light-DOM children in a slot container during build, while <code>sl-badge</code> uses a minimal shadow template.</td>
-        </tr>
     </tbody>
 </table>
 </div>

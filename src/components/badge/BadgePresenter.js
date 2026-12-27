@@ -13,10 +13,4 @@ export default class BadgePresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-badge';
     static styles = styles;
-
-    get slots() {
-        return {
-            body: () => this.createBodySlot('span')
-        };
-    }
 };

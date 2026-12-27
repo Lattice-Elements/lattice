@@ -24,6 +24,10 @@ export class StatusBadgePresenter extends BadgePresenter.with(StatusProperty) {
         return ['cycle'];
     }
 
+    get managedChildNodes() {
+        return [this.state.dot].filter(Boolean);
+    }
+
     constructor(host) {
         super(host);
         this.watch('status', () => this.syncStatus());

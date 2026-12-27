@@ -2,6 +2,8 @@ import { componentCapacity } from '../../bench/support/component-capacity.js';
 
 describe('componentCapacity', () => {
     it('retains the full population through settlement and two frame boundaries', async () => {
+        if (!customElements.get('capacity-test'))
+            customElements.define('capacity-test', class extends HTMLElement {});
         let host;
         let frames = 0;
         const originalRequestAnimationFrame = globalThis.requestAnimationFrame;
@@ -62,5 +64,11 @@ describe('componentCapacity', () => {
 
         expect(target.supported).toBeFalse();
         expect(target.reason).toBe('not scalable');
+    });
+
+    it('rejects fixtures with unregistered custom elements', () => {
+        expect(() => componentCapacity('badge', 'unregistered', {
+            markup: '<unregistered-capacity-badge>Badge</unregistered-capacity-badge>'
+        })).toThrowError(/unregistered custom elements: unregistered-capacity-badge/);
     });
 });

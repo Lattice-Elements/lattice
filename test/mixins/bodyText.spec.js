@@ -51,16 +51,14 @@ describe('BodyText', () => {
 
     it('changes badge text, writing values as text and nullish values as empty', () => {
         const badge = mount('<ltc-badge>1</ltc-badge>');
-        const body = slot(badge, 'body');
 
         badge.text = 2;
-        expect(body.textContent).toBe('2');
+        expect(badge.textContent).toBe('2');
         badge.text = '<b>3</b>';
-        expect(body.childElementCount).toBe(0);
+        expect(badge.childElementCount).toBe(0);
         expect(badge.text).toBe('<b>3</b>');
         badge.text = null;
         expect(badge.text).toBe('');
-        expect(body.parentNode).toBe(badge);
     });
 
     it('replaces only unslotted content before the first connection', () => {
@@ -151,7 +149,7 @@ describe('BodyText', () => {
         LateBadge.register();
 
         expect(badge.text).toBe('New');
-        expect(slot(badge, 'body').textContent).toBe('New');
+        expect(badge.textContent).toBe('New');
     });
 
     it('keeps its text across reconnects', () => {
