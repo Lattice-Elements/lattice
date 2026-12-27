@@ -43,11 +43,11 @@ async function checkEmittedEventsAreDocumented() {
 
 async function checkEventsSection({ page, base }) {
     await page.goto(`${base}/lattice/dialog`);
-    const row = page.locator('#events + .table-scroll tr', {
+    const item = page.locator('#events + .api-list .api-item', {
         hasText: 'ltc-request-close',
     });
-    assert.equal(await row.count(), 1);
-    assert.match(await row.locator('td').nth(1).textContent(), SOURCE_DETAIL_PATTERN);
+    assert.equal(await item.count(), 1);
+    assert.match(await item.locator('.api-detail').textContent(), SOURCE_DETAIL_PATTERN);
 }
 
 export async function checkEventDocumentation(ctx) {

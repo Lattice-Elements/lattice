@@ -1,16 +1,19 @@
 import { escapeHtml } from './html.js';
+import {
+    nativeControlFor,
+    nativeEventUrl,
+    nativeMethodUrl,
+} from '../nativeApiLinks.js';
 
-const MISSING_VALUE = '&mdash;';
 const INLINE_CODE_PATTERN = /`([^`]+)`/g;
 const TAG_PREFIX_PATTERN = /^ltc-/;
+const VALUES_SPLIT_PATTERN = /\s*,\s*/;
+const METHOD_SIGNATURE_PATTERN = /^(\w+(?:<[^>]+>)?)\((.*)\)(?::\s*(.+))?$/;
+const METHOD_PARAM_PATTERN = /^(\.{0,3}\w+\??):\s*(.+)$/;
 
 function proseHtml(text) {
     return escapeHtml(text)
         .replaceAll(INLINE_CODE_PATTERN, (match, code) => `<code>${code}</code>`);
-}
-
-function codeOrMissing(value) {
-    return value == null ? MISSING_VALUE : `<code>${escapeHtml(value)}</code>`;
 }
 
 function heading(level, id, html) {
@@ -56,46 +59,64 @@ function renderExamples(examples) {
     );
 }
 
-function renderSlotsTable(slots) {
-    const rows = slots.map((slot) => {
-        const defaultMarker = slot.isDefault ? 'Yes' : MISSING_VALUE;
+function renderApiList(items) {
+    return `<dl class="api-list">\n${items.join('\n')}\n</dl>`;
+}
 
-        return (
-            `<tr><td><code>${escapeHtml(slot.name)}</code></td>`
-            + `<td>${defaultMarker}</td>`
-            + `<td>${proseHtml(slot.description)}</td></tr>`
-        );
-    });
-
+function renderSlotItem(slot) {
+    const badge = slot.isDefault
+        ? ' <span class="api-badge">default</span>'
+        : '';
     return (
-        `<div class="table-scroll" tabindex="0">\n<table>\n`
-        + `<thead><tr><th>Name</th><th>Default</th><th>Description</th></tr></thead>\n`
-        + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
-        + `</table>\n</div>`
+        `<div class="api-item">\n`
+        + `<dt><code class="api-name">${escapeHtml(slot.name)}</code>${badge}</dt>\n`
+        + `<dd>${proseHtml(slot.description)}</dd>\n`
+        + `</div>`
     );
 }
 
 function renderSlots(slots) {
     if (!slots.length) return '';
 
-    return `${sectionHeading('slots', 'Slots')}\n${renderSlotsTable(slots)}`;
+    const title = sectionHeading('slots', 'Slots');
+    return `${title}\n${renderApiList(slots.map(renderSlotItem))}`;
 }
 
-function renderPropertiesTable(properties) {
-    const rows = properties.map((property) => (
-        `<tr><td><code>${escapeHtml(property.name)}</code></td>`
-        + `<td>${codeOrMissing(property.type)}</td>`
-        + `<td>${codeOrMissing(property.default)}</td>`
-        + `<td>${codeOrMissing(property.values)}</td>`
-        + `<td>${proseHtml(property.description)}</td></tr>`
-    ));
+function renderPropertyMeta(property) {
+    const parts = [];
+    if (property.type != null)
+        parts.push(`<code class="api-type">${escapeHtml(property.type)}</code>`);
+    if (property.default != null) {
+        parts.push(
+            `<span class="api-default">default: `
+            + `<code>${escapeHtml(property.default)}</code></span>`
+        );
+    }
+    if (!parts.length) return '';
+    return ` <span class="api-meta">${parts.join(' ')}</span>`;
+}
 
+function renderPropertyValues(values) {
+    if (values == null) return '';
+    const tokens = values
+        .split(VALUES_SPLIT_PATTERN)
+        .filter(Boolean)
+        .map((value) => `<code>${escapeHtml(value)}</code>`)
+        .join(', ');
+    return `\n<p class="api-values">Values: ${tokens}</p>`;
+}
+
+function renderPropertyItem(property) {
+    const meta = renderPropertyMeta(property);
+    const values = renderPropertyValues(property.values);
+    const body = values
+        ? `<p>${proseHtml(property.description)}</p>${values}`
+        : proseHtml(property.description);
     return (
-        `<div class="table-scroll" tabindex="0">\n<table>\n`
-        + `<thead><tr><th>Name</th><th>Type</th><th>Default</th>`
-        + `<th>Values</th><th>Description</th></tr></thead>\n`
-        + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
-        + `</table>\n</div>`
+        `<div class="api-item">\n`
+        + `<dt><code class="api-name">${escapeHtml(property.name)}</code>${meta}</dt>\n`
+        + `<dd>${body}</dd>\n`
+        + `</div>`
     );
 }
 
@@ -103,26 +124,97 @@ function renderProperties(properties) {
     if (!properties.length) return '';
 
     const title = sectionHeading('properties', 'Properties');
-    return `${title}\n${renderPropertiesTable(properties)}`;
+    return `${title}\n${renderApiList(properties.map(renderPropertyItem))}`;
 }
 
-function renderMethodsTable(methods) {
-    const rows = methods.map((method) => (
-        `<tr><td><code>${escapeHtml(method.signature)}</code></td>`
-        + `<td>${proseHtml(method.description)}</td></tr>`
-    ));
+const BRACKET_DELTA = { '<': 1, '(': 1, '{': 1, '>': -1, ')': -1, '}': -1 };
 
+function splitMethodParams(rawParams) {
+    if (!rawParams.trim()) return [];
+    const params = [];
+    let depth = 0;
+    let start = 0;
+    for (let index = 0; index < rawParams.length; index++) {
+        const char = rawParams[index];
+        depth += BRACKET_DELTA[char] ?? 0;
+        if (char !== ',' || depth !== 0) continue;
+        params.push(rawParams.slice(start, index).trim());
+        start = index + 1;
+    }
+    params.push(rawParams.slice(start).trim());
+    return params.filter(Boolean);
+}
+
+function renderMethodParam(param) {
+    const match = param.match(METHOD_PARAM_PATTERN);
+    if (!match) return escapeHtml(param);
+    const [, name, type] = match;
+    return `${escapeHtml(name)}: <span class="api-type">${escapeHtml(type)}</span>`;
+}
+
+function renderMethodHeader(signature) {
+    const match = signature.trim().match(METHOD_SIGNATURE_PATTERN);
+    if (!match) return `<code class="api-name">${escapeHtml(signature)}</code>`;
+    const [, name, rawParams, returnType] = match;
+    const paramsHtml = splitMethodParams(rawParams).map(renderMethodParam).join(', ');
+    const returnHtml = returnType
+        ? ` <span class="api-return">&rarr; `
+            + `<code class="api-type">${escapeHtml(returnType)}</code></span>`
+        : '';
     return (
-        `<div class="table-scroll" tabindex="0">\n<table>\n`
-        + `<thead><tr><th>Signature</th><th>Description</th></tr></thead>\n`
-        + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
-        + `</table>\n</div>`
+        `<code class="api-name">${escapeHtml(name)}</code>`
+        + `<span class="api-params">(${paramsHtml})</span>`
+        + returnHtml
     );
 }
 
-function renderMethods(methods) {
+function renderMethodItem(method) {
+    return (
+        `<div class="api-item">\n`
+        + `<dt>${renderMethodHeader(method.signature)}</dt>\n`
+        + `<dd>${proseHtml(method.description)}</dd>\n`
+        + `</div>`
+    );
+}
+
+function methodNameOf(signature) {
+    const match = signature.trim().match(METHOD_SIGNATURE_PATTERN);
+    return match ? match[1] : signature.trim();
+}
+
+function renderMdnLink(label, url) {
+    return (
+        `<a href="${url}" rel="noopener noreferrer">`
+        + `<code>${escapeHtml(label)}</code></a>`
+    );
+}
+
+function renderNativeNote(prefix, links) {
+    return `<p class="api-native-note">${prefix} ${links.join(', ')}.</p>`;
+}
+
+function renderMethods(methods, tag) {
     if (!methods.length) return '';
-    return `${sectionHeading('methods', 'Methods')}\n${renderMethodsTable(methods)}`;
+
+    const custom = [];
+    const nativeLinks = [];
+    for (const method of methods) {
+        const name = methodNameOf(method.signature);
+        const url = nativeMethodUrl(name, tag);
+        if (url) {
+            nativeLinks.push(renderMdnLink(`${name}()`, url));
+            continue;
+        }
+        custom.push(method);
+    }
+
+    const parts = [sectionHeading('methods', 'Methods')];
+    if (custom.length) parts.push(renderApiList(custom.map(renderMethodItem)));
+    if (nativeLinks.length) {
+        const { label } = nativeControlFor(tag);
+        parts.push(renderNativeNote(`Forwards to the ${label}:`, nativeLinks));
+    }
+    return parts.join('\n');
 }
 
 function renderPerformance({ tag, name }) {
@@ -140,24 +232,42 @@ function renderPerformance({ tag, name }) {
     );
 }
 
-function renderEventsTable(events) {
-    const rows = events.map((event) => (
-        `<tr><td><code>${escapeHtml(event.name)}</code></td>`
-        + `<td>${codeOrMissing(event.detail)}</td>`
-        + `<td>${proseHtml(event.description)}</td></tr>`
-    ));
-
+function renderEventItem(event) {
+    const detail = event.detail == null
+        ? ''
+        : ` <span class="api-detail">detail: `
+            + `<code class="api-type">${escapeHtml(event.detail)}</code></span>`;
     return (
-        `<div class="table-scroll" tabindex="0">\n<table>\n`
-        + `<thead><tr><th>Name</th><th>Detail</th><th>Description</th></tr></thead>\n`
-        + `<tbody>\n${rows.join('\n')}\n</tbody>\n`
-        + `</table>\n</div>`
+        `<div class="api-item">\n`
+        + `<dt><code class="api-name">${escapeHtml(event.name)}</code>${detail}</dt>\n`
+        + `<dd>${proseHtml(event.description)}</dd>\n`
+        + `</div>`
     );
 }
 
-function renderEvents(events) {
+function renderEvents(events, tag) {
     if (!events.length) return '';
-    return `${sectionHeading('events', 'Events')}\n${renderEventsTable(events)}`;
+
+    const custom = [];
+    const nativeLinks = [];
+    for (const event of events) {
+        const url = nativeEventUrl(event, tag);
+        if (url) {
+            nativeLinks.push(renderMdnLink(event.name, url));
+            continue;
+        }
+        custom.push(event);
+    }
+
+    const parts = [sectionHeading('events', 'Events')];
+    if (custom.length) parts.push(renderApiList(custom.map(renderEventItem)));
+    if (nativeLinks.length) {
+        const { label } = nativeControlFor(tag);
+        parts.push(
+            renderNativeNote(`Emits native events from the ${label}:`, nativeLinks)
+        );
+    }
+    return parts.join('\n');
 }
 
 function renderAccessibility(accessibility) {
@@ -174,7 +284,7 @@ export function renderComponentPage(component) {
         renderAccessibility(component.accessibility),
         renderSlots(component.slots),
         renderProperties(component.properties),
-        renderEvents(component.events),
-        renderMethods(component.methods),
+        renderEvents(component.events, component.tag),
+        renderMethods(component.methods, component.tag),
     ].filter(Boolean).join('\n');
 }

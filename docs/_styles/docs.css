@@ -252,6 +252,11 @@ code {
     overflow-wrap: break-word;
 }
 
+:is(p, li, dd, aside) code {
+    border: 0;
+    padding: 0.1em 0.3em;
+}
+
 pre {
     margin: var(--ltc-spacing-large) 0;
     background-color: var(--docs-panel-background);
@@ -285,7 +290,21 @@ pre code.hljs {
         border: 0;
         border-radius: 0;
         background-color: transparent;
+
+        > code {
+            display: flex;
+            flex-direction: column;
+        }
     }
+}
+
+.code-line {
+    display: block;
+    min-height: 1lh;
+    padding-left: calc(min(var(--code-indent, 0ch), 12ch) + 2ch);
+    text-indent: calc(-1 * min(var(--code-indent, 0ch), 12ch) - 2ch);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
 }
 
 .code-comparison {
@@ -489,10 +508,128 @@ th {
 
 td {
     color: var(--ltc-color-neutral-700);
+}
 
-    code {
+td:first-child code {
+    white-space: nowrap;
+}
+
+table.table-notes {
+    th {
         white-space: nowrap;
     }
+
+    td:not(:last-child):not(.wrap) {
+        white-space: nowrap;
+    }
+
+    td.wrap {
+        min-width: 10rem;
+    }
+
+    td.wrap code {
+        white-space: normal;
+    }
+
+    td:last-child {
+        width: 100%;
+        min-width: 18rem;
+    }
+}
+
+.api-list {
+    margin: var(--ltc-spacing-small) 0 var(--ltc-spacing-x-large);
+    padding: 0;
+}
+
+.api-item {
+    padding: var(--ltc-spacing-medium) 0;
+    border-bottom: 1px solid var(--ltc-color-neutral-200);
+
+    &:first-child {
+        padding-top: var(--ltc-spacing-2x-small);
+    }
+
+    > dt {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    > dd {
+        margin: var(--ltc-spacing-2x-small) 0 0;
+        color: var(--ltc-color-neutral-700);
+        line-height: 1.65;
+
+        > p {
+            margin: 0;
+        }
+
+        > p + p {
+            margin-top: var(--ltc-spacing-2x-small);
+        }
+    }
+}
+
+.api-name {
+    font-weight: var(--ltc-font-weight-semibold);
+    color: var(--ltc-color-neutral-950);
+}
+
+.api-params,
+.api-return {
+    font-family: var(--ltc-font-mono);
+    font-size: var(--ltc-font-size-small);
+    color: var(--ltc-color-neutral-600);
+    overflow-wrap: break-word;
+}
+
+.api-meta,
+.api-detail {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--ltc-spacing-2x-small) var(--ltc-spacing-small);
+    font-size: var(--ltc-font-size-small);
+    color: var(--ltc-color-neutral-600);
+}
+
+.api-type {
+    color: var(--ltc-color-primary-600);
+    background-color: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.api-badge {
+    display: inline-block;
+    padding: 0.05em 0.45em;
+    border-radius: var(--ltc-border-radius-pill);
+    border: 1px solid color-mix(in srgb, var(--ltc-color-primary-600) 45%, transparent);
+    background-color: color-mix(in srgb, var(--ltc-color-primary-600) 14%, transparent);
+    color: var(--ltc-color-primary-600);
+    font-size: var(--ltc-font-size-x-small);
+    font-weight: var(--ltc-font-weight-semibold);
+    letter-spacing: 0.02em;
+}
+
+.api-values {
+    font-size: var(--ltc-font-size-small);
+    color: var(--ltc-color-neutral-600);
+}
+
+.api-native-note {
+    margin: var(--ltc-spacing-medium) 0 var(--ltc-spacing-x-large);
+    color: var(--ltc-color-neutral-600);
+    font-size: var(--ltc-font-size-small);
+    line-height: 1.75;
+}
+
+.api-list + .api-native-note {
+    margin-top: calc(-1 * var(--ltc-spacing-medium));
 }
 
 .mobile-header {
