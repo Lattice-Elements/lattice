@@ -97,7 +97,23 @@ function prefixDisplayNodes(select, choices) {
     return items;
 }
 
+function normalizeRendered(result) {
+    if (result == null) return [];
+    if (typeof result === 'string' || result instanceof Node) return [result];
+    if (typeof result[Symbol.iterator] === 'function')
+        return [...result].filter(node => node != null);
+    return [String(result)];
+}
+
+function customNodes(select, choices) {
+    return normalizeRendered(select.renderDisplay(choices, select.host));
+}
+
 const DISPLAYS = [
+    {
+        matches: select => typeof select.renderDisplay === 'function',
+        render: customNodes,
+    },
     { matches: select => select.display === 'prefix', render: prefixDisplayNodes },
     { matches: select => select.multiple && select.tags, render: tagNodes },
     { matches: select => select.multiple, render: summaryNodes },

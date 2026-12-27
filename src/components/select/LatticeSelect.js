@@ -46,6 +46,9 @@ import SelectPresenter from './SelectPresenter.js';
  * With `prefix`, shows each selected choice's `prefix` in a compact single-line row,
  * falling back to its label when it has no prefix.
  * @values display: default, prefix
+ * @prop {SelectDisplayRenderer|null} [renderDisplay=null] - Custom renderer for the
+ * selected display when one or more choices are selected. Receives `(choices, select)`
+ * and returns a node, string, or iterable of nodes and strings.
  * @prop {boolean} [clearable=false] - Adds a button that clears the value.
  * @prop {boolean} [disabled=false] - Disables the select.
  * @prop {boolean} [required=false] - Requires a value before the form can be submitted.

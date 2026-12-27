@@ -7,7 +7,7 @@ import HelpText from '../../mixins/HelpText.js';
 import Localized from '../../mixins/Localized.js';
 import {
     Label, LabelPosition, MaxOptionsVisible, Multiple, ReflectedName,
-    ReflectedRequired, SelectDisplay, SelectPlaceholder, Size, Tags,
+    ReflectedRequired, RenderDisplay, SelectDisplay, SelectPlaceholder, Size, Tags,
 } from '../../mixins/properties.js';
 import PanelPresenter from '../dropdown/PanelPresenter.js';
 import { displayNodes } from './selectDisplay.js';
@@ -31,6 +31,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     Multiple,
     ReflectedName,
     ReflectedRequired,
+    RenderDisplay,
     SelectDisplay,
     SelectPlaceholder,
     SelectValue,
@@ -50,7 +51,10 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.state.form = new SelectForm(this, host.attachInternals());
         this.createTrigger();
         this.watch(
-            ['placeholder', 'maxOptionsVisible', 'tags', 'display', 'size', 'disabled'],
+            [
+                'placeholder', 'maxOptionsVisible', 'tags', 'display',
+                'renderDisplay', 'size', 'disabled',
+            ],
             () => this.updateDisplay()
         );
         this.watch(['name', 'required'], () => this.updateForm());

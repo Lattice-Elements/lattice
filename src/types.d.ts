@@ -1,5 +1,6 @@
 import type LatticeMenuItem from './components/menu-item/LatticeMenuItem.js';
 import type LatticeOption from './components/option/LatticeOption.js';
+import type LatticeSelect from './components/select/LatticeSelect.js';
 
 export type Items<Item> = readonly Item[] | (() => readonly Item[]) | null | undefined;
 
@@ -89,6 +90,13 @@ export interface SnapRequest {
 }
 
 export type SnapFunction = (request: SnapRequest) => number | null | undefined;
+
+export type SelectDisplayContent = Node | string | Iterable<Node | string> | null | undefined;
+
+export type SelectDisplayRenderer = (
+    choices: (LatticeOption | LatticeMenuItem)[],
+    select: LatticeSelect,
+) => SelectDisplayContent;
 
 export type TooltipTrigger = 'hover' | 'focus' | 'click';
 

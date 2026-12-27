@@ -113,6 +113,7 @@ export const ReflectedIndeterminate = Attribute('indeterminate', attributePresen
 export const ReflectedName = Attribute('name');
 export const ReflectedOpen = Attribute('open', attributePresence);
 export const ReflectedRequired = Attribute('required', attributePresence);
+export const RenderDisplay = StateProperty('renderDisplay');
 export const Required = ControlAttribute('required', attributePresence);
 export const Resize = Attribute('resize', fallback('vertical'));
 export const Rows = ControlProperty('rows', replaceNullish(4));

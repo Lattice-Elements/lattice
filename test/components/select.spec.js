@@ -634,6 +634,89 @@ describe('ltc-select', () => {
         });
     });
 
+    describe('with renderDisplay', () => {
+        it('renders custom nodes, strings, and iterables and passes choices and host', () => {
+            const select = mount('multiple value="gold iron"');
+            const calls = [];
+
+            select.renderDisplay = (choices, host) => {
+                calls.push({ choices, host });
+                return `${choices.length} selected`;
+            };
+
+            expect(calls.length).toBe(1);
+            expect(calls[0].host).toBe(select);
+            expect(calls[0].choices.map(choice => choice.value)).toEqual(['gold', 'iron']);
+            expect(displayText(select)).toBe('2 selected');
+
+            select.renderDisplay = choices => {
+                const badge = document.createElement('strong');
+                badge.textContent = choices.map(choice => choice.value).join('+');
+                return badge;
+            };
+            expect(select.querySelector('.ltc-select-display > strong').textContent)
+                .toBe('gold+iron');
+
+            select.renderDisplay = choices => choices.map(choice => {
+                const span = document.createElement('span');
+                span.className = 'custom-chip';
+                span.textContent = choice.getTextLabel();
+                return span;
+            });
+            const chips = [...select.querySelectorAll('.ltc-select-display > .custom-chip')];
+            expect(chips.map(chip => chip.textContent)).toEqual(['Gold', 'Iron']);
+
+            select.renderDisplay = () => null;
+            expect(displayText(select)).toBe('');
+        });
+
+        it('restores the built-in display when renderDisplay is cleared', () => {
+            const select = mount('multiple value="gold iron"');
+            select.renderDisplay = () => 'Custom';
+            expect(displayText(select)).toBe('Custom');
+
+            select.renderDisplay = null;
+            expect(displayText(select)).toBe('Gold, Iron');
+        });
+
+        it('shows placeholder without calling renderDisplay when nothing is selected', () => {
+            const select = mount('placeholder="Choose one"');
+            let called = 0;
+
+            select.renderDisplay = () => {
+                called += 1;
+                return 'Custom';
+            };
+
+            expect(called).toBe(0);
+            expect(displayText(select)).toBe('Choose one');
+
+            select.value = 'gold';
+            expect(called).toBe(1);
+            expect(displayText(select)).toBe('Custom');
+
+            select.value = '';
+            expect(called).toBe(1);
+            expect(displayText(select)).toBe('Choose one');
+        });
+
+        it('takes precedence over display="prefix" and tags and replays pre-upgrade', () => {
+            const select = document.createElement('ltc-select');
+            select.multiple = true;
+            select.tags = true;
+            select.display = 'prefix';
+            select.value = ['gold', 'iron'];
+            select.renderDisplay = choices => `Custom:${choices.length}`;
+            select.innerHTML = frameOptions();
+            const host = document.createElement('div');
+            host.append(select);
+            document.body.append(host);
+            hosts.push(host);
+
+            expect(displayText(select)).toBe('Custom:2');
+        });
+    });
+
     it('keeps one trigger and list across reconnects', () => {
         const select = mount('value="gold"');
         const parent = select.parentElement;
