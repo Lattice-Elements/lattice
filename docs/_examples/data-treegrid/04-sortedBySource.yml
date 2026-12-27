@@ -5,86 +5,63 @@ description: |-
   and listening for `ltc-sort-change` lets you re-sort the source and provide the items
   again. Columns sorted by source lead the sort, and local columns after them order runs
   of equal values. Here Form ID and Type come from the source while Editor ID and Name
-  sort locally, so records of one type are ordered by name.
+  sort locally, so the armor and weapons of Skyrim.esm are each ordered by name.
 source: |-
   <ltc-data-treegrid class="treegrid-source" aria-label="Records" style="height: 300px;">
   </ltc-data-treegrid>
   <p class="treegrid-source-output"></p>
 
-  <script>
-    const sourceGrid = document.querySelector('.treegrid-source');
-    const sourceOutput = document.querySelector('.treegrid-source-output');
+  <script type="module">
+    const grid = document.querySelector('.treegrid-source');
+    const output = document.querySelector('.treegrid-source-output');
     const sourceKeys = { formId: record => record.formId, type: record => record.type };
-    const sourceRecords = [
-      ['WEAP', '0001CFCA', 'EnchEbonyMaceFrost06', 'Ebony Mace of Winter'],
-      ['WEAP', '000BEF98', 'EnchGlassWarAxeStamina05', 'Glass War Axe of Lethargy'],
-      ['WEAP', '000ACC46', 'EnchDwarvenSwordSoulTrap04', 'Dwarven Sword of Animus'],
-      ['WEAP', '0005BF09', 'EnchDraugrGreatswordFrost01', 'Ancient Nord Greatsword of Cold'],
-      ['ARMO', '0010DEF5', 'EnchArmorSteelCuirassConjuration01', 'Steel Armor of Minor Conjuring'],
-      ['ARMO', '000CF894', 'EnchArmorEbonyShieldResistFrost04', 'Ebony Shield of Frost Suppression'],
-      ['ARMO', '000BE03C', 'EnchArmorElvenBootsSneak04', 'Elven Boots of Eminent Sneaking'],
-      ['ARMO', '00080699', 'ClothesMinerBoots', 'Boots'],
-      ['BOOK', '000F4530', 'Book3ValuableBlades', 'The Rise and Fall of the Blades'],
-      ['BOOK', '0001AFEF', 'SkillDestruction4', 'The Art of War Magic'],
-      ['BOOK', '000A26E7', 'SpellTomeDetectLife', 'Spell Tome: Detect Life'],
-      ['BOOK', '0001B262', 'Book2CommonCakeandTheDiamond', 'The Cake and The Diamond'],
-      ['INGR', '000854FE', 'Pearl', 'Pearl'],
-      ['INGR', '0006BC04', 'SabrecatTooth', 'Sabre Cat Tooth'],
-      ['INGR', '000889A2', 'DragonsTongue', "Dragon's Tongue"],
-      ['INGR', '0003AD73', 'glowDust', 'Glow Dust'],
-      ['ALCH', '0003EAF7', 'FortifyMagicka01', 'Potion of Extra Magicka'],
-      ['ALCH', '000555E8', 'FreeformDragonBridgeMead', "Dragon's Breath Mead"],
-      ['ALCH', '00065C9B', 'FoodHorkerMeat', 'Horker Meat'],
-      ['ALCH', '00073F5E', 'Fear02', 'Fear Poison'],
-      ['SPEL', '0004D3F2', 'HealingHands', 'Healing Hands'],
-      ['SPEL', '000E40CE', 'PowerRedguardStaminaRegen', 'Adrenaline Rush'],
-      ['SPEL', '0007E58F', 'TrapIceSpike03', 'Ice Spike'],
-      ['SPEL', '000AF66A', 'PerkMerchant', 'Merchant'],
-    ].map(([type, formId, editorId, name]) => ({ type, formId: parseInt(formId, 16), editorId, name }));
-    const sourceFiles = [
-      { formId: '[00] Skyrim.esm', items: sourceRecords.slice(0, 18) },
-      { formId: '[01] Update.esm', items: sourceRecords.slice(18) },
-    ];
-    let sourceProvisions = 0;
+    const hexFormId = value =>
+      typeof value === 'number' ? value.toString(16).toUpperCase().padStart(8, '0') : value;
+    let provisions = 0;
 
-    function sourceCompare(a, b) {
+    function compare(a, b) {
       return a < b ? -1 : Number(a > b);
     }
 
     function sortInSource(records) {
-      const entries = sourceGrid.sort.filter(entry => sourceKeys[entry.column]);
+      const entries = grid.sort.filter(entry => sourceKeys[entry.column]);
       return [...records].sort((a, b) => {
         for (const { column, direction } of entries) {
-          const diff = sourceCompare(sourceKeys[column](a), sourceKeys[column](b));
+          const diff = compare(sourceKeys[column](a), sourceKeys[column](b));
           if (diff) return direction === 'ascending' ? diff : -diff;
         }
         return 0;
       });
     }
 
-    function provideSorted() {
-      sourceProvisions += 1;
-      sourceGrid.virtualize({
-        items: sortInSource(sourceFiles),
-        children: record => record.items && sortInSource(record.items),
-        expanded: file => file === sourceFiles[0],
-      });
-      const sorted = sourceGrid.sort.map(entry => `${entry.column} ${entry.direction}`);
-      sourceOutput.textContent = `Sort: ${sorted.join(', ') || 'none'} (provisions: ${sourceProvisions})`;
-    }
-
-    const sourceFormId = value =>
-      typeof value === 'number' ? value.toString(16).toUpperCase().padStart(8, '0') : value;
-    sourceGrid.columns = [
-      { id: 'formId', label: 'Form ID', width: '190px', format: sourceFormId, sortedBySource: true },
+    grid.columns = [
+      { id: 'formId', label: 'Form ID', width: '190px', format: hexFormId, sortedBySource: true },
       { id: 'type', label: 'Type', width: '90px', sortedBySource: true },
       { id: 'editorId', label: 'Editor ID' },
       { id: 'name', label: 'Name' },
     ];
-    sourceGrid.sort = [
+    grid.sort = [
       { column: 'type', direction: 'ascending' },
       { column: 'name', direction: 'ascending' },
     ];
-    sourceGrid.addEventListener('ltc-sort-change', provideSorted);
+
+    const response = await fetch('./assets/examples/data-treegrid/skyrim.json');
+    const files = (await response.json()).map(file => ({
+      formId: file.formId,
+      items: file.items.flatMap(group => group.items.map(record => ({ ...record, type: group.signature }))),
+    }));
+
+    function provideSorted() {
+      provisions += 1;
+      grid.virtualize({
+        items: sortInSource(files),
+        children: record => record.items && sortInSource(record.items),
+        expanded: file => file === files[0],
+      });
+      const sorted = grid.sort.map(entry => `${entry.column} ${entry.direction}`);
+      output.textContent = `Sort: ${sorted.join(', ') || 'none'} (provisions: ${provisions})`;
+    }
+
+    grid.addEventListener('ltc-sort-change', provideSorted);
     provideSorted();
   </script>

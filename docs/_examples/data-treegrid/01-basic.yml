@@ -2,9 +2,10 @@ name: Virtualized Hierarchy
 description: |-
   Set `columns`, then call `virtualize()` with the root items. Children default to each
   item's `items` property, and only the rows near the visible area exist in the document,
-  so this load order of about five thousand records stays fast. Click a header to sort;
-  each branch sorts its own children. Drag the edge of a header to resize its column. As
-  in a plugin editor, files and groups show their names in the Form ID column.
+  so the 5,074 armor and weapon records of Skyrim.esm stay fast. Here they load from a
+  JSON file. Click a header to sort; each branch sorts its own children. Drag the edge of
+  a header to resize its column. As in a plugin editor, files and groups show their names
+  in the Form ID column.
 source: |-
   <ltc-data-treegrid class="treegrid-basic" aria-label="Records" style="height: 320px;">
   </ltc-data-treegrid>
@@ -17,74 +18,23 @@ source: |-
     .treegrid-basic-actions { display: flex; gap: var(--ltc-spacing-x-small); margin-top: var(--ltc-spacing-small); }
   </style>
 
-  <script>
-    const basicGrid = document.querySelector('.treegrid-basic');
-    const basicWeapons = [
-      ['Sword', 'Sword'], ['WarAxe', 'War Axe'], ['Mace', 'Mace'], ['Dagger', 'Dagger'],
-      ['Greatsword', 'Greatsword'], ['Battleaxe', 'Battleaxe'], ['Warhammer', 'Warhammer'], ['Bow', 'Bow'],
-    ];
-    const basicArmor = [
-      ['Cuirass', 'Armor'], ['Boots', 'Boots'], ['Gauntlets', 'Gauntlets'], ['Helmet', 'Helmet'], ['Shield', 'Shield'],
-    ];
-    const basicWeaponEffects = {
-      Fire: ['Embers', 'Burning', 'Scorching', 'Flames', 'the Blaze', 'the Inferno'],
-      Frost: ['Chills', 'Frost', 'Ice', 'Freezing', 'Blizzards', 'Winter'],
-      Shock: ['Sparks', 'Arcing', 'Shocks', 'Thunderbolts', 'Lightning', 'Storms'],
-      SoulTrap: ['Souls', 'Soul Snares', 'Binding', 'Animus', 'Malediction', 'Damnation'],
-    };
-    const basicArmorEffects = {
-      Archery: 'Archery', Conjuration: 'Conjuring', Destruction: 'Destruction', Health: 'Health', Sneak: 'Sneaking',
-    };
-    const basicRanks = ['Minor ', '', 'Major ', 'Eminent ', 'Extreme ', 'Peerless '];
-    const basicFiles = [
-      { name: 'Skyrim.esm', prefix: '', materials: ['Iron', 'Steel', 'Orcish', 'Dwarven', 'Elven', 'Glass', 'Ebony', 'Daedric'] },
-      { name: 'Dawnguard.esm', prefix: 'DLC1', materials: ['Dragonbone', 'Dawnguard'] },
-      { name: 'Dragonborn.esm', prefix: 'DLC2', materials: ['Nordic', 'Stalhrim', 'Chitin', 'Bonemold'] },
-    ];
-
-    function basicGroups({ prefix, materials }, fileIndex) {
-      let count = 0;
-      const record = (editorId, name) => ({
-        formId: fileIndex * 0x1000000 + 0x800 + ((count += 1) * 40503) % 0xff800,
-        editorId: prefix + editorId,
-        name,
-      });
-      const weapons = [];
-      const armor = [];
-      for (const material of materials) {
-        for (const [id, label] of basicWeapons) {
-          weapons.push(record(`${material}${id}`, `${material} ${label}`));
-          for (const [effect, levels] of Object.entries(basicWeaponEffects)) {
-            levels.forEach((level, rank) => weapons.push(
-              record(`Ench${material}${id}${effect}0${rank + 1}`, `${material} ${label} of ${level}`)));
-          }
-        }
-        for (const [id, label] of basicArmor) {
-          armor.push(record(`Armor${material}${id}`, `${material} ${label}`));
-          for (const [effect, skill] of Object.entries(basicArmorEffects)) {
-            basicRanks.forEach((rank, index) => armor.push(
-              record(`EnchArmor${material}${id}${effect}0${index + 1}`, `${material} ${label} of ${rank}${skill}`)));
-          }
-        }
-      }
-      return [{ formId: 'Weapon', items: weapons }, { formId: 'Armor', items: armor }];
-    }
-
-    const basicFormId = value =>
+  <script type="module">
+    const grid = document.querySelector('.treegrid-basic');
+    const [expandAll, collapseAll] = document.querySelectorAll('.treegrid-basic-actions > ltc-button');
+    const hexFormId = value =>
       typeof value === 'number' ? value.toString(16).toUpperCase().padStart(8, '0') : value;
-    basicGrid.columns = [
-      { id: 'formId', label: 'Form ID', width: '220px', format: basicFormId },
+
+    grid.columns = [
+      { id: 'formId', label: 'Form ID', width: '220px', format: hexFormId },
       { id: 'editorId', label: 'Editor ID' },
       { id: 'name', label: 'Name' },
     ];
-    basicGrid.virtualize({
-      items: basicFiles.map((file, index) => ({
-        formId: `[0${index}] ${file.name}`,
-        items: basicGroups(file, index),
-      })),
+    expandAll.addEventListener('click', () => grid.expandAll());
+    collapseAll.addEventListener('click', () => grid.collapseAll());
+
+    const response = await fetch('./assets/examples/data-treegrid/skyrim.json');
+    grid.virtualize({
+      items: await response.json(),
       expanded: item => item.formId === '[00] Skyrim.esm' || item.formId === 'Weapon',
     });
-    const [expandAllButton, collapseAllButton] = document.querySelectorAll('.treegrid-basic-actions > ltc-button');
-    expandAllButton.addEventListener('click', () => basicGrid.expandAll());
-    collapseAllButton.addEventListener('click', () => basicGrid.collapseAll());
   </script>
