@@ -5,7 +5,7 @@ description: |-
   into a "+N" tag.
 source: |-
   <ltc-select label="Frames" value="gold silver bronze iron" multiple tags clearable
-    max-options-visible="3" style="max-width: 320px;">
+    max-options-visible="3" style="max-width: 400px;">
     <ltc-option value="gold">Gold</ltc-option>
     <ltc-option value="silver">Silver</ltc-option>
     <ltc-option value="bronze">Bronze</ltc-option>
