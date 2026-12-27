@@ -176,7 +176,7 @@ function pointMarks(point, left) {
     const mark = dotMark(point.implementation);
     mark.style.left = `${left}%`;
     if (point.result.status !== 'capped') return [mark];
-    const capped = positioned('span', '→', left);
+    const capped = positioned('span', '+', left);
     capped.className = 'capacity-dot-capped';
     return [mark, capped];
 }

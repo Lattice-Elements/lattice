@@ -913,7 +913,7 @@ main article:has(.capacity-dashboard) {
 
 .docs-lead {
     margin: 0 0 var(--ltc-spacing-large);
-    max-width: 40rem;
+    max-width: 36rem;
     font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
     line-height: 1.65;
     color: var(--ltc-color-neutral-700);
@@ -1169,6 +1169,13 @@ main article:has(.capacity-dashboard) {
     padding-bottom: 0;
     border: 0;
     font-size: var(--ltc-font-size-2x-large);
+}
+
+.capacity-panel h3 {
+    margin: 0;
+    padding-bottom: 0;
+    border: 0;
+    font-size: var(--ltc-font-size-x-large);
 }
 
 .capacity-panel-copy p {
@@ -1610,10 +1617,27 @@ main article:has(.capacity-dashboard) {
     color: var(--ltc-color-neutral-600);
 }
 
+.capacity-detail {
+    display: grid;
+    gap: var(--ltc-spacing-medium);
+    margin-top: var(--ltc-spacing-x-large);
+}
+
+.capacity-detail-header h2 {
+    margin: var(--ltc-spacing-2x-small) 0 0;
+    padding-bottom: 0;
+    border: 0;
+    font-size: var(--ltc-font-size-2x-large);
+}
+
 .capacity-detail-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ltc-spacing-large);
+}
+
+.capacity-detail-grid > .capacity-panel {
+    margin-top: 0;
 }
 
 .capacity-notes,

@@ -61,6 +61,5 @@ function capacityBarTrack(result, width) {
 
 function capacityBarText(result, value) {
     if (value === null) return 'N/A';
-    const capped = result.status === 'capped' ? ' →' : '';
-    return `${formatCapacity(result)}${capped}`;
+    return formatCapacity(result);
 }

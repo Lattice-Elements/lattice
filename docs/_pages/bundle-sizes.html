@@ -1,0 +1,14 @@
+<h1>Bundle sizes</h1>
+<p class="component-description">
+    Minified and gzipped sizes for the full Lattice bundle, theme stylesheets, and every individual
+    component. Importing individual component modules is side-effect free and tree-shakable.
+</p>
+
+<h2 id="overview">Full bundle &amp; themes</h2>
+<p>
+    All sizes are measured directly from source during the docs build with <code>esbuild</code>
+    (<code>format: 'esm'</code>, <code>minify: true</code>, <code>target: ['es2022']</code>)
+    and Node.js default gzip compression.
+</p>
+
+{{bundleSizes}}

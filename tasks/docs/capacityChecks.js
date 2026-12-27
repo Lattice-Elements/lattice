@@ -40,7 +40,7 @@ async function checkCapacityDotPlot(page) {
     assert.ok(await page.locator('#capacity-cost .capacity-phase-row').count());
     const selectRow = page.locator('.capacity-dots-row[data-component="select"]');
     await selectRow.click();
-    assert.equal(await page.locator('#capacity-race-component').textContent(), 'Select');
+    assert.equal(await page.locator('#capacity-detail-heading').textContent(), 'Select');
     assert.equal(await selectRow.getAttribute('aria-pressed'), 'true');
 }
 
@@ -57,7 +57,7 @@ async function checkCapacityInteraction(page) {
         .locator('tr[data-component="checkbox"] .capacity-heatmap-cell')
         .first();
     await checkboxCell.click();
-    const component = await page.locator('#capacity-race-component').textContent();
+    const component = await page.locator('#capacity-detail-heading').textContent();
     assert.equal(component, 'Checkbox');
     assert.equal(await checkboxCell.getAttribute('aria-pressed'), 'true');
     await checkboxCell.focus();

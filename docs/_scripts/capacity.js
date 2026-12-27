@@ -51,12 +51,10 @@ function mountDashboard(dashboard, model) {
         const componentResults = model.forComponent(component);
         renderCapacityBars(race, componentResults);
         renderPhaseBars(cost, componentResults);
-        const heading = dashboard.querySelector('#capacity-race-component');
+        const heading = dashboard.querySelector('#capacity-detail-heading');
         heading.textContent = label(component);
-        if (scroll) {
-            dashboard.querySelector('#capacity-race-heading')
-                .scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (scroll)
+            heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderAll() {

@@ -29,6 +29,7 @@ import json from 'highlight.js/lib/languages/json';
 
 import { build } from '../build.js';
 import { textAssetLoaders } from '../esbuild.js';
+import { renderBundleSizesHtml } from './bundleSizes.js';
 import { loadComponentPages } from './components.js';
 import { buildLlmsDocs } from './llms.js';
 import { escapeHtml, renderPreviewShell } from './templates/html.js';
@@ -82,6 +83,7 @@ const LIVE_EXAMPLE_OPEN_TAG_PATTERN = new RegExp(
     'g'
 );
 const LAYOUT_PLACEHOLDER_PATTERN = /\{\{(\w+)}}/g;
+const BUNDLE_SIZES_PLACEHOLDER = '{{bundleSizes}}';
 const PAGE_SCRIPTS = {
     capacity: './assets/capacity.js',
 };
@@ -181,9 +183,12 @@ function renderPageScripts(scripts = []) {
     }).join('\n    ');
 }
 
-async function buildPage(page, allPages, neighbors, layoutHtml, version) {
-    const rawContent = page.content
+async function buildPage(page, allPages, neighbors, layoutHtml, version, fragments) {
+    const sourceContent = page.content
         ?? await readFile(PAGE_FRAGMENT_PATH(page.slug), 'utf8');
+    const rawContent = sourceContent.includes(BUNDLE_SIZES_PLACEHOLDER)
+        ? sourceContent.replaceAll(BUNDLE_SIZES_PLACEHOLDER, fragments.bundleSizes)
+        : sourceContent;
 
     const tableOfContents = buildTableOfContents(rawContent);
     const withHighlightedCode = highlightCodeBlocks(rawContent);
@@ -211,6 +216,9 @@ async function buildAllPages() {
     const pkg = JSON.parse(await readFile(PACKAGE_JSON_PATH, 'utf8'));
     const staticPages = JSON.parse(await readFile(PAGES_INDEX_PATH, 'utf8'));
     const componentPages = await loadComponentPages();
+    const componentDocs = componentPages.map((page) => page.doc);
+    const bundleSizes = await renderBundleSizesHtml(componentDocs);
+    const fragments = { bundleSizes };
     const pages = [...staticPages, ...componentPages];
     const layoutHtml = await readFile(LAYOUT_PATH, 'utf8');
     const builtPages = pages.filter((page) => !page.href);
@@ -219,7 +227,7 @@ async function buildAllPages() {
             previousPage: builtPages[index - 1] ?? null,
             nextPage: builtPages[index + 1] ?? null,
         };
-        await buildPage(page, pages, neighbors, layoutHtml, pkg.version);
+        await buildPage(page, pages, neighbors, layoutHtml, pkg.version, fragments);
     }
 
     const markdownCount = await buildLlmsDocs({

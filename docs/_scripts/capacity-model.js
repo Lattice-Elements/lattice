@@ -53,7 +53,7 @@ export function capacityValue(result) {
 export function formatCapacity(result) {
     const value = capacityValue(result);
     if (value === null) return 'Unsupported';
-    return `${result.status === 'capped' ? '≥' : ''}${NUMBER.format(value)}`;
+    return `${NUMBER.format(value)}${result.status === 'capped' ? '+' : ''}`;
 }
 
 export function createCapacityModel(report) {

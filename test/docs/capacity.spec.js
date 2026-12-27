@@ -51,7 +51,7 @@ describe('capacity model', () => {
         const unsupported = { component: 'menu', implementation: 'ui5', status: 'unsupported', passing: null };
 
         expect(capacityValue(capped)).toBe(100);
-        expect(formatCapacity(capped)).toBe('≥100');
+        expect(formatCapacity(capped)).toBe('100+');
         expect(formatCapacity(unsupported)).toBe('Unsupported');
         expect(label('button-group')).toBe('Button Group');
     });

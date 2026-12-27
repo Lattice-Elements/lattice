@@ -69,6 +69,20 @@
     ]
   },
   {
+    "slug": "capacity-methodology",
+    "title": "Methodology",
+    "description": "Benchmark methodology, one-command reproduction, where Lattice loses, and fixture review.",
+    "group": "Benchmarks",
+    "parent": "capacity"
+  },
+  {
+    "slug": "bundle-sizes",
+    "title": "Bundle sizes",
+    "description": "Full-bundle, theme, and per-component minified and gzipped sizes for Lattice.",
+    "group": "Benchmarks",
+    "tag": "Size"
+  },
+  {
     "slug": "card-magician-case-study",
     "title": "Card Magician case study",
     "description": "Real-world performance results from migrating Card Magician (411 files) from Shoelace 2.20.1 to Lattice.",

@@ -1,0 +1,189 @@
+<h1>Benchmark methodology</h1>
+<p class="component-description">
+    How the <a href="./capacity">capacity benchmark</a> measures component rendering, how to
+    reproduce the results in one command, where Lattice loses, and how to audit the comparison
+    fixtures. See <a href="./bundle-sizes">Bundle sizes</a> for full and per-component gzipped
+    sizes.
+</p>
+
+<h2 id="what-is-measured">What the capacity benchmark measures</h2>
+<p>
+    The capacity benchmark measures <strong>warm-runtime initial presentation capacity</strong>:
+    the largest number of fixture roots a library can construct, connect, settle, and present
+    in a median time of <strong>1,000 ms or less</strong>, capped at 50,000 components.
+</p>
+
+<h3 id="timed-phases">The four timed phases</h3>
+<p>
+    Every trial starts with an empty, settled host element in a fresh headless Chromium browser
+    for that <code>(component, library)</code> target, primed with a single-instance warm-up run.
+    The timed interval in
+    <a href="https://github.com/Lattice-Elements/lattice/blob/master/bench/support/component-capacity.js" rel="noopener noreferrer"><code>bench/support/component-capacity.js</code></a>
+    covers four sequential phases:
+</p>
+<ol>
+    <li><strong>Construct</strong> (<code>constructMs</code>): Clone <code>N</code> fixture roots from a parsed <code>&lt;template&gt;</code>, run any <code>beforeConnect</code> setup hook, and append them into a <code>DocumentFragment</code>.</li>
+    <li><strong>Connect</strong> (<code>connectMs</code>): Append the fragment to the connected host element in a single DOM operation.</li>
+    <li><strong>Settle</strong> (<code>settleMs</code>): Await each library's public readiness contract (for example <code>updateComplete</code> for Lit-based libraries, or public open/ready promises where applicable).</li>
+    <li><strong>Layout &amp; frames</strong> (<code>layoutAndFramesMs</code>): Force a synchronous layout read (<code>host.getBoundingClientRect()</code>) and cross two <code>requestAnimationFrame</code> boundaries while all roots remain connected.</li>
+</ol>
+<p>
+    Custom element registration, template parsing, host/theme provider setup (such as Spectrum's
+    <code>&lt;sp-theme&gt;</code>), and post-trial DOM cleanup are excluded from timing. Cleanup
+    asserts that no benchmark nodes leaked into the host.
+</p>
+
+<h3 id="scope-and-caveats">Scope, caps, and exclusions</h3>
+<ul>
+    <li><strong>Approximated presentation:</strong> Crossing two animation frames after a geometry read approximates browser presentation, not physical display scanout or JavaScript CPU time alone.</li>
+    <li><strong><code>50,000+</code> cap:</strong> Trials stop at <code>--max-count 50000</code>. A <code>50,000+</code> result means 50,000 components completed in under 1,000 ms, so the true ceiling is higher.</li>
+    <li><strong><code>N/A</code> exclusions:</strong> Scenarios where bulk rendering is not comparable are marked unsupported rather than artificially penalized. Currently this covers bulk simultaneously open modal dialogs (Lion, UI5) and bulk simultaneously open anchored popups/dropdowns/menus (UI5).</li>
+    <li><strong><code>★ Lattice Provisioned</code>:</strong> For deeply nested menus (<code>nested-menu</code>), Lattice is measured both with eager nested markup and with its <code>.provision()</code> API, which defers creating submenu DOM until opened.</li>
+</ul>
+
+<h2 id="search-and-statistics">Search algorithm &amp; test environment</h2>
+<p>
+    Rather than testing a fixed count,
+    <a href="https://github.com/Lattice-Elements/lattice/blob/master/bench/support/capacity-search.js" rel="noopener noreferrer"><code>bench/support/capacity-search.js</code></a>
+    projects counts outward from observed timings until it brackets the 1,000 ms threshold, then
+    narrows the bracket with secant interpolation until the passing lower bound and failing upper
+    bound are within <strong>1%</strong> (<code>--tolerance 0.01</code>).
+</p>
+<ul>
+    <li><strong>Sampling:</strong> Search probes take up to 3 samples; final passing and failing endpoints validate with up to 10 samples (early-stopping once a majority decides pass or fail). Pass <code>--samples 20</code> for a tighter diagnostic p95.</li>
+    <li><strong>Statistics:</strong> The <strong>median</strong> determines pass/fail against 1,000 ms. Nearest-rank <strong>p95</strong> is recorded in the raw JSON and tooltips as a diagnostic.</li>
+    <li><strong>Published run environment:</strong> Headless Chromium 153.0.8010.12 (1280&times;720 viewport), Node.js v24.12.0, Linux x64 (12 hardware threads).</li>
+</ul>
+
+<div class="table-scroll">
+<table>
+    <thead>
+        <tr>
+            <th>Library</th>
+            <th>Package</th>
+            <th>Pinned version</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Shoelace</td>
+            <td><code>@shoelace-style/shoelace</code></td>
+            <td><code>2.20.1</code></td>
+        </tr>
+        <tr>
+            <td>Web Awesome</td>
+            <td><code>@awesome.me/webawesome</code></td>
+            <td><code>3.14.0</code></td>
+        </tr>
+        <tr>
+            <td>Spectrum Web Components</td>
+            <td><code>@spectrum-web-components/*</code></td>
+            <td><code>1.12.2</code></td>
+        </tr>
+        <tr>
+            <td>UI5 Web Components</td>
+            <td><code>@ui5/webcomponents</code></td>
+            <td><code>2.27.2</code></td>
+        </tr>
+        <tr>
+            <td>Lion</td>
+            <td><code>@lion/ui</code></td>
+            <td><code>0.21.1</code></td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<h2 id="reproduce">Reproduce in one command</h2>
+<p>
+    From a fresh clone, install dependencies, install Chromium for Playwright, and run the full
+    capacity suite from scratch without using saved bounds:
+</p>
+
+<pre data-label="Fresh clone"><code class="language-bash">git clone https://github.com/Lattice-Elements/lattice.git &amp;&amp; cd lattice &amp;&amp; npm ci &amp;&amp; npx playwright install chromium &amp;&amp; npm run bench:reproduce</code></pre>
+
+<p>
+    If you already have the repository and Playwright Chromium installed, run a single command to
+    reproduce the full suite or filter to one component:
+</p>
+
+<pre data-label="Existing checkout"><code class="language-bash"># Full capacity suite (all components and comparison libraries, ignoring saved bounds)
+npm run bench:reproduce
+
+# Single component across all libraries (runs in seconds)
+npm run bench:capacity -- --filter components/button --ignore-history
+
+# Higher validation sample count for a tighter diagnostic p95
+npm run bench:capacity -- --filter components/select --samples 20 --ignore-history</code></pre>
+
+<p>
+    Each completed target is written immediately to
+    <code>benchmark-results/capacity/&lt;component&gt;/&lt;library&gt;.json</code> with full raw
+    samples, search curves, and phase breakdowns. Run <code>npm run bench:capacity:summary</code>
+    to aggregate them into <code>benchmark-results/capacity-results-summary.json</code>.
+</p>
+
+<h2 id="where-lattice-loses">Where Lattice loses</h2>
+<p>
+    Lattice is not the fastest choice in every scenario, and its architecture makes deliberate
+    tradeoffs. In the published capacity results, other libraries beat Lattice in these cases:
+</p>
+
+<div class="table-scroll">
+<table>
+    <thead>
+        <tr>
+            <th>Component</th>
+            <th>Lattice</th>
+            <th>Faster library</th>
+            <th>Why</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><a href="./details"><code>ltc-details</code></a></td>
+            <td>10,011</td>
+            <td><strong>Lion</strong>: 17,152 (1.7&times;)</td>
+            <td><code>ltc-details</code> creates a native <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> plus an <code>&lt;ltc-icon&gt;</code> chevron (2 custom elements per root). <code>lion-collapsible</code> is a single unstyled wrapper around a plain <code>&lt;button&gt;</code>.</td>
+        </tr>
+        <tr>
+            <td><a href="./tabs"><code>ltc-tabs</code></a></td>
+            <td>8,445</td>
+            <td><strong>Lion</strong>: 11,006 (1.3&times;)</td>
+            <td>Lattice's tabs fixture composes 6 custom elements (<code>ltc-tabs</code>, 2&times; <code>ltc-tab</code>, <code>ltc-router</code>, 2&times; <code>ltc-view</code>) wired via pub/sub. <code>lion-tabs</code> is a single unstyled host with plain <code>&lt;button&gt;</code> and <code>&lt;section&gt;</code> children.</td>
+        </tr>
+        <tr>
+            <td><a href="./badge"><code>ltc-badge</code></a></td>
+            <td>50,000+ (860 ms)</td>
+            <td><strong>Shoelace</strong>: 50,000+ (261 ms)</td>
+            <td>Both reach the 50,000 cap, but Shoelace completes 50,000 badges 3.3&times; faster. <code>ltc-badge</code> wraps its light-DOM children in a slot container during build, while <code>sl-badge</code> uses a minimal shadow template.</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<p>
+    Beyond raw render counts, Lattice also trades away Shadow DOM style encapsulation in favor of
+    light DOM and CSS <code>@layer</code> isolation (see
+    <a href="./styling-and-light-dom">Styling &amp; Light DOM</a>), and if you import the entire
+    library instead of individual components, you pay for all 34 components up front.
+</p>
+
+<h2 id="fixture-review">Fixture transparency &amp; maintainer review</h2>
+<p>
+    Every benchmark fixture is checked into the repository and open for inspection:
+</p>
+<ul>
+    <li><a href="https://github.com/Lattice-Elements/lattice/blob/master/bench/support/component-fixtures-lattice.js" rel="noopener noreferrer">Lattice fixtures</a></li>
+    <li><a href="https://github.com/Lattice-Elements/lattice/blob/master/bench/support/component-fixtures-shoelace.js" rel="noopener noreferrer">Shoelace fixtures</a></li>
+    <li><a href="https://github.com/Lattice-Elements/lattice/blob/master/bench/support/component-fixtures-web-awesome.js" rel="noopener noreferrer">Web Awesome fixtures</a></li>
+    <li><a href="https://github.com/Lattice-Elements/lattice/blob/master/bench/support/component-fixtures-spectrum.js" rel="noopener noreferrer">Spectrum Web Components fixtures</a></li>
+    <li><a href="https://github.com/Lattice-Elements/lattice/blob/master/bench/support/component-fixtures-ui5.js" rel="noopener noreferrer">UI5 Web Components fixtures</a></li>
+    <li><a href="https://github.com/Lattice-Elements/lattice/blob/master/bench/support/component-fixtures-lion.js" rel="noopener noreferrer">Lion fixtures</a></li>
+</ul>
+<p>
+    If you maintain or use any of these libraries and spot a fixture that uses a suboptimal
+    pattern, an outdated readiness check, or an unfair comparison, please
+    <a href="https://github.com/Lattice-Elements/lattice/issues" rel="noopener noreferrer">open an issue or pull request</a>.
+    Fixing unfair fixtures makes the benchmark more useful for everyone.
+</p>

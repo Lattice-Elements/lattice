@@ -101,6 +101,7 @@
     "bench:compare": "node tasks/bench-compare.js",
     "bench:install": "npm ci --prefix bench",
     "bench:capacity": "node tasks/capacity.js",
+    "bench:reproduce": "npm run bench:install && node tasks/capacity.js --ignore-history",
     "bench:capacity:summary": "node tasks/capacity-summary.js",
     "bench:capacity:publish": "npm run bench:capacity:summary && node tasks/capacity-publish.js",
     "docs": "node tasks/docs/serve.js",
