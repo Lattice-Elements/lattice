@@ -12,6 +12,25 @@ hljs.registerLanguage('css', css);
 
 const DEBOUNCE_MS = 400;
 
+const isolateClassicScript = source => `(() => {\n${source}\n})();`;
+const SCRIPT_SOURCES = new Map([
+    ['', isolateClassicScript],
+    ['text/javascript', isolateClassicScript],
+    ['application/javascript', isolateClassicScript],
+    ['module', source => source],
+]);
+
+function activateScript(inertScript) {
+    const type = inertScript.getAttribute('type')?.trim().toLowerCase() ?? '';
+    const sourceFor = SCRIPT_SOURCES.get(type);
+    if (inertScript.hasAttribute('src') || !sourceFor) return;
+    const script = document.createElement('script');
+    for (const { name, value } of inertScript.attributes)
+        script.setAttribute(name, value);
+    script.textContent = sourceFor(inertScript.textContent);
+    inertScript.replaceWith(script);
+}
+
 function highlightEditor(editor) {
     editor.innerHTML = hljs.highlight(editor.textContent, { language: 'xml' }).value;
 }
@@ -121,22 +140,8 @@ export class Playground extends HTMLElement {
 
     renderPreview() {
         this.previewStage.innerHTML = this.jar.toString();
-        // Scripts parsed through innerHTML are inert. Reinsert trusted inline
-        // classic scripts in an isolated scope so rerenders and neighboring
-        // previews cannot redeclare each other's top-level bindings.
-        for (const inertScript of this.previewStage.querySelectorAll('script')) {
-            const type = inertScript.getAttribute('type')?.trim().toLowerCase();
-            const isClassic = !type
-                || type === 'text/javascript'
-                || type === 'application/javascript';
-            if (inertScript.hasAttribute('src') || !isClassic) continue;
-
-            const script = document.createElement('script');
-            for (const { name, value } of inertScript.attributes)
-                script.setAttribute(name, value);
-            script.textContent = `(() => {\n${inertScript.textContent}\n})();`;
-            inertScript.replaceWith(script);
-        }
+        for (const inertScript of this.previewStage.querySelectorAll('script'))
+            activateScript(inertScript);
         this.resolveReady?.();
         this.resolveReady = null;
     }

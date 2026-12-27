@@ -172,6 +172,29 @@ describe('<ltc-playground>', () => {
         expect(stageOf(second).querySelector('.script-result').textContent).toBe('executed');
     });
 
+    it('executes inline module scripts in their own scope', async () => {
+        const markup = `<span class="module-result"></span>
+            <script type="module">
+                const event = new Event('playground-module-ran');
+                dispatchEvent(event);
+            <\/script>`;
+        let runs = 0;
+        const bothRan = new Promise(resolve => {
+            addEventListener('playground-module-ran', function count() {
+                if (++runs < 2) return;
+                removeEventListener('playground-module-ran', count);
+                resolve();
+            });
+        });
+        const first = mount({ markup });
+        const second = mount({ markup });
+        await bothRan;
+
+        expect(runs).toBe(2);
+        expect(stageOf(first).querySelector('script').type).toBe('module');
+        expect(stageOf(second).querySelector('script').type).toBe('module');
+    });
+
     it('debounces edits instead of rendering every keystroke', async () => {
         const el = mount({});
         await el.previewReady;
