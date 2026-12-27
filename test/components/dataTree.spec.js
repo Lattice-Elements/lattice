@@ -183,6 +183,31 @@ describe('ltc-data-tree', () => {
             expect(tree.isExpanded(folders[0])).toBeFalse();
         });
 
+        it('loads children only when a branch first expands with hasChildren', () => {
+            mount();
+            const loaded = [];
+            const items = [{ label: 'Empty' }, ...folders.slice(0, 2)];
+            tree.virtualize({
+                items,
+                hasChildren: item => item !== folders[1],
+                children: item => {
+                    loaded.push(item);
+                    return item.items;
+                },
+            });
+            expect(loaded).toEqual([]);
+            expect(rowFor(items[0]).getAttribute('aria-expanded')).toBe('false');
+            expect(rowFor(folders[1]).hasAttribute('aria-expanded')).toBeFalse();
+            const expanded = record('ltc-expand');
+            tree.expand(folders[0]);
+            expect(loaded).toEqual([folders[0]]);
+            expect(rowFor(folders[0].items[0])).toBeDefined();
+            tree.expand(items[0]);
+            expect(rowFor(items[0]).hasAttribute('aria-expanded')).toBeFalse();
+            expect(tree.isExpanded(items[0])).toBeFalse();
+            expect(expanded).toEqual([{ items: [folders[0]], source: 'api' }]);
+        });
+
         it('swaps the horizontal arrows in right-to-left trees', () => {
             mount('dir="rtl"');
             tree.virtualize({ items: folders });

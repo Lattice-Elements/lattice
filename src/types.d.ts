@@ -42,6 +42,7 @@ export interface DataTreeProvision<Item> {
     items: Items<Item>;
     key?(item: Item): unknown;
     children?(item: Item): Iterable<Item> | null | undefined;
+    hasChildren?(item: Item): boolean;
     label?(item: Item): string;
     expanded?(item: Item): boolean;
     renderLabel?(label: HTMLElement, item: Item): void;

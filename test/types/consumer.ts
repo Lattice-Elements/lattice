@@ -125,6 +125,7 @@ const folderProvision: DataTreeProvision<Folder> = {
     items: folders,
     key: folder => folder.path,
     children: folder => folder.folders,
+    hasChildren: folder => folder.folders.length > 0,
     label: folder => folder.path,
     expanded: () => true,
     renderLabel(label, folder) {

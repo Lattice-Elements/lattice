@@ -32,8 +32,11 @@ import DataTreePresenter from './DataTreePresenter.js';
  * @prop {unknown|null} activeItem - The item of the focused row, read-only.
  *
  * @method provision<Item>(provision: DataTreeProvision<Item>): void - Renders every
- * visible row: `{ items, key, children, label, expanded, renderLabel, render }`.
- * Children default to the item's `items` property and may be any iterable. Labels
+ * visible row: `{ items, key, children, hasChildren, label, expanded, renderLabel,
+ * render }`. Children default to the item's `items` property and may be any iterable.
+ * With `hasChildren(item)`, children load only when their branch first expands, and a
+ * branch whose children turn out empty becomes a leaf. Selecting, revealing, or
+ * expanding an item that has not loaded yet loads branches until it is found. Labels
  * default to the item's `label` property and also drive typeahead. `expanded(item)`
  * decides whether a branch starts expanded the first time its key appears. The label
  * and row renderers run whenever a row shows an item, so they must reset what they set.
