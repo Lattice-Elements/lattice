@@ -1,0 +1,53 @@
+name: Custom Children and Labels
+description: |-
+  `children(item)` returns any iterable, such as a map's values, and `key(item)` keeps
+  rows stable across new provisions. `renderLabel(label, item)` fills the label with
+  elements, and `render(row, item)` sets row attributes; both run whenever a row shows an
+  item, so reset whatever they set. `label(item)` still drives typeahead.
+source: |-
+  <ltc-data-tree class="tree-custom" aria-label="Problems" style="height: 260px;">
+  </ltc-data-tree>
+  <ltc-button class="tree-custom-reveal" size="small">Reveal the last card</ltc-button>
+
+  <style>
+    .tree-custom > [role="tree"] > [data-severity="error"] { color: var(--ltc-color-red-700); }
+    .tree-custom [data-label] { display: flex; gap: var(--ltc-spacing-x-small); align-items: center; }
+    .tree-custom-reveal { margin-top: var(--ltc-spacing-small); }
+  </style>
+
+  <script>
+    const customTree = document.querySelector('.tree-custom');
+    const problemKinds = [
+      { id: 'missing-text', title: 'Missing rules text', severity: 'error' },
+      { id: 'long-name', title: 'Name is too long', severity: 'warning' },
+      { id: 'no-art', title: 'No artwork', severity: 'warning' },
+    ];
+    const problemGroups = problemKinds.map((kind, kindIndex) => ({
+      ...kind,
+      cards: new Map(Array.from({ length: 40 }, (_, index) => {
+        const id = `${kind.id}-${index}`;
+        return [id, { id, title: `Card ${kindIndex * 40 + index + 1}`, severity: kind.severity }];
+      })),
+    }));
+    customTree.virtualize({
+      items: problemGroups,
+      key: node => node.id,
+      children: node => node.cards?.values(),
+      label: node => node.title,
+      expanded: () => true,
+      renderLabel(label, node) {
+        if (!node.cards) return label.replaceChildren(node.title);
+        const count = label.querySelector('ltc-badge') ?? document.createElement('ltc-badge');
+        count.textContent = String(node.cards.size);
+        label.replaceChildren(node.title, count);
+      },
+      render(row, node) {
+        row.dataset.severity = node.severity;
+      },
+    });
+    document.querySelector('.tree-custom-reveal').addEventListener('click', () => {
+      const lastCard = [...problemGroups.at(-1).cards.values()].at(-1);
+      customTree.select([lastCard]);
+      customTree.scrollToItem(lastCard, { align: 'center' });
+    });
+  </script>

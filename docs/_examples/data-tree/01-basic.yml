@@ -1,0 +1,33 @@
+name: Virtualized Rows
+description: |-
+  Call `virtualize()` with the root items. Each item's `items` become its children and
+  its `label` names the row. Only the rows near the visible area exist in the document,
+  so this tree of ten thousand files stays fast as branches expand. `expandAll()` and
+  `collapseAll()` change every branch at once.
+source: |-
+  <ltc-data-tree class="tree-basic" aria-label="Files" style="height: 320px;">
+  </ltc-data-tree>
+  <div class="tree-basic-actions">
+    <ltc-button size="small">Expand all</ltc-button>
+    <ltc-button size="small">Collapse all</ltc-button>
+  </div>
+
+  <style>
+    .tree-basic-actions { display: flex; gap: var(--ltc-spacing-x-small); margin-top: var(--ltc-spacing-small); }
+  </style>
+
+  <script>
+    const basicTree = document.querySelector('.tree-basic');
+    const [expandAllButton, collapseAllButton] = document.querySelectorAll('.tree-basic-actions > ltc-button');
+    basicTree.virtualize({
+      items: Array.from({ length: 50 }, (_, folder) => ({
+        label: `Folder ${folder + 1}`,
+        items: Array.from({ length: 200 }, (_, file) => ({
+          label: `File ${folder + 1}.${file + 1}`,
+        })),
+      })),
+      expanded: folder => folder.label === 'Folder 1',
+    });
+    expandAllButton.addEventListener('click', () => basicTree.expandAll());
+    collapseAllButton.addEventListener('click', () => basicTree.collapseAll());
+  </script>

@@ -1,0 +1,46 @@
+name: Selection Modes
+description: |-
+  The tree selects one row at a time by default. In `multiple` mode, Ctrl+click toggles
+  a row and Shift+click selects a range of visible rows. In `leaf` mode only leaves can be
+  selected, and choosing a branch toggles it. Arrow keys move focus without selecting;
+  Enter or Space chooses the focused row. `ltc-selection-change` reports the selected
+  keys, which are the items themselves unless the provision gives a `key`.
+source: |-
+  <ltc-data-tree class="tree-selection" aria-label="Regions" selection-mode="multiple"
+    style="height: 260px;">
+  </ltc-data-tree>
+  <div class="tree-selection-modes">
+    <ltc-button size="small">Single</ltc-button>
+    <ltc-button size="small">Multiple</ltc-button>
+    <ltc-button size="small">Leaf</ltc-button>
+  </div>
+  <p class="tree-selection-output">Nothing selected</p>
+
+  <style>
+    .tree-selection-modes { display: flex; gap: var(--ltc-spacing-x-small); margin-top: var(--ltc-spacing-small); }
+  </style>
+
+  <script>
+    const selectionTree = document.querySelector('.tree-selection');
+    const selectionOutput = document.querySelector('.tree-selection-output');
+    const regions = [
+      { name: 'Europe', items: [{ name: 'France' }, { name: 'Italy' }, { name: 'Spain' }] },
+      { name: 'Asia', items: [{ name: 'Japan' }, { name: 'Korea' }, { name: 'Vietnam' }] },
+      { name: 'Americas', items: [{ name: 'Brazil' }, { name: 'Canada' }, { name: 'Mexico' }] },
+    ];
+    selectionTree.addEventListener('ltc-selection-change', ({ detail }) => {
+      const names = detail.selection.map(region => region.name);
+      selectionOutput.textContent = names.length ? `Selected: ${names.join(', ')}` : 'Nothing selected';
+    });
+    selectionTree.provision({
+      items: regions,
+      key: region => region,
+      label: region => region.name,
+      expanded: () => true,
+    });
+    selectionTree.select([regions[0].items[0], regions[1].items[1]]);
+    const modes = ['single', 'multiple', 'leaf'];
+    document.querySelectorAll('.tree-selection-modes > ltc-button').forEach((button, index) => {
+      button.addEventListener('click', () => { selectionTree.selectionMode = modes[index]; });
+    });
+  </script>
