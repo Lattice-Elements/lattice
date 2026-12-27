@@ -1,8 +1,14 @@
 import ColumnValues from './ColumnValues.js';
 import { sortedOrder } from './sortedOrder.js';
 
+const NO_CHILDREN = Object.freeze([]);
+
 function itemsOf(children) {
     return children ? [...children] : [];
+}
+
+function isPending(value) {
+    return typeof value?.then === 'function';
 }
 
 export default class TreeRows {
@@ -11,12 +17,15 @@ export default class TreeRows {
     positions = new Map();
     values = new ColumnValues();
     #nextIndex = 0;
+    #async = false;
 
-    constructor(roots, { key, children, hasChildren, specs = [] }) {
+    constructor(roots, { key, children, hasChildren, specs = [], onLoad, onError }) {
         this.keyOf = key;
         this.childItemsOf = children;
         this.hasChildren = hasChildren;
         this.specs = specs;
+        this.onLoad = onLoad;
+        this.onError = onError;
         this.roots = this.#createEntries(itemsOf(roots), null, 1);
     }
 
@@ -79,7 +88,7 @@ export default class TreeRows {
 
     childrenOf(entry) {
         if (!entry.children) this.#loadChildren(entry);
-        return entry.children;
+        return entry.children ?? NO_CHILDREN;
     }
 
     flatten(isOpen) {
@@ -114,10 +123,14 @@ export default class TreeRows {
     #search(key, entries) {
         for (const entry of entries) {
             if (!entry.isBranch) continue;
-            const children = this.childrenOf(entry);
+            const children = this.#searchableChildren(entry);
             if (this.entries.has(key) || this.#search(key, children)) return true;
         }
         return false;
+    }
+
+    #searchableChildren(entry) {
+        return this.#async ? entry.children ?? NO_CHILDREN : this.childrenOf(entry);
     }
 
     #appendVisible(rows, entries, isOpen) {
@@ -130,18 +143,44 @@ export default class TreeRows {
 
     #loadChildren(entry) {
         const items = this.#childItems(entry);
+        if (!items) return;
         entry.children = this.#createEntries(items, entry, entry.level + 1);
         entry.isBranch = entry.children.length > 0;
     }
 
     #childItems(entry) {
-        entry.childItems ??= itemsOf(this.childItemsOf(entry.item));
+        if (entry.childItems || entry.loading) return entry.childItems;
+        const result = this.childItemsOf(entry.item);
+        if (isPending(result)) return this.#await(entry, result);
+        entry.childItems = itemsOf(result);
         return entry.childItems;
+    }
+
+    #await(entry, pending) {
+        this.#async = true;
+        entry.loading = true;
+        pending.then(
+            items => this.#resolve(entry, items),
+            error => this.#reject(entry, error)
+        );
+        return null;
+    }
+
+    #resolve(entry, items) {
+        entry.loading = false;
+        entry.childItems = itemsOf(items);
+        this.onLoad?.(entry);
+    }
+
+    #reject(entry, error) {
+        entry.loading = false;
+        this.onError?.(entry, error);
     }
 
     #isBranch(entry) {
         if (this.hasChildren) return Boolean(this.hasChildren(entry.item));
-        return this.#childItems(entry).length > 0;
+        const items = this.#childItems(entry);
+        return !items || items.length > 0;
     }
 
     #createEntries(items, parent, level) {
@@ -152,7 +191,7 @@ export default class TreeRows {
         const key = this.keyOf(item);
         const entry = {
             item, key, parent, level, index: this.#nextIndex++, posInSet: 0, setSize: 0,
-            childItems: null, children: null, isBranch: false,
+            childItems: null, children: null, isBranch: false, loading: false,
         };
         this.entries.set(key, entry);
         entry.isBranch = this.#isBranch(entry);

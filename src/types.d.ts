@@ -46,15 +46,17 @@ export interface DataTreegridColumn<Item = any> extends Omit<DataTableColumn<Ite
 }
 
 export interface DataTreegridProvision<Item> extends DataTableProvision<Item> {
-    children?(item: Item): Iterable<Item> | null | undefined;
+    children?(item: Item): TreeChildren<Item> | PromiseLike<TreeChildren<Item>>;
     hasChildren?(item: Item): boolean;
     expanded?(item: Item): boolean;
 }
 
+export type TreeChildren<Item> = Iterable<Item> | null | undefined;
+
 export interface DataTreeProvision<Item> {
     items: Items<Item>;
     key?(item: Item): unknown;
-    children?(item: Item): Iterable<Item> | null | undefined;
+    children?(item: Item): TreeChildren<Item> | PromiseLike<TreeChildren<Item>>;
     hasChildren?(item: Item): boolean;
     label?(item: Item): string;
     expanded?(item: Item): boolean;
@@ -132,6 +134,11 @@ export type LatticeExpansionEvent = CustomEvent<{
     source: SelectionSource;
 } | null>;
 
+export type LatticeLoadErrorEvent = CustomEvent<{
+    item: unknown;
+    error: unknown;
+}>;
+
 export type LatticeSortChangeEvent = CustomEvent<{
     sort: DataTableSortEntry[];
     source: SelectionSource;
@@ -148,6 +155,7 @@ export interface LatticeEventMap {
     'ltc-expand': LatticeExpansionEvent;
     'ltc-hide': CustomEvent<null>;
     'ltc-load': CustomEvent<null>;
+    'ltc-load-error': LatticeLoadErrorEvent;
     'ltc-remove': CustomEvent<null>;
     'ltc-reposition': LatticeRepositionEvent;
     'ltc-request-close': LatticeRequestCloseEvent;

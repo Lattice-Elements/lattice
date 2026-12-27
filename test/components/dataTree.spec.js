@@ -15,6 +15,19 @@ function makeFolders(count, files = 20) {
     }));
 }
 
+function deferred() {
+    const handlers = {};
+    handlers.promise = new Promise((resolve, reject) => {
+        Object.assign(handlers, { resolve, reject });
+    });
+    return handlers;
+}
+
+async function settle(promise) {
+    await promise.catch(() => {});
+    await null;
+}
+
 describe('ltc-data-tree', () => {
     let tree;
     let folders;
@@ -206,6 +219,60 @@ describe('ltc-data-tree', () => {
             expect(rowFor(items[0]).hasAttribute('aria-expanded')).toBeFalse();
             expect(tree.isExpanded(items[0])).toBeFalse();
             expect(expanded).toEqual([{ items: [folders[0]], source: 'api' }]);
+        });
+
+        it('shows a spinner while children load from a promise', async () => {
+            mount();
+            const load = deferred();
+            tree.virtualize({ items: folders.slice(0, 2), hasChildren: () => true, children: () => load.promise });
+            tree.expand(folders[0]);
+            const row = rowFor(folders[0]);
+            expect(row.getAttribute('aria-busy')).toBe('true');
+            expect(row.getAttribute('aria-expanded')).toBe('true');
+            expect(row.querySelector('[data-chevron]').getAttribute('name')).toBe('spinner');
+            load.resolve(folders[0].items);
+            await settle(load.promise);
+            expect(rowFor(folders[0]).hasAttribute('aria-busy')).toBeFalse();
+            expect(rowFor(folders[0]).querySelector('[data-chevron]').getAttribute('name'))
+                .toBe('chevron-right');
+            expect(rowFor(folders[0].items[0])).toBeDefined();
+        });
+
+        it('collapses a branch whose children fail to load and retries on expand', async () => {
+            mount();
+            const loads = [deferred(), deferred()];
+            const children = jasmine.createSpy('children').and.returnValues(
+                loads[0].promise, loads[1].promise
+            );
+            tree.virtualize({ items: folders.slice(0, 2), hasChildren: () => true, children });
+            const errors = record('ltc-load-error');
+            const collapsed = record('ltc-collapse');
+            tree.expand(folders[0]);
+            const error = new Error('offline');
+            loads[0].reject(error);
+            await settle(loads[0].promise);
+            expect(errors).toEqual([{ item: folders[0], error }]);
+            expect(collapsed).toEqual([{ items: [folders[0]], source: 'api' }]);
+            expect(tree.isExpanded(folders[0])).toBeFalse();
+            expect(rowFor(folders[0]).hasAttribute('aria-busy')).toBeFalse();
+            tree.expand(folders[0]);
+            loads[1].resolve([]);
+            await settle(loads[1].promise);
+            expect(children).toHaveBeenCalledTimes(2);
+            expect(rowFor(folders[0]).hasAttribute('aria-expanded')).toBeFalse();
+        });
+
+        it('ignores children that arrive after a new provision', async () => {
+            mount();
+            const load = deferred();
+            tree.virtualize({ items: folders.slice(0, 2), hasChildren: () => true, children: () => load.promise });
+            tree.expand(folders[0]);
+            tree.virtualize({ items: folders.slice(0, 2) });
+            const rendered = rows().length;
+            load.resolve([{ label: 'Stale' }]);
+            await settle(load.promise);
+            expect(rows().length).toBe(rendered);
+            expect(labels()).not.toContain('Stale');
         });
 
         it('swaps the horizontal arrows in right-to-left trees', () => {

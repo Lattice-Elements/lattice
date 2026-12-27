@@ -26,6 +26,19 @@ function makePlugins(count, groups = 3, records = 10) {
     }));
 }
 
+function deferred() {
+    const handlers = {};
+    handlers.promise = new Promise((resolve, reject) => {
+        Object.assign(handlers, { resolve, reject });
+    });
+    return handlers;
+}
+
+async function settle(promise) {
+    await promise.catch(() => {});
+    await null;
+}
+
 describe('ltc-data-treegrid', () => {
     let grid;
     let plugins;
@@ -241,6 +254,20 @@ describe('ltc-data-treegrid', () => {
             grid.expand(plugins[3]);
             expect(loaded).toEqual([plugins[3]]);
             expect(rowFor(plugins[3].items[0])).toBeDefined();
+        });
+
+        it('shows a spinner in the first cell while children load from a promise', async () => {
+            mount();
+            const load = deferred();
+            grid.virtualize({ items: plugins.slice(0, 2), hasChildren: () => true, children: () => load.promise });
+            click(rowFor(plugins[0]).querySelector('[data-chevron]'));
+            expect(rowFor(plugins[0]).getAttribute('aria-busy')).toBe('true');
+            expect(rowFor(plugins[0]).querySelector('[data-chevron]').getAttribute('name'))
+                .toBe('spinner');
+            load.resolve(plugins[0].items);
+            await settle(load.promise);
+            expect(names().slice(0, 3)).toEqual(['Plugin 00', 'Plugin 00 Group 00', 'Plugin 00 Group 01']);
+            expect(grid.querySelector('table').getAttribute('aria-rowcount')).toBe('6');
         });
 
         it('expands and collapses every branch at once', () => {

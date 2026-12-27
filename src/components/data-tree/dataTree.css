@@ -55,6 +55,14 @@
                 transform: rotate(90deg);
             }
 
+            &[aria-busy="true"] > [data-chevron] {
+                --ltc-icon-spinner-indicator-color: currentColor;
+
+                > svg {
+                    transform: none;
+                }
+            }
+
             > [data-label] {
                 min-inline-size: 0;
                 overflow: hidden;

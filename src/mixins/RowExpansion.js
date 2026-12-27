@@ -1,4 +1,5 @@
 import { NONE } from '../core/rowSelection/KeySelection.js';
+import { writeAttribute } from '../core/shared.js';
 import { reconcileSelection } from '../core/rowSelection/selectionSurvival.js';
 import ExpansionState from '../core/rows/ExpansionState.js';
 import TreeRows from '../core/rows/TreeRows.js';
@@ -24,8 +25,27 @@ const RowExpansion = {
 
     createTreeRows(items, specs = []) {
         const { children = childItemsOf, hasChildren } = this.state.provision;
-        const key = item => this.keyOf(item);
-        return new TreeRows(items, { key, children, hasChildren, specs });
+        const rows = new TreeRows(items, {
+            key: item => this.keyOf(item),
+            children,
+            hasChildren,
+            specs,
+            onLoad: () => this.childrenLoaded(rows),
+            onError: (entry, error) => this.childrenFailed(rows, entry, error),
+        });
+        return rows;
+    },
+
+    childrenLoaded(rows) {
+        if (rows === this.state.rows) this.refreshRows();
+    },
+
+    childrenFailed(rows, entry, error) {
+        if (rows !== this.state.rows) return;
+        const collapsed = this.state.expansion.set(entry.key, false);
+        this.refreshRows();
+        if (collapsed) this.emitExpansion(false, [entry.item], 'api');
+        this.emit('ltc-load-error', { item: entry.item, error });
     },
 
     adoptTreeRows(rows, selectAdded = false) {
@@ -54,6 +74,16 @@ const RowExpansion = {
         if (selection.active !== NONE && !isVisible(selection.active))
             selection.focus(rows.visibleAncestorOf(selection.active)?.key ?? NONE);
         selection.retain(isVisible);
+    },
+
+    renderTreeRow(row, chevron, entry) {
+        const expanded = entry.isBranch ? this.isExpandedEntry(entry) : null;
+        row.setAttribute('aria-level', String(entry.level));
+        row.setAttribute('aria-setsize', String(entry.setSize));
+        row.setAttribute('aria-posinset', String(entry.posInSet));
+        writeAttribute(row, 'aria-expanded', expanded);
+        writeAttribute(row, 'aria-busy', entry.loading ? 'true' : null);
+        writeAttribute(chevron, 'name', entry.loading ? 'spinner' : 'chevron-right');
     },
 
     isExpandedEntry(entry) {

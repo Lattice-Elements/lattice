@@ -37,6 +37,14 @@
         &[aria-expanded="true"] > td:first-child > [data-chevron] > svg {
             transform: rotate(90deg);
         }
+
+        &[aria-busy="true"] > td:first-child > [data-chevron] {
+            --ltc-icon-spinner-indicator-color: currentColor;
+
+            > svg {
+                transform: none;
+            }
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

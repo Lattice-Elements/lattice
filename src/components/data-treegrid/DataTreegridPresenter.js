@@ -1,6 +1,5 @@
 import { resolveItems } from '../../core/provision.js';
 import { expansionKeyAction } from '../../core/rows/expansionKeyboard.js';
-import { writeAttribute } from '../../core/shared.js';
 import Chevron from '../../mixins/Chevron.js';
 import RowExpansion from '../../mixins/RowExpansion.js';
 import DataTablePresenter from '../data-table/DataTablePresenter.js';
@@ -53,11 +52,7 @@ export default class DataTreegridPresenter extends DataTablePresenter.with(
 
     renderRow(row, position) {
         const entry = this.state.rows.entryAt(position);
-        const expanded = entry.isBranch ? this.isExpandedEntry(entry) : null;
-        row.setAttribute('aria-level', String(entry.level));
-        row.setAttribute('aria-setsize', String(entry.setSize));
-        row.setAttribute('aria-posinset', String(entry.posInSet));
-        writeAttribute(row, 'aria-expanded', expanded);
+        this.renderTreeRow(row, row.cells[0].firstElementChild, entry);
         row.style.setProperty('--ltc-data-treegrid-depth', String(entry.level - 1));
         super.renderRow(row, position);
     }

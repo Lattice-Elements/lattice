@@ -107,11 +107,7 @@ export default class DataTreePresenter extends ComponentPresenter.with(
 
     renderRow(row, position) {
         const entry = this.state.rows.entryAt(position);
-        const expanded = entry.isBranch ? this.isExpandedEntry(entry) : null;
-        row.setAttribute('aria-level', String(entry.level));
-        row.setAttribute('aria-setsize', String(entry.setSize));
-        row.setAttribute('aria-posinset', String(entry.posInSet));
-        writeAttribute(row, 'aria-expanded', expanded);
+        this.renderTreeRow(row, row.firstElementChild, entry);
         row.style.setProperty('--ltc-data-tree-depth', String(entry.level - 1));
         this.renderLabel(row.lastElementChild, entry.item);
         this.updateRowState(row, position, this.tabPosition);

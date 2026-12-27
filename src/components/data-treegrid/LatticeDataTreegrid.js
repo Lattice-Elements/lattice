@@ -56,7 +56,11 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * `hasChildren(item)`, children load only when their branch first expands, and a branch
  * whose children turn out empty becomes a leaf. `expanded(item)` decides whether a branch
  * starts expanded the first time its key appears. The row renderer runs whenever a row
- * shows an item, so it must reset any attribute it sets.
+ * shows an item, so it must reset any attribute it sets. Children may also arrive in a
+ * promise: the branch shows a spinner while they load, and if the promise rejects the
+ * branch collapses, so expanding it again retries. Pass the has-children callback with
+ * asynchronous children, or every branch starts loading at once; searches for items then
+ * cover only branches that have loaded.
  * @method virtualize<Item>(provision: DataTreegridProvision<Item>): void - Renders only
  * the rows near the visible area, reusing row elements as the treegrid scrolls. Accepts
  * the provision fields plus `itemSize`, the row height in pixels, which is otherwise
@@ -70,7 +74,8 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * the range from the anchor. Focus moves only if a row had it.
  * @method expand(item: unknown): void - Expands the item's branch.
  * @method collapse(item: unknown): void - Collapses the item's branch.
- * @method expandAll(): void - Expands every branch, loading all children.
+ * @method expandAll(): void - Expands every branch, loading all children. Branches whose
+ * children load asynchronously expand once loaded, without expanding their own branches.
  * @method collapseAll(): void - Collapses every branch.
  * @method isExpanded(item: unknown): boolean - Returns whether the item's branch is
  * expanded.
@@ -87,6 +92,8 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * or null.
  * @event {{ items: unknown[], source: 'pointer' | 'keyboard' | 'api' }} ltc-expand -
  * Emitted when branches expand.
+ * @event {{ item: unknown, error: unknown }} ltc-load-error - Emitted when a branch's
+ * children fail to load. The branch collapses, and expanding it again retries.
  * @event {{ items: unknown[], source: 'pointer' | 'keyboard' | 'api' }} ltc-collapse -
  * Emitted when branches collapse.
  * @event {{ sort: DataTableSortEntry[], source: 'pointer' | 'keyboard' | 'api' }}
