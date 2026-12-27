@@ -71,7 +71,8 @@
     "url": "https://github.com/Lattice-Elements/lattice/issues"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "sideEffects": [
     "./src/all.js",

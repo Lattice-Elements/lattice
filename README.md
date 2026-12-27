@@ -13,8 +13,9 @@ performance and customization.
   CSS selectors work and CSS `@layer` keeps global resets and overrides predictable.
 - **Themeable.** Light and dark themes define `--ltc-*` tokens for color, spacing,
   radii, and typography.
-- **Tree-shakable.** Importing a component has no side effects until you register it,
-  and `@floating-ui/dom` is the only runtime dependency.
+- **Tree-shakable & minimal supply chain.** Importing a component has no side effects
+  until you register it, `@floating-ui/dom` is the only runtime dependency, and the
+  package ships with zero install scripts.
 - **Extensible.** Elements are thin facades over presenters and mixins that you can
   reuse in your own components.
 - **Typed.** TypeScript declarations are included.
@@ -163,6 +164,15 @@ architecture, light-DOM behavioral gotchas, and verification checks.
 
 Lattice targets current versions of Chrome, Edge, Firefox, and Safari. It relies on
 ES2022, custom elements, CSS cascade layers, and native CSS nesting.
+
+## Security & supply chain
+
+- **One runtime dependency:** `@floating-ui/dom` is the only package in `dependencies`,
+  and Lattice ships with no `preinstall`/`install`/`postinstall` scripts.
+- **Provenance-verified releases:** Releases are published from GitHub Actions via npm
+  Trusted Publishing (OIDC) with Sigstore provenance attestations and no long-lived npm
+  tokens.
+- **Vulnerability disclosure:** See [`SECURITY.md`](SECURITY.md).
 
 ## Contributing
 

@@ -7,6 +7,7 @@ import { createDeclarations } from './types/declarations.js';
 
 const IMPORT_PATTERN = /(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g;
 const TEXT_ASSET_IMPORT_PATTERN = /from\s*["'][^"']+\.(?:css|html|svg)["']/;
+const INSTALL_SCRIPTS = ['preinstall', 'install', 'postinstall'];
 const THEMES = [
     'colors.css',
     'colors-light.css',
@@ -76,6 +77,21 @@ function validateModuleImports(path, source) {
     }
 }
 
+function validateSupplyChain(manifest) {
+    assert.equal(
+        manifest.publishConfig?.provenance,
+        true,
+        'publishConfig.provenance must be true'
+    );
+    const scripts = manifest.scripts ?? {};
+    for (const name of INSTALL_SCRIPTS) {
+        assert(
+            !(name in scripts),
+            `Package must not define lifecycle install script: ${name}`
+        );
+    }
+}
+
 export async function validatePackage() {
     const manifest = JSON.parse(await readFile('package.json', 'utf8'));
     for (const [name, target] of exportTargets(manifest)) {
@@ -109,6 +125,7 @@ export async function validatePackage() {
         exportTargets(manifest).every(([, target]) => !target.startsWith('./src/')),
         'Package exports must not target source files'
     );
+    validateSupplyChain(manifest);
 
     const declarationCount = await validateDeclarations();
     const manifestCount = await validateManifests(manifest);
