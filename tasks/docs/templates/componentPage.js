@@ -223,8 +223,8 @@ function renderPerformance({ tag, name }) {
         `<section class="component-performance" data-capacity-embed `
         + `data-capacity-component="${escapeHtml(component)}">\n`
         + `${sectionHeading('performance', 'Performance')}\n`
-        + `<p>See how many ${escapeHtml(name)} components each library can `
-        + `render in under one second. `
+        + `<p data-capacity-intro>See how many ${escapeHtml(name)} components `
+        + `each library can render in under one second. `
         + `<a href="./capacity">Explore the full benchmark</a>.</p>\n`
         + `<div class="component-capacity-chart" data-capacity-chart>`
         + `<p>Loading ${escapeHtml(name)} benchmark results…</p></div>\n`

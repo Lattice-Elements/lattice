@@ -146,7 +146,8 @@ The data table, router, shadow, and view have no counterpart scenarios. The
 comparison libraries either lack a table or, like UI5's experimental virtualizer,
 leave rendering visible rows to the consumer, and none ships a standalone router,
 lazy view, or shadow-root wrapper. Their Lattice scenarios still run so each one's
-docs page can show its capacity. The data table
+docs page can show its capacity, but the capacity page leaves out components only
+one library implements, since a single result always ranks first. The data table
 scenario virtualizes 1,000 rows and then sorts them; the router switches between two
 views; the view activates from a template; and the shadow projects a button.
 Scenarios are named after Lattice components, so each component's docs page can

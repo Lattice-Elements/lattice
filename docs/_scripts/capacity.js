@@ -70,6 +70,21 @@ function mountDashboard(dashboard, model) {
     renderAll();
 }
 
+function describeLatticeOnly(embed, component) {
+    const intro = embed.querySelector('[data-capacity-intro]');
+    const link = element('a', {
+        text: 'how capacity is measured',
+        attributes: { href: './capacity-methodology' },
+    });
+    intro.replaceChildren(
+        `See how many ${label(component)} components Lattice can render in under `
+            + 'one second. None of the other benchmarked libraries has a comparable '
+            + 'component, so it is not part of the library comparison. Read ',
+        link,
+        '.',
+    );
+}
+
 function mountEmbed(embed, model) {
     const component = embed.dataset.capacityComponent;
     const results = model.forComponent(component);
@@ -81,6 +96,7 @@ function mountEmbed(embed, model) {
         }));
         return;
     }
+    if (!model.isCompared(component)) describeLatticeOnly(embed, component);
     renderCapacityBars(chart, results, { compact: true, detailed: false });
 }
 

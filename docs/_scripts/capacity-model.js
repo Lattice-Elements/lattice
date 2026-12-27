@@ -38,6 +38,25 @@ function asVariant(result) {
     };
 }
 
+function libraryOf(implementation) {
+    return isVariant(implementation)
+        ? implementation.slice(0, -VARIANT_SUFFIX.length)
+        : implementation;
+}
+
+function comparedComponents(results) {
+    const libraries = new Map();
+    for (const result of results) {
+        const set = libraries.get(result.component) ?? new Set();
+        set.add(libraryOf(result.implementation));
+        libraries.set(result.component, set);
+    }
+    return [...libraries]
+        .filter(([, set]) => set.size > 1)
+        .map(([component]) => component)
+        .sort();
+}
+
 function compareImplementations(a, b) {
     const aIndex = IMPLEMENTATION_ORDER.indexOf(a);
     const bIndex = IMPLEMENTATION_ORDER.indexOf(b);
@@ -60,12 +79,14 @@ export function createCapacityModel(report) {
     if (!Array.isArray(report?.results) || !report.metadata)
         throw new Error('Unrecognized capacity report');
 
-    const results = report.results.map(asVariant);
-    const components = [...new Set(results.map((result) => result.component))].sort();
+    const allResults = report.results.map(asVariant);
+    const components = comparedComponents(allResults);
+    const compared = new Set(components);
+    const results = allResults.filter((result) => compared.has(result.component));
     const implementations = [...new Set(results.map((result) => result.implementation))]
         .sort(compareImplementations);
     const columns = implementations.filter((candidate) => !isVariant(candidate));
-    const byTarget = new Map(results.map((result) => [
+    const byTarget = new Map(allResults.map((result) => [
         `${result.component}/${result.implementation}`,
         result,
     ]));
@@ -83,8 +104,11 @@ export function createCapacityModel(report) {
         result(component, implementation) {
             return byTarget.get(`${component}/${implementation}`) ?? null;
         },
+        isCompared(component) {
+            return compared.has(component);
+        },
         forComponent(component) {
-            return results.filter((result) => result.component === component);
+            return allResults.filter((result) => result.component === component);
         },
         best(component) {
             return Math.max(0, ...this.forComponent(component)

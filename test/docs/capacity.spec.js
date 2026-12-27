@@ -61,14 +61,31 @@ describe('capacity model', () => {
         const provisioned = {
             component: 'nested-menu-provisioned', implementation: 'lattice', status: 'bounded', passing,
         };
-        const model = createCapacityModel(report([provisioned, nested]));
+        const other = { component: 'nested-menu', implementation: 'shoelace', status: 'bounded', passing };
+        const model = createCapacityModel(report([provisioned, nested, other]));
 
         expect(model.components).toEqual(['nested-menu']);
-        expect(model.implementations).toEqual(['lattice', 'lattice-provisioned']);
-        expect(model.columns).toEqual(['lattice']);
+        expect(model.implementations).toEqual(['lattice', 'lattice-provisioned', 'shoelace']);
+        expect(model.columns).toEqual(['lattice', 'shoelace']);
         expect(model.variants('lattice')).toEqual(['lattice-provisioned']);
         expect(model.result('nested-menu', 'lattice-provisioned').passing).toBe(passing);
-        expect(model.forComponent('nested-menu').length).toBe(2);
+        expect(model.forComponent('nested-menu').length).toBe(3);
+    });
+
+    it('keeps components only one library implements out of the comparison', () => {
+        const button = { component: 'button', implementation: 'lattice', status: 'bounded', passing };
+        const other = { component: 'button', implementation: 'shoelace', status: 'bounded', passing };
+        const router = { component: 'router', implementation: 'lattice', status: 'bounded', passing };
+        const provisioned = {
+            component: 'router-provisioned', implementation: 'lattice', status: 'bounded', passing,
+        };
+        const model = createCapacityModel(report([button, other, router, provisioned]));
+
+        expect(model.components).toEqual(['button']);
+        expect(model.results).toEqual([button, other]);
+        expect(model.isCompared('router')).toBe(false);
+        expect(model.forComponent('router').length).toBe(2);
+        expect(model.result('router', 'lattice')).toBe(router);
     });
 
     it('rejects data that is not a compact capacity report', () => {

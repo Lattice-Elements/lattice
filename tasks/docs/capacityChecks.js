@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 
 const TRANSPARENT_COLOR_PATTERN = /rgba\([^)]*,\s*0\)/;
+const LATTICE_ONLY_PATTERN = /None of the other benchmarked libraries/;
 const COMPONENTS_DIR = 'src/components';
 const LATTICE_SCENARIOS_DIR = 'bench/scenarios/components/lattice';
 const CAPACITY_RESULTS_FILE = 'build/docs/assets/capacity-results.json';
@@ -35,6 +36,8 @@ async function checkCapacityDotPlot(page) {
     assert.ok(await page.locator('.capacity-dots-row').count());
     assert.ok(await page.locator('#capacity-race .capacity-bar-row').count());
     assert.ok(await page.locator('#capacity-cost .capacity-phase-row').count());
+    const latticeOnly = page.locator('.capacity-dots-row[data-component="shadow"]');
+    assert.equal(await latticeOnly.count(), 0);
     const selectRow = page.locator('.capacity-dots-row[data-component="select"]');
     await selectRow.click();
     assert.equal(await page.locator('#capacity-detail-heading').textContent(), 'Select');
@@ -80,6 +83,8 @@ async function checkCapacityEmbeds({ page, base }) {
 
     await page.goto(`${base}/lattice/shadow`);
     await page.locator('.component-capacity-chart .capacity-bars').waitFor();
+    const intro = await page.locator('[data-capacity-intro]').textContent();
+    assert.match(intro, LATTICE_ONLY_PATTERN);
 
     await page.goto(`${base}/lattice/`);
     await page.locator('.component-capacity-chart .capacity-bars').waitFor();
