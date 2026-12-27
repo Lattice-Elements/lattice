@@ -6,6 +6,11 @@ const SORT_SIGNS = {
     descending: -1,
 };
 
+function withSourcePrefix(specs) {
+    const last = specs.findLastIndex(spec => spec.column.sortedBySource);
+    return specs.filter((spec, index) => index >= last || spec.column.sortedBySource);
+}
+
 export function sortSpecs(sort, columns) {
     const byId = new Map(columns.map(column => [column.id, column]));
     const specs = [];
@@ -15,7 +20,7 @@ export function sortSpecs(sort, columns) {
         if (!column || !sign) continue;
         specs.push({ column, sign, entry });
     }
-    return specs;
+    return withSourcePrefix(specs);
 }
 
 export default class TableRows {

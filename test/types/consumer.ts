@@ -145,6 +145,7 @@ const dataTreegrid = document.createElement('ltc-data-treegrid');
 const folderColumns: DataTreegridColumn<Folder>[] = [{
     label: 'Path',
     data: folder => folder.path,
+    sortedBySource: true,
     renderCell(content, folder) {
         assertType<Equal<typeof content, HTMLElement>>();
         content.textContent = folder.path;

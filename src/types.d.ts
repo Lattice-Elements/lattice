@@ -22,6 +22,7 @@ export interface DataTableColumn<Item = any> {
     data?(item: Item): unknown;
     format?(value: any): string;
     compare?(a: DataTableRecord<Item>, b: DataTableRecord<Item>): number;
+    sortedBySource?: boolean;
     renderCell?(cell: HTMLTableCellElement, item: Item): void;
 }
 

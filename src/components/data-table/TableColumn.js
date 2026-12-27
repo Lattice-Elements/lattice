@@ -41,6 +41,10 @@ export default class TableColumn {
         return this.definition.title ?? null;
     }
 
+    get sortedBySource() {
+        return Boolean(this.definition.sortedBySource);
+    }
+
     get width() {
         return this.definition.width ?? '';
     }

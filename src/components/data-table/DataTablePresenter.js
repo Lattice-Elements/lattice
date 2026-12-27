@@ -225,7 +225,13 @@ export default class DataTablePresenter extends ComponentPresenter.with(
 
     sortBy(cell, event) {
         this.state.sortSource = event.detail === 0 ? 'keyboard' : 'pointer';
-        this.sort = nextSort(this.sort, cell.getAttribute('data-column'), event);
+        const column = cell.getAttribute('data-column');
+        this.sort = nextSort(this.sort, column, event, id => this.isSortedBySource(id));
+    }
+
+    isSortedBySource(id) {
+        const column = this.state.columns.find(candidate => candidate.id === id);
+        return Boolean(column?.sortedBySource);
     }
 
     handleClick(event) {

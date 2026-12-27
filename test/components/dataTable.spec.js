@@ -279,6 +279,68 @@ describe('ltc-data-table', () => {
             expect(rows().map(row => row.cells[0].textContent)).toEqual(['', 'Card 9', 'Card 10']);
         });
 
+        it('keeps the provided order for a column sorted by source', () => {
+            mount();
+            const changes = record('ltc-sort-change');
+            table.columns = [COLUMNS[0], { ...COLUMNS[1], sortedBySource: true }];
+            const items = cards.slice(0, 5).reverse();
+            table.virtualize({ items });
+            click(headers()[1].querySelector('button'), { detail: 1 });
+            expect(headers()[1].getAttribute('aria-sort')).toBe('ascending');
+            expect(rows()[0].cells[0].textContent).toBe('Card 0004');
+            expect(changes).toEqual([{ sort: table.sort, source: 'pointer' }]);
+        });
+
+        it('orders runs of equal source values by the local columns after them', () => {
+            mount();
+            table.columns = [COLUMNS[0], { ...COLUMNS[1], sortedBySource: true }];
+            table.sort = [
+                { column: 'cost', direction: 'ascending' },
+                { column: 'cardName', direction: 'descending' },
+            ];
+            const items = [
+                { name: 'B', cost: 3 }, { name: 'A', cost: 3 }, { name: 'C', cost: 3 },
+                { name: 'Z', cost: 1 }, { name: 'Y', cost: 1 }, { name: 'D', cost: 3 },
+            ];
+            table.virtualize({ items });
+            expect(rows().map(row => row.cells[0].textContent))
+                .toEqual(['C', 'B', 'A', 'Z', 'Y', 'D']);
+        });
+
+        it('ignores local sort entries placed before a column sorted by source', () => {
+            mount();
+            table.columns = [COLUMNS[0], { ...COLUMNS[1], sortedBySource: true }];
+            table.sort = [
+                { column: 'cardName', direction: 'descending' },
+                { column: 'cost', direction: 'ascending' },
+            ];
+            table.virtualize({ items: cards.slice(0, 5) });
+            expect(rows()[0].cells[0].textContent).toBe('Card 0000');
+            expect(headers()[0].hasAttribute('data-sort')).toBeFalse();
+            expect(headers()[1].getAttribute('aria-sort')).toBe('ascending');
+        });
+
+        it('keeps columns sorted by source first when headers are clicked', () => {
+            mount();
+            table.columns = [COLUMNS[0], { ...COLUMNS[1], sortedBySource: true }];
+            table.virtualize({ items: cards.slice(0, 5) });
+            const [name, cost] = headers().map(cell => cell.querySelector('button'));
+            const columns = () => table.sort.map(entry => entry.column);
+            const startFrom = column => { table.sort = [{ column, direction: 'ascending' }]; };
+            startFrom('cardName');
+            click(cost, { ctrlKey: true });
+            expect(columns()).toEqual(['cost']);
+            startFrom('cost');
+            click(name, { ctrlKey: true });
+            expect(columns()).toEqual(['cost', 'cardName']);
+            startFrom('cardName');
+            click(cost, { shiftKey: true });
+            expect(columns()).toEqual(['cost', 'cardName']);
+            startFrom('cost');
+            click(name, { shiftKey: true });
+            expect(columns()).toEqual(['cardName']);
+        });
+
         it('reports API sort changes and ignores entries for unknown columns', () => {
             mount();
             const changes = record('ltc-sort-change');

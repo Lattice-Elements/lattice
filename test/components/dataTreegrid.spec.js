@@ -276,6 +276,25 @@ describe('ltc-data-treegrid', () => {
             expect(changes).toEqual([{ sort: grid.sort, source: 'api' }]);
         });
 
+        it('keeps each branch in source order and orders equal runs locally', () => {
+            mount();
+            grid.columns = [COLUMNS[0], { ...COLUMNS[1], sortedBySource: true }];
+            grid.sort = [
+                { column: 'formId', direction: 'descending' },
+                { column: 'name', direction: 'descending' },
+            ];
+            const group = plugins[0].items[0];
+            group.items[3].formId = group.items[4].formId;
+            grid.virtualize({ items: plugins.slice(0, 2), expanded: () => true });
+            const visible = names();
+            expect(visible.slice(0, 2)).toEqual(['Plugin 00', 'Plugin 00 Group 00']);
+            expect(visible.slice(2, 7)).toEqual([
+                'Plugin 00 Group 00 Record 00', 'Plugin 00 Group 00 Record 01',
+                'Plugin 00 Group 00 Record 02', 'Plugin 00 Group 00 Record 04',
+                'Plugin 00 Group 00 Record 03',
+            ]);
+        });
+
         it('sorts children loaded after the sort was set', () => {
             mount();
             grid.sort = [{ column: 'formId', direction: 'ascending' }];

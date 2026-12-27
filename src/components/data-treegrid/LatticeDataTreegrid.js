@@ -28,8 +28,12 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * @slot footer - Content after the rows, such as a button that adds a row.
  *
  * @prop {DataTreegridColumn[]} columns - The columns: `{ id, label, title, width, data,
- * format, compare, renderCell }`, as in the data table. In the first column,
- * `renderCell` receives the element beside the chevron rather than the cell.
+ * format, compare, sortedBySource, renderCell }`, as in the data table. In the first
+ * column, `renderCell` receives the element beside the chevron rather than the cell. A
+ * column sorted by source leaves each branch's children in the order you provide, and
+ * later sort columns order runs of equal values within it. Columns sorted by source must
+ * lead the sort: clicking a header drops the entries that conflict with it, and other
+ * conflicting entries are ignored.
  * @prop {DataTableSortEntry[]} sort - The sort, in priority order, as `{ column,
  * direction }` entries whose direction is `ascending` or `descending`. Entries naming
  * unknown columns are ignored.
@@ -84,7 +88,8 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * @event {{ items: unknown[], source: 'pointer' | 'keyboard' | 'api' }} ltc-collapse -
  * Emitted when branches collapse.
  * @event {{ sort: DataTableSortEntry[], source: 'pointer' | 'keyboard' | 'api' }}
- * ltc-sort-change - Emitted when the sort changes.
+ * ltc-sort-change - Emitted when the sort changes, including when a column sorted by
+ * source needs the items provided again.
  * @event {{ column: string, width: number }} ltc-column-resize - Emitted when the user
  * finishes resizing a column. `width` is in pixels.
  */

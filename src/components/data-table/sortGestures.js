@@ -41,8 +41,17 @@ const SORT_GESTURES = [
     },
 ];
 
-export function nextSort(sort, column, event) {
+function keepSourcePrefix(sort, column, isSortedBySource) {
+    const position = sort.findIndex(entry => entry.column === column);
+    if (position < 0) return sort;
+    const conflicts = isSortedBySource(column)
+        ? (entry, index) => index < position && !isSortedBySource(entry.column)
+        : (entry, index) => index > position && isSortedBySource(entry.column);
+    return sort.filter((entry, index) => !conflicts(entry, index));
+}
+
+export function nextSort(sort, column, event, isSortedBySource) {
     const matches = candidate => candidate.matches(sort, column, event);
     const gesture = SORT_GESTURES.find(matches);
-    return gesture.apply(sort, column);
+    return keepSourcePrefix(gesture.apply(sort, column), column, isSortedBySource);
 }
