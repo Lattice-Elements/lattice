@@ -6,13 +6,13 @@ function sameKeys(a, b) {
     return true;
 }
 
-export default class TableSelection {
+export default class KeySelection {
     keys = new Set();
     active = NONE;
     anchor = NONE;
 
     clone() {
-        const copy = new TableSelection();
+        const copy = new KeySelection();
         copy.keys = new Set(this.keys);
         copy.active = this.active;
         copy.anchor = this.anchor;

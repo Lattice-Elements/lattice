@@ -1,5 +1,5 @@
-import TableSelection, { NONE } from './TableSelection.js';
-import { gestureFor, selectionModeFor } from './selectionModes.js';
+import KeySelection, { NONE } from '../core/rowSelection/KeySelection.js';
+import { gestureFor, selectionModeFor } from '../core/rowSelection/selectionGestures.js';
 
 function clamp(value, max) {
     return Math.min(max, Math.max(0, value));
@@ -9,11 +9,11 @@ const RowSelection = {
     id: 'RowSelection',
 
     init() {
-        return { selection: new TableSelection() };
+        return { selection: new KeySelection() };
     },
 
     get mode() {
-        return selectionModeFor(this.selectionMode);
+        return selectionModeFor(this.selectionModes, this.selectionMode);
     },
 
     get activePosition() {
@@ -70,7 +70,10 @@ const RowSelection = {
 
     selectAllRows() {
         const { rows, selection } = this.state;
-        selection.extend(rows.keys, selection.active, false);
+        const keys = [];
+        for (let position = 0; position < rows.count; position++)
+            keys.push(rows.keyAt(position));
+        selection.extend(keys, selection.active, false);
     },
 
     navigateTo(position, event) {

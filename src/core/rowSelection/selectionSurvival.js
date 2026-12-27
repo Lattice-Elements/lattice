@@ -1,4 +1,4 @@
-import { NONE } from './TableSelection.js';
+import { NONE } from './KeySelection.js';
 
 function lastAdded(previousKeys, rows) {
     const previous = new Set(previousKeys);

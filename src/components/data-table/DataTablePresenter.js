@@ -1,29 +1,24 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { resolveItems } from '../../core/provision.js';
+import { gestureFor } from '../../core/rowSelection/selectionGestures.js';
+import { reconcileSelection } from '../../core/rowSelection/selectionSurvival.js';
 import { writeAttribute } from '../../core/shared.js';
-import { sizesFor } from '../../core/virtual/sizeModels.js';
-import VirtualWindow from '../../core/virtual/VirtualWindow.js';
 import {
     AriaLabel, Columns, SelectAdded, SelectionMode, Sort,
 } from '../../mixins/properties.js';
+import RowSelection from '../../mixins/RowSelection.js';
+import VirtualRows from '../../mixins/VirtualRows.js';
 import ColumnResizer from './ColumnResizer.js';
 import { dataTableKeyAction } from './dataTableKeyboard.js';
-import RowSelection from './RowSelection.js';
-import { gestureFor } from './selectionModes.js';
-import { reconcileSelection } from './selectionSurvival.js';
 import { nextSort } from './sortGestures.js';
 import { renderHeader, renderSortState } from './tableHeader.js';
 import TableColumn from './TableColumn.js';
 import TableRows, { sortSpecs } from './TableRows.js';
+import { TABLE_SELECTION_MODES } from './tableSelectionModes.js';
 import styles from './dataTable.css';
 
-const DEFAULT_OVERSCAN = 8;
 const HEADER_ROWS = 1;
 const NO_POINTER_EVENT = {};
-
-function identity(item) {
-    return item;
-}
 
 function createTable(document) {
     const table = document.createElement('table');
@@ -41,7 +36,8 @@ export default class DataTablePresenter extends ComponentPresenter.with(
     RowSelection,
     SelectAdded,
     SelectionMode,
-    Sort
+    Sort,
+    VirtualRows
 ) {
     static marker = 'ltc-data-table';
     static styles = styles;
@@ -76,16 +72,20 @@ export default class DataTablePresenter extends ComponentPresenter.with(
         return { footer: null };
     }
 
+    get selectionModes() {
+        return TABLE_SELECTION_MODES;
+    }
+
     get managedChildNodes() {
         return [this.state.table];
     }
 
-    get rowCount() {
-        return this.state.rows?.count ?? 0;
+    get rowContainer() {
+        return this.state.body;
     }
 
-    get pageSize() {
-        return this.state.window.pageSize;
+    get rowInset() {
+        return this.state.table.tHead.offsetHeight;
     }
 
     get items() {
@@ -96,40 +96,14 @@ export default class DataTablePresenter extends ComponentPresenter.with(
         return sortSpecs(this.sort, this.state.columns);
     }
 
-    get rowHasFocus() {
-        const focused = this.host.ownerDocument.activeElement;
-        return focused?.parentNode === this.state.body;
-    }
-
     build() {
         if (this.state.built) return;
         super.build();
         this.host.prepend(this.state.table);
-        this.state.window = this.createWindow();
-        if (this.host.isConnected) this.state.window.connect();
+        this.attachWindow();
         this.applyColumns();
         this.updateSelectionMode();
         if (this.state.provision) this.applyProvision();
-    }
-
-    connected() {
-        this.state.window?.connect();
-    }
-
-    disconnected() {
-        this.state.window?.disconnect();
-    }
-
-    createWindow() {
-        const { body, table } = this.state;
-        return new VirtualWindow({
-            scroller: this.host,
-            container: body,
-            createElement: () => this.createRow(),
-            createSpacer: () => this.createSpacer(),
-            render: (row, position) => this.renderRow(row, position),
-            startInset: () => table.tHead.offsetHeight,
-        });
     }
 
     createRow() {
@@ -169,45 +143,15 @@ export default class DataTablePresenter extends ComponentPresenter.with(
         row.tabIndex = position === tabPosition ? 0 : -1;
     }
 
-    updateRowStates() {
-        const tabPosition = this.tabPosition;
-        this.state.window.forEachRendered((row, position) => {
-            this.updateRowState(row, position, tabPosition);
-        });
-    }
-
-    provision(provision) {
-        this.receive(provision, Infinity);
-    }
-
-    virtualize(provision) {
-        this.receive(provision, provision.overscan ?? DEFAULT_OVERSCAN);
-    }
-
-    receive(provision, overscan) {
-        Object.assign(this.state, { provision, overscan });
-        if (this.built) this.applyProvision();
-    }
-
-    keyOf(item) {
-        return (this.state.provision?.key ?? identity)(item);
-    }
-
     applyProvision() {
         const { provision, selection, rows: previous } = this.state;
         const items = resolveItems(provision.items);
-        const rows = new TableRows(items, provision.key ?? identity);
+        const rows = new TableRows(items, item => this.keyOf(item));
         rows.sort(this.sortSpecs);
         const before = selection.clone();
         reconcileSelection(selection, previous?.displayKeys, rows, this.selectAdded);
         this.state.rows = rows;
-        this.state.sizes = sizesFor(provision, this.state.sizes);
-        this.state.window.reset({
-            count: rows.count,
-            sizes: this.state.sizes,
-            overscan: this.state.overscan,
-            pinned: this.tabPosition,
-        });
+        this.resetWindow();
         writeAttribute(this.state.table, 'aria-rowcount', rows.count + HEADER_ROWS);
         if (previous && !selection.equals(before)) this.announceSelection('api');
     }
@@ -247,38 +191,10 @@ export default class DataTablePresenter extends ComponentPresenter.with(
         if (this.state.rows) this.updateRowStates();
     }
 
-    revealActive(focus) {
-        if (!this.rowCount) return;
-        const position = this.tabPosition;
-        const window = this.state.window;
-        window.pin(position);
-        window.scrollToIndex(position);
-        if (focus) window.elementAt(position)?.focus({ preventScroll: true });
-    }
-
-    focus(options) {
-        if (!this.rowCount) return;
-        const position = this.tabPosition;
-        this.state.window.pin(position);
-        this.state.window.scrollToIndex(position);
-        this.state.window.elementAt(position).focus(options);
-    }
-
     scrollToItem(item, { align = 'nearest' } = {}) {
         const position = this.state.rows?.positionOf(this.keyOf(item)) ?? -1;
         if (position < 0) return;
         this.state.window.scrollToIndex(position, align);
-    }
-
-    itemFor(node) {
-        const position = this.rowPositionOf(node);
-        return position < 0 ? null : this.state.rows.itemAt(position);
-    }
-
-    rowPositionOf(node) {
-        const row = node?.closest?.('tr');
-        if (!row || row.parentNode !== this.state.body) return -1;
-        return this.state.window.indexOf(row);
     }
 
     headerCellOf(node) {
