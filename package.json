@@ -111,6 +111,7 @@
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^5.10.0",
+    "axe-core": "^4.14.1",
     "codejar": "^4.3.0",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
