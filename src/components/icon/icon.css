@@ -12,16 +12,18 @@
 
     &[name="spinner"] {
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
 
         --ltc-icon-spinner-track-color: rgb(128 128 128 / 25%);
         --ltc-icon-spinner-track-width: 2px;
         --ltc-icon-spinner-indicator-color: var(--ltc-color-primary-600);
         --ltc-icon-spinner-speed: 2s;
 
-        .spinner {
-            flex: 1 1 auto;
-            height: 100%;
-            width: 100%;
+        > .spinner {
+            flex: none;
+            width: 1em;
+            height: 1em;
         }
 
         .spinner-track,

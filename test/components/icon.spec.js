@@ -41,6 +41,18 @@ describe('ltc-icon', () => {
         expect(el.innerHTML).toContain('<svg');
     });
 
+    it('keeps the spinner a centered 1em square inside a larger box', async () => {
+        const el = mount('ltc-icon', { library: 'core', name: 'spinner' });
+        el.style.cssText = 'font-size: 20px; width: 14px; height: 40px; padding: 0 3px;';
+        await flush();
+        const box = el.getBoundingClientRect();
+        const spinner = el.querySelector('svg').getBoundingClientRect();
+        expect(spinner.width).toBe(20);
+        expect(spinner.height).toBe(20);
+        expect(spinner.left + spinner.width / 2).toBeCloseTo(box.left + box.width / 2, 1);
+        expect(spinner.top + spinner.height / 2).toBeCloseTo(box.top + box.height / 2, 1);
+    });
+
     it('gives each icon its own copy of a shared SVG', async () => {
         const first = mount('ltc-icon', { library: 'core', name: 'check' });
         const second = mount('ltc-icon', { library: 'core', name: 'check' });
