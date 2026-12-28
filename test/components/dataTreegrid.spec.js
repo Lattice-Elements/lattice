@@ -270,6 +270,26 @@ describe('ltc-data-treegrid', () => {
             expect(grid.querySelector('table').getAttribute('aria-rowcount')).toBe('6');
         });
 
+        it('fits the loading spinner where the chevron arrow sits', async () => {
+            mount();
+            const load = deferred();
+            grid.virtualize({ items: plugins.slice(0, 2), hasChildren: () => true, children: () => load.promise });
+            click(rowFor(plugins[0]).querySelector('[data-chevron]'));
+            await new Promise(resolve => { setTimeout(resolve, 0); });
+            const glyph = item => {
+                const cell = rowFor(item).cells[0].getBoundingClientRect();
+                const { left, top, width, height } = rowFor(item)
+                    .querySelector('[data-chevron] > svg').getBoundingClientRect();
+                return { width, x: left - cell.left + width / 2, y: top - cell.top + height / 2 };
+            };
+            const spinner = glyph(plugins[0]);
+            const arrow = glyph(plugins[1]);
+            expect(rowFor(plugins[0]).querySelector('[data-chevron] > svg.spinner')).not.toBeNull();
+            expect(spinner.width).toBeCloseTo(arrow.width, 1);
+            expect(spinner.x).toBeCloseTo(arrow.x, 1);
+            expect(spinner.y).toBeCloseTo(arrow.y, 1);
+        });
+
         it('expands and collapses every branch at once', () => {
             mount();
             grid.virtualize({ items: plugins.slice(0, 2) });

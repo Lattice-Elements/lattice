@@ -1,6 +1,7 @@
 .ltc-data-treegrid {
     --ltc-data-treegrid-indent: 1.25em;
     --ltc-data-treegrid-chevron-size: 1.5em;
+    --ltc-data-treegrid-chevron-padding: 0.35em;
 
     > table > tbody > tr {
         > td:first-child {
@@ -14,7 +15,7 @@
                 justify-content: center;
                 box-sizing: border-box;
                 inline-size: var(--ltc-data-treegrid-chevron-size);
-                padding-inline: 0.35em;
+                padding-inline: var(--ltc-data-treegrid-chevron-padding);
                 vertical-align: middle;
                 color: var(--ltc-color-neutral-600);
                 cursor: pointer;
@@ -43,6 +44,10 @@
 
             > svg {
                 transform: none;
+                font-size: calc(
+                    var(--ltc-data-treegrid-chevron-size)
+                    - 2 * var(--ltc-data-treegrid-chevron-padding)
+                );
             }
         }
     }
