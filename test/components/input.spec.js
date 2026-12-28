@@ -440,6 +440,58 @@ describe('ltc-input', () => {
         style.remove();
     });
 
+    describe('pressing content beside the control', () => {
+        function press(target, options = {}) {
+            const event = new MouseEvent('mousedown', {
+                bubbles: true, cancelable: true, ...options,
+            });
+            target.dispatchEvent(event);
+            return event;
+        }
+
+        function mountWith(markup) {
+            const el = document.createElement('ltc-input');
+            el.innerHTML = markup;
+            document.body.append(el);
+            hosts.push(el);
+            return el;
+        }
+
+        it('focuses the control and keeps focus there', () => {
+            const el = mountWith(`
+                <ltc-icon data-slot="prefix" library="core" name="check"></ltc-icon>`);
+            const event = press(el.querySelector('ltc-icon'));
+            expect(document.activeElement).toBe(controlOf(el));
+            expect(event.defaultPrevented).toBeTrue();
+        });
+
+        it('leaves interactive content alone, even inside a focusable parent', () => {
+            const el = mountWith(`
+                <span data-slot="prefix">$</span>
+                <ltc-button data-slot="suffix"><i>Go</i></ltc-button>`);
+            const parent = document.createElement('div');
+            parent.tabIndex = -1;
+            document.body.append(parent);
+            hosts.push(parent);
+            parent.append(el);
+
+            const event = press(el.querySelector('i'));
+            expect(document.activeElement).not.toBe(controlOf(el));
+            expect(event.defaultPrevented).toBeFalse();
+            press(el.querySelector('span'));
+            expect(document.activeElement).toBe(controlOf(el));
+        });
+
+        it('ignores other mouse buttons and disabled inputs', () => {
+            const el = mountWith('<span data-slot="prefix">$</span>');
+            press(el.querySelector('span'), { button: 2 });
+            expect(document.activeElement).not.toBe(controlOf(el));
+            el.disabled = true;
+            press(el.querySelector('span'));
+            expect(document.activeElement).not.toBe(controlOf(el));
+        });
+    });
+
     describe('prefix and suffix layout', () => {
         const SPACING = 12;
 

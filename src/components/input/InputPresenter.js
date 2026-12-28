@@ -12,6 +12,7 @@ import {
     Enterkeyhint, Inputmode, Label, LabelPosition, Max, Maxlength, Min, Minlength, Name,
     Pattern, Pill, Placeholder, Readonly, Required, Size, Step, InputVariant,
 } from '../../mixins/properties.js';
+import { focusControlFromBox } from './boxFocus.js';
 import styles from './input.css';
 
 export default class InputPresenter extends ComponentPresenter.with(
@@ -59,6 +60,7 @@ export default class InputPresenter extends ComponentPresenter.with(
         this.control.setAttribute('type', 'text');
         this.box = this.host.ownerDocument.createElement('div');
         this.box.className = 'ltc-input-box';
+        this.box.addEventListener('mousedown', focusControlFromBox);
         this.handleReset = () => queueMicrotask(() => this.syncClearButton());
         this.watch('clearable', () => this.updateClearButton());
     }
