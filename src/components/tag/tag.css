@@ -1,7 +1,8 @@
 .ltc-tag {
+    --ltc-tag-icon-spacing: calc(var(--ltc-tag-spacing) / 2);
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
+    gap: var(--ltc-tag-icon-spacing);
     box-sizing: border-box;
     height: var(--ltc-tag-height);
     padding: 0 var(--ltc-tag-spacing);
@@ -108,13 +109,21 @@
     }
 
     /* children */
-    > [data-slot="prefix"] {
+    &:has(> [data-slot="prefix"]) {
+        padding-inline-start: var(--ltc-tag-icon-spacing);
+    }
+
+    &:has(> :is([data-slot="suffix"], [data-slot="remove"])) {
+        padding-inline-end: var(--ltc-tag-icon-spacing);
+    }
+
+    > :is([data-slot="prefix"], [data-slot="suffix"]) {
         flex: none;
         display: inline-flex;
         align-items: center;
     }
 
-    > img[data-slot="prefix"] {
+    > img:is([data-slot="prefix"], [data-slot="suffix"]) {
         block-size: 1.25em;
         inline-size: auto;
         border-radius: var(--ltc-border-radius-small);

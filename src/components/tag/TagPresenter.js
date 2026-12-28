@@ -26,6 +26,7 @@ export default class TagPresenter extends ComponentPresenter.with(
         return {
             prefix: null,
             body: () => this.createBodySlot('span'),
+            suffix: null,
         };
     }
 

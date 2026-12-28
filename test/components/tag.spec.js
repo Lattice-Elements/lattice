@@ -61,6 +61,53 @@ describe('ltc-tag', () => {
         expect(tag.querySelector('[data-slot="body"]').textContent.trim()).toBe('Keyword');
     });
 
+    it('orders the prefix, label, suffix, and remove button', () => {
+        const tag = mount(`<ltc-tag removable>
+            <ltc-button data-slot="suffix" variant="icon"></ltc-button>
+            Keyword
+            <ltc-button data-slot="prefix" variant="icon"></ltc-button>
+        </ltc-tag>`);
+
+        expect([...tag.children].map(child => child.dataset.slot))
+            .toEqual(['prefix', 'body', 'suffix', 'remove']);
+        expect(tag.text).toBe('Keyword');
+    });
+
+    it('keeps its slotted buttons when its text changes', () => {
+        const tag = mount(`<ltc-tag>
+            <ltc-button data-slot="prefix" variant="icon"></ltc-button>
+            Keyword
+            <ltc-button data-slot="suffix" variant="icon"></ltc-button>
+        </ltc-tag>`);
+        tag.text = 'Changed';
+
+        expect(tag.querySelectorAll('ltc-button').length).toBe(2);
+        expect(tag.text).toBe('Changed');
+    });
+
+    it('halves its spacing beside icons at every size', () => {
+        for (const size of ['small', 'medium', 'large']) {
+            const plain = mount(`<ltc-tag size="${size}">Keyword</ltc-tag>`);
+            const { paddingInlineStart: spacing } = getComputedStyle(plain);
+            const iconSpacing = `${parseFloat(spacing) / 2}px`;
+            container.remove();
+
+            const both = mount(`<ltc-tag size="${size}">
+                <ltc-button data-slot="prefix" variant="icon"></ltc-button>
+                Keyword
+                <ltc-button data-slot="suffix" variant="icon"></ltc-button>
+            </ltc-tag>`);
+            expect(getComputedStyle(both).paddingInline).toBe(iconSpacing);
+            expect(getComputedStyle(both).columnGap).toBe(iconSpacing);
+            container.remove();
+
+            const removable = mount(`<ltc-tag size="${size}" removable>Keyword</ltc-tag>`);
+            expect(getComputedStyle(removable).paddingInline)
+                .toBe(`${spacing} ${iconSpacing}`);
+            container.remove();
+        }
+    });
+
     it('shows a labelled, focusable remove button that emits ltc-remove', () => {
         const tag = mount('<ltc-tag removable>Keyword</ltc-tag>');
         const button = removeButton(tag);

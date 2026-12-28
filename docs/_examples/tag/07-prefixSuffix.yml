@@ -1,7 +1,9 @@
-name: Prefix
+name: Prefix and Suffix
 description: |-
-  Put an icon, image, or icon button in the `prefix` slot to show it before the label.
-  Icon buttons inside a tag sit dim until hovered or focused, without a hover background.
+  Put icons, images, or icon buttons in the `prefix` slot to show them before the label,
+  or in the `suffix` slot to show them after it. The tag centers them and uses tighter
+  spacing on that side. Icon buttons inside a tag sit dim until hovered or focused,
+  without a hover background.
 source: |-
   <ltc-tag color="success">
     <ltc-icon data-slot="prefix" library="core" name="check"></ltc-icon>
@@ -11,9 +13,12 @@ source: |-
     <img data-slot="prefix" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'%3E%3Crect width='4' height='4' fill='%23d97706'/%3E%3Ccircle cx='2' cy='2' r='1.2' fill='%23fde68a'/%3E%3C/svg%3E">
     Red-orange art
   </ltc-tag>
-  <ltc-tag color="primary" removable>
+  <ltc-tag color="primary">
     <ltc-button data-slot="prefix" variant="icon" aria-label="Accept Flying">
       <ltc-icon library="core" name="check"></ltc-icon>
     </ltc-button>
     Suggested: Flying
+    <ltc-button data-slot="suffix" variant="icon" aria-label="Dismiss Flying">
+      <ltc-icon library="core" name="close"></ltc-icon>
+    </ltc-button>
   </ltc-tag>

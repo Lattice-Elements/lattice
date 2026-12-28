@@ -11,8 +11,10 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @accessibility Static tags render inline text. Removable tags include a native button
  * with a localized remove `aria-label` that can be activated with Enter or Space.
  *
- * @slot prefix - An icon, image, or icon button before the label.
- * @default-slot body - The tag's label.
+ * @slot prefix - Icons, images, or icon buttons before the label.
+ * @slot suffix - Icons, images, or icon buttons after the label.
+ * @default-slot body - The tag's label text. Put icons, images, and buttons in the
+ * `prefix` or `suffix` slot so the tag centers and spaces them.
  *
  * @prop {string} text - The tag's label text. Set it to change the label after the
  * tag is built; setting `textContent` would remove the elements the tag generates.
