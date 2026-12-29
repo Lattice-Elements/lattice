@@ -1,0 +1,66 @@
+<header class="page-heading">
+    <h1>API Compatibility Policy</h1>
+    <p class="component-description">How Lattice relates to Shoelace 2 and Web Awesome 3, what stability guarantees migrating teams can rely on, and how core and extended components are scoped.</p>
+</header>
+
+<h2 id="summary">Policy Summary</h2>
+<p>Lattice started from Shoelace 2's API vocabulary and adapts it for light DOM, native HTML controls, and high-throughput rendering. Because Shoelace 2 is frozen and Web Awesome 3 continues to evolve on its own roadmap, Lattice sets an explicit boundary:</p>
+<ul>
+    <li><strong>Shoelace 2 is our vocabulary baseline, not a live upstream spec.</strong> Familiar tag names, slot names, and token scales stay anchored to Shoelace 2 where they fit light DOM.</li>
+    <li><strong>Lattice owns its API under SemVer.</strong> We do not rename existing Lattice tags, slots, or attributes to chase Web Awesome 3 changes.</li>
+    <li><strong>New capabilities adopt the best platform-native ideas.</strong> When designing new components or properties, we start from Shoelace 2 and Web Awesome 3 conventions and deviate only for clear reasons such as light DOM, native browser APIs, performance, or cleaner composition.</li>
+    <li><strong>Core stays lean; specialized widgets belong in extras.</strong> Everyday UI primitives live in <code>@lattice-elements/lattice</code> with a single runtime dependency, while specialized or dependency-backed components live separately in <code>lattice-extras</code>.</li>
+</ul>
+
+<h2 id="shoelace-and-web-awesome">Relationship to Shoelace 2 &amp; Web Awesome 3</h2>
+<p>Lattice is not a drop-in Shadow DOM clone of Shoelace 2, nor is it a port of Web Awesome 3. The table below summarizes where Lattice aligns with each and where it intentionally charts its own course.</p>
+
+<div class="table-scroll" tabindex="0">
+<table>
+    <thead>
+        <tr>
+            <th>Area</th>
+            <th>Lattice stance</th>
+            <th>Examples</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Kept from Shoelace 2</strong></td>
+            <td>Core component names, slot names, and design token scale remain familiar to Shoelace 2 developers.</td>
+            <td><code>ltc-alert</code>, <code>ltc-range</code>, <code>ltc-menu-item</code>; <code>prefix</code>, <code>suffix</code>, and <code>help-text</code> slots; <code>--ltc-*</code> token naming.</td>
+        </tr>
+        <tr>
+            <td><strong>Intentional divergences</strong></td>
+            <td>Light DOM, native controls, cascade layers, and simpler component boundaries take priority over 1:1 Shoelace parity.</td>
+            <td><code>data-slot</code> instead of <code>slot</code>; native <code>&lt;dialog&gt;</code>, <code>&lt;details&gt;</code>, and Popover API; CSS <code>@layer</code> instead of <code>::part()</code>; split <code>variant</code> + <code>color</code>; consolidated icon button, switch, and radio button variants; decoupled <code>ltc-tabs</code> + <code>ltc-router</code> + <code>ltc-view</code>; value-based <code>ltc-tree</code>.</td>
+        </tr>
+        <tr>
+            <td><strong>Adopted from Web Awesome 3</strong></td>
+            <td>Selective, additive adoption of patterns that align with native browser behavior and better ergonomics.</td>
+            <td>Native <code>input</code> and <code>change</code> form events; <code>media</code> slot on cards; native <code>name</code> on details; opt-in <code>light-dismiss</code> on modals.</td>
+        </tr>
+        <tr>
+            <td><strong>Not adopted from Web Awesome 3</strong></td>
+            <td>Upstream renames and Shadow DOM idioms that would cause breaking churn without improving Lattice.</td>
+            <td><code>wa-callout</code>, <code>wa-slider</code>, <code>wa-dropdown-item</code>, <code>start</code>/<code>end</code>/<code>hint</code> slots, and <code>appearance</code> + <code>variant</code> splits.</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<h2 id="stability-and-semver">Stability &amp; Long-Term Expectations</h2>
+<p>If you are migrating from Shoelace 2, treat the move as a <strong>one-time migration</strong> onto Lattice rather than a promise of perpetual 1:1 mirroring with Shoelace or Web Awesome. See the <a href="./migration-guide">Migration Guide</a> and <a href="./migration-reference">Reference Tables</a> for the exact differences.</p>
+<ul>
+    <li><strong>Predictable upgrades:</strong> Once your application runs on Lattice, API stability is governed by Lattice's own Semantic Versioning. Breaking changes happen only in major releases with documented upgrade steps, never because an upstream library renamed a tag or attribute.</li>
+    <li><strong>Additive evolution:</strong> Lattice continues to add capabilities and components of its own—such as data views (<code>ltc-data-table</code>, <code>ltc-data-tree</code>, <code>ltc-data-treegrid</code>), routing (<code>ltc-router</code>), and opt-in encapsulation (<code>ltc-shadow</code>)—alongside incremental improvements to existing components.</li>
+    <li><strong>Platform first:</strong> When browser standards replace custom workarounds (such as native popovers, native dialogs, or CSS cascade layers), Lattice favors the platform primitive over maintaining a legacy polyfill API.</li>
+</ul>
+
+<h2 id="scope-and-extras">Core Scope &amp; Extended Components</h2>
+<p>Lattice keeps its primary package focused on everyday application primitives while leaving room for specialized components outside the core bundle.</p>
+<ul>
+    <li><strong>Native browser APIs stay out of scope:</strong> Utility components whose job is now handled directly by the platform—such as Intl formatters, mutation observers, and resize observers—are not reimplemented as custom elements.</li>
+    <li><strong>Core package (<code>@lattice-elements/lattice</code>):</strong> Everyday UI controls, overlays, navigation, and data views that share Lattice's light-DOM architecture, meet its performance and accessibility bar, and require no runtime dependencies beyond <code>@floating-ui/dom</code>.</li>
+    <li><strong>Extended components (<code>lattice-extras</code>):</strong> Specialized, less commonly used, or dependency-backed widgets (such as QR codes or carousels) are built as a separate extended package on top of Lattice's public presenter and mixin APIs. Keeping them separate avoids adding runtime dependencies to the core package and keeps the all-in-one bundle lean for zero-build users.</li>
+</ul>

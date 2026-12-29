@@ -31,6 +31,12 @@
     "group": "Guide"
   },
   {
+    "slug": "compatibility-policy",
+    "title": "API Compatibility Policy",
+    "description": "How Lattice relates to Shoelace 2 and Web Awesome 3, SemVer stability guarantees, and core vs. extended component scope.",
+    "group": "Guide"
+  },
+  {
     "slug": "migration-guide",
     "title": "Migrating from Shoelace",
     "description": "Move an application from Shoelace 2.x or Web Awesome 3.x to Lattice.",
