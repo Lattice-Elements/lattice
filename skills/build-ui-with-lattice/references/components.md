@@ -42,7 +42,7 @@ All 34 custom elements exported from `@lattice-elements/lattice`.
 | Tabs | `ltc-tabs` | `LatticeTabs` | `value`, `publish`, `placement` (`top`/`bottom`/`start`/`end`); contains `ltc-tab`; event: `ltc-selection-change` |
 | Tree | `ltc-tree` | `LatticeTree` | `selection-mode` (`single`/`multiple`/`leaf`), `publish`; method `.provision(...)`; event: `ltc-selection-change` (`{ selection, source }`) |
 | Tree Item | `ltc-tree-item` | `LatticeTreeItem` | `value`, `expanded`, `selected`, `disabled`, `lazy`, `text`; getters `parentTreeItem`, `childTreeItems`; events: `ltc-expand`, `ltc-collapse`, `ltc-lazy-load` |
-| View | `ltc-view` | `LatticeView` | `value`, `active`, `lazy`; child of `ltc-router` |
+| View | `ltc-view` | `LatticeView` | `value`, `active`; child of `ltc-router`; a single `<template>` child is lazily cloned on first activation (`activate()`) |
 
 ## Feedback & Utilities
 
