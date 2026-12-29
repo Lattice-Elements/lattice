@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { escapeHtml, render } from '@lattice-elements/lattice/ssr';
 
 const PORT = Number(process.env.PORT ?? 3000);
 const HOST = process.env.HOST ?? '127.0.0.1';
@@ -12,6 +13,10 @@ const STATIC_ASSETS = new Map([
     }],
     ['/vendor/lattice-dark.css', {
         file: resolve('node_modules/@lattice-elements/lattice/dist/css/theme/lattice-dark.css'),
+        type: 'text/css; charset=utf-8',
+    }],
+    ['/vendor/components.css', {
+        file: resolve('node_modules/@lattice-elements/lattice/dist/css/components.css'),
         type: 'text/css; charset=utf-8',
     }],
     ['/vendor/htmx.min.js', {
@@ -26,28 +31,71 @@ const PRIORITY_COLORS = {
     low: 'neutral',
 };
 
-function escapeHtml(value) {
-    return String(value)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll('\'', '&#39;');
-}
-
 function renderTaskCard(title, priority) {
     const color = PRIORITY_COLORS[priority] ?? 'neutral';
-    return `
-      <ltc-card class="task-card">
-        <div class="row">
-          <span>${escapeHtml(title)}</span>
-          <ltc-badge color="${color}" pill>${escapeHtml(priority)}</ltc-badge>
-        </div>
-      </ltc-card>
-    `;
+    const badge = render('ltc-badge', {
+        attrs: { color, pill: true },
+        text: priority,
+    });
+    return render('ltc-card', {
+        attrs: { class: 'task-card' },
+        body: `<div class="row"><span>${escapeHtml(title)}</span>${badge}</div>`,
+    });
 }
 
 function renderPage() {
+    const statusButton = render('ltc-button', {
+        attrs: {
+            id: 'load-announcement',
+            variant: 'outline',
+            size: 'small',
+            'hx-get': '/announcement',
+            'hx-target': '#banner',
+            'hx-swap': 'innerHTML',
+        },
+        text: 'Check status',
+    });
+
+    const titleInput = render('ltc-input', {
+        attrs: {
+            id: 'task-title',
+            name: 'title',
+            label: 'Task title',
+            placeholder: 'Ship v1.0 starter templates',
+            required: true,
+        },
+    });
+
+    const submitButton = render('ltc-button', {
+        attrs: { id: 'add-task-btn', type: 'submit', color: 'primary' },
+        text: 'Add task',
+    });
+
+    const formCard = render('ltc-card', {
+        slots: { header: '<strong>Add task (server-rendered fragment)</strong>' },
+        body: `
+        <form
+          id="task-form"
+          class="stack"
+          hx-post="/tasks"
+          hx-target="#task-list"
+          hx-swap="beforeend"
+          hx-on::after-request="this.reset()"
+        >
+          ${titleInput}
+
+          <ltc-select id="task-priority" name="priority" label="Priority" value="medium">
+            <ltc-option value="high">High</ltc-option>
+            <ltc-option value="medium">Medium</ltc-option>
+            <ltc-option value="low">Low</ltc-option>
+          </ltc-select>
+
+          <div>
+            ${submitButton}
+          </div>
+        </form>`,
+    });
+
     return `<!doctype html>
 <html lang="en" class="ltc-theme-dark">
   <head>
@@ -55,6 +103,7 @@ function renderPage() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lattice + HTMX</title>
     <link rel="stylesheet" href="/vendor/lattice-dark.css" />
+    <link rel="stylesheet" href="/vendor/components.css" data-lattice-components />
     <script defer src="/vendor/lattice.min.js"></script>
     <script defer src="/vendor/htmx.min.js"></script>
     <style>
@@ -91,49 +140,12 @@ function renderPage() {
     <main>
       <header class="row">
         <h1>Lattice + HTMX</h1>
-        <ltc-button
-          id="load-announcement"
-          variant="outline"
-          size="small"
-          hx-get="/announcement"
-          hx-target="#banner"
-          hx-swap="innerHTML"
-        >
-          Check status
-        </ltc-button>
+        ${statusButton}
       </header>
 
       <div id="banner"></div>
 
-      <ltc-card>
-        <div data-slot="header"><strong>Add task (server-rendered fragment)</strong></div>
-        <form
-          id="task-form"
-          class="stack"
-          hx-post="/tasks"
-          hx-target="#task-list"
-          hx-swap="beforeend"
-          hx-on::after-request="this.reset()"
-        >
-          <ltc-input
-            id="task-title"
-            name="title"
-            label="Task title"
-            placeholder="Ship v1.0 starter templates"
-            required
-          ></ltc-input>
-
-          <ltc-select id="task-priority" name="priority" label="Priority" value="medium">
-            <ltc-option value="high">High</ltc-option>
-            <ltc-option value="medium">Medium</ltc-option>
-            <ltc-option value="low">Low</ltc-option>
-          </ltc-select>
-
-          <div>
-            <ltc-button id="add-task-btn" type="submit" color="primary">Add task</ltc-button>
-          </div>
-        </form>
-      </ltc-card>
+      ${formCard}
 
       <section id="task-list" class="stack">
         ${renderTaskCard('Review light-DOM CSS layers', 'high')}
@@ -172,11 +184,10 @@ const server = createServer(async (request, response) => {
 
     if (request.method === 'GET' && url.pathname === '/announcement') {
         response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        response.end(`
-          <ltc-alert id="server-alert" color="primary" open closable>
-            All systems operational — swapped directly via HTMX with zero JS glue.
-          </ltc-alert>
-        `);
+        response.end(render('ltc-alert', {
+            attrs: { id: 'server-alert', color: 'primary', open: true, closable: true },
+            text: 'All systems operational — swapped directly via HTMX with zero JS glue.',
+        }));
         return;
     }
 

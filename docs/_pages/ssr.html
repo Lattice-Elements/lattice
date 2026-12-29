@@ -1,0 +1,168 @@
+<h1>Server-Side Rendering</h1>
+<p class="component-description">
+    Lattice renders in the light DOM, so server-rendered HTML participates in native forms and
+    styles before JavaScript loads. Lattice ships two layers of SSR support: automatic layout-shift
+    protection and opt-in pre-rendered DOM adoption.
+</p>
+
+<h2 id="two-levels-of-ssr">Two levels of SSR</h2>
+<p>
+    Choose the level that fits your stack. Both work without Declarative Shadow DOM or framework
+    wrappers:
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Level</th>
+                <th>What you ship</th>
+                <th>Before JavaScript runs</th>
+                <th>Best for</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Space reservation</strong> (Automatic)</td>
+                <td>Standard theme stylesheet (<code>lattice-dark.css</code> or <code>lattice-light.css</code>)</td>
+                <td>Hides overlays and collapsed panels; reserves control heights and container boxes</td>
+                <td>Any app that writes ordinary <code>&lt;ltc-*&gt;</code> tags</td>
+            </tr>
+            <tr>
+                <td><strong>2. Pre-rendered adoption</strong> (Opt-in)</td>
+                <td>Theme CSS + <code>components.css</code> + markup from <code>@lattice-elements/lattice/ssr</code></td>
+                <td>Full styled markup, native form controls, and live user input preserved across hydration</td>
+                <td>Astro, HTMX, Node, Rails, Django, and content-heavy SSR apps</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="space-reservation">Level 1: Automatic space reservation</h2>
+<p>
+    Before custom elements register, the browser treats unknown tags as unstyled inline elements.
+    Both <code>lattice-dark.css</code> and <code>lattice-light.css</code> bundle
+    <code>:not(:defined)</code> rules inside the component layer so closed dialogs, drawers,
+    popups, and options stay hidden while buttons, inputs, cards, and layout containers reserve
+    their final space.
+</p>
+<p>
+    If you compose a custom theme without the built-in theme bundles, import the standalone
+    pre-upgrade stylesheet in your document head:
+</p>
+
+<pre data-label="Standalone space reservation"><code class="language-css">@import "@lattice-elements/lattice/theme/undefined.css";</code></pre>
+
+<h2 id="pre-rendered-adoption">Level 2: Pre-rendered DOM adoption</h2>
+<p>
+    For zero-FOUC server rendering where buttons, inputs, checkboxes, and disclosures work before
+    JavaScript loads, link the static component stylesheet and render markup with
+    <code>@lattice-elements/lattice/ssr</code>.
+</p>
+
+<pre data-label="Document head"><code class="language-html">&lt;link rel="stylesheet" href="/vendor/lattice-dark.css"&gt;
+&lt;link rel="stylesheet" href="/vendor/components.css" data-lattice-components&gt;
+&lt;script defer src="/vendor/lattice.min.js"&gt;&lt;/script&gt;</code></pre>
+
+<p>
+    Adding <code>data-lattice-components</code> to the stylesheet link tells Lattice's runtime style
+    manager that component styles are already loaded in the document, skipping duplicate
+    <code>&lt;style data-lattice&gt;</code> injection while still injecting styles inside isolated
+    <code>ltc-shadow</code> roots.
+</p>
+
+<h3 id="using-the-ssr-renderer">Generating HTML on the server</h3>
+<p>
+    The <code>@lattice-elements/lattice/ssr</code> module has zero DOM dependencies and runs in
+    Node, Deno, Bun, Astro frontmatter, and edge workers. Call <code>render(tag, options)</code>
+    to emit canonical HTML marked with <code>data-ssr</code>:
+</p>
+
+<pre data-label="server.js"><code class="language-javascript">import { render } from '@lattice-elements/lattice/ssr';
+
+const emailField = render('ltc-input', {
+    attrs: {
+        id: 'email',
+        name: 'email',
+        type: 'email',
+        label: 'Work email',
+        placeholder: 'ada@example.com',
+        required: true,
+        clearable: true,
+    },
+});
+
+const subscribe = render('ltc-checkbox', {
+    attrs: { name: 'subscribe' },
+    text: 'Subscribe to release notes',
+});
+
+const submit = render('ltc-button', {
+    attrs: { type: 'submit', color: 'primary' },
+    text: 'Save profile',
+});
+
+const card = render('ltc-card', {
+    slots: { header: '&lt;strong&gt;Profile&lt;/strong&gt;' },
+    body: `${emailField}${subscribe}${submit}`,
+});</code></pre>
+
+<p>
+    Pass plain strings in <code>text</code> to HTML-escape them automatically, or pass trusted HTML
+    in <code>body</code> and named <code>slots</code>. Use <code>escapeHtml(value)</code> when
+    interpolating dynamic text inside a raw HTML body.
+</p>
+
+<h3 id="what-happens-during-hydration">What happens during hydration</h3>
+<p>
+    When Lattice registers an element that has <code>data-ssr</code>, its presenter runs
+    <code>adopt()</code> instead of rebuilding the inner tree:
+</p>
+<ul>
+    <li>Existing native controls (inputs, textareas, buttons, and disclosures) stay in place rather than being replaced.</li>
+    <li>Active focus, text typed before JavaScript loaded, and native checkbox or disclosure toggles are preserved.</li>
+    <li>Interactive listeners and component APIs attach directly to the adopted nodes.</li>
+    <li>If a <code>data-ssr</code> element does not contain the expected inner markup, Lattice falls back cleanly to normal client rendering.</li>
+</ul>
+
+<h2 id="component-coverage">Component coverage</h2>
+<p>
+    Adoption is built for layout containers, display primitives, and native form controls. Overlays
+    and JavaScript-driven virtualized grids rely on automatic <code>:not(:defined)</code> rules
+    instead.
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Components</th>
+                <th>SSR behavior</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Controls &amp; disclosures</strong></td>
+                <td><code>ltc-button</code>, <code>ltc-input</code>, <code>ltc-textarea</code>, <code>ltc-checkbox</code>, <code>ltc-radio</code>, <code>ltc-radio-group</code>, <code>ltc-range</code>, <code>ltc-details</code>, <code>ltc-progress-bar</code>, <code>ltc-split-panel</code></td>
+                <td>Full <code>data-ssr</code> adoption; native controls work before JS loads</td>
+            </tr>
+            <tr>
+                <td><strong>Layout &amp; display</strong></td>
+                <td><code>ltc-card</code>, <code>ltc-alert</code>, <code>ltc-tag</code>, <code>ltc-badge</code>, <code>ltc-tabs</code>, <code>ltc-tab</code>, <code>ltc-tree</code>, <code>ltc-tree-item</code>, <code>ltc-menu</code>, <code>ltc-menu-item</code>, <code>ltc-option</code>, <code>ltc-divider</code>, <code>ltc-button-group</code>, <code>ltc-router</code>, <code>ltc-view</code>, <code>ltc-icon</code>, <code>ltc-visually-hidden</code></td>
+                <td>Full <code>data-ssr</code> slot and chrome adoption</td>
+            </tr>
+            <tr>
+                <td><strong>Overlays &amp; virtualized views</strong></td>
+                <td><code>ltc-dialog</code>, <code>ltc-drawer</code>, <code>ltc-dropdown</code>, <code>ltc-popup</code>, <code>ltc-tooltip</code>, <code>ltc-select</code>, <code>ltc-data-table</code>, <code>ltc-data-tree</code>, <code>ltc-data-treegrid</code></td>
+                <td>Rendered without <code>data-ssr</code>; handled by <code>:not(:defined)</code> space reservation</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>
+    See the <a href="./starter-templates#templates">HTMX starter template</a> for a complete Node server
+    using <code>@lattice-elements/lattice/ssr</code> and <code>data-lattice-components</code> for
+    both initial page loads and server-rendered HTML fragments.
+</p>

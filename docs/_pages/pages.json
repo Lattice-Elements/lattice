@@ -13,6 +13,12 @@
     "group": "Guide"
   },
   {
+    "slug": "ssr",
+    "title": "Server-Side Rendering",
+    "description": "Automatic :not(:defined) layout-shift protection and opt-in pre-rendered DOM adoption with @lattice-elements/lattice/ssr.",
+    "group": "Guide"
+  },
+  {
     "slug": "accessibility",
     "title": "Accessibility",
     "description": "WAI-ARIA 1.2 patterns, automated axe-core testing, keyboard contracts, and author responsibilities.",

@@ -84,13 +84,21 @@ async function verifyHtmlCdn(page) {
 
 async function verifyHtmx(page) {
     await assertThemeLoaded(page);
-    await page.waitForSelector('#load-announcement.ltc-button > button');
+    await page.waitForSelector('#load-announcement.ltc-button[data-ssr] > button');
+    const staticCssSkippedRuntime = await page.evaluate(
+        () => !document.head.querySelector('style[data-lattice]'),
+    );
+    assert.equal(
+        staticCssSkippedRuntime,
+        true,
+        'Expected data-lattice-components to skip runtime style[data-lattice] injection',
+    );
     await page.click('#load-announcement button');
-    await page.waitForSelector('#server-alert.ltc-alert[open]');
+    await page.waitForSelector('#server-alert.ltc-alert[open][data-ssr]');
     await page.fill('#task-title input', 'Verify HTMX swap');
     await page.click('#add-task-btn button');
     await page.waitForFunction(
-        () => document.querySelectorAll('.task-card.ltc-card').length === 2,
+        () => document.querySelectorAll('.task-card.ltc-card[data-ssr]').length === 2,
     );
     const text = await page.textContent('#task-list');
     assert.ok(text?.includes('Verify HTMX swap'), 'Expected swapped task card');

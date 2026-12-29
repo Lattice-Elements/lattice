@@ -39,6 +39,10 @@
       "types": "./dist/esm/presenters.d.ts",
       "default": "./dist/esm/presenters.js"
     },
+    "./ssr": {
+      "types": "./dist/esm/ssr.d.ts",
+      "default": "./dist/esm/ssr.js"
+    },
     "./theme/colors.css": "./dist/css/theme/colors.css",
     "./theme/colors-light.css": "./dist/css/theme/colors-light.css",
     "./theme/geometry.css": "./dist/css/theme/geometry.css",

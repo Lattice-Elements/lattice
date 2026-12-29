@@ -292,4 +292,24 @@ describe('component style manager', () => {
         expect(styleElements(root)).toEqual([style]);
         expect(getComputedStyle(next).display).toBe('block');
     });
+
+    it('skips document style injection when static components CSS is marked', () => {
+        const frame = document.createElement('iframe');
+        document.body.append(frame);
+        fixtures.push(frame);
+        const doc = frame.contentDocument;
+        const staticStyle = doc.createElement('style');
+        staticStyle.dataset.latticeComponents = '';
+        doc.head.append(staticStyle);
+
+        const element = document.createElement(StyleProbe.defaultTagName);
+        doc.body.append(element);
+        expect(styleElements(doc).length).toBe(0);
+
+        const shadowHost = doc.createElement('div');
+        const shadowRoot = shadowHost.attachShadow({ mode: 'open' });
+        doc.body.append(shadowHost);
+        shadowRoot.append(document.createElement(StyleProbe.defaultTagName));
+        expect(styleElements(shadowRoot).length).toBe(1);
+    });
 });

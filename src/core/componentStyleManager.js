@@ -1,5 +1,16 @@
 const styleCollections = new WeakMap();
+const staticRoots = new WeakSet();
 const LAYER_ORDER = '@layer lattice.components, lattice.states;';
+const STATIC_STYLE_SELECTOR
+    = 'link[data-lattice-components], style[data-lattice-components]';
+
+function hasStaticComponentStyles(element, root) {
+    if (root !== element.ownerDocument) return false;
+    if (staticRoots.has(root)) return true;
+    if (!root.querySelector(STATIC_STYLE_SELECTOR)) return false;
+    staticRoots.add(root);
+    return true;
+}
 
 function hiddenRule(marker) {
     return `@layer lattice.states {\n.${marker}[hidden] { display: none; }\n}`;
@@ -37,6 +48,9 @@ function appendStyles(styleCollection, styles) {
 export function registerStyles(element) {
     const styles = element.constructor.Presenter?.styles;
     if (!styles) return;
+
+    const root = element.getRootNode();
+    if (hasStaticComponentStyles(element, root)) return;
 
     const styleCollection = stylesForElement(element);
     if (styleCollection.styles.has(styles)) return;

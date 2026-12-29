@@ -271,7 +271,8 @@ ltc-view { display: flex; }</code></pre>
 <p>
     If you compose a custom theme without importing <code>lattice-dark.css</code> or
     <code>lattice-light.css</code>—or want to inline only the pre-upgrade rules in
-    <code>&lt;head&gt;</code>—import the standalone stylesheet directly:
+    <code>&lt;head&gt;</code>—import the standalone stylesheet directly. For full pre-rendered HTML
+    and zero-FOUC hydration, see <a href="./ssr">Server-Side Rendering</a>.
 </p>
 
 <pre data-label="Standalone pre-upgrade CSS"><code class="language-css">@import "@lattice-elements/lattice/theme/undefined.css";</code></pre>

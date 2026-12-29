@@ -20,7 +20,7 @@ const SSR_HTML = `<!doctype html>
 <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="/dist/css/theme/lattice-dark.css">
-    <link rel="stylesheet" href="/dist/css/components.css">
+    <link rel="stylesheet" href="/dist/css/components.css" data-lattice-components>
 </head>
 <body>
     <form id="ssr-form">
