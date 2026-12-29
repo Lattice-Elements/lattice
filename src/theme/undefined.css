@@ -1,10 +1,10 @@
 @layer lattice.components {
-    ltc-popup:not(:defined),
-    ltc-tooltip:not(:defined) {
+    ltc-popup:not(:defined):not([data-ssr]),
+    ltc-tooltip:not(:defined):not([data-ssr]) {
         display: contents;
     }
 
-    ltc-visually-hidden:not(:defined):not([hidden]):not(:focus-within) {
+    ltc-visually-hidden:not(:defined):not([data-ssr]):not([hidden]):not(:focus-within) {
         position: absolute;
         inline-size: 1px;
         block-size: 1px;
@@ -16,33 +16,33 @@
         white-space: nowrap;
     }
 
-    ltc-data-table:not(:defined):not([hidden]),
-    ltc-data-tree:not(:defined):not([hidden]),
-    ltc-data-treegrid:not(:defined):not([hidden]),
-    ltc-view[active]:not(:defined):not([hidden]) {
+    ltc-data-table:not(:defined):not([data-ssr]):not([hidden]),
+    ltc-data-tree:not(:defined):not([data-ssr]):not([hidden]),
+    ltc-data-treegrid:not(:defined):not([data-ssr]):not([hidden]),
+    ltc-view[active]:not(:defined):not([data-ssr]):not([hidden]) {
         display: block;
     }
 
-    ltc-icon:not(:defined):not([hidden]) {
+    ltc-icon:not(:defined):not([data-ssr]):not([hidden]) {
         display: inline-block;
         inline-size: 1em;
         block-size: 1em;
         vertical-align: middle;
     }
 
-    ltc-dropdown:not(:defined):not([hidden]) {
+    ltc-dropdown:not(:defined):not([data-ssr]):not([hidden]) {
         display: inline-block;
     }
 
-    ltc-button-group:not(:defined):not([hidden]) {
+    ltc-button-group:not(:defined):not([data-ssr]):not([hidden]) {
         display: inline-flex;
     }
 
-    ltc-router:not(:defined):not([hidden]) {
+    ltc-router:not(:defined):not([data-ssr]):not([hidden]) {
         display: grid;
     }
 
-    ltc-badge:not(:defined):not([hidden]) {
+    ltc-badge:not(:defined):not([data-ssr]):not([hidden]) {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -54,7 +54,7 @@
         white-space: nowrap;
     }
 
-    ltc-button:not(:defined):not([hidden]) {
+    ltc-button:not(:defined):not([data-ssr]):not([hidden]) {
         --ltc-button-height: 2.5rem;
         --ltc-button-font-size: var(--ltc-font-size-small);
         --ltc-button-spacing: var(--ltc-spacing-medium);
@@ -91,7 +91,7 @@
         }
     }
 
-    ltc-tag:not(:defined):not([hidden]) {
+    ltc-tag:not(:defined):not([data-ssr]):not([hidden]) {
         --ltc-tag-height: 2rem;
         --ltc-tag-spacing: var(--ltc-spacing-small);
         --ltc-tag-font-size: var(--ltc-font-size-small);
@@ -120,7 +120,7 @@
         }
     }
 
-    ltc-checkbox:not(:defined):not([hidden]) {
+    ltc-checkbox:not(:defined):not([data-ssr]):not([hidden]) {
         display: inline-block;
         vertical-align: middle;
         padding-inline-start: 1.5em;
@@ -140,8 +140,8 @@
         }
     }
 
-    ltc-input:not(:defined):not([hidden]),
-    ltc-select:not(:defined):not([hidden]) {
+    ltc-input:not(:defined):not([data-ssr]):not([hidden]),
+    ltc-select:not(:defined):not([data-ssr]):not([hidden]) {
         --ltc-undefined-control-height: calc(2.5rem + 2px);
         --ltc-undefined-label-size: 0px;
         --ltc-undefined-help-size: 0px;
@@ -171,7 +171,7 @@
         }
     }
 
-    ltc-textarea:not(:defined):not([hidden]) {
+    ltc-textarea:not(:defined):not([data-ssr]):not([hidden]) {
         --ltc-undefined-control-height: calc(6.6em + 2px);
         --ltc-undefined-label-size: 0px;
         --ltc-undefined-help-size: 0px;
@@ -202,7 +202,7 @@
         }
     }
 
-    ltc-range:not(:defined):not([hidden]) {
+    ltc-range:not(:defined):not([data-ssr]):not([hidden]) {
         --ltc-undefined-control-height: 1.25rem;
         --ltc-undefined-label-size: 0px;
         --ltc-undefined-help-size: 0px;
@@ -232,14 +232,14 @@
         }
     }
 
-    ltc-progress-bar:not(:defined):not([hidden]) {
+    ltc-progress-bar:not(:defined):not([data-ssr]):not([hidden]) {
         display: flex;
         box-sizing: border-box;
         block-size: var(--ltc-progress-bar-height, 1rem);
         overflow: hidden;
     }
 
-    ltc-radio-group:not(:defined):not([hidden]) {
+    ltc-radio-group:not(:defined):not([data-ssr]):not([hidden]) {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
@@ -265,7 +265,7 @@
         }
     }
 
-    ltc-radio:not(:defined):not([hidden]) {
+    ltc-radio:not(:defined):not([data-ssr]):not([hidden]) {
         display: block;
         padding-inline-start: 1.625em;
         font-size: var(--ltc-radio-font-size, var(--ltc-font-size-medium));
@@ -291,7 +291,7 @@
         }
     }
 
-    ltc-alert[open]:not(:defined):not([hidden]) {
+    ltc-alert[open]:not(:defined):not([data-ssr]):not([hidden]) {
         display: flex;
         align-items: stretch;
         box-sizing: border-box;
@@ -301,7 +301,7 @@
         line-height: 1.6;
     }
 
-    ltc-card:not(:defined):not([hidden]) {
+    ltc-card:not(:defined):not([data-ssr]):not([hidden]) {
         --ltc-card-padding: 1.25rem;
 
         display: flex;
@@ -319,7 +319,7 @@
         }
     }
 
-    ltc-details:not(:defined):not([hidden]) {
+    ltc-details:not(:defined):not([data-ssr]):not([hidden]) {
         display: block;
         box-sizing: border-box;
         border: 1px solid transparent;
@@ -343,7 +343,7 @@
         }
     }
 
-    ltc-divider:not(:defined):not([hidden]) {
+    ltc-divider:not(:defined):not([data-ssr]):not([hidden]) {
         &:not([vertical]) {
             display: block;
             border-top: solid var(--ltc-divider-width, 1px) transparent;
@@ -358,14 +358,14 @@
         }
     }
 
-    ltc-menu:not(:defined):not([hidden]) {
+    ltc-menu:not(:defined):not([data-ssr]):not([hidden]) {
         display: block;
         box-sizing: border-box;
         border: solid 1px transparent;
         padding: var(--ltc-spacing-x-small) 0;
     }
 
-    ltc-menu-item:not(:defined):not([hidden]) {
+    ltc-menu-item:not(:defined):not([data-ssr]):not([hidden]) {
         display: flex;
         align-items: center;
         gap: var(--ltc-spacing-x-small);
@@ -374,7 +374,7 @@
         line-height: var(--ltc-line-height-normal);
     }
 
-    ltc-split-panel:not(:defined):not([hidden]) {
+    ltc-split-panel:not(:defined):not([data-ssr]):not([hidden]) {
         display: grid;
         grid-template-columns:
             minmax(0, 1fr) var(--ltc-split-panel-divider-width, 4px) minmax(0, 1fr);
@@ -407,7 +407,7 @@
         }
     }
 
-    ltc-tabs:not(:defined):not([hidden]) {
+    ltc-tabs:not(:defined):not([data-ssr]):not([hidden]) {
         display: flex;
 
         &[placement="start"],
@@ -416,7 +416,7 @@
         }
     }
 
-    ltc-tab:not(:defined):not([hidden]) {
+    ltc-tab:not(:defined):not([data-ssr]):not([hidden]) {
         display: inline-flex;
         align-items: center;
         gap: var(--ltc-spacing-x-small);
@@ -425,26 +425,26 @@
         white-space: nowrap;
     }
 
-    ltc-tree:not(:defined):not([hidden]) {
+    ltc-tree:not(:defined):not([data-ssr]):not([hidden]) {
         display: block;
         line-height: var(--ltc-line-height-dense);
     }
 
-    ltc-tree-item:not(:defined):not([hidden]) {
+    ltc-tree-item:not(:defined):not([data-ssr]):not([hidden]) {
         display: block;
         padding-block: 0.3em;
     }
 
-    ltc-dialog:not(:defined),
-    ltc-drawer:not(:defined),
-    ltc-option:not(:defined),
-    ltc-alert:not([open]):not(:defined),
-    ltc-view:not([active]):not(:defined),
-    ltc-popup:not(:defined) > :not([data-slot="anchor"]),
-    ltc-tooltip:not(:defined) > [data-slot="content"],
-    ltc-dropdown:not(:defined) > :not([data-slot="trigger"]),
-    ltc-menu-item:not(:defined) > [data-slot="submenu"],
-    ltc-tree-item:not([expanded]):not(:defined) > ltc-tree-item {
+    ltc-dialog:not(:defined):not([data-ssr]),
+    ltc-drawer:not(:defined):not([data-ssr]),
+    ltc-option:not(:defined):not([data-ssr]),
+    ltc-alert:not([open]):not(:defined):not([data-ssr]),
+    ltc-view:not([active]):not(:defined):not([data-ssr]),
+    ltc-popup:not(:defined):not([data-ssr]) > :not([data-slot="anchor"]),
+    ltc-tooltip:not(:defined):not([data-ssr]) > [data-slot="content"],
+    ltc-dropdown:not(:defined):not([data-ssr]) > :not([data-slot="trigger"]),
+    ltc-menu-item:not(:defined):not([data-ssr]) > [data-slot="submenu"],
+    ltc-tree-item:not([expanded]):not(:defined):not([data-ssr]) > ltc-tree-item {
         display: none;
     }
 }

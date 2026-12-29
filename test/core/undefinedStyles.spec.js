@@ -196,4 +196,20 @@ describe('Pre-upgrade :not(:defined) styles', () => {
         sandbox.win.customElements.define('ltc-dialog', class extends sandbox.win.HTMLElement {});
         expect(sandbox.computed(dialog).display).toBe('inline');
     });
+
+    it('does not apply placeholder rules to pre-rendered data-ssr elements', () => {
+        sandbox = createSandbox();
+        sandbox.mount(`
+            <div>
+                <ltc-details data-ssr><details><summary>Open</summary></details></ltc-details>
+                <ltc-card data-ssr><div data-slot="body">Card</div></ltc-card>
+                <ltc-checkbox data-ssr><label data-slot="body">Check</label></ltc-checkbox>
+            </div>
+        `);
+
+        const { doc, computed } = sandbox;
+        expect(computed(doc.querySelector('ltc-details')).visibility).toBe('visible');
+        expect(computed(doc.querySelector('ltc-card')).paddingTop).toBe('0px');
+        expect(computed(doc.querySelector('ltc-checkbox')).paddingLeft).toBe('0px');
+    });
 });
