@@ -99,6 +99,15 @@ async function main() {
                 link.onerror = reject;
             });
 
+            const undefinedLink = document.createElement('link');
+            undefinedLink.rel = 'stylesheet';
+            undefinedLink.href = '/dist/css/theme/undefined.css';
+            document.head.append(undefinedLink);
+            await new Promise((resolvePromise, reject) => {
+                undefinedLink.onload = resolvePromise;
+                undefinedLink.onerror = reject;
+            });
+
             return {
                 registeredOnImport,
                 sharedConstructor,
@@ -107,6 +116,9 @@ async function main() {
                 allRegistered: expected.every(tag => customElements.get(tag)),
                 themeLoaded: [...document.styleSheets].some(sheet =>
                     sheet.href?.endsWith('/dist/css/theme/lattice-dark.css')
+                ),
+                undefinedLoaded: [...document.styleSheets].some(sheet =>
+                    sheet.href?.endsWith('/dist/css/theme/undefined.css')
                 ),
             };
         });
@@ -117,6 +129,7 @@ async function main() {
             styled: true,
             allRegistered: true,
             themeLoaded: true,
+            undefinedLoaded: true,
         });
 
         for (const filename of ['lattice.js', 'lattice.min.js']) {

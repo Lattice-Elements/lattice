@@ -23,6 +23,7 @@ DEALINGS IN THE SOFTWARE.
 @import './transitions.css';
 @import './typography.css';
 @import './theme-roles.css';
+@import './undefined.css';
 
 .ltc-theme-light {
     color-scheme: light;

@@ -253,3 +253,25 @@ ltc-view { display: flex; }</code></pre>
         max-width: 40rem;
     }
 }</code></pre>
+
+<h2 id="pre-upgrade-layout-shift">Pre-upgrade layout shift</h2>
+<p>
+    Before JavaScript registers custom elements, the browser renders unknown tags as unstyled
+    <code>display: inline</code> elements. On server-rendered pages, that can cause closed overlays
+    to flash into document flow and controls or containers to shift once components upgrade.
+</p>
+<p>
+    Both <code>lattice-dark.css</code> and <code>lattice-light.css</code> include
+    <code>:not(:defined)</code> rules inside <code>@layer lattice.components</code> that hide
+    overlays and collapsed panels while reserving layout space for controls and containers until
+    each element upgrades. Because these rules sit in the component layer and stop matching as soon
+    as an element is defined, they work automatically with the layer order above and yield to
+    unlayered page CSS.
+</p>
+<p>
+    If you compose a custom theme without importing <code>lattice-dark.css</code> or
+    <code>lattice-light.css</code>—or want to inline only the pre-upgrade rules in
+    <code>&lt;head&gt;</code>—import the standalone stylesheet directly:
+</p>
+
+<pre data-label="Standalone pre-upgrade CSS"><code class="language-css">@import "@lattice-elements/lattice/theme/undefined.css";</code></pre>

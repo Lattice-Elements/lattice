@@ -45,6 +45,7 @@
     "./theme/lattice-light.css": "./dist/css/theme/lattice-light.css",
     "./theme/transitions.css": "./dist/css/theme/transitions.css",
     "./theme/typography.css": "./dist/css/theme/typography.css",
+    "./theme/undefined.css": "./dist/css/theme/undefined.css",
     "./lattice.js": "./dist/lattice.js",
     "./lattice.min.js": "./dist/lattice.min.js",
     "./custom-elements.json": "./dist/custom-elements.json",

@@ -16,6 +16,7 @@ const THEMES = [
     'lattice-light.css',
     'transitions.css',
     'typography.css',
+    'undefined.css',
 ];
 
 async function exists(path) {

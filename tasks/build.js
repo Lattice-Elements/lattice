@@ -59,6 +59,7 @@ async function buildThemes({ minify, outdir }) {
             'src/theme/lattice-light.css',
             'src/theme/transitions.css',
             'src/theme/typography.css',
+            'src/theme/undefined.css',
         ],
         bundle: true,
         outdir: `${outdir}/css/theme`,
