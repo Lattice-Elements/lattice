@@ -290,4 +290,98 @@ describe('ltc-icon', () => {
 
         expect(el.querySelector('[data-test="inline"]')).not.toBeNull();
     });
+
+    describe('sanitization', () => {
+        let libraryCount = 0;
+
+        async function renderSvg(markup) {
+            const id = `test-sanitize-${++libraryCount}`;
+            class CustomLibrary extends IconLibrary {
+                resolveIconSVG() { return markup; }
+            }
+            registerIconLibrary(id, CustomLibrary);
+            const el = mount('ltc-icon', { library: id, name: 'icon' });
+            await flush();
+            return el;
+        }
+
+        it('strips script, style, foreignObject, and non-SVG elements', async () => {
+            const el = await renderSvg(
+                '<img src="x" onerror="window.__iconXss = true">'
+                + '<svg xmlns="http://www.w3.org/2000/svg">'
+                + '<script>window.__iconXss = true;</script>'
+                + '<style>body { display: none; }</style>'
+                + '<foreignObject><iframe src="about:blank"></iframe></foreignObject>'
+                + '<desc><img src="x" onerror="window.__iconXss = true"></desc>'
+                + '<path d="M0 0h1v1z"/>'
+                + '</svg>'
+            );
+
+            expect(el.querySelector('script')).toBeNull();
+            expect(el.querySelector('style')).toBeNull();
+            expect(el.querySelector('foreignObject')).toBeNull();
+            expect(el.querySelector('iframe')).toBeNull();
+            expect(el.querySelector('img')).toBeNull();
+            expect(el.querySelector('desc')).not.toBeNull();
+            expect(el.querySelector('path')).not.toBeNull();
+            expect(window.__iconXss).toBeUndefined();
+        });
+
+        it('strips on* event handler attributes from SVG elements', async () => {
+            const el = await renderSvg(
+                '<svg xmlns="http://www.w3.org/2000/svg" onload="window.__iconXss = true">'
+                + '<g onclick="alert(1)" onmouseover="alert(2)">'
+                + '<path d="M0 0h1v1z" onfocus="alert(3)"/>'
+                + '</g>'
+                + '</svg>'
+            );
+
+            const svg = el.querySelector('svg');
+            const group = el.querySelector('g');
+            const path = el.querySelector('path');
+            expect(svg.hasAttribute('onload')).toBe(false);
+            expect(group.hasAttribute('onclick')).toBe(false);
+            expect(group.hasAttribute('onmouseover')).toBe(false);
+            expect(path.hasAttribute('onfocus')).toBe(false);
+            expect(path.getAttribute('d')).toBe('M0 0h1v1z');
+            expect(window.__iconXss).toBeUndefined();
+        });
+
+        it('strips unsafe URLs and external use references while keeping local fragments', async () => {
+            const el = await renderSvg(
+                '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
+                + '<defs><circle id="dot" r="2"/></defs>'
+                + '<a id="js" href="  &#x09;JaVaScRiPt:alert(1)"><rect/></a>'
+                + '<a id="data" xlink:href="data:text/html,<script>alert(1)</script>"><rect/></a>'
+                + '<use id="ext" href="https://evil.example/sprite.svg#a"/>'
+                + '<use id="data-use" xlink:href="data:image/svg+xml,<svg/>"/>'
+                + '<use id="local" href="#dot"/>'
+                + '</svg>'
+            );
+
+            expect(el.querySelector('#js').hasAttribute('href')).toBe(false);
+            expect(el.querySelector('#data').hasAttribute('xlink:href')).toBe(false);
+            expect(el.querySelector('#ext').hasAttribute('href')).toBe(false);
+            expect(el.querySelector('#data-use').hasAttribute('xlink:href')).toBe(false);
+            expect(el.querySelector('#local').getAttribute('href')).toBe('#dot');
+        });
+
+        it('strips animation elements targeting href or event handlers but keeps safe ones', async () => {
+            const el = await renderSvg(
+                '<svg xmlns="http://www.w3.org/2000/svg">'
+                + '<a><set id="bad-href" attributeName="href" to="javascript:alert(1)"/></a>'
+                + '<rect>'
+                + '<animate id="bad-on" attributeName="onmouseover" to="alert(1)"/>'
+                + '<animate id="good" attributeName="opacity" from="0" to="1" onbegin="alert(1)"/>'
+                + '</rect>'
+                + '</svg>'
+            );
+
+            expect(el.querySelector('#bad-href')).toBeNull();
+            expect(el.querySelector('#bad-on')).toBeNull();
+            const good = el.querySelector('#good');
+            expect(good).not.toBeNull();
+            expect(good.hasAttribute('onbegin')).toBe(false);
+        });
+    });
 });

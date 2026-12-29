@@ -33,5 +33,11 @@ Lattice is designed to keep its runtime and release surface small and verifiable
 ## Runtime Security Considerations
 
 - **SVG icons (`<ltc-icon>`):** `<ltc-icon>` renders resolved SVG markup
-  directly into the light DOM. Only point `<ltc-icon src="...">` and custom
-  `IconLibrary` implementations at trusted or sanitized SVG sources.
+  directly into the light DOM. When parsing an icon (once per unique SVG
+  string, before caching), Lattice sanitizes the markup by removing non-SVG
+  elements, `<script>`, `<style>`, `<foreignObject>`, and `<handler>` elements,
+  animation elements that target `on*` or URL attributes, `on*` event-handler
+  attributes, unsafe URL schemes (`javascript:`, `vbscript:`, `data:`), and
+  non-fragment `<use>` references. Because icons still render into the light
+  DOM, treat this as defense in depth and prefer trusted SVG sources for
+  `<ltc-icon src="...">` and custom `IconLibrary` implementations.

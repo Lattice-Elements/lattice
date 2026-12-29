@@ -1,3 +1,5 @@
+import { sanitizeSvg } from './sanitizeSvg.js';
+
 const templates = new Map();
 
 function isFormatting(textNode) {
@@ -15,6 +17,7 @@ function removeFormatting(content) {
 function parseIcon(svg) {
     const template = document.createElement('template');
     template.innerHTML = svg;
+    sanitizeSvg(template.content);
     removeFormatting(template.content);
     templates.set(svg, template);
     return template;
