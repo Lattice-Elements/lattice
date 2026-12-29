@@ -4,7 +4,7 @@ import { discoverFiles } from '../discover.js';
 import { loadComponentDocs } from '../docs/components.js';
 import { renderComponentDeclaration } from './componentDeclaration.js';
 import { assertDeclaredEvents } from './events.js';
-import { loadLattice, publicMembers } from './publicMembers.js';
+import { loadLattice, publicMembers, publicStaticMethods } from './publicMembers.js';
 
 const SOURCE = 'src/';
 const SHARED_TYPES_PATH = 'src/types.d.ts';
@@ -84,7 +84,8 @@ async function addComponents(declarations) {
                 doc,
                 members,
                 imports,
-                Component.observedAttributes
+                Component.observedAttributes,
+                publicStaticMethods(Component)
             )
         );
     }

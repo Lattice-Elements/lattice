@@ -1,0 +1,37 @@
+name: Toast notifications
+description: |-
+  Call `toast()` to show an alert in a stack at the bottom end of the viewport. Toasts sit
+  above modal dialogs, hide themselves after five seconds unless they have a `duration`,
+  and leave the DOM once hidden. The static `toast()` method creates an alert from a message
+  for the common case.
+source: |-
+  <div class="alert-toast">
+    <ltc-button>Show a toast</ltc-button>
+    <ltc-button color="success">Create a success toast</ltc-button>
+    <ltc-button color="danger">Create a danger toast</ltc-button>
+
+    <ltc-alert color="primary" closable>
+      <ltc-icon data-slot="icon" name="info"></ltc-icon>
+      <strong>Your changes have been saved.</strong><br>
+      This alert moves into the toast stack each time you show it.
+    </ltc-alert>
+  </div>
+
+  <script>
+    const container = document.querySelector('.alert-toast');
+    const [toastButton, successButton, dangerButton] = container.querySelectorAll('ltc-button');
+    const alert = container.querySelector('ltc-alert');
+    const Alert = customElements.get('ltc-alert');
+
+    toastButton.addEventListener('click', () => alert.toast());
+    successButton.addEventListener('click', () => {
+      Alert.toast('The project was published.', { color: 'success', icon: 'circle-check' });
+    });
+    dangerButton.addEventListener('click', () => {
+      Alert.toast('The project could not be published.', {
+        color: 'danger',
+        icon: 'octagon-alert',
+        duration: Infinity,
+      });
+    });
+  </script>

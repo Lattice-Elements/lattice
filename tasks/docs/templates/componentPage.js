@@ -168,10 +168,15 @@ function renderMethodHeader(signature) {
     );
 }
 
+function renderStaticModifier(method) {
+    return method.isStatic ? '<span class="api-modifier">static</span> ' : '';
+}
+
 function renderMethodItem(method) {
     return (
         `<div class="api-item">\n`
-        + `<dt>${renderMethodHeader(method.signature)}</dt>\n`
+        + `<dt>${renderStaticModifier(method)}`
+        + `${renderMethodHeader(method.signature)}</dt>\n`
         + `<dd>${proseHtml(method.description)}</dd>\n`
         + `</div>`
     );
@@ -200,7 +205,7 @@ function renderMethods(methods, tag) {
     const nativeLinks = [];
     for (const method of methods) {
         const name = methodNameOf(method.signature);
-        const url = nativeMethodUrl(name, tag);
+        const url = !method.isStatic && nativeMethodUrl(name, tag);
         if (url) {
             nativeLinks.push(renderMdnLink(`${name}()`, url));
             continue;

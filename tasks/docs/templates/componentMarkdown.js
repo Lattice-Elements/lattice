@@ -84,7 +84,7 @@ function renderEvents(events) {
 function renderMethods(methods) {
     if (!methods.length) return '';
     const rows = methods.map((method) => [
-        codeOrMissing(method.signature),
+        codeOrMissing(method.isStatic ? `static ${method.signature}` : method.signature),
         escapeCell(method.description),
     ]);
     return ['## Methods', '', renderTable(['Signature', 'Description'], rows)]

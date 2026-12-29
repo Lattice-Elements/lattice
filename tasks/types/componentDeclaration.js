@@ -52,11 +52,32 @@ function documentedMembers(doc) {
             declaration: `${name}: ${propertyTypeOf(property)};`,
         });
     }
-    for (const { signature, description } of doc.methods) {
+    for (const { signature, description, isStatic } of doc.methods) {
+        if (isStatic) continue;
         const [name] = signature.match(METHOD_NAME_PATTERN);
         members.set(name, { isMethod: true, description, declaration: `${signature};` });
     }
     return members;
+}
+
+function documentedStaticMethods(doc) {
+    const methods = new Map();
+    for (const { signature, description, isStatic } of doc.methods) {
+        if (!isStatic) continue;
+        const [name] = signature.match(METHOD_NAME_PATTERN);
+        methods.set(name, { description, declaration: `static ${signature};` });
+    }
+    return methods;
+}
+
+function staticMethodProblems(documented, actualStatics) {
+    const undocumented = [...actualStatics]
+        .filter(name => !documented.has(name))
+        .map(name => `${name} needs a @method static tag`);
+    const missing = [...documented.keys()]
+        .filter(name => !actualStatics.has(name))
+        .map(name => `static ${name} is documented but does not exist`);
+    return [...undocumented, ...missing];
 }
 
 function undocumentedMembers(documented, actual) {
@@ -73,10 +94,11 @@ function missingMembers(documented, actual) {
         .map(name => `${name} is documented but does not exist`);
 }
 
-function assertSameMembers(className, documented, actual) {
+function assertSameMembers(className, documented, actual, staticProblems) {
     const problems = [
         ...undocumentedMembers(documented, actual),
         ...missingMembers(documented, actual),
+        ...staticProblems,
     ];
     if (!problems.length) return;
     throw new Error(
@@ -138,20 +160,28 @@ export function renderComponentDeclaration(
     doc,
     actual,
     importsByType,
-    observedAttributes = []
+    observedAttributes = [],
+    actualStatics = new Set()
 ) {
     const { className, description, tag } = doc;
     const documented = documentedMembers(doc);
-    assertSameMembers(className, documented, actual);
+    const documentedStatics = documentedStaticMethods(doc);
+    const staticProblems = staticMethodProblems(documentedStatics, actualStatics);
+    assertSameMembers(className, documented, actual, staticProblems);
 
-    const members = [...documented]
-        .map(([name, member]) => renderMember(member, actual.get(name)));
+    const members = [
+        ...[...documentedStatics.values()]
+            .map(member => renderMember(member, { isReadonly: false })),
+        ...[...documented]
+            .map(([name, member]) => renderMember(member, actual.get(name))),
+    ];
     const attrMap = observedAttributeMap(observedAttributes);
     const jsxMembers = [
         ...jsxPropertyLines(doc, actual, attrMap),
         ...jsxEventLines(doc),
     ];
     const signatures = [
+        ...[...documentedStatics.values()].map(member => member.declaration),
         ...[...documented.values()].map(member => member.declaration),
         ...jsxMembers,
         'LatticeJSXAttributes',

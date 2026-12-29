@@ -24,6 +24,7 @@ const ACCESSIBILITY_TAG_PATTERN = /^@accessibility\s+(.+)$/;
 const SLOT_TAG_PATTERN = /^@(default-)?slot\s+([\w-]+)\s+-\s+(.+)$/;
 const PROP_TAG_PATTERN = /^@prop\s+\{([^}]+)}\s+(\S+)\s+-\s+(.+)$/;
 const VALUES_TAG_PATTERN = /^@values\s+([\w-]+)\s*:\s*(.+)$/;
+const STATIC_METHOD_TAG_PATTERN = /^@method\s+static\s+(.+?)\s+-\s+(.+)$/;
 const METHOD_TAG_PATTERN = /^@method\s+(.+?)\s+-\s+(.+)$/;
 const EVENT_TAG_PATTERN = /^@event\s+(?:\{(.+)}\s+)?(\S+)\s+-\s+(.+)$/;
 
@@ -82,8 +83,11 @@ const Strategies = [
         }
         property.values = match[2];
     }),
+    tagStrategy(STATIC_METHOD_TAG_PATTERN, (doc, match) => {
+        doc.methods.push({ signature: match[1], description: match[2], isStatic: true });
+    }),
     tagStrategy(METHOD_TAG_PATTERN, (doc, match) => {
-        doc.methods.push({ signature: match[1], description: match[2] });
+        doc.methods.push({ signature: match[1], description: match[2], isStatic: false });
     }),
     tagStrategy(EVENT_TAG_PATTERN, (doc, match) => {
         doc.events.push({

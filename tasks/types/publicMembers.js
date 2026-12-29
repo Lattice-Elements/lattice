@@ -34,6 +34,13 @@ function prototypesOf(Component) {
     return prototypes;
 }
 
+export function publicStaticMethods(Component) {
+    const descriptors = Object.entries(Object.getOwnPropertyDescriptors(Component));
+    return new Set(descriptors
+        .filter(([, descriptor]) => typeof descriptor.value === 'function')
+        .map(([name]) => name));
+}
+
 export function publicMembers(Component) {
     const descriptors = prototypesOf(Component).flatMap(
         prototype => Object.entries(Object.getOwnPropertyDescriptors(prototype))

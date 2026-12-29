@@ -9,6 +9,9 @@ import {
     ReflectedOpen,
 } from '../../mixins/properties.js';
 import styles from './alert.css';
+import { addToast, removeToast } from './toastStack.js';
+
+const TOAST_DURATION = 5000;
 
 export default class AlertPresenter extends ComponentPresenter.with(
     BodyText,
@@ -23,7 +26,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
     static styles = styles;
 
     static get methods() {
-        return ['show', 'hide'];
+        return ['show', 'hide', 'toast'];
     }
 
     constructor(host) {
@@ -34,6 +37,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
                 ? this.onShow()
                 : this.onHide();
         });
+        this.watch('color', () => this.updateRole());
 
         host.addEventListener('mouseenter', () => this.stopAutoHide());
         host.addEventListener('mouseleave', () => this.resumeAutoHide());
@@ -58,6 +62,21 @@ export default class AlertPresenter extends ComponentPresenter.with(
         return button;
     }
 
+    get liveRole() {
+        return this.state.toast && this.color !== 'danger' ? 'status' : 'alert';
+    }
+
+    get autoHideDuration() {
+        return this.state.toast && !this.host.hasAttribute('duration')
+            ? TOAST_DURATION
+            : this.duration;
+    }
+
+    updateRole() {
+        if (!this.state.built) return;
+        this.host.setAttribute('role', this.liveRole);
+    }
+
     stopAutoHide() {
         clearTimeout(this.state.autoHideTimeout);
         clearInterval(this.state.remainingTimeInterval);
@@ -74,20 +93,20 @@ export default class AlertPresenter extends ComponentPresenter.with(
 
     restartAutoHide() {
         this.stopAutoHide();
-        if (!this.open || this.duration === Infinity) return;
-        this.state.remainingTime = this.duration;
+        if (!this.open || this.autoHideDuration === Infinity) return;
+        this.state.remainingTime = this.autoHideDuration;
         this.startAutoHide();
     }
 
     resumeAutoHide() {
-        if (this.duration === Infinity) return;
+        if (this.autoHideDuration === Infinity) return;
         this.startAutoHide();
     }
 
     build() {
         if (this.state.built) return;
         super.build();
-        this.host.setAttribute('role', 'alert');
+        this.host.setAttribute('role', this.liveRole);
         if (this.state.closeButton)
             this.body.after(this.state.closeButton);
         this.restartAutoHide();
@@ -104,6 +123,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
         this.stopAutoHide();
         await this.animationsFinished();
         this.emit('ltc-after-hide');
+        this.endToast();
     }
 
     async onShow() {
@@ -119,5 +139,40 @@ export default class AlertPresenter extends ComponentPresenter.with(
 
     async hide() {
         if (this.open) this.open = false;
+    }
+
+    toast() {
+        if (this.state.toast) return this.state.toast.promise;
+        this.state.toast = Promise.withResolvers();
+        this.updateRole();
+        addToast(this.host);
+        this.show();
+        return this.state.toast.promise;
+    }
+
+    endToast() {
+        if (!this.state.toast || this.open) return;
+        const { resolve } = this.state.toast;
+        this.state.toast = null;
+        removeToast(this.host);
+        this.updateRole();
+        resolve();
+    }
+
+    prepareToast(message, options = {}) {
+        const { color, icon, duration = TOAST_DURATION, closable = true } = options;
+        this.color = color;
+        this.duration = duration;
+        this.closable = closable;
+        this.text = message;
+        this.appendToastIcon(icon);
+    }
+
+    appendToastIcon(name) {
+        if (!name) return;
+        const icon = this.host.ownerDocument.createElement('ltc-icon');
+        icon.dataset.slot = 'icon';
+        icon.setAttribute('name', name);
+        this.host.append(icon);
     }
 };

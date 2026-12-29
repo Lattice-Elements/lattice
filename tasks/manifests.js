@@ -57,11 +57,17 @@ function parseParameter(param) {
     return optional ? { name, optional: true, type } : { name, type };
 }
 
-function renderMethod({ signature, description }) {
+function methodEntry(name, description, isStatic) {
+    return isStatic
+        ? { kind: 'method', name, static: true, description }
+        : { kind: 'method', name, description };
+}
+
+function renderMethod({ signature, description, isStatic }) {
     const match = signature.match(METHOD_SIGNATURE_PATTERN);
-    if (!match) return { kind: 'method', name: signature, description };
+    if (!match) return methodEntry(signature, description, isStatic);
     const [, name, rawParams, returnType] = match;
-    const method = { kind: 'method', name, description };
+    const method = methodEntry(name, description, isStatic);
     const parameters = splitTopLevelParams(rawParams).map(parseParameter);
     if (parameters.length) method.parameters = parameters;
     method.return = { type: { text: returnType.trim() } };

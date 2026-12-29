@@ -1,13 +1,23 @@
 import AlertPresenter from './AlertPresenter.js';
+import LatticeButton from '../button/LatticeButton.js';
+import LatticeIcon from '../icon/LatticeIcon.js';
 import LatticeComponent from '../../core/LatticeComponent.js';
 
 /*
  * @name Alert
  * @tag ltc-alert
- * @description Alerts display important messages inline.
+ * @description Alerts display important messages inline or as toast notifications.
+ * @usage Call `toast()` to move an alert into a stack at the bottom end of the
+ * viewport. The stack sits in the top layer, above modal dialogs, and the alert leaves
+ * the DOM when it hides. Without a `duration` attribute, a toast hides itself after five
+ * seconds. Reposition the stack by setting `inset` on `.ltc-toast-stack`.
+ * @usage `LatticeAlert.toast(message, options)` creates an alert from a message and shows
+ * it as a toast. Options are `color`, `icon` (an icon name), `duration` (default 5000),
+ * and `closable` (default true).
  * @accessibility Sets `role="alert"` on the host so assistive technology announces open
- * messages. Closable alerts include a localized close button, and timed alerts pause
- * auto-hide on both pointer hover and keyboard focus.
+ * messages. Toasts use the quieter `role="status"` unless their color is `danger`.
+ * Closable alerts include a localized close button, and timed alerts pause auto-hide on
+ * both pointer hover and keyboard focus.
  *
  * @default-slot body - The alert's content.
  * @slot icon - An icon to show in the alert. Works best with `<ltc-icon>`.
@@ -31,6 +41,10 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  *
  * @method show(): Promise<void> - Shows the alert.
  * @method hide(): Promise<void> - Hides the alert.
+ * @method toast(): Promise<void> - Shows the alert as a toast notification. Resolves
+ * after the toast hides and leaves the DOM. Call it again on the same alert to reuse it.
+ * @method static toast(message: string, options?: AlertToastOptions): LatticeAlert -
+ * Creates an alert from a message, shows it as a toast, and returns it.
  * @event ltc-show - Emitted when the alert opens.
  * @event ltc-after-show - Emitted after the alert opens and its animations finish.
  * @event ltc-hide - Emitted when the alert closes.
@@ -38,6 +52,14 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  */
 class LatticeAlert extends LatticeComponent.present(AlertPresenter) {
     static defaultTagName = 'ltc-alert';
+    static dependencies = [LatticeButton, LatticeIcon];
+
+    static toast(message, options) {
+        const alert = new this();
+        alert.presenter.prepareToast(message, options);
+        alert.toast();
+        return alert;
+    }
 }
 
 export default LatticeAlert;

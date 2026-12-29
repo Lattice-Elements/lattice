@@ -7,6 +7,7 @@ import ComponentPresenter from '@lattice-elements/lattice/core/ComponentPresente
 import { DividerPresenter } from '@lattice-elements/lattice/presenters';
 import {
     IconLibrary,
+    LatticeAlert,
     LatticeButton,
     LatticeDivider,
     LatticeMenuItem,
@@ -18,7 +19,7 @@ import {
     registerTranslation,
 } from '@lattice-elements/lattice';
 import type {
-    DataTableColumn, DataTableSortEntry, DataTreeProvision, DataTreegridColumn,
+    AlertToastOptions, DataTableColumn, DataTableSortEntry, DataTreeProvision, DataTreegridColumn,
     DataTreegridProvision, Provision, SnapFunction,
 } from '@lattice-elements/lattice';
 
@@ -53,6 +54,13 @@ button.focus({ preventScroll: true });
 button.variant = 'primary';
 // @ts-expect-error The native control is read-only.
 button.control = document.createElement('button');
+
+const toastOptions: AlertToastOptions = { color: 'success', icon: 'check', duration: 3000 };
+const toast = LatticeAlert.toast('Saved', toastOptions);
+assertType<Equal<typeof toast, LatticeAlert>>();
+const toasted: Promise<void> = toast.toast();
+// @ts-expect-error Unknown toast colors are rejected.
+LatticeAlert.toast('Saved', { color: 'info' });
 
 const item = document.querySelector('ltc-tree-item')!;
 assertType<Equal<typeof item.parentTreeItem, LatticeTreeItem | null>>();

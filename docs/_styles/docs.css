@@ -581,6 +581,7 @@ table.table-notes {
     color: var(--ltc-color-neutral-950);
 }
 
+.api-modifier,
 .api-params,
 .api-return {
     font-family: var(--ltc-font-mono);

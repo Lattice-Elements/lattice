@@ -98,6 +98,13 @@ export type SelectDisplayRenderer = (
     select: LatticeSelect,
 ) => SelectDisplayContent;
 
+export interface AlertToastOptions {
+    color?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
+    icon?: string;
+    duration?: number;
+    closable?: boolean;
+}
+
 export type TooltipTrigger = 'hover' | 'focus' | 'click';
 
 export type TooltipTriggers =
