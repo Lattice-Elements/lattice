@@ -1,0 +1,63 @@
+<header class="page-heading">
+    <h1>Scope &amp; Non-Goals</h1>
+    <p class="component-description">Why Lattice says no to certain features and components, how core and extended packages are bounded, and how to extend Lattice when you need something outside core.</p>
+</header>
+
+<h2 id="performance-first">The Performance Rule</h2>
+<p>Speed is the reason Lattice exists. Every feature added to core is weighed against its cost on the hot path—constructor work, <code>build()</code>, attribute watchers, DOM node count, and CSS size.</p>
+<ul>
+    <li><strong>No per-instance tax for rare options:</strong> We avoid adding observers, wrapper nodes, or conditional bookkeeping to every instance of a component just to support an uncommon configuration.</li>
+    <li><strong>No implicit <code>MutationObserver</code> magic:</strong> Components do not watch arbitrary light-DOM mutations after build. Dynamic updates go through explicit properties, <code>.text</code>, or <code>.provision()</code>.</li>
+    <li><strong>Minimal runtime dependencies:</strong> Core stays at a single runtime dependency (<code>@floating-ui/dom</code>). Features that require third-party encoders, parsers, or layout engines do not belong in core.</li>
+    <li><strong>Benchmark-gated architecture:</strong> Core components are measured against other web component libraries in our <a href="./capacity">capacity benchmark</a>. Features that materially regress rendering throughput are declined or moved out of core.</li>
+</ul>
+
+<h2 id="three-tier-boundary">Core, Extended &amp; Out of Scope</h2>
+<p>Lattice divides UI needs into three tiers so the primary package stays fast, lean, and predictable:</p>
+
+<div class="table-scroll" tabindex="0">
+<table>
+    <thead>
+        <tr>
+            <th>Tier</th>
+            <th>What belongs here</th>
+            <th>Examples</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Core</strong><br><code>@lattice-elements/lattice</code></td>
+            <td>Everyday application primitives—forms, buttons, overlays, navigation, and high-throughput data views—with no extra runtime dependencies and full WAI-ARIA + benchmark coverage.</td>
+            <td><code>ltc-button</code>, <code>ltc-input</code>, <code>ltc-select</code>, <code>ltc-dialog</code>, <code>ltc-tabs</code>, <code>ltc-tree</code>, <code>ltc-data-table</code>, <code>ltc-data-treegrid</code>.</td>
+        </tr>
+        <tr>
+            <td><strong>Extended</strong><br><code>lattice-extras</code></td>
+            <td>Specialized, less commonly used, or dependency-backed components built on Lattice's public presenter and mixin APIs, kept out of the core package and all-in-one bundle.</td>
+            <td>QR codes, carousels, and other domain-specific or dependency-backed widgets.</td>
+        </tr>
+        <tr>
+            <td><strong>Out of scope</strong><br>Platform / app code</td>
+            <td>Thin wrappers around native browser APIs, one-off layout utilities, or app-specific business widgets.</td>
+            <td>Intl formatters (<code>sl-format-*</code>, <code>sl-relative-time</code>), <code>MutationObserver</code> / <code>ResizeObserver</code> wrappers, and CSS-only layout helpers.</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<h2 id="non-goals">Explicit Non-Goals</h2>
+<p>To keep Lattice focused and maintainable, the following are intentional non-goals for the core library:</p>
+<ul>
+    <li><strong>Animation toolkits:</strong> Lattice includes restrained transitions that respect <code>prefers-reduced-motion</code>, not a general-purpose animation library. Use CSS animations or the native Web Animations API for custom choreography.</li>
+    <li><strong>Shadow DOM encapsulation by default:</strong> Light DOM with CSS <code>@layer</code> is a foundational architectural choice, not a toggle. Use <a href="./shadow"><code>ltc-shadow</code></a> as a localized escape hatch when embedding inside untrusted global CSS.</li>
+    <li><strong>Perpetual 1:1 Shoelace or Web Awesome parity:</strong> Lattice uses Shoelace 2 as a vocabulary baseline and evolves independently under SemVer. See <a href="./policies#shoelace-and-web-awesome">Support &amp; Policies</a>.</li>
+    <li><strong>Native API wrapper components:</strong> We do not wrap <code>Intl</code> formatters or browser observers such as <code>MutationObserver</code> and <code>ResizeObserver</code> in custom elements.</li>
+    <li><strong>Framework-specific wrapper packages:</strong> Lattice targets standard custom elements and native DOM events so components work directly in React, Vue, Svelte, Angular, Astro, and plain HTML. See <a href="./with-frameworks">Using with Frameworks</a>.</li>
+</ul>
+
+<h2 id="extending-lattice">When You Need Something Outside Core</h2>
+<p>Saying no to a core feature does not mean you are blocked. Lattice is built to be extended from the outside:</p>
+<ul>
+    <li><strong>Reuse presenters and mixins:</strong> Every element is a thin facade over a presenter class and property mixins exported from <code>@lattice-elements/lattice</code>. You can subclass a presenter or compose your own custom element using the same primitives—see the <code>extending-lattice</code> starter in <a href="./starter-templates">Starter Templates</a>.</li>
+    <li><strong>Style directly in light DOM:</strong> Custom variants, layouts, and visual tweaks can be added in your own <code>@layer overrides</code> stylesheet without waiting for new component attributes or CSS parts.</li>
+    <li><strong>Use native elements alongside Lattice:</strong> Because Lattice styles live in <code>@layer lattice.components</code> and use standard design tokens (<code>--ltc-*</code>), custom app components can adopt the same theme tokens seamlessly.</li>
+</ul>
