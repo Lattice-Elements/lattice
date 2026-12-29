@@ -20,8 +20,12 @@ export default class LinkControl extends ButtonControl {
         }
         link.append(...button.childNodes);
         button.type = 'button';
-        link.addEventListener('click', event => this.handleClick(event));
         this.presenter.control = link;
+        this.hydrate(link);
+    }
+
+    hydrate(element) {
+        element.addEventListener('click', event => this.handleClick(event));
     }
 
     update() {

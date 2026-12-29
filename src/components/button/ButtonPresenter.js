@@ -97,11 +97,23 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     }
 
     attachSpinner() {
-        this.state.spinner ||= this.createSpinner();
-        this.control.prepend(this.state.spinner);
+        this.state.spinner ||= (this.shouldAdopt() && this.adoptSpinner(this.control))
+            || this.createSpinner();
+        if (this.state.spinner.parentNode !== this.control)
+            this.control.prepend(this.state.spinner);
     }
 
-    adoptControl() {
+    adopt() {
+        const control = this.host.querySelector(`:scope > ${this.control.localName}`);
+        if (!control) return false;
+        this.adoptControl(control);
+        this.state.controlStrategy.hydrate(control);
+        this.adoptBodySlot(control);
+        this.adoptSpinner(control);
+        return true;
+    }
+
+    selectControlStrategy() {
         const Control = buttonControlFor(this.host);
         this.state.controlStrategy = new Control(this);
         this.state.controlStrategy.adopt();
@@ -114,9 +126,10 @@ export default class ButtonPresenter extends ComponentPresenter.with(
 
     build() {
         if (this.state.built) return;
-        this.adoptControl();
+        this.selectControlStrategy();
         super.build();
         this.updateControl();
-        this.host.appendChild(this.control);
+        if (this.control.parentNode !== this.host)
+            this.host.appendChild(this.control);
     }
 };

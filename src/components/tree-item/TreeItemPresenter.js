@@ -64,13 +64,21 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     }
 
     get expandIcons() {
-        this.state.expandIcons ??= this.createExpandIcons();
+        this.state.expandIcons ??= this.bindExpandIcons(this.findExpandIcons());
         return this.state.expandIcons;
+    }
+
+    findExpandIcons() {
+        const adopted = this.shouldAdopt() && this.adoptExpandIcons(this.body);
+        return adopted || this.createExpandIcons();
     }
 
     createExpandIcons() {
         this.adoptTreeIcons();
-        const icons = this.iconsFor(EXPAND_ICON_SLOTS, this.createChevron);
+        return this.iconsFor(EXPAND_ICON_SLOTS, this.createChevron);
+    }
+
+    bindExpandIcons(icons) {
         for (const icon of icons)
             icon.addEventListener('click', event => this.handleExpandIconClick(event));
         return icons;
@@ -161,6 +169,14 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     get hasChildren() {
         if (!this.nodes) return null;
         return this.nodes.children.length > 0;
+    }
+
+    adopt() {
+        const body = this.adoptBodySlot();
+        if (!body) return false;
+        const nodes = this.adoptSlot('nodes');
+        if (nodes) this.nodes = nodes;
+        return true;
     }
 
     build() {

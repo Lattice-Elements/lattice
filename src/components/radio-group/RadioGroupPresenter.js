@@ -117,6 +117,28 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         return label;
     }
 
+    adoptLabel() {
+        const existing = this.adoptSlot('label');
+        if (!existing) return null;
+        existing.id ||= uniqueId(this.host.ownerDocument, 'ltc-radio-group-label');
+        const first = existing.firstChild;
+        const labelText = first?.nodeType === Node.TEXT_NODE
+            ? first
+            : this.state.labelText;
+        if (!labelText.parentNode) existing.prepend(labelText);
+        this.state.labelText = labelText;
+        this.state.label = existing;
+        return existing;
+    }
+
+    adopt() {
+        const body = this.host.querySelector(':scope > fieldset[data-slot="body"]');
+        if (!body) return false;
+        this.body = body;
+        this.adoptLabel() || this.host.prepend(this.createLabel());
+        return true;
+    }
+
     build() {
         if (this.state.built) return;
         super.build();

@@ -112,14 +112,25 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
         });
     }
 
+    bindDivider(divider) {
+        divider.addEventListener('keydown', event => this.handleKeyDown(event));
+        this.state.drag = new DividerDrag(this, divider);
+        return divider;
+    }
+
     createDivider() {
         const divider = this.host.ownerDocument.createElement('div');
         divider.setAttribute('role', 'separator');
         divider.setAttribute('aria-valuemin', '0');
         divider.setAttribute('aria-valuemax', '100');
-        divider.addEventListener('keydown', event => this.handleKeyDown(event));
-        this.state.drag = new DividerDrag(this, divider);
-        return divider;
+        return this.bindDivider(divider);
+    }
+
+    adopt() {
+        const divider = this.host.querySelector(':scope > [role="separator"]');
+        if (!divider) return false;
+        this.state.divider = this.bindDivider(divider);
+        return true;
     }
 
     build() {

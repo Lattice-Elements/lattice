@@ -32,10 +32,8 @@ ScrollControls.init = function() {
     this.watch('noScrollControls', () => ScrollControls.afterBuild.call(this));
 };
 
-ScrollControls.createScrollButtons = function() {
+ScrollControls.bindScrollButtons = function(buttons) {
     const { host } = this;
-    const { content } = scrollButtonsTemplate();
-    const buttons = [...host.ownerDocument.importNode(content, true).children];
     const [start, end] = buttons;
     const forward = () => host.matches(':dir(rtl)') ? -1 : 1;
     const scroller = new HoverScroller(host, 'left');
@@ -45,9 +43,26 @@ ScrollControls.createScrollButtons = function() {
     return buttons;
 };
 
+ScrollControls.adoptScrollButtons = function() {
+    const start = this.host.querySelector(':scope > [data-slot="scroll-start"]');
+    const end = this.host.querySelector(':scope > [data-slot="scroll-end"]');
+    if (!start || !end) return null;
+    this.state.scrollButtons = this.bindScrollButtons([start, end]);
+    return this.state.scrollButtons;
+};
+
+ScrollControls.createScrollButtons = function() {
+    const { host } = this;
+    const { content } = scrollButtonsTemplate();
+    const buttons = [...host.ownerDocument.importNode(content, true).children];
+    return this.bindScrollButtons(buttons);
+};
+
 ScrollControls.attachScrollButtons = function() {
-    this.state.scrollButtons ||= this.createScrollButtons();
-    this.host.append(...this.state.scrollButtons);
+    this.state.scrollButtons ||= (this.shouldAdopt() && this.adoptScrollButtons())
+        || this.createScrollButtons();
+    if (this.state.scrollButtons[0].parentNode !== this.host)
+        this.host.append(...this.state.scrollButtons);
 };
 
 ScrollControls.stopScrolling = function() {

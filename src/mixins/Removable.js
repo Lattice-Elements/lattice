@@ -9,6 +9,18 @@ Removable.init = function() {
     });
 };
 
+Removable.bindRemoveButton = function(button) {
+    button.addEventListener('click', () => this.emit('ltc-remove'));
+    return button;
+};
+
+Removable.adoptRemoveButton = function() {
+    const existing = this.host.querySelector(':scope > [data-slot="remove"]');
+    if (!existing) return null;
+    this.state.removeButton = this.bindRemoveButton(existing);
+    return this.state.removeButton;
+};
+
 Removable.createRemoveButton = function() {
     const document = this.host.ownerDocument;
     const button = document.createElement('ltc-button');
@@ -19,13 +31,14 @@ Removable.createRemoveButton = function() {
     icon.setAttribute('library', 'core');
     icon.setAttribute('name', 'close');
     button.append(icon);
-    button.addEventListener('click', () => this.emit('ltc-remove'));
-    return button;
+    return this.bindRemoveButton(button);
 };
 
 Removable.attachRemoveButton = function() {
-    this.state.removeButton ||= this.createRemoveButton();
-    this.host.append(this.state.removeButton);
+    this.state.removeButton ||= (this.shouldAdopt() && this.adoptRemoveButton())
+        || this.createRemoveButton();
+    if (this.state.removeButton.parentNode !== this.host)
+        this.host.append(this.state.removeButton);
 };
 
 Removable.afterBuild = function() {

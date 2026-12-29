@@ -116,6 +116,8 @@ export async function validatePackage() {
     for (const theme of THEMES)
         assert(await exists(`dist/css/theme/${theme}`), `Missing theme: ${theme}`);
 
+    assert(await exists('dist/css/components.css'), 'Missing dist/css/components.css');
+
     assert(!await exists('dist/css/index.css'), 'Obsolete dist/css/index.css exists');
     assert.deepEqual(
         manifest.files,

@@ -15,10 +15,60 @@ const contentTypes = {
     '.map': 'application/json',
 };
 
+const SSR_HTML = `<!doctype html>
+<html lang="en" class="ltc-theme-dark">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/dist/css/theme/lattice-dark.css">
+    <link rel="stylesheet" href="/dist/css/components.css">
+</head>
+<body>
+    <form id="ssr-form">
+        <ltc-card class="ltc-card" data-ssr>
+            <div data-slot="header">Profile</div>
+            <div data-slot="body">
+                <ltc-input class="ltc-input" label="Email"
+                    name="email" clearable data-ssr>
+                    <label data-slot="label" for="ssr-email">Email</label>
+                    <div class="ltc-input-box">
+                        <input id="ssr-email" name="email" type="email" value="">
+                        <button type="button" class="ltc-input-clear"
+                            tabindex="-1" hidden></button>
+                    </div>
+                </ltc-input>
+                <ltc-checkbox class="ltc-checkbox" name="subscribe" data-ssr>
+                    <label data-slot="body">
+                        <span class="ltc-checkbox-box"></span>
+                        <input type="checkbox" name="subscribe">
+                        Subscribe
+                    </label>
+                </ltc-checkbox>
+                <ltc-details class="ltc-details" summary="Details" data-ssr>
+                    <details>
+                        <summary>Details<ltc-icon library="core"
+                            name="chevron-right"></ltc-icon></summary>
+                        <div data-slot="body">Extra info</div>
+                    </details>
+                </ltc-details>
+                <ltc-button class="ltc-button" color="primary" type="submit" data-ssr>
+                    <button type="submit"><span data-slot="body">Save</span></button>
+                </ltc-button>
+            </div>
+        </ltc-card>
+    </form>
+</body>
+</html>`;
+
 async function serveFile(request, response) {
     if (request.url === '/') {
         response.setHeader('Content-Type', 'text/html');
         response.end('<!doctype html><html><head></head><body></body></html>');
+        return;
+    }
+
+    if (request.url === '/ssr') {
+        response.setHeader('Content-Type', 'text/html');
+        response.end(SSR_HTML);
         return;
     }
 
@@ -144,8 +194,60 @@ async function main() {
             await page.close();
         }
 
+        const ssrPage = await browser.newPage();
+        await ssrPage.goto(`${origin}/ssr`);
+        await ssrPage.evaluate(() => {
+            const input = document.querySelector('#ssr-email');
+            const checkbox = document.querySelector('ltc-checkbox input');
+            const details = document.querySelector('ltc-details > details');
+            const button = document.querySelector('ltc-button > button');
+            input.focus();
+            input.value = 'ada@example.com';
+            checkbox.click();
+            details.open = true;
+            window.__ssrRefs = { input, checkbox, details, button };
+        });
+        await ssrPage.addScriptTag({ url: `${origin}/dist/lattice.js` });
+        const ssr = await ssrPage.evaluate(async () => {
+            await new Promise(resolvePromise => {
+                requestAnimationFrame(() => resolvePromise());
+            });
+            const refs = window.__ssrRefs;
+            const field = document.querySelector('ltc-input');
+            const check = document.querySelector('ltc-checkbox');
+            const details = document.querySelector('ltc-details');
+            const button = document.querySelector('ltc-button');
+            const formData = new FormData(document.querySelector('#ssr-form'));
+            return {
+                sameInput: field.querySelector('input') === refs.input,
+                sameCheckbox: check.querySelector('input') === refs.checkbox,
+                sameDetails: details.querySelector('details') === refs.details,
+                sameButton: button.querySelector('button') === refs.button,
+                focusPreserved: document.activeElement === refs.input,
+                valuePreserved: field.value === 'ada@example.com',
+                checkedPreserved: check.checked === true && check.hasAttribute('checked'),
+                detailsOpenPreserved: details.open && details.hasAttribute('open'),
+                formEmail: formData.get('email'),
+                formSubscribe: formData.get('subscribe'),
+            };
+        });
+        assert.deepEqual(ssr, {
+            sameInput: true,
+            sameCheckbox: true,
+            sameDetails: true,
+            sameButton: true,
+            focusPreserved: true,
+            valuePreserved: true,
+            checkedPreserved: true,
+            detailsOpenPreserved: true,
+            formEmail: 'ada@example.com',
+            formSubscribe: 'on',
+        });
+        await ssrPage.close();
+
         console.log(
-            `[package:${values.browser}] browser ESM, theme, and IIFE smoke tests passed`
+            `[package:${values.browser}] browser ESM, theme, IIFE, `
+            + 'and SSR hydration smoke tests passed'
         );
     } finally {
         await browser?.close();

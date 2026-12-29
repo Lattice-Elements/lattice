@@ -13,6 +13,10 @@ export default class ButtonControl {
 
     adopt() {}
 
+    hydrate(element) {
+        this.presenter.state.button = element;
+    }
+
     update() {
         this.element.disabled = this.presenter.inactive;
     }

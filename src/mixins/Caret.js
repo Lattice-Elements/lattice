@@ -15,12 +15,22 @@ Caret.createCaret = function() {
     return caret;
 };
 
+Caret.adoptCaret = function() {
+    const existing = this.control?.querySelector(':scope > .ltc-caret');
+    if (!existing) return null;
+    this.state.caret = existing;
+    return existing;
+};
+
 Caret.attachCaret = function() {
-    this.state.caret ||= this.createCaret();
-    this.control.append(this.state.caret);
+    this.state.caret ||= (this.shouldAdopt() && this.adoptCaret())
+        || this.createCaret();
+    if (this.state.caret.parentNode !== this.control)
+        this.control.append(this.state.caret);
 };
 
 Caret.afterBuild = function() {
+    if (!this.state.built) return;
     const hasCaret = this.caret;
     if (hasCaret && !this.state.caret?.isConnected)
         this.attachCaret();

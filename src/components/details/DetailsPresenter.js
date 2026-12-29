@@ -23,11 +23,6 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         super(host);
         this.control = host.ownerDocument.createElement('details');
 
-        this.control.addEventListener('toggle', () => {
-            if (this.host.hasAttribute('open') === this.open) return;
-            this.changed('open');
-        });
-
         this.watch('open', () => {
             this.host.toggleAttribute('open', this.open);
             this.announceToggle();
@@ -38,9 +33,17 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         this.watch('summary', () => this.updateSummaryText());
     }
 
+    bindControl() {
+        this.control.addEventListener('toggle', () => {
+            if (this.host.hasAttribute('open') === this.open) return;
+            this.changed('open');
+        });
+    }
+
     attachChevron() {
-        const icons = this.iconsFor(EXPAND_ICON_SLOTS, this.createChevron);
-        this.state.summary.append(...icons);
+        if (this.state.expandIcons) return;
+        this.state.expandIcons = this.iconsFor(EXPAND_ICON_SLOTS, this.createChevron);
+        this.state.summary.append(...this.state.expandIcons);
     }
 
     get slots() {
@@ -109,14 +112,35 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         this.state.summary?.setAttribute('aria-disabled', value);
     }
 
+    adopt() {
+        const control = this.host.querySelector(':scope > details');
+        const summary = control?.querySelector(':scope > summary');
+        if (!control || !summary) return false;
+        this.adoptControl(control);
+        this.state.summary = summary;
+        this.adoptBodySlot(control);
+        this.state.expandIcons = this.adoptExpandIcons(summary);
+        return true;
+    }
+
+    hasSlottedSummary() {
+        const icons = this.state.expandIcons ?? [];
+        return [...this.state.summary.childNodes]
+            .some(node => !icons.includes(node));
+    }
+
     build() {
         if (this.state.built) return;
         super.build();
-        this.state.slottedSummary = this.state.summary.hasChildNodes();
+        this.bindControl();
+        this.state.slottedSummary = this.hasSlottedSummary();
         this.updateSummaryText();
         this.updateDisabled();
         this.attachChevron();
         this.state.summary.addEventListener('click', this.handleSummaryClick.bind(this));
-        this.host.append(this.control);
+        if (this.control.parentNode !== this.host)
+            this.host.append(this.control);
+        if (this.shouldAdopt())
+            this.host.toggleAttribute('open', this.open);
     }
 }

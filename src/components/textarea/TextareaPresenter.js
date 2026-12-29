@@ -62,13 +62,22 @@ export default class TextareaPresenter extends ComponentPresenter.with(
         return [this.state.label, this.control];
     }
 
+    adopt() {
+        const control = this.host.querySelector(':scope > textarea');
+        if (!control) return false;
+        this.adoptControl(control);
+        this.adoptLabel();
+        return true;
+    }
+
     build() {
         if (this.state.built) return;
-        const idBase = `${this.host.id || 'ltc-textarea'}-control`;
-        this.control.id = uniqueId(this.host.ownerDocument, idBase);
-        this.state.label.htmlFor = this.control.id;
         super.build();
-        this.host.prepend(this.control);
+        const idBase = `${this.host.id || 'ltc-textarea'}-control`;
+        this.control.id ||= uniqueId(this.host.ownerDocument, idBase);
+        this.state.label.htmlFor = this.control.id;
+        if (this.control.parentNode !== this.host)
+            this.host.prepend(this.control);
         this.updateLabel();
     }
 

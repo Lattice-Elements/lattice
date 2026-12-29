@@ -19,9 +19,18 @@ const Spinner = {
         return spinner;
     },
 
+    adoptSpinner(container = this.host) {
+        const existing = container.querySelector(':scope > .ltc-loading-spinner');
+        if (!existing) return null;
+        this.state.spinner = existing;
+        return existing;
+    },
+
     attachSpinner() {
-        this.state.spinner ||= this.createSpinner();
-        this.host.prepend(this.state.spinner);
+        this.state.spinner ||= (this.shouldAdopt() && this.adoptSpinner())
+            || this.createSpinner();
+        if (this.state.spinner.parentNode !== this.host)
+            this.host.prepend(this.state.spinner);
     },
 };
 

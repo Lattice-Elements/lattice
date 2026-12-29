@@ -15,6 +15,19 @@ const FieldLabel = {
         return { label, labelText };
     },
 
+    adoptLabel() {
+        const existing = this.host.querySelector(':scope > label[data-slot="label"]');
+        if (!existing) return null;
+        this.state.label = existing;
+        const first = existing.firstChild;
+        const labelText = first?.nodeType === Node.TEXT_NODE
+            ? first
+            : this.host.ownerDocument.createTextNode('');
+        if (!labelText.parentNode) existing.prepend(labelText);
+        this.state.labelText = labelText;
+        return existing;
+    },
+
     get hasSlottedLabel() {
         return this.state.label.childElementCount > 0;
     },
@@ -26,7 +39,12 @@ const FieldLabel = {
 
     updateLabel() {
         if (!this.state.built) return;
-        this.state.labelText.data = this.hasSlottedLabel ? '' : (this.label ?? '');
+        if (this.hasSlottedLabel) {
+            this.state.labelText.data = '';
+            return this.placeLabel();
+        }
+        if (this.label != null || !this.shouldAdopt())
+            this.state.labelText.data = this.label ?? '';
         this.placeLabel();
     },
 

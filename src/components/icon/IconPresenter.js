@@ -49,10 +49,17 @@ export default class IconPresenter extends ComponentPresenter.with(
         this.state.rendered = false;
     }
 
+    adopt() {
+        if (!this.host.querySelector(':scope > svg')) return false;
+        this.state.rendered = true;
+        return true;
+    }
+
     build() {
         if (this.state.built) return;
         this.watch(['library', 'name', 'src'], () => this.loadIcon());
-        this.loadIcon().catch(console.error);
+        const adopted = this.shouldAdopt() && this.adopt();
         super.build();
+        if (!adopted) this.loadIcon().catch(console.error);
     }
 }

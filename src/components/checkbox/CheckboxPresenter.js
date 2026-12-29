@@ -69,17 +69,19 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
 
         this.watch('form', () => this.connected());
 
-        this.control.addEventListener('change', () => {
-            this.changed('indeterminate');
-            this.changed('checked');
-        });
-
         this.handleReset = () => {
             queueMicrotask(() => {
                 this.changed('indeterminate');
                 this.changed('checked');
             });
         };
+    }
+
+    bindControl() {
+        this.control.addEventListener('change', () => {
+            this.changed('indeterminate');
+            this.changed('checked');
+        });
     }
 
     get isSwitch() {
@@ -100,10 +102,31 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         };
     }
 
+    adopt() {
+        const body = this.host.querySelector(':scope > label[data-slot="body"]');
+        const control = body?.querySelector(':scope > input[type="checkbox"]');
+        if (!body || !control) return false;
+        const indeterminate = this.control.indeterminate;
+        this.adoptControl(control);
+        if (indeterminate) this.control.indeterminate = true;
+        this.body = body;
+        const box = body.querySelector(':scope > .ltc-checkbox-box');
+        if (box) this.box = box;
+        const icon = this.box.querySelector(':scope > ltc-icon');
+        if (icon) this.checkIcon = icon;
+        return true;
+    }
+
     build() {
         if (this.state.built) return;
         super.build();
-        this.body.prepend(this.box, this.control);
+        this.bindControl();
+        if (this.control.parentNode !== this.body)
+            this.body.prepend(this.box, this.control);
+        if (this.shouldAdopt()) {
+            this.host.toggleAttribute('checked', this.checked);
+            this.updateCheckIcon();
+        }
     }
 
     connected() {

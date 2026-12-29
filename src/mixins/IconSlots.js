@@ -4,6 +4,11 @@ export const EXPAND_ICON_SLOTS = ['expand-icon', 'collapse-icon'];
 
 const NO_ICONS = [];
 
+const EXPAND_ICON_SELECTOR = [
+    ...EXPAND_ICON_SLOTS.map(key => `:scope > [data-slot="${key}"]`),
+    ':scope > .ltc-chevron',
+].join(', ');
+
 const IconSlots = {
     id: 'IconSlots',
 
@@ -20,6 +25,11 @@ const IconSlots = {
 
     hasSlottedIcon(key) {
         return this.slottedIcon(key).length > 0;
+    },
+
+    adoptExpandIcons(container) {
+        const icons = [...container.querySelectorAll(EXPAND_ICON_SELECTOR)];
+        return icons.length ? icons : null;
     },
 
     iconsFor(keys, createDefault) {

@@ -237,11 +237,46 @@ export default class ComponentPresenter {
         }
     }
 
+    shouldAdopt() {
+        return this.host.hasAttribute('data-ssr');
+    }
+
+    adoptControl(existing) {
+        const detached = this.control;
+        if (!existing || existing === detached) return false;
+        for (const { name, value } of detached.attributes) {
+            if (!existing.hasAttribute(name))
+                existing.setAttribute(name, value);
+        }
+        this.control = existing;
+        return true;
+    }
+
+    adoptSlot(key, container = this.host) {
+        return container.querySelector(`:scope > [data-slot="${key}"]`);
+    }
+
+    adoptBodySlot(container = this.host) {
+        const body = this.adoptSlot('body', container);
+        if (body) this.body = body;
+        return body;
+    }
+
+    adopt() {
+        return Boolean(this.adoptBodySlot());
+    }
+
+    afterBuild() {
+        for (const mixin of this.constructor.afterBuildMixins)
+            mixin.afterBuild.call(this);
+    }
+
     build() {
         if (this.state.built) return;
         this.state.built = true;
+        if (this.shouldAdopt() && this.adopt())
+            return this.afterBuild();
         this.buildSlots();
-        for (const mixin of this.constructor.afterBuildMixins)
-            mixin.afterBuild.call(this);
+        this.afterBuild();
     }
 }

@@ -1,4 +1,5 @@
-import { rm } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import { discoverFiles } from './discover.js';
@@ -49,6 +50,30 @@ async function buildEsm({ outdir }) {
     });
 }
 
+const SHARED_COMPONENT_CSS = [
+    'src/components/button/buttonSurface.css',
+    'src/components/menu-item/item.css',
+];
+
+async function buildComponentStyles({ minify, outdir }) {
+    const discovered = (await discoverFiles('src/components', '.css')).sort();
+    const ordered = [...new Set([...SHARED_COMPONENT_CSS, ...discovered])];
+    const parts = await Promise.all(ordered.map(path => readFile(path, 'utf8')));
+    const slugs = [...new Set(discovered.map(path => path.split('/')[2]))];
+    const hiddenRules = slugs
+        .map(slug => `.ltc-${slug}[hidden] { display: none; }`)
+        .join('\n');
+    const source = [
+        '@layer lattice.components, lattice.states;',
+        `@layer lattice.components {\n${parts.join('\n')}\n}`,
+        `@layer lattice.states {\n${hiddenRules}\n}`,
+    ].join('\n');
+    const { code } = await esbuild.transform(source, { loader: 'css', minify });
+    const target = `${outdir}/css/components.css`;
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, code);
+}
+
 async function buildThemes({ minify, outdir }) {
     await esbuild.build({
         entryPoints: [
@@ -88,6 +113,7 @@ async function buildDistribution() {
         writeDeclarations(`${outdir}/esm`),
         writeManifests(outdir),
         buildThemes({ minify: true, outdir }),
+        buildComponentStyles({ minify: true, outdir }),
     ]);
 }
 

@@ -81,8 +81,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
         return this.state.countdownBar?.getAnimations({ subtree: true }) ?? [];
     }
 
-    createCloseButton() {
-        const button = super.createCloseButton();
+    bindCloseButton(button) {
         button.addEventListener('click', () => this.hide());
         return button;
     }

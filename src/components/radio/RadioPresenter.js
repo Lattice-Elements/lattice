@@ -54,10 +54,21 @@ export default class RadioPresenter extends ComponentPresenter.with(
         this.state.label.append(...nodes);
     }
 
+    adopt() {
+        const label = this.host.querySelector(':scope > label');
+        const control = label?.querySelector(':scope > input[type="radio"]');
+        if (!label || !control) return false;
+        this.adoptControl(control);
+        this.state.label = label;
+        return true;
+    }
+
     build() {
         if (this.state.built) return;
         super.build();
-        this.state.label.prepend(this.control);
-        this.appendToHost(this.state.label);
+        if (this.control.parentNode !== this.state.label)
+            this.state.label.prepend(this.control);
+        if (this.state.label.parentNode !== this.host)
+            this.appendToHost(this.state.label);
     }
 }

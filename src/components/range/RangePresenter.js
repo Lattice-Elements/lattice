@@ -73,13 +73,16 @@ export default class RangePresenter extends ComponentPresenter.with(
         this.control = document.createElement('input');
         this.control.type = 'range';
         this.control.setAttribute('value', DEFAULT_RANGE_VALUE);
-        this.control.addEventListener('input', () => this.updateValue());
-        this.control.addEventListener('focus', () => this.createTooltip());
-        this.control.addEventListener('pointerdown', () => this.createTooltip());
         const box = document.createElement('div');
         box.className = 'ltc-range-box';
         box.append(this.control);
         this.state.box = box;
+    }
+
+    bindControl() {
+        this.control.addEventListener('input', () => this.updateValue());
+        this.control.addEventListener('focus', () => this.createTooltip());
+        this.control.addEventListener('pointerdown', () => this.createTooltip());
     }
 
     createTooltip() {
@@ -100,13 +103,27 @@ export default class RangePresenter extends ComponentPresenter.with(
         this.appendToHost(references);
     }
 
+    adopt() {
+        const box = this.host.querySelector(':scope > .ltc-range-box');
+        const control = box?.querySelector(':scope > input[type="range"]');
+        if (!box || !control) return false;
+        this.adoptControl(control);
+        this.state.box = box;
+        this.adoptLabel();
+        const references = this.host.querySelector(':scope > .ltc-range-references');
+        if (references) this.state.references = references;
+        return true;
+    }
+
     build() {
         if (this.state.built) return;
-        const idBase = `${this.host.id || 'ltc-range'}-control`;
-        this.control.id = uniqueId(this.host.ownerDocument, idBase);
-        this.state.label.htmlFor = this.control.id;
         super.build();
-        this.host.prepend(this.state.box);
+        const idBase = `${this.host.id || 'ltc-range'}-control`;
+        this.control.id ||= uniqueId(this.host.ownerDocument, idBase);
+        this.state.label.htmlFor = this.control.id;
+        this.bindControl();
+        if (this.state.box.parentNode !== this.host)
+            this.host.prepend(this.state.box);
         this.updateLabel();
         this.updateValue();
     }

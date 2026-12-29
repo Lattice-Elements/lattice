@@ -68,7 +68,6 @@ export default class InputPresenter extends ComponentPresenter.with(
         this.control.setAttribute('type', 'text');
         this.box = this.host.ownerDocument.createElement('div');
         this.box.className = 'ltc-input-box';
-        this.box.addEventListener('mousedown', focusControlFromBox);
         this.handleReset = () => queueMicrotask(() => this.syncClearButton());
         this.watch('clearable', () => this.updateClearButton());
         this.watch(
@@ -76,6 +75,10 @@ export default class InputPresenter extends ComponentPresenter.with(
             () => this.changed('value')
         );
         this.watch('form', () => this.connected());
+    }
+
+    bindBox() {
+        this.box.addEventListener('mousedown', focusControlFromBox);
     }
 
     get slots() {
@@ -108,14 +111,32 @@ export default class InputPresenter extends ComponentPresenter.with(
         });
     }
 
+    adopt() {
+        const box = this.host.querySelector(':scope > .ltc-input-box');
+        const control = box?.querySelector(':scope > input');
+        if (!box || !control) return false;
+        this.adoptControl(control);
+        this.box = box;
+        this.adoptLabel();
+        return true;
+    }
+
     build() {
         if (this.state.built) return;
+        const adopted = this.shouldAdopt() && this.adopt();
+        if (!adopted) {
+            this.box.append(this.control);
+            this.host.append(this.box);
+        }
         const idBase = `${this.host.id || 'ltc-input'}-control`;
-        this.control.id = uniqueId(this.host.ownerDocument, idBase);
+        this.control.id ||= uniqueId(this.host.ownerDocument, idBase);
         this.state.label.htmlFor = this.control.id;
-        this.box.append(this.control);
-        this.host.append(this.box);
-        super.build();
+        this.bindBox();
+        if (adopted) {
+            this.state.built = true;
+            this.afterBuild();
+        }
+        if (!adopted) super.build();
         this.updateLabel();
         this.updateClearButton();
     }
@@ -135,8 +156,24 @@ export default class InputPresenter extends ComponentPresenter.with(
 
     updateClearButton() {
         if (!this.state.built) return;
-        if (this.clearable) this.state.clear ??= this.createClearButton();
+        if (this.clearable) {
+            this.state.clear ??= (this.shouldAdopt() && this.adoptClearButton())
+                || this.createClearButton();
+        }
         this.syncClearButton();
+    }
+
+    bindClearButton(clear) {
+        clear.addEventListener('click', () => this.clearValue());
+        this.control.addEventListener('input', () => this.syncClearButton());
+        this.watch(['value', 'disabled', 'readonly'], () => this.syncClearButton());
+        return clear;
+    }
+
+    adoptClearButton() {
+        const existing = this.box.querySelector(':scope > .ltc-input-clear');
+        if (!existing) return null;
+        return this.bindClearButton(existing);
     }
 
     createClearButton() {
@@ -146,11 +183,8 @@ export default class InputPresenter extends ComponentPresenter.with(
         clear.tabIndex = -1;
         this.localize(clear, 'clearEntry');
         clear.append(...this.slottedIcon('clear-icon'));
-        clear.addEventListener('click', () => this.clearValue());
-        this.control.addEventListener('input', () => this.syncClearButton());
-        this.watch(['value', 'disabled', 'readonly'], () => this.syncClearButton());
         this.control.after(clear);
-        return clear;
+        return this.bindClearButton(clear);
     }
 
     syncClearButton() {
