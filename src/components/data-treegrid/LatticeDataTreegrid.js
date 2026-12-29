@@ -67,6 +67,9 @@ import DataTreegridPresenter from './DataTreegridPresenter.js';
  * the provision fields plus `itemSize`, the row height in pixels, which is otherwise
  * measured, and `overscan`, the number of extra rows rendered on each side (default 8).
  * Calling it again keeps the scroll position, sort, expansion, and surviving selection.
+ * @method refresh(): void - Renders the rows in view again and rereads their column
+ * values, for when items changed without a new provision. Rows keep their order until
+ * the next sort or provision.
  * @method select(items: readonly unknown[], options?: { active?: unknown; source?:
  * SelectionSource }): void - Selects the given items, expanding their ancestors, and
  * makes `active`, by default the last one, the active row.

@@ -15,6 +15,9 @@ import DataTreePresenter from './DataTreePresenter.js';
  * it hid the active row; selecting a hidden item expands its ancestors. In multiple
  * mode, Ctrl+click toggles a row and Shift+click selects a range of visible rows; in
  * leaf mode, only leaves can be selected and choosing a branch toggles it.
+ * @usage Each row is a `[role=treeitem]` holding the expand chevron, `[data-chevron]`,
+ * and the label, `[data-label]`, which `renderLabel` fills. Style rows and tell their
+ * parts apart in event handlers through these attributes, as with `itemFor()`.
  * @accessibility Follows the WAI-ARIA Tree View pattern. The rows are flat treeitems that
  * report their level, position, and expanded state, so screen readers describe the
  * hierarchy even for rows that are not rendered. A roving tabindex keeps the focused row
@@ -49,6 +52,9 @@ import DataTreePresenter from './DataTreePresenter.js';
  * provision fields plus `itemSize`, the row height in pixels, which is otherwise
  * measured, and `overscan`, the number of extra rows rendered on each side (default 8).
  * Calling it again keeps the scroll position, expansion, and surviving selection.
+ * @method refresh(): void - Renders the rows in view again, for when the items or the
+ * state your renderers read changed without a new provision. Expansion, selection, and
+ * the scroll position stay as they are.
  * @method select(items: readonly unknown[], options?: { active?: unknown; source?:
  * SelectionSource }): void - Selects the given items and makes `active`, by default the
  * last one, the active row, expanding its ancestors.

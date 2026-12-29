@@ -35,8 +35,9 @@ export default class DataTreePresenter extends ComponentPresenter.with(
 
     static get methods() {
         return [
-            'provision', 'virtualize', 'select', 'moveActive', 'scrollToItem', 'itemFor',
-            'focus', 'expand', 'collapse', 'expandAll', 'collapseAll', 'isExpanded',
+            'provision', 'virtualize', 'refresh', 'select', 'moveActive', 'scrollToItem',
+            'itemFor', 'focus', 'expand', 'collapse', 'expandAll', 'collapseAll',
+            'isExpanded',
         ];
     }
 

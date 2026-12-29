@@ -231,6 +231,17 @@ describe('ltc-data-table', () => {
             expect(rows()[0].cells.length).toBe(3);
             expect(rows()[0].cells[2].textContent).toBe('Card 0000');
         });
+
+        it('rereads column values on refresh, keeping the row order until the next sort', () => {
+            mount();
+            table.sort = [{ column: 'cardName', direction: 'ascending' }];
+            table.virtualize({ items: cards.slice(0, 20) });
+            cards[0].name = 'Zed';
+            table.refresh();
+            expect(rows()[0].cells[0].textContent).toBe('Zed');
+            table.sort = [{ column: 'cardName', direction: 'descending' }];
+            expect(rows()[0].cells[0].textContent).toBe('Zed');
+        });
     });
 
     describe('sorting', () => {

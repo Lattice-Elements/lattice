@@ -46,8 +46,8 @@ export default class DataTablePresenter extends ComponentPresenter.with(
 
     static get methods() {
         return [
-            'provision', 'virtualize', 'select', 'moveActive', 'scrollToItem', 'itemFor',
-            'columnFor', 'focus',
+            'provision', 'virtualize', 'refresh', 'select', 'moveActive', 'scrollToItem',
+            'itemFor', 'columnFor', 'focus',
         ];
     }
 

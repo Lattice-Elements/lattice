@@ -70,6 +70,13 @@ const VirtualRows = {
         });
     },
 
+    refresh() {
+        const rows = this.state.rows;
+        if (!rows) return;
+        rows.forgetValues();
+        this.state.window.refresh(this.tabPosition);
+    },
+
     updateRowStates() {
         const tabPosition = this.tabPosition;
         this.state.window.forEachRendered((row, position) => {

@@ -65,6 +65,10 @@ export default class TableRows {
         return this.#valueOf(column, this.order[position]);
     }
 
+    forgetValues() {
+        this.#values = new ColumnValues();
+    }
+
     sort(specs) {
         const valueOf = (column, index) => this.#valueOf(column, index);
         const order = sortedOrder(this.items, specs, valueOf);

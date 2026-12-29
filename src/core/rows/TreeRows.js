@@ -86,6 +86,10 @@ export default class TreeRows {
         return this.values.valueOf(column, entry.index, entry.item);
     }
 
+    forgetValues() {
+        this.values = new ColumnValues();
+    }
+
     childrenOf(entry) {
         if (!entry.children) this.#loadChildren(entry);
         return entry.children ?? NO_CHILDREN;

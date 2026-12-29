@@ -163,6 +163,31 @@ describe('ltc-data-tree', () => {
             expect(tree.querySelectorAll('[role="tree"]').length).toBe(1);
             expect(rowFor(folders[0])).toBeDefined();
         });
+
+        it('renders the rows in view again on refresh, keeping their state', () => {
+            mount('selection-mode="none"');
+            const checked = new Set();
+            tree.virtualize({
+                items: folders,
+                render: (row, folder) => row.setAttribute('aria-checked', checked.has(folder)),
+            });
+            tree.expand(folders[0]);
+            const row = rowFor(folders[0].items[1]);
+            tree.scrollTop = row.offsetTop;
+            const scrollTop = tree.scrollTop;
+            checked.add(folders[0].items[1]);
+            tree.refresh();
+            expect(rowFor(folders[0].items[1])).toBe(row);
+            expect(row.getAttribute('aria-checked')).toBe('true');
+            expect(tree.isExpanded(folders[0])).toBeTrue();
+            expect(tree.scrollTop).toBe(scrollTop);
+        });
+
+        it('ignores a refresh before the first provision', () => {
+            mount();
+            expect(() => tree.refresh()).not.toThrow();
+            expect(rows()).toEqual([]);
+        });
     });
 
     describe('expansion', () => {

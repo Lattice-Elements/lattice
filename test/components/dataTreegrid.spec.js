@@ -167,6 +167,15 @@ describe('ltc-data-treegrid', () => {
             expect(rows()[0].querySelectorAll('[data-chevron]').length).toBe(1);
             expect(names()[1]).toBe('Plugin 00 Group 00');
         });
+
+        it('rereads column values on refresh', () => {
+            mount();
+            grid.virtualize({ items: plugins, expanded: plugin => plugin === plugins[0] });
+            plugins[0].items[1].formId = 42;
+            grid.refresh();
+            expect(rowFor(plugins[0].items[1]).cells[1].textContent).toBe('42');
+            expect(rowFor(plugins[0].items[1]).getAttribute('aria-level')).toBe('2');
+        });
     });
 
     describe('expansion', () => {
