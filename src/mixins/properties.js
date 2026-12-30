@@ -124,6 +124,7 @@ export const PopupAnchor = StateProperty('anchor');
 export const PopupPlacement = Attribute('placement', fallback('top'));
 export const ProgressColor = Attribute('color', fallback('primary'));
 export const ProgressValue = Attribute('value', percentValue(0));
+export const ProgressVariant = Attribute('variant', fallback('bar'));
 export const Readonly = ControlAttribute('readonly', attributePresence);
 export const RangeDefaultValue = ControlProperty('defaultValue', numberValue(0));
 export const RangeMax = ControlAttribute('max', optionalNumber(100));

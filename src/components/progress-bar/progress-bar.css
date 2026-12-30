@@ -1,3 +1,9 @@
+@property --ltc-progress-bar-fraction {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
 .ltc-progress-bar {
     --ltc-progress-bar-direction: 1;
     position: relative;
@@ -61,6 +67,34 @@
         --ltc-progress-bar-color: var(--ltc-color-danger-400);
     }
 
+    &[variant="ring"] {
+        --ltc-progress-bar-arc: var(--ltc-progress-bar-fraction);
+        display: inline-flex;
+        inline-size: var(--ltc-progress-bar-size, 8rem);
+        block-size: auto;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: none;
+        font-size: var(--ltc-font-size-medium);
+        transition: --ltc-progress-bar-fraction var(--ltc-transition-medium) ease;
+
+        &::before {
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--ltc-progress-bar-indicator-color, var(--ltc-progress-bar-color))
+                    calc(var(--ltc-progress-bar-arc) * 1turn),
+                var(--ltc-progress-bar-track-color, var(--ltc-color-neutral-200)) 0
+            );
+            mask: radial-gradient(
+                farthest-side,
+                transparent calc(100% - var(--ltc-progress-bar-track-width, 0.25rem)),
+                black calc(100% - var(--ltc-progress-bar-track-width, 0.25rem) + 1px)
+            );
+            scale: none;
+            transition: none;
+        }
+    }
+
     &[indeterminate] {
         color: transparent;
 
@@ -74,6 +108,16 @@
         }
     }
 
+    &[variant="ring"][indeterminate] {
+        --ltc-progress-bar-arc: 0.25;
+
+        &::before {
+            inset: 0;
+            inline-size: auto;
+            animation: ltc-progress-bar-spin 1s linear infinite;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         &::before {
             transition: none;
@@ -82,6 +126,18 @@
         &[indeterminate]::before {
             inline-size: 100%;
             animation-name: ltc-progress-bar-pulse;
+        }
+
+        &[variant="ring"] {
+            transition: none;
+        }
+
+        &[variant="ring"][indeterminate] {
+            --ltc-progress-bar-arc: 1;
+
+            &::before {
+                animation: ltc-progress-bar-pulse 2.5s infinite ease-in-out;
+            }
         }
     }
 
@@ -102,6 +158,12 @@
     75%,
     to {
         translate: calc(200% * var(--ltc-progress-bar-direction)) 0;
+    }
+}
+
+@keyframes ltc-progress-bar-spin {
+    to {
+        rotate: 1turn;
     }
 }
 

@@ -7,6 +7,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @description Progress bars show the completion percentage (0 to 100) or indeterminate
  * status of an ongoing operation. Optional label text inside the bar stays centered and
  * readable at any value.
+ * @usage Set `variant="ring"` to draw a circular progress ring. Its size and track width
+ * come from the `--ltc-progress-bar-size` and `--ltc-progress-bar-track-width` custom
+ * properties.
  * @accessibility Sets `role="progressbar"` with value range attributes (omitting
  * `aria-valuenow` while `indeterminate`) and an accessible name via `aria-label`
  * (defaulting to a localized "Progress" label when `label` is omitted).
@@ -21,6 +24,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * technology.
  * @prop {string} [color=primary] - The indicator's color.
  * @values color: neutral, primary, success, warning, danger
+ * @prop {string} [variant=bar] - Draws the progress as a horizontal bar or as a ring.
+ * @values variant: bar, ring
  */
 class LatticeProgressBar extends LatticeComponent.present(ProgressBarPresenter) {
     static defaultTagName = 'ltc-progress-bar';

@@ -2,7 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { writeAttribute } from '../../core/shared.js';
 import Localized from '../../mixins/Localized.js';
 import {
-    Label, ProgressColor, ProgressValue, ReflectedIndeterminate,
+    Label, ProgressColor, ProgressValue, ProgressVariant, ReflectedIndeterminate,
 } from '../../mixins/properties.js';
 import styles from './progress-bar.css';
 
@@ -11,6 +11,7 @@ export default class ProgressBarPresenter extends ComponentPresenter.with(
     Localized,
     ProgressColor,
     ProgressValue,
+    ProgressVariant,
     ReflectedIndeterminate,
 ) {
     static marker = 'ltc-progress-bar';

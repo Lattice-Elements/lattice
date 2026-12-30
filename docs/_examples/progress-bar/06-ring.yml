@@ -1,0 +1,12 @@
+name: Progress Ring
+description: |-
+  Set `variant="ring"` to draw the progress as a ring. Text inside it stays centered, and
+  `indeterminate` spins a short arc.
+source: |-
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--ltc-spacing-x-large);">
+    <ltc-progress-bar variant="ring" value="25" label="Upload progress"></ltc-progress-bar>
+    <ltc-progress-bar variant="ring" value="60" label="Disk usage" color="success">60%</ltc-progress-bar>
+    <ltc-progress-bar variant="ring" indeterminate label="Loading"></ltc-progress-bar>
+    <ltc-progress-bar variant="ring" value="80" label="Sync progress"
+      style="--ltc-progress-bar-size: 4rem; --ltc-progress-bar-track-width: 6px;"></ltc-progress-bar>
+  </div>

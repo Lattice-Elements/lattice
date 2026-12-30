@@ -112,6 +112,72 @@ describe('ltc-progress-bar', () => {
         expect(fill(el).backgroundColor).toBe('rgb(7, 8, 9)');
     });
 
+    describe('as a ring', () => {
+        const COLORS = 'style="--ltc-progress-bar-color: red; --ltc-progress-bar-track-color: blue;"';
+
+        function settle(el) {
+            for (const animation of el.getAnimations({ subtree: true })) animation.finish();
+        }
+
+        it('draws a square ring whose arc follows the value', () => {
+            const el = mount(`<ltc-progress-bar variant="ring" value="25" ${COLORS}></ltc-progress-bar>`);
+            settle(el);
+            const { width, height } = el.getBoundingClientRect();
+
+            expect(el.variant).toBe('ring');
+            expect(width).toBe(128);
+            expect(height).toBe(128);
+            expect(fill(el).borderRadius).toBe('50%');
+            expect(fill(el).backgroundImage).toContain('90deg');
+
+            el.value = 50;
+            settle(el);
+            expect(fill(el).backgroundImage).toContain('180deg');
+            expect(el.getAttribute('aria-valuenow')).toBe('50');
+        });
+
+        it('sizes itself and its track from custom properties', () => {
+            const el = mount(`<ltc-progress-bar variant="ring" value="25"
+                style="--ltc-progress-bar-size: 4rem; --ltc-progress-bar-track-width: 8px;">
+                </ltc-progress-bar>`);
+
+            expect(el.getBoundingClientRect().width).toBe(64);
+            expect(fill(el).maskImage).toContain('8px');
+        });
+
+        it('centers its label inside the ring', () => {
+            const el = mount('<ltc-progress-bar variant="ring" value="10"><span>10%</span></ltc-progress-bar>');
+            const ring = el.getBoundingClientRect();
+            const label = el.querySelector('span').getBoundingClientRect();
+
+            expect(Math.abs((label.left + label.right) / 2 - (ring.left + ring.right) / 2))
+                .toBeLessThan(1);
+            expect(Math.abs((label.top + label.bottom) / 2 - (ring.top + ring.bottom) / 2))
+                .toBeLessThan(1);
+        });
+
+        it('spins a quarter arc while indeterminate', () => {
+            const el = mount(`<ltc-progress-bar variant="ring" indeterminate value="60" ${COLORS}>
+                </ltc-progress-bar>`);
+
+            expect(el.hasAttribute('aria-valuenow')).toBeFalse();
+            expect(fill(el).backgroundImage).toContain('90deg');
+            expect(el.getBoundingClientRect().width).toBe(128);
+            expect(fill(el).width).toBe('128px');
+            expect(['ltc-progress-bar-spin', 'ltc-progress-bar-pulse'])
+                .toContain(fill(el).animationName);
+        });
+
+        it('returns to a bar when the variant is removed', () => {
+            const el = mount('<ltc-progress-bar variant="ring" value="35"></ltc-progress-bar>');
+            el.variant = 'bar';
+            settle(el);
+
+            expect(el.getAttribute('variant')).toBe('bar');
+            expect(fill(el).scale).toBe('0.35 1');
+        });
+    });
+
     it('replays properties assigned before custom-element upgrade', () => {
         const tag = 'ltc-test-progress-bar-replay';
         const el = document.createElement(tag);
