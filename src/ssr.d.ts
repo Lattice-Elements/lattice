@@ -6,6 +6,7 @@ export interface SsrRenderOptions {
     text?: string;
     slots?: Record<string, string | undefined>;
     id?: string;
+    control?: Record<string, SsrAttributeValue>;
 }
 
 export declare const supportedSsrTags: readonly string[];

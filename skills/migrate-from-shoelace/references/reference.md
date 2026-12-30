@@ -8,7 +8,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 | --- | --- | --- |
 | `sl-alert` | `ltc-alert` | `variant` → `color`; adds `LatticeAlert.toast(message, options)`. |
 | `sl-badge` | `ltc-badge` | `variant` → `color`. |
-| `sl-button` | `ltc-button` | Splits `variant` (`solid\|outline\|text\|icon`) + `color`; `href` renders an inner `<a>` (with `target`, `rel`, `download`); no `circle`; forwards `aria-label`/`aria-describedby`/`aria-expanded`/`aria-haspopup`. |
+| `sl-button` | `ltc-button` | Splits `variant` (`solid\|outline\|text\|icon`) + `color`; `href` renders an inner `<a>`; for `target`/`rel`/`download`, write the `<a>` (or a `<button>`) as a direct child and it becomes the control; no `circle`; forwards `aria-label`/`aria-describedby`/`aria-expanded`/`aria-haspopup`. |
 | `sl-icon-button` | `ltc-button variant="icon"` | Wrap `<ltc-icon name="...">` inside; set `aria-label` on button. |
 | `sl-button-group` | `ltc-button-group` | 1:1. |
 | `sl-card` | `ltc-card` | `slot="image"` → `data-slot="media"`; adds `size`, `variant`; `--ltc-card-padding`. |
@@ -180,4 +180,7 @@ body.append(badge);
 ### Button-styled link
 ```html
 <ltc-button href="/settings">Settings</ltc-button>
+
+<!-- Any other link attribute: write the link; ltc-button adopts it -->
+<ltc-button><a href="/report.csv" download>Export</a></ltc-button>
 ```

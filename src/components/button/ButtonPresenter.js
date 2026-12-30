@@ -14,7 +14,6 @@ import {
     Autofocus,
     Color,
     Disabled,
-    Download,
     ButtonType,
     FormAction,
     FormEnctype,
@@ -22,10 +21,8 @@ import {
     FormNoValidate,
     FormTarget,
     Href,
-    LinkTarget,
     Name,
     Pill,
-    Rel,
     Size,
     Variant,
 } from '../../mixins/properties.js';
@@ -50,7 +47,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Caret,
     Color,
     Disabled,
-    Download,
     FormAction,
     FormControl,
     FormEnctype,
@@ -58,11 +54,9 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     FormNoValidate,
     FormTarget,
     Href,
-    LinkTarget,
     Loading,
     Name,
     Pill,
-    Rel,
     Size,
     Spinner,
     ButtonType,
@@ -103,19 +97,25 @@ export default class ButtonPresenter extends ComponentPresenter.with(
             this.control.prepend(this.state.spinner);
     }
 
+    get managedChildNodes() {
+        return [...super.managedChildNodes, this.control];
+    }
+
+    get slotChildNodes() {
+        const { authoredNodes } = this.state.controlStrategy;
+        const hostNodes = super.slotChildNodes;
+        return authoredNodes.length ? [...authoredNodes, ...hostNodes] : hostNodes;
+    }
+
     adopt() {
-        const control = this.host.querySelector(`:scope > ${this.control.localName}`);
-        if (!control) return false;
-        this.adoptControl(control);
-        this.state.controlStrategy.hydrate(control);
-        this.adoptBodySlot(control);
-        this.adoptSpinner(control);
+        if (!this.state.controlStrategy.authored) return false;
+        this.adoptBodySlot(this.control);
+        this.adoptSpinner(this.control);
         return true;
     }
 
     selectControlStrategy() {
-        const Control = buttonControlFor(this.host);
-        this.state.controlStrategy = new Control(this);
+        this.state.controlStrategy = buttonControlFor(this);
         this.state.controlStrategy.adopt();
     }
 
@@ -129,7 +129,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         this.selectControlStrategy();
         super.build();
         this.updateControl();
-        if (this.control.parentNode !== this.host)
-            this.host.appendChild(this.control);
+        if (this.control.parentNode !== this.host) this.host.appendChild(this.control);
     }
 };

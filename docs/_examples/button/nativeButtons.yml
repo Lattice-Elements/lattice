@@ -1,0 +1,20 @@
+name: Native Buttons
+description: |-
+  Write a native button inside a button to keep its form attributes in your markup. It
+  submits and validates as a native button, and still defaults to `type="button"`.
+source: |-
+  <form class="native-button-form">
+    <ltc-button color="primary">
+      <button type="submit" name="action" value="publish">Publish</button>
+    </ltc-button>
+    <ltc-button>
+      <button type="submit" name="action" value="draft" formnovalidate>Save draft</button>
+    </ltc-button>
+  </form>
+
+  <script>
+    document.querySelector('.native-button-form').addEventListener('submit', event => {
+      event.preventDefault();
+      alert(`action = ${new FormData(event.target, event.submitter).get('action')}`);
+    });
+  </script>

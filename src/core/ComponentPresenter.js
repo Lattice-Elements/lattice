@@ -218,10 +218,7 @@ export default class ComponentPresenter {
         return this.body ? [this.body] : EMPTY_NODES;
     }
 
-    buildSlots() {
-        const slots = this.slots;
-        const slotKeys = Object.keys(slots);
-        if (!slotKeys.length) return;
+    get slotChildNodes() {
         const managed = this.managedChildNodes;
         const hasManaged = managed.length > 0;
         const children = [];
@@ -229,7 +226,14 @@ export default class ComponentPresenter {
             if (hasManaged && managed.includes(node)) continue;
             children.push(node);
         }
-        const groupedChildNodes = this.groupChildNodes(children, slots);
+        return children;
+    }
+
+    buildSlots() {
+        const slots = this.slots;
+        const slotKeys = Object.keys(slots);
+        if (!slotKeys.length) return;
+        const groupedChildNodes = this.groupChildNodes(this.slotChildNodes, slots);
 
         for (const key of slotKeys) {
             const nodes = groupedChildNodes.get(key) || EMPTY_NODES;

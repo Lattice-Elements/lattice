@@ -38,20 +38,31 @@ textarea.control.scrollTop = 0;</code></pre>
     <code>href</code> is set. ARIA label, description, expanded, and popup attributes forward to
     that inner control.
 </p>
+<p>
+    A native link or button written as a direct child becomes the button's control instead, so
+    <code>target</code>, <code>rel</code>, <code>download</code>, and every other native attribute
+    go on it directly.
+</p>
 
 <div class="code-comparison">
     <pre data-label="Shoelace"><code class="language-html">&lt;sl-button variant="primary" outline&gt;Save&lt;/sl-button&gt;
 
 &lt;sl-icon-button name="gear" label="Settings"&gt;&lt;/sl-icon-button&gt;
 
-&lt;sl-button href="/docs"&gt;Read docs&lt;/sl-button&gt;</code></pre>
+&lt;sl-button href="/docs"&gt;Read docs&lt;/sl-button&gt;
+
+&lt;sl-button href="/report.csv" download="report.csv"&gt;Export&lt;/sl-button&gt;</code></pre>
     <pre data-label="Lattice"><code class="language-html">&lt;ltc-button variant="outline" color="primary"&gt;Save&lt;/ltc-button&gt;
 
 &lt;ltc-button variant="icon" aria-label="Settings"&gt;
   &lt;ltc-icon name="gear"&gt;&lt;/ltc-icon&gt;
 &lt;/ltc-button&gt;
 
-&lt;ltc-button href="/docs"&gt;Read docs&lt;/ltc-button&gt;</code></pre>
+&lt;ltc-button href="/docs"&gt;Read docs&lt;/ltc-button&gt;
+
+&lt;ltc-button&gt;
+  &lt;a href="/report.csv" download="report.csv"&gt;Export&lt;/a&gt;
+&lt;/ltc-button&gt;</code></pre>
 </div>
 
 <h2 id="inputs-and-toggles">Inputs, textareas, toggles, and radios</h2>

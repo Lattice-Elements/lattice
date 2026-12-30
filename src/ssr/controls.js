@@ -20,7 +20,7 @@ const BUTTON_FORWARDED = [
 ];
 
 const LINK_FORWARDED = [
-    'href', 'target', 'rel', 'download', 'autofocus', 'aria-label',
+    'href', 'autofocus', 'aria-label',
     'aria-controls', 'aria-describedby', 'aria-expanded', 'aria-haspopup',
 ];
 
@@ -63,27 +63,33 @@ function renderHelpText(slots) {
     return wrapSlot('div', 'help-text', slots['help-text']);
 }
 
-function buttonControlAttrs(attrs) {
+function buttonControlAttrs(attrs, native) {
     const controlAttrs = {
         type: 'button',
         ...pickAttrs(attrs, BUTTON_FORWARDED),
+        ...native,
     };
     if (attrs.loading) controlAttrs.disabled = true;
     return ['button', controlAttrs];
 }
 
-function linkControlAttrs(attrs) {
-    const controlAttrs = pickAttrs(attrs, LINK_FORWARDED);
+function linkControlAttrs(attrs, native) {
+    const controlAttrs = { ...pickAttrs(attrs, LINK_FORWARDED), ...native };
     if (!attrs.loading && !attrs.disabled) return ['a', controlAttrs];
     const inactiveAttrs = { href: undefined, role: 'link', 'aria-disabled': 'true' };
     return ['a', { ...controlAttrs, ...inactiveAttrs }];
 }
 
+function isLinkButton(attrs, native) {
+    return Boolean(attrs.href || native?.href);
+}
+
 function renderButton(attrs, options) {
     const slots = options.slots || {};
-    const [tag, controlAttrs] = attrs.href
-        ? linkControlAttrs(attrs)
-        : buttonControlAttrs(attrs);
+    const native = options.control;
+    const [tag, controlAttrs] = isLinkButton(attrs, native)
+        ? linkControlAttrs(attrs, native)
+        : buttonControlAttrs(attrs, native);
     const prefix = wrapSlot('span', 'prefix', slots.prefix);
     const body = `<span data-slot="body">${bodyContent(options)}</span>`;
     const suffix = wrapSlot('span', 'suffix', slots.suffix);

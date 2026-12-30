@@ -112,6 +112,11 @@ const card = render('ltc-card', {
     in <code>body</code> and named <code>slots</code>. Use <code>escapeHtml(value)</code> when
     interpolating dynamic text inside a raw HTML body.
 </p>
+<p>
+    For <code>ltc-button</code>, pass native attributes for its inner link or button in
+    <code>control</code>, such as <code>{ href: '/report.csv', download: '' }</code>. They win over
+    attributes forwarded from <code>attrs</code>, as on a native element written inside the button.
+</p>
 
 <h3 id="what-happens-during-hydration">What happens during hydration</h3>
 <p>

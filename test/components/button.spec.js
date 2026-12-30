@@ -115,23 +115,17 @@ describe('ltc-button', () => {
             return button.querySelector(':scope > a');
         }
 
-        it('wraps a native link with the forwarded link attributes', () => {
-            const button = mount(`<ltc-button href="/sets" target="_blank" rel="noopener"
-                download="sets.csv" aria-label="Open sets">Sets</ltc-button>`);
+        it('wraps a native link at its href', () => {
+            const button = mount('<ltc-button href="/sets" aria-label="Open sets">Sets</ltc-button>');
             const link = linkOf(button);
 
             expect(controlOf(button)).toBeNull();
             expect(button.control).toBe(link);
             expect(link.getAttribute('href')).toBe('/sets');
-            expect(link.target).toBe('_blank');
-            expect(link.rel).toBe('noopener');
-            expect(link.download).toBe('sets.csv');
             expect(link.getAttribute('aria-label')).toBe('Open sets');
             expect(link.hasAttribute('type')).toBeFalse();
             expect(link.querySelector('[data-slot="body"]').textContent).toBe('Sets');
-            button.target = '_self';
             button.href = '/cards';
-            expect(link.target).toBe('_self');
             expect(link.getAttribute('href')).toBe('/cards');
         });
 
@@ -205,6 +199,125 @@ describe('ltc-button', () => {
             document.body.append(button);
             expect(button.querySelectorAll(':scope > :is(a, button)').length).toBe(1);
             button.remove();
+        });
+    });
+
+    describe('with an authored link', () => {
+        function linkOf(button) {
+            return button.querySelector(':scope > a');
+        }
+
+        it('adopts the link and keeps its native attributes', () => {
+            const button = mount(`<ltc-button color="primary" aria-label="Export sets">
+                <a href="/sets.csv" target="_blank" rel="noopener" download="sets.csv" hreflang="en"
+                    referrerpolicy="no-referrer"><ltc-icon data-slot="prefix" library="core"
+                    name="check"></ltc-icon>Export</a>
+            </ltc-button>`);
+            const link = linkOf(button);
+
+            expect(button.control).toBe(link);
+            expect(button.querySelectorAll(':scope > :is(a, button)').length).toBe(1);
+            expect(link.target).toBe('_blank');
+            expect(link.rel).toBe('noopener');
+            expect(link.download).toBe('sets.csv');
+            expect(link.hreflang).toBe('en');
+            expect(link.referrerPolicy).toBe('no-referrer');
+            expect(link.getAttribute('aria-label')).toBe('Export sets');
+            expect(link.hasAttribute('type')).toBeFalse();
+            expect(link.firstElementChild.dataset.slot).toBe('prefix');
+            expect(link.querySelector(':scope > [data-slot="body"]').textContent.trim()).toBe('Export');
+            expect(button.text).toBe('Export');
+            expect(getComputedStyle(link).display).toBe('flex');
+        });
+
+        it('collects slotted host children into the link', () => {
+            const button = mount(`<ltc-button><a href="/sets">Sets</a><ltc-icon
+                data-slot="suffix" library="core" name="check"></ltc-icon></ltc-button>`);
+            const link = linkOf(button);
+
+            expect([...button.children]).toEqual([link]);
+            expect(link.lastElementChild.dataset.slot).toBe('suffix');
+        });
+
+        it('restores its own address when it is enabled again', () => {
+            const button = mount('<ltc-button disabled><a href="#ltc-button-authored">Go</a></ltc-button>');
+            const link = linkOf(button);
+            let clicks = 0;
+            button.addEventListener('click', () => clicks++);
+
+            expect(link.hasAttribute('href')).toBeFalse();
+            expect(link.getAttribute('aria-disabled')).toBe('true');
+            link.click();
+            expect(clicks).toBe(0);
+            button.disabled = false;
+            expect(link.getAttribute('href')).toBe('#ltc-button-authored');
+            button.href = '#ltc-button-host';
+            expect(link.getAttribute('href')).toBe('#ltc-button-host');
+        });
+
+        it('keeps a single link across reconnects', () => {
+            const button = mount('<ltc-button><a href="/sets">Sets</a></ltc-button>');
+            const link = linkOf(button);
+            button.remove();
+            document.body.append(button);
+
+            expect([...button.children]).toEqual([link]);
+            expect(link.querySelectorAll('[data-slot="body"]').length).toBe(1);
+            button.remove();
+        });
+    });
+
+    describe('with an authored button', () => {
+        it('adopts the button and submits with its native attributes', () => {
+            const form = document.createElement('form');
+            form.innerHTML = `<ltc-button color="primary"><button type="submit" name="action"
+                value="publish" formmethod="post" formnovalidate>Publish</button></ltc-button>`;
+            document.body.append(form);
+            hosts.push(form);
+            const button = form.querySelector('ltc-button');
+            const control = controlOf(button);
+            let submitted;
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                submitted = new FormData(form, event.submitter);
+            });
+
+            expect(button.control).toBe(control);
+            expect(button.querySelectorAll(':scope > button').length).toBe(1);
+            expect(button.type).toBe('submit');
+            expect(button.formMethod).toBe('post');
+            expect(button.form).toBe(form);
+            expect(control.querySelector(':scope > [data-slot="body"]').textContent).toBe('Publish');
+            control.click();
+            expect(submitted.get('action')).toBe('publish');
+        });
+
+        it('defaults the adopted button to type button and fills in host attributes', () => {
+            const button = mount(`<ltc-button name="mode" aria-label="Toggle mode" disabled>
+                <button value="dark">Dark</button></ltc-button>`);
+            const control = controlOf(button);
+
+            expect(control.type).toBe('button');
+            expect(control.name).toBe('mode');
+            expect(control.value).toBe('dark');
+            expect(control.getAttribute('aria-label')).toBe('Toggle mode');
+            expect(control.disabled).toBeTrue();
+            button.disabled = false;
+            button.value = 'light';
+            expect(control.disabled).toBeFalse();
+            expect(control.value).toBe('light');
+        });
+
+        it('applies properties set before it upgrades to the adopted button', () => {
+            const button = document.createElement('ltc-button');
+            button.type = 'submit';
+            button.innerHTML = '<button>Save</button>';
+            const host = document.createElement('div');
+            host.append(button);
+            document.body.append(host);
+            hosts.push(host);
+
+            expect(controlOf(button).type).toBe('submit');
         });
     });
 

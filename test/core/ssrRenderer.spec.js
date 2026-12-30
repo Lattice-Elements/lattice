@@ -124,7 +124,8 @@ describe('SSR HTML generator (@lattice-elements/lattice/ssr)', () => {
     it('renders an ltc-button with href as an adoptable link', async () => {
         fixture = document.createElement('div');
         fixture.innerHTML = render('ltc-button', {
-            attrs: { href: '/docs', target: '_blank', type: 'submit' },
+            attrs: { href: '/docs', type: 'submit' },
+            control: { target: '_blank', rel: 'noopener' },
             text: 'Docs',
         }) + render('ltc-button', {
             attrs: { href: '/off', disabled: true },
@@ -140,6 +141,7 @@ describe('SSR HTML generator (@lattice-elements/lattice/ssr)', () => {
         expect(button.querySelectorAll(':scope > a, :scope > button').length).toBe(1);
         expect(link.getAttribute('href')).toBe('/docs');
         expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.rel).toBe('noopener');
         expect(link.hasAttribute('type')).toBe(false);
         expect(disabledButton.presenter.control).toBe(disabledLink);
         expect(disabledLink.hasAttribute('href')).toBe(false);

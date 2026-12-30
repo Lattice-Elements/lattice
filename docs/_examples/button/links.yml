@@ -1,17 +1,21 @@
 name: Link Buttons
 description: |-
-  Give a button an `href` to render a native link styled as a button. Use `target`,
-  `rel`, and `download` as on a link. A disabled link button doesn't navigate. With the
-  icon `variant`, it makes an icon link.
+  Write a native link inside a button to style it as a button; every link attribute,
+  such as `target`, `rel`, and `download`, works on it as usual. An `href` on the button
+  is a shorthand that renders the link for you. A disabled link button doesn't navigate.
+  With the icon `variant`, it makes an icon link.
 source: |-
-  <ltc-button href="https://example.com/" target="_blank" rel="noopener">
-    Open site
-    <ltc-icon data-slot="suffix" name="external-link"></ltc-icon>
+  <ltc-button>
+    <a href="https://example.com/" target="_blank" rel="noopener">
+      Open site
+      <ltc-icon data-slot="suffix" name="external-link"></ltc-icon>
+    </a>
   </ltc-button>
-  <ltc-button href="data:text/plain,Lattice" download="lattice.txt" color="primary">
-    Download
+  <ltc-button color="primary">
+    <a href="data:text/plain,Lattice" download="lattice.txt">Download</a>
   </ltc-button>
+  <ltc-button href="#shorthand">Shorthand</ltc-button>
   <ltc-button href="https://example.com/" disabled>Disabled</ltc-button>
-  <ltc-button variant="icon" href="#settings" aria-label="Settings" style="font-size: 1.5rem;">
-    <ltc-icon name="settings"></ltc-icon>
+  <ltc-button variant="icon" aria-label="Settings" style="font-size: 1.5rem;">
+    <a href="#settings"><ltc-icon name="settings"></ltc-icon></a>
   </ltc-button>

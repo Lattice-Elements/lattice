@@ -224,6 +224,10 @@ const ssrOptions: SsrRenderOptions = {
     slots: { prefix: '<span>@</span>' },
 };
 const ssrHtml: string = render('ltc-input', ssrOptions);
+const ssrLink: string = render('ltc-button', {
+    text: 'Export',
+    control: { href: '/report.csv', download: true },
+});
 const ssrEscaped: string = escapeHtml('<tag>');
 const ssrTags: readonly string[] = supportedSsrTags;
 
@@ -235,5 +239,6 @@ export {
     opened,
     ssrEscaped,
     ssrHtml,
+    ssrLink,
     ssrTags,
 };
