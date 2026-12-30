@@ -6,7 +6,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 
 | Shoelace tag | Lattice equivalent | Key API differences |
 | --- | --- | --- |
-| `sl-alert` | `ltc-alert` | `variant` → `color`; no `toast()`. |
+| `sl-alert` | `ltc-alert` | `variant` → `color`; adds `LatticeAlert.toast(message, options)`. |
 | `sl-badge` | `ltc-badge` | `variant` → `color`; no `pulse`. |
 | `sl-button` | `ltc-button` | Splits `variant` (`solid\|outline\|text\|icon`) + `color`; no `href`/`circle`; forwards `aria-label`/`aria-describedby`/`aria-expanded`/`aria-haspopup`. |
 | `sl-icon-button` | `ltc-button variant="icon"` | Wrap `<ltc-icon name="...">` inside; set `aria-label` on button. |
