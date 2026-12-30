@@ -2,6 +2,7 @@ node_modules/
 dist/
 build/
 coverage/
+sandbox/
 benchmark-results/
 .idea/
 .ai/
