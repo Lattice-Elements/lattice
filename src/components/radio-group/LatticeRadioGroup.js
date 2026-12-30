@@ -26,7 +26,9 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  * @prop {boolean} [disabled=false] - Disables every radio in the group.
  * @prop {string} [size=medium] - The size of the group's label and radios.
  * @values size: small, medium, large
- * @prop {HTMLFormElement|null} form - The form the radio group belongs to, read-only.
+ * @prop {HTMLFormElement|null} form - The form the radio group belongs to. Set it, or the
+ * `form` attribute, to a form's id to join a form elsewhere in the document. The group
+ * passes it to its radios.
  * @prop {ValidityState|null} validity - The group's validity states, read-only.
  * @prop {string} validationMessage - The message shown when the group is invalid,
  * read-only.

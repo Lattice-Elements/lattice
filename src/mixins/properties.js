@@ -6,6 +6,7 @@ import StateProperty from './factories/StateProperty.js';
 import {
     attributePresence,
     booleanValue,
+    enumeratedBoolean,
     fallback, identity, numberValue, optionalNumber, percentValue,
     replaceNullish,
     wordList,
@@ -53,6 +54,7 @@ export const DropdownSync = Attribute('sync', fallback('min-width'));
 export const Distance = Attribute('distance', numberValue(0));
 export const Duration = Attribute('duration', numberValue(Infinity));
 export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
+export const DefaultValue = ControlProperty('defaultValue');
 export const Enterkeyhint = ControlAttribute('enterkeyhint');
 export const Expanded = Attribute('expanded', attributePresence);
 export const Flip = Attribute('flip', attributePresence);
@@ -67,6 +69,15 @@ export const FlipFallbackStrategy = Attribute(
     'flip-fallback-strategy'
 );
 export const FlipPadding = Attribute('flipPadding', numberValue(0), 'flip-padding');
+export const FormAction = ControlAttribute('formAction', identity, 'formaction');
+export const FormEnctype = ControlAttribute('formEnctype', identity, 'formenctype');
+export const FormMethod = ControlAttribute('formMethod', identity, 'formmethod');
+export const FormNoValidate = ControlAttribute(
+    'formNoValidate',
+    attributePresence,
+    'formnovalidate'
+);
+export const FormTarget = ControlAttribute('formTarget', identity, 'formtarget');
 export const HoverBridge = Attribute('hoverBridge', attributePresence, 'hover-bridge');
 export const Indeterminate = ControlProperty('indeterminate', booleanValue);
 export const Inputmode = ControlAttribute('inputmode');
@@ -94,6 +105,11 @@ export const Minlength = ControlAttribute('minlength', optionalNumber(null));
 export const Multiple = Attribute('multiple', attributePresence);
 export const Name = ControlAttribute('name');
 export const NoHeader = Attribute('noHeader', attributePresence, 'no-header');
+export const NoSpinButtons = Attribute(
+    'noSpinButtons',
+    attributePresence,
+    'no-spin-buttons'
+);
 export const Open = ControlProperty('open', booleanValue);
 export const Pattern = ControlAttribute('pattern');
 export const Pill = Attribute('pill', attributePresence);
@@ -104,10 +120,12 @@ export const PopupPlacement = Attribute('placement', fallback('top'));
 export const ProgressColor = Attribute('color', fallback('primary'));
 export const ProgressValue = Attribute('value', percentValue(0));
 export const Readonly = ControlAttribute('readonly', attributePresence);
+export const RangeDefaultValue = ControlProperty('defaultValue', numberValue(0));
 export const RangeMax = ControlAttribute('max', optionalNumber(100));
 export const RangeMin = ControlAttribute('min', optionalNumber(0));
 export const RangeStep = ControlAttribute('step', optionalNumber(1));
 export const RangeTooltip = Attribute('tooltip', fallback('top'));
+export const ReflectedForm = Attribute('form');
 export const ReflectedIndeterminate = Attribute('indeterminate', attributePresence);
 export const ReflectedName = Attribute('name');
 export const ReflectedOpen = Attribute('open', attributePresence);
@@ -129,6 +147,7 @@ export const Shift = Attribute('shift', attributePresence);
 export const ShiftPadding = Attribute('shiftPadding', numberValue(0), 'shift-padding');
 export const Size = Attribute('size', fallback('medium'));
 export const Skidding = Attribute('skidding', numberValue(0));
+export const Spellcheck = ControlAttribute('spellcheck', enumeratedBoolean);
 export const StayOpenOnSelect = Attribute(
     'stayOpenOnSelect',
     attributePresence,
@@ -155,5 +174,7 @@ export const TooltipFormatter = StateProperty('tooltipFormatter', fallback(Strin
 export const TooltipTrigger = Attribute('trigger', fallback('hover focus'));
 export const Transition = Attribute('transition');
 export const Value = Attribute('value');
+export const ValueAsDate = ControlProperty('valueAsDate');
+export const ValueAsNumber = ControlProperty('valueAsNumber');
 export const Variant = Attribute('variant');
 export const Vertical = Attribute('vertical', attributePresence);

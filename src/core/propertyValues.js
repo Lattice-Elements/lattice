@@ -30,6 +30,17 @@ export const booleanValue = {
     },
 };
 
+export const enumeratedBoolean = {
+    read(value) {
+        return value !== 'false';
+    },
+
+    write(value) {
+        if (value == null) return null;
+        return String(value !== false && value !== 'false');
+    },
+};
+
 export function numberValue(defaultValue = 0){
     return {
         read(value) {

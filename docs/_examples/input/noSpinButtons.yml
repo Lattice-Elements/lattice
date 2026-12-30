@@ -1,0 +1,6 @@
+name: Hiding Spin Buttons
+description: Add `no-spin-buttons` to hide the browser's increment and decrement buttons on
+  number inputs.
+source: |-
+  <ltc-input type="number" label="With spin buttons" value="5"></ltc-input><br>
+  <ltc-input type="number" label="Without spin buttons" value="5" no-spin-buttons></ltc-input>

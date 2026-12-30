@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { loadComponentDocs } from './docs/components.js';
 import {
+    attributeTypeOf,
     normalizeAttributeName,
     observedAttributeMap,
     propertyNameOf,
@@ -100,7 +101,7 @@ function renderAttribute(property, attribute) {
     const entry = {
         name: attribute,
         description: property.description,
-        type: { text: propertyTypeOf(property) },
+        type: { text: attributeTypeOf(property) },
     };
     if (property.default !== null) entry.default = property.default;
     const fieldName = propertyNameOf(property);
@@ -168,7 +169,7 @@ function renderCemModule(doc, Component) {
 }
 
 function renderWebTypeAttribute(property, attribute) {
-    const value = { type: propertyTypeOf(property) };
+    const value = { type: attributeTypeOf(property) };
     if (property.default !== null) value.default = property.default;
     return { name: attribute, description: property.description, value };
 }

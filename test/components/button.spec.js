@@ -73,6 +73,43 @@ describe('ltc-button', () => {
         expect(submitted.get('action')).toBe('publish');
     });
 
+    it('forwards form submission overrides to the native button', () => {
+        const button = mount(`<ltc-button type="submit" formaction="/save" formmethod="post"
+            formenctype="multipart/form-data" formtarget="_blank" formnovalidate>Save</ltc-button>`);
+        const control = controlOf(button);
+
+        expect(control.formAction).toContain('/save');
+        expect(control.formMethod).toBe('post');
+        expect(control.formEnctype).toBe('multipart/form-data');
+        expect(control.formTarget).toBe('_blank');
+        expect(control.formNoValidate).toBeTrue();
+        expect(button.formNoValidate).toBeTrue();
+        button.formNoValidate = false;
+        button.formMethod = 'get';
+        expect(control.hasAttribute('formnovalidate')).toBeFalse();
+        expect(control.getAttribute('formmethod')).toBe('get');
+        expect(button.formAction).toBe('/save');
+    });
+
+    it('submits a form it names by id without validating when formnovalidate is set', () => {
+        const form = document.createElement('form');
+        form.id = 'ltc-button-outside-form';
+        form.innerHTML = '<input name="title" required>';
+        document.body.append(form);
+        hosts.push(form);
+        const button = mount(`<ltc-button type="submit" form="${form.id}" formnovalidate
+            name="action" value="draft">Save draft</ltc-button>`);
+        let submitted;
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            submitted = new FormData(form, event.submitter);
+        });
+
+        expect(button.form).toBe(form);
+        button.click();
+        expect(submitted.get('action')).toBe('draft');
+    });
+
     it('rounds its ends fully when pill is set', () => {
         const style = document.createElement('style');
         style.textContent = geometryStyles;

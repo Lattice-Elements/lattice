@@ -317,6 +317,33 @@ describe('ltc-dialog', () => {
         expect(dialogOf(el).matches(':modal')).toBeTrue();
     });
 
+    it('submits a body form from a footer button that names it', () => {
+        const el = mount(`<ltc-dialog label="Rename" open>
+            <form id="ltc-dialog-rename-form">
+                <ltc-input name="title" value="Draft"></ltc-input>
+                <ltc-checkbox name="pinned" checked>Pinned</ltc-checkbox>
+            </form>
+            <ltc-button data-slot="footer" type="submit" form="ltc-dialog-rename-form"
+                name="action" value="save">Save</ltc-button>
+        </ltc-dialog>`);
+        const form = el.querySelector('form');
+        const button = el.querySelector('ltc-button[type="submit"]');
+        let submitted;
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            submitted = new FormData(form, event.submitter);
+        });
+
+        expect(partOf(el, 'footer').contains(button)).toBeTrue();
+        expect(form.contains(button)).toBeFalse();
+        expect(button.form).toBe(form);
+        button.click();
+
+        expect(submitted.get('title')).toBe('Draft');
+        expect(submitted.get('pinned')).toBe('on');
+        expect(submitted.get('action')).toBe('save');
+    });
+
     it('builds once across reconnects', async () => {
         const el = mount(`<ltc-dialog label="Notice">
             <p>Body</p>

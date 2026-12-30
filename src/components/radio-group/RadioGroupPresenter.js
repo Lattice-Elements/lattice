@@ -4,6 +4,7 @@ import HelpText from '../../mixins/HelpText.js';
 import {
     Disabled,
     Label,
+    ReflectedForm,
     ReflectedName,
     ReflectedRequired,
     Size,
@@ -19,6 +20,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     Disabled,
     HelpText,
     Label,
+    ReflectedForm,
     ReflectedName,
     ReflectedRequired,
     Size,
@@ -28,7 +30,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     static styles = [surfaceStyles, styles];
 
     static get getters() {
-        return ['form', 'validity', 'validationMessage', 'willValidate'];
+        return ['validity', 'validationMessage', 'willValidate'];
     }
 
     static get methods() {
@@ -40,7 +42,8 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         this.state.generatedName = `ltc-radio-group-${++generatedNames}`;
         this.state.labelText = host.ownerDocument.createTextNode('');
         this.watch('value', () => this.syncChecked());
-        this.watch(['name', 'required'], () => this.syncRadios());
+        this.watch(['name', 'required', 'form'], () => this.syncRadios());
+        this.watch('form', () => this.updateFormOwner());
         this.watch('disabled', () => this.syncDisabled());
         this.watch('label', () => this.updateLabel());
         host.addEventListener('input', event => this.handleInput(event));
@@ -70,7 +73,14 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     }
 
     get form() {
-        return this.validationTarget?.form ?? this.host.closest('form');
+        const id = this.host.getAttribute('form');
+        if (id === null) return this.host.closest('form');
+        const form = this.host.getRootNode().getElementById?.(id);
+        return form?.localName === 'form' ? form : null;
+    }
+
+    set form(value) {
+        writeAttribute(this.host, 'form', value);
     }
 
     get validity() {
@@ -159,6 +169,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         for (const radio of this.radios) {
             radio.name = this.radioName;
             radio.required = this.required;
+            radio.form = this.host.getAttribute('form');
         }
         if (this.state.customValidity) this.syncCustomValidity();
     }
@@ -180,7 +191,11 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     }
 
     connected() {
-        const form = this.host.closest('form');
+        this.updateFormOwner();
+    }
+
+    updateFormOwner() {
+        const form = this.form;
         form?.addEventListener('reset', this.handleReset);
         if (form === this.state.form) return;
         this.state.form?.removeEventListener('reset', this.handleReset);

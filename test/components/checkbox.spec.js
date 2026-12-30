@@ -210,6 +210,23 @@ describe('CheckboxPresenter', () => {
         expect(el.presenter.checkIcon.isConnected).toBeTrue();
     });
 
+    it('rebinds reset handling when the form attribute names another form', async () => {
+        const el = mount();
+        const form = document.createElement('form');
+        form.id = 'ltc-checkbox-outside-form';
+        hosts.push(form);
+        document.body.append(form);
+        el.setAttribute('form', form.id);
+        controlOf(el).defaultChecked = true;
+        el.checked = false;
+
+        form.reset();
+        await Promise.resolve();
+
+        expect(el.checked).toBeTrue();
+        expect(el.hasAttribute('checked')).toBeTrue();
+    });
+
     it('describes its control with help text', () => {
         const el = document.createElement(tag);
         el.innerHTML = 'Accept <span data-slot="help-text">Required to continue.</span>';

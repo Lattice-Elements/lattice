@@ -8,9 +8,10 @@ import Localized from '../../mixins/Localized.js';
 import Type from '../../mixins/Type.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import {
-    Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled,
+    Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled, DefaultValue,
     Enterkeyhint, Inputmode, Label, LabelPosition, Max, Maxlength, Min, Minlength, Name,
-    Pattern, Pill, Placeholder, Readonly, Required, Size, Step, InputVariant,
+    NoSpinButtons, Pattern, Pill, Placeholder, Readonly, Required, Size, Spellcheck, Step,
+    InputVariant, ValueAsDate, ValueAsNumber,
 } from '../../mixins/properties.js';
 import { focusControlFromBox } from './boxFocus.js';
 import styles from './input.css';
@@ -22,6 +23,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     Autofocus,
     Clearable,
     ControlDisabled,
+    DefaultValue,
     Enterkeyhint,
     FieldLabel,
     FormControl,
@@ -36,15 +38,19 @@ export default class InputPresenter extends ComponentPresenter.with(
     Min,
     Minlength,
     Name,
+    NoSpinButtons,
     Pattern,
     Pill,
     Placeholder,
     Readonly,
     Required,
     Size,
+    Spellcheck,
     Step,
     Type,
     ControlValue,
+    ValueAsDate,
+    ValueAsNumber,
 ).proxy(
     'focus', 'blur',
     'select', 'setSelectionRange', 'setRangeText',
@@ -63,6 +69,11 @@ export default class InputPresenter extends ComponentPresenter.with(
         this.box.addEventListener('mousedown', focusControlFromBox);
         this.handleReset = () => queueMicrotask(() => this.syncClearButton());
         this.watch('clearable', () => this.updateClearButton());
+        this.watch(
+            ['defaultValue', 'valueAsDate', 'valueAsNumber'],
+            () => this.changed('value')
+        );
+        this.watch('form', () => this.connected());
     }
 
     get slots() {

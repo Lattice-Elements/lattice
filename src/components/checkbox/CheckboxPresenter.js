@@ -67,6 +67,8 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
             this.updateCheckIcon();
         });
 
+        this.watch('form', () => this.connected());
+
         this.control.addEventListener('change', () => {
             this.changed('indeterminate');
             this.changed('checked');

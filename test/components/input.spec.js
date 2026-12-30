@@ -318,6 +318,63 @@ describe('ltc-input', () => {
         expect(el.value).toBe('live');
     });
 
+    it('forwards spellcheck to the native input as true or false', () => {
+        const el = mount({ spellcheck: 'false' });
+
+        expect(controlOf(el).getAttribute('spellcheck')).toBe('false');
+        expect(el.spellcheck).toBeFalse();
+        expect(controlOf(el).spellcheck).toBeFalse();
+        el.spellcheck = true;
+        expect(controlOf(el).getAttribute('spellcheck')).toBe('true');
+        expect(el.spellcheck).toBeTrue();
+        el.removeAttribute('spellcheck');
+        expect(controlOf(el).hasAttribute('spellcheck')).toBeFalse();
+        expect(el.spellcheck).toBeTrue();
+    });
+
+    it('sets the reset default through defaultValue and updates the clear button', () => {
+        const form = document.createElement('form');
+        const el = document.createElement('ltc-input');
+        el.setAttribute('clearable', '');
+        form.append(el);
+        document.body.append(form);
+        hosts.push(form);
+        const clear = el.querySelector('.ltc-input-clear');
+
+        el.defaultValue = 'initial';
+        expect(controlOf(el).defaultValue).toBe('initial');
+        expect(el.value).toBe('initial');
+        expect(clear.hidden).toBeFalse();
+        el.value = 'changed';
+        form.reset();
+        expect(el.value).toBe('initial');
+    });
+
+    it('reads and writes the value as a number and as a date', () => {
+        const number = mount({ type: 'number', value: '4' });
+        expect(number.valueAsNumber).toBe(4);
+        number.valueAsNumber = 7;
+        expect(number.value).toBe('7');
+        number.value = '';
+        expect(number.valueAsNumber).toBeNaN();
+
+        const date = mount({ type: 'date', value: '2026-03-04' });
+        expect(date.valueAsDate.toISOString()).toBe('2026-03-04T00:00:00.000Z');
+        date.valueAsDate = new Date(Date.UTC(2027, 0, 2));
+        expect(date.value).toBe('2027-01-02');
+        expect(mount().valueAsDate).toBeNull();
+    });
+
+    it('hides the native spin buttons with no-spin-buttons', () => {
+        const el = mount({ type: 'number', 'no-spin-buttons': '' });
+
+        expect(el.noSpinButtons).toBeTrue();
+        expect(getComputedStyle(controlOf(el)).appearance).toBe('textfield');
+        el.noSpinButtons = false;
+        expect(el.hasAttribute('no-spin-buttons')).toBeFalse();
+        expect(getComputedStyle(controlOf(el)).appearance).toBe('none');
+    });
+
     it('replays properties assigned before custom-element upgrade', () => {
         const tag = 'ltc-test-input-replay';
         const el = document.createElement(tag);

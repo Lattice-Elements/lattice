@@ -28,7 +28,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {string|null} variant - Draws the checkbox as a switch instead of a box.
  * @values variant: switch
  * @prop {HTMLInputElement} control - The native checkbox input element, read-only.
- * @prop {HTMLFormElement|null} form - The form the checkbox belongs to, read-only.
+ * @prop {HTMLFormElement|null} form - The form the checkbox belongs to. Set it, or the
+ * `form` attribute, to a form's id to join a form elsewhere in the document.
  * @prop {ValidityState} validity - The checkbox's validity states, read-only.
  * @prop {string} validationMessage - The message shown when the checkbox is invalid,
  * read-only.

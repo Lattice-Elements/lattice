@@ -27,6 +27,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {boolean} [disabled=false] - Disables the input.
  * @prop {boolean} [pill=false] - Draws the input with fully rounded ends.
  * @prop {boolean} [clearable=false] - Adds a clear button when the input has content.
+ * @prop {boolean} [noSpinButtons=false] - Hides the browser's increment and decrement
+ * buttons on number inputs.
  * @prop {string|null} autocapitalize - Controls automatic capitalization while editing.
  * @values autocapitalize: none, sentences, words, characters
  * @prop {string|null} autocomplete - Provides an autocomplete hint to the browser.
@@ -47,14 +49,21 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string|null} placeholder - Placeholder text displayed when the input is empty.
  * @prop {boolean} [readonly=false] - Prevents the input's value from being edited.
  * @prop {boolean} [required=false] - Marks the input as required.
+ * @prop {boolean} [spellcheck=true] - Whether the browser checks the input's spelling.
  * @prop {string|null} step - The interval between valid numeric values.
  * @prop {string} [type=text] - The type of the underlying native input.
  * @values type: date, datetime-local, email, number, password, search, tel, text, time,
  * url
  * @prop {string} value - The current value of the input.
+ * @prop {string} defaultValue - The value a form reset restores.
+ * @prop {Date|null} valueAsDate - The value as a `Date` for date and time inputs, or
+ * `null` when it can't be converted. Other input types throw when it is set.
+ * @prop {number} valueAsNumber - The value as a number, or `NaN` when it can't be
+ * converted.
  *
  * @prop {HTMLInputElement} control - The native input element, read-only.
- * @prop {HTMLFormElement|null} form - The form the input belongs to, read-only.
+ * @prop {HTMLFormElement|null} form - The form the input belongs to. Set it, or the
+ * `form` attribute, to a form's id to join a form elsewhere in the document.
  * @prop {ValidityState} validity - The input's validity states, read-only.
  * @prop {string} validationMessage - The message shown when the input is invalid,
  * read-only.

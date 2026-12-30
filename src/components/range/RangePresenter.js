@@ -4,8 +4,8 @@ import FieldLabel from '../../mixins/FieldLabel.js';
 import FormControl from '../../mixins/FormControl.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
-    ControlDisabled, Label, LabelPosition, Name, RangeMax, RangeMin, RangeStep,
-    RangeTooltip, Size, TooltipFormatter,
+    ControlDisabled, Label, LabelPosition, Name, RangeDefaultValue, RangeMax, RangeMin,
+    RangeStep, RangeTooltip, Size, TooltipFormatter,
 } from '../../mixins/properties.js';
 import RangeValue, { DEFAULT_RANGE_VALUE } from './RangeValue.js';
 import styles from './range.css';
@@ -18,6 +18,7 @@ export default class RangePresenter extends ComponentPresenter.with(
     Label,
     LabelPosition,
     Name,
+    RangeDefaultValue,
     RangeMax,
     RangeMin,
     RangeStep,
@@ -38,6 +39,8 @@ export default class RangePresenter extends ComponentPresenter.with(
         this.createControl();
         this.handleReset = () => queueMicrotask(() => this.changed('value'));
         this.watch(['value', 'min', 'max'], () => this.updateValue());
+        this.watch('defaultValue', () => this.changed('value'));
+        this.watch('form', () => this.connected());
         this.watch('tooltipFormatter', () => this.updateTooltip());
     }
 

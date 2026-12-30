@@ -56,6 +56,16 @@
         display: none;
     }
 
+    &[no-spin-buttons] > .ltc-input-box > input {
+        appearance: textfield;
+
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            appearance: none;
+            display: none;
+        }
+    }
+
     /* states */
     &[disabled] {
         > .ltc-input-box {

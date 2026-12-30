@@ -159,6 +159,21 @@ describe('ltc-range', () => {
         expect(fractionOf(el)).toBe(0.35);
     });
 
+    it('sets the reset default through defaultValue', async () => {
+        const form = mount('<form><ltc-range name="volume"></ltc-range></form>');
+        const el = form.querySelector('ltc-range');
+
+        el.defaultValue = 40;
+        expect(el.defaultValue).toBe(40);
+        expect(el.value).toBe(40);
+        expect(fractionOf(el)).toBe(0.4);
+        slide(el, 90);
+        form.reset();
+        await Promise.resolve();
+        expect(el.value).toBe(40);
+        expect(fractionOf(el)).toBe(0.4);
+    });
+
     it('creates the tooltip on first focus and formats its value', () => {
         const el = mount('<ltc-range value="40"></ltc-range>');
 

@@ -295,6 +295,18 @@ describe('ltc-select', () => {
             return { select, form: select.closest('form') };
         }
 
+        it('submits with a form it names by id from outside it', () => {
+            const form = document.createElement('form');
+            form.id = 'ltc-select-outside-form';
+            document.body.append(form);
+            hosts.push(form);
+            const select = mount(`name="frame" value="gold" form="${form.id}"`);
+
+            expect(form.contains(select)).toBeFalse();
+            expect(select.form).toBe(form);
+            expect(new FormData(form).get('frame')).toBe('gold');
+        });
+
         it('submits its value under its name', () => {
             const { form, select } = mountForm('value="gold"');
 

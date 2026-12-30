@@ -175,6 +175,28 @@ describe('ltc-radio-group', () => {
         expect(input('small').checked).toBeTrue();
     });
 
+    it('submits and resets with a form it names by id from outside it', async () => {
+        const form = document.createElement('form');
+        form.id = 'ltc-radio-group-outside-form';
+        document.body.append(form);
+        mount(`name="size" value="small" form="${form.id}"`);
+
+        expect(group.form).toBe(form);
+        expect(input('small').form).toBe(form);
+        expect(new FormData(form).get('size')).toBe('small');
+        input('medium').click();
+        expect(new FormData(form).get('size')).toBe('medium');
+        form.reset();
+        await Promise.resolve();
+        expect(group.value).toBe('small');
+
+        group.form = null;
+        expect(group.hasAttribute('form')).toBeFalse();
+        expect(input('small').form).toBeNull();
+        expect(new FormData(form).has('size')).toBeFalse();
+        form.remove();
+    });
+
     it('builds once across reconnects', () => {
         mount('label="Size" value="small"');
 

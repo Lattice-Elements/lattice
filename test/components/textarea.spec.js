@@ -174,12 +174,27 @@ describe('ltc-textarea', () => {
         expect(control.disabled).toBeTrue();
     });
 
-    it('inherits spellcheck from the host', () => {
+    it('forwards spellcheck to the native textarea', () => {
         const el = mount('<ltc-textarea spellcheck="false"></ltc-textarea>');
 
+        expect(controlOf(el).getAttribute('spellcheck')).toBe('false');
+        expect(el.spellcheck).toBeFalse();
         expect(controlOf(el).spellcheck).toBeFalse();
         el.spellcheck = true;
+        expect(controlOf(el).getAttribute('spellcheck')).toBe('true');
         expect(controlOf(el).spellcheck).toBeTrue();
+    });
+
+    it('sets the reset default through defaultValue', () => {
+        const form = mount('<form><ltc-textarea name="notes"></ltc-textarea></form>');
+        const el = form.querySelector('ltc-textarea');
+
+        el.defaultValue = 'Draft';
+        expect(controlOf(el).defaultValue).toBe('Draft');
+        expect(el.value).toBe('Draft');
+        el.value = 'Edited';
+        form.reset();
+        expect(el.value).toBe('Draft');
     });
 
     it('proxies selection methods to the native textarea', () => {

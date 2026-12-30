@@ -11,6 +11,8 @@ const ATTRIBUTE_ONLY = new Set(['publish', 'subscribe']);
 
 const HTML_ELEMENT_TYPES = { autocapitalize: 'string', autocorrect: 'any' };
 
+const WRITE_TYPES = { form: 'string | null' };
+
 export function normalizeAttributeName(name) {
     return name.replace(HYPHEN_PATTERN, '').toLowerCase();
 }
@@ -37,6 +39,16 @@ export function propertyTypeOf(property) {
     return property.type.replace(STRING_TYPE_PATTERN, values.join(' | '));
 }
 
+export function attributeTypeOf(property) {
+    return WRITE_TYPES[propertyNameOf(property)] ?? propertyTypeOf(property);
+}
+
+function accessorDeclaration(name, type) {
+    const writeType = WRITE_TYPES[name];
+    if (!writeType) return null;
+    return `get ${name}(): ${type};\n    set ${name}(value: ${writeType});`;
+}
+
 function describe(description) {
     return `    /** ${description} */\n`;
 }
@@ -46,10 +58,12 @@ function documentedMembers(doc) {
     for (const property of doc.properties) {
         const name = propertyNameOf(property);
         if (ATTRIBUTE_ONLY.has(name)) continue;
+        const type = propertyTypeOf(property);
         members.set(name, {
             isMethod: false,
             description: property.description,
-            declaration: `${name}: ${propertyTypeOf(property)};`,
+            declaration: `${name}: ${type};`,
+            accessors: accessorDeclaration(name, type),
         });
     }
     for (const { signature, description, isStatic } of doc.methods) {
@@ -106,9 +120,9 @@ function assertSameMembers(className, documented, actual, staticProblems) {
     );
 }
 
-function renderMember({ description, declaration }, { isReadonly }) {
-    const modifier = isReadonly ? 'readonly ' : '';
-    return `${describe(description)}    ${modifier}${declaration}`;
+function renderMember({ description, declaration, accessors }, { isReadonly }) {
+    if (isReadonly) return `${describe(description)}    readonly ${declaration}`;
+    return `${describe(description)}    ${accessors ?? declaration}`;
 }
 
 function referencedImports(body, className, importsByType) {
@@ -133,7 +147,7 @@ function jsxPropertyLines(doc, actual, attrMap) {
     for (const property of doc.properties) {
         const name = propertyNameOf(property);
         if (actual.get(name)?.isReadonly) continue;
-        const type = propertyTypeOf(property);
+        const type = attributeTypeOf(property);
         if (ATTRIBUTE_ONLY.has(name)) {
             lines.push(renderJsxMember(property.name, type, property.description));
             continue;

@@ -29,7 +29,8 @@ import RadioPresenter from './RadioPresenter.js';
  * @prop {boolean} [required=false] - Marks the native input as required. Groups set
  * it for their radios.
  * @prop {HTMLInputElement} control - The native radio input element, read-only.
- * @prop {HTMLFormElement|null} form - The form the radio belongs to, read-only.
+ * @prop {HTMLFormElement|null} form - The form the radio belongs to. Set it, or the
+ * `form` attribute, to a form's id to join a form elsewhere in the document.
  * @prop {ValidityState} validity - The radio's validity states, read-only.
  * @prop {string} validationMessage - The message shown when the radio is invalid,
  * read-only.

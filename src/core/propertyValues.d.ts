@@ -6,6 +6,7 @@ export interface PropertyCodec<Read = any, Write = any> {
 export declare const identity: PropertyCodec<string | null, string | null>;
 export declare const attributePresence: PropertyCodec<boolean, '' | null>;
 export declare const booleanValue: PropertyCodec<boolean, boolean>;
+export declare const enumeratedBoolean: PropertyCodec<boolean, 'true' | 'false' | null>;
 export declare const wordList: PropertyCodec<string[], string | null>;
 export declare function numberValue(defaultValue?: number): PropertyCodec<number, number>;
 export declare function optionalNumber(

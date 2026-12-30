@@ -1,3 +1,5 @@
+import LatticeComponent from '../../src/core/LatticeComponent.js';
+import InputPresenter from '../../src/components/input/InputPresenter.js';
 import '../../src/all.js';
 
 describe('native controls of control-backed fields', () => {
@@ -40,6 +42,43 @@ describe('native controls of control-backed fields', () => {
             expect(el.validationMessage).toBe(control.validationMessage);
         });
     }
+
+    for (const [tag, [markup]] of Object.entries(fields)) {
+        it(`joins a form by id through the form attribute on ${tag}`, () => {
+            const el = mount(markup);
+            const outside = document.createElement('form');
+            outside.id = 'ltc-native-control-outside';
+            document.body.append(outside);
+            document.body.append(el);
+
+            expect(el.form).toBeNull();
+            el.setAttribute('form', outside.id);
+            expect(el.control.getAttribute('form')).toBe(outside.id);
+            expect(el.form).toBe(outside);
+            expect(el.control.form).toBe(outside);
+            el.form = null;
+            expect(el.control.hasAttribute('form')).toBeFalse();
+            expect(el.form).toBeNull();
+            el.remove();
+            outside.remove();
+        });
+    }
+
+    it('forwards a form id assigned before upgrade', () => {
+        const outside = document.createElement('form');
+        outside.id = 'ltc-native-control-early';
+        document.body.append(outside);
+        const tag = 'ltc-test-input-form-replay';
+        const input = document.createElement(tag);
+        input.form = outside.id;
+        customElements.define(tag, class extends LatticeComponent.present(InputPresenter) {});
+        container = document.createElement('div');
+        container.append(input);
+        document.body.append(container);
+
+        expect(input.form).toBe(outside);
+        outside.remove();
+    });
 
     it('reflects disabled to the host for control-backed fields', () => {
         for (const tag of ['ltc-input', 'ltc-textarea', 'ltc-checkbox', 'ltc-range']) {

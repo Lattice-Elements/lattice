@@ -34,6 +34,19 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {string|null} name - The name submitted with the form when this button submits
  * it.
  * @prop {string} value - The value submitted with the button's name.
+ * @prop {string|null} formAction - Overrides the form's `action` when this button
+ * submits it.
+ * @prop {string|null} formEnctype - Overrides the form's `enctype` when this button
+ * submits it.
+ * @values formEnctype: application/x-www-form-urlencoded, multipart/form-data,
+ * text/plain
+ * @prop {string|null} formMethod - Overrides the form's `method` when this button
+ * submits it.
+ * @values formMethod: get, post, dialog
+ * @prop {boolean} [formNoValidate=false] - Skips the form's validation when this button
+ * submits it.
+ * @prop {string|null} formTarget - Overrides the form's `target` when this button
+ * submits it.
  * @prop {string|null} ariaLabel - Names the native button. Give icon buttons one.
  * @prop {string|null} ariaControls - The ids of elements controlled by the native button.
  * @prop {string|null} ariaDescribedBy - The ids of elements that describe the native
@@ -44,7 +57,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * set it on their trigger.
  *
  * @prop {HTMLButtonElement} control - The native button element, read-only.
- * @prop {HTMLFormElement|null} form - The form the button belongs to, read-only.
+ * @prop {HTMLFormElement|null} form - The form the button belongs to. Set it, or the
+ * `form` attribute, to a form's id to join a form elsewhere in the document.
  * @prop {ValidityState} validity - The button's validity states, read-only.
  * @prop {string} validationMessage - The message shown when the button is invalid,
  * read-only.

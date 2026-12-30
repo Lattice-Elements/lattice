@@ -19,6 +19,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string|null} label - The range's label text.
  * @prop {number} [value=0] - The current value of the range. The value attribute sets
  * the default value that a form reset restores.
+ * @prop {number} [defaultValue=0] - The value a form reset restores.
  * @prop {number} [min=0] - The minimum value of the range.
  * @prop {number} [max=100] - The maximum value of the range.
  * @prop {number} [step=1] - The interval between values the range can take.
@@ -35,7 +36,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @values labelPosition: top, start
  *
  * @prop {HTMLInputElement} control - The native range input element, read-only.
- * @prop {HTMLFormElement|null} form - The form the range belongs to, read-only.
+ * @prop {HTMLFormElement|null} form - The form the range belongs to. Set it, or the
+ * `form` attribute, to a form's id to join a form elsewhere in the document.
  * @prop {ValidityState} validity - The range's validity states, read-only.
  * @prop {string} validationMessage - The message shown when the range is invalid,
  * read-only.

@@ -47,11 +47,15 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * empty.
  * @prop {boolean} [readonly=false] - Prevents the textarea's value from being edited.
  * @prop {boolean} [required=false] - Marks the textarea as required.
+ * @prop {boolean} [spellcheck=true] - Whether the browser checks the textarea's
+ * spelling.
  * @prop {string} value - The current value of the textarea. The value attribute sets
  * the default value that a form reset restores.
+ * @prop {string} defaultValue - The value a form reset restores.
  *
  * @prop {HTMLTextAreaElement} control - The native textarea element, read-only.
- * @prop {HTMLFormElement|null} form - The form the textarea belongs to, read-only.
+ * @prop {HTMLFormElement|null} form - The form the textarea belongs to. Set it, or the
+ * `form` attribute, to a form's id to join a form elsewhere in the document.
  * @prop {ValidityState} validity - The textarea's validity states, read-only.
  * @prop {string} validationMessage - The message shown when the textarea is invalid,
  * read-only.

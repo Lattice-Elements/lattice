@@ -1,0 +1,22 @@
+name: Submitting from the Footer
+description: |-
+  Give a footer button the `form` attribute with the id of a form in the dialog's body.
+  The button submits that form, so the form's fields can scroll while the actions stay
+  in the footer.
+source: |-
+  <ltc-dialog class="dialog-footer-form" label="Rename set">
+    <form id="rename-set-form" method="dialog">
+      <ltc-input label="Set name" name="name" value="Dominaria" required></ltc-input>
+    </form>
+    <ltc-button data-slot="footer" data-dialog="close">Cancel</ltc-button>
+    <ltc-button data-slot="footer" type="submit" form="rename-set-form" color="primary">
+      Rename
+    </ltc-button>
+  </ltc-dialog>
+  <ltc-button class="dialog-footer-form-open">Rename set</ltc-button>
+
+  <script>
+    document.querySelector('.dialog-footer-form-open').addEventListener('click', () => {
+      document.querySelector('.dialog-footer-form').show();
+    });
+  </script>
