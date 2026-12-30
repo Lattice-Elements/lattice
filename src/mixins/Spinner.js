@@ -1,16 +1,10 @@
 import SpinnerPart from '../parts/SpinnerPart.js';
+import togglesParts from './factories/togglesParts.js';
 
-const Spinner = {
-    id: 'Spinner',
-    parts: { spinner: SpinnerPart },
+function isLoading() {
+    return this.loading;
+}
 
-    init() {
-        this.watch('loading', () => Spinner.afterBuild.call(this));
-    },
-
-    afterBuild() {
-        this.togglePart('spinner', this.loading);
-    },
-};
+const Spinner = togglesParts({ id: 'Spinner' }, [SpinnerPart], isLoading, ['loading']);
 
 export default Spinner;

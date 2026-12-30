@@ -1,17 +1,12 @@
 import Attribute from './factories/Attribute.js';
+import togglesParts from './factories/togglesParts.js';
 import { attributePresence } from '../core/propertyValues.js';
 import CaretPart from '../parts/CaretPart.js';
 
-const Caret = Attribute('caret', attributePresence);
+function hasCaret() {
+    return this.caret;
+}
 
-Caret.parts = { caret: CaretPart };
-
-Caret.init = function() {
-    this.watch('caret', () => Caret.afterBuild.call(this));
-};
-
-Caret.afterBuild = function() {
-    this.togglePart('caret', this.caret);
-};
+const Caret = togglesParts(Attribute('caret', attributePresence), [CaretPart], hasCaret);
 
 export default Caret;

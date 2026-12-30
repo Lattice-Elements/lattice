@@ -95,11 +95,6 @@ export default class PopupPresenter extends ComponentPresenter.with(
         Element.prototype.append.call(target, ...nodes);
     }
 
-    attachArrow() {
-        this.state.arrow ||= this.createArrow();
-        this.state.popup.append(this.state.arrow);
-    }
-
     build() {
         if (this.state.built) return;
         super.build();

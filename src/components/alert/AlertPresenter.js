@@ -8,6 +8,8 @@ import {
     ProgressColor,
     ReflectedOpen,
 } from '../../mixins/properties.js';
+import AlertCloseButtonPart from './AlertCloseButtonPart.js';
+import CountdownBarPart from './CountdownBarPart.js';
 import styles from './alert.css';
 import { addToast, removeToast } from './toastStack.js';
 
@@ -24,6 +26,11 @@ export default class AlertPresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-alert';
     static styles = styles;
+    static parts = {
+        ...super.parts,
+        closeButton: AlertCloseButtonPart,
+        countdownBar: CountdownBarPart,
+    };
 
     static get methods() {
         return ['show', 'hide', 'toast'];
@@ -59,18 +66,8 @@ export default class AlertPresenter extends ComponentPresenter.with(
     }
 
     get countdownBar() {
-        this.state.countdownBar ??= this.createCountdownBar();
+        this.placePart('countdownBar');
         return this.state.countdownBar;
-    }
-
-    createCountdownBar() {
-        const document = this.host.ownerDocument;
-        const bar = document.createElement('div');
-        bar.setAttribute('data-slot', 'countdown');
-        bar.setAttribute('aria-hidden', 'true');
-        bar.append(document.createElement('div'));
-        this.host.append(bar);
-        return bar;
     }
 
     get showsCountdown() {
@@ -79,11 +76,6 @@ export default class AlertPresenter extends ComponentPresenter.with(
 
     get countdownAnimations() {
         return this.state.countdownBar?.getAnimations({ subtree: true }) ?? [];
-    }
-
-    bindCloseButton(button) {
-        button.addEventListener('click', () => this.hide());
-        return button;
     }
 
     get liveRole() {

@@ -1,5 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import { uniqueId, writeAttribute } from '../../core/shared.js';
+import { writeAttribute } from '../../core/shared.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
     Disabled,
@@ -11,6 +11,7 @@ import {
     Value,
 } from '../../mixins/properties.js';
 import surfaceStyles from '../button/buttonSurface.css';
+import GroupLabelPart from './GroupLabelPart.js';
 import { closestRadio, radiosIn, radioValue } from './radioItems.js';
 import styles from './radioGroup.css';
 
@@ -28,6 +29,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-radio-group';
     static styles = [surfaceStyles, styles];
+    static parts = { ...super.parts, label: GroupLabelPart };
 
     static get getters() {
         return ['validity', 'validationMessage', 'willValidate'];
@@ -40,7 +42,6 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     constructor(host) {
         super(host);
         this.state.generatedName = `ltc-radio-group-${++generatedNames}`;
-        this.state.labelText = host.ownerDocument.createTextNode('');
         this.watch('value', () => this.syncChecked());
         this.watch(['name', 'required', 'form'], () => this.syncRadios());
         this.watch('form', () => this.updateFormOwner());
@@ -52,7 +53,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
 
     get slots() {
         return {
-            label: () => this.createLabel(),
+            label: () => this.part('label'),
             body: () => this.createBodySlot('fieldset'),
             'help-text': null,
         };
@@ -107,35 +108,10 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         return this.name ?? this.state.generatedName;
     }
 
-    createLabel() {
-        const document = this.host.ownerDocument;
-        const label = document.createElement('div');
-        label.setAttribute('data-slot', 'label');
-        label.id = uniqueId(document, 'ltc-radio-group-label');
-        label.append(this.state.labelText);
-        this.state.label = label;
-        return label;
-    }
-
-    adoptLabel() {
-        const existing = this.adoptSlot('label');
-        if (!existing) return null;
-        existing.id ||= uniqueId(this.host.ownerDocument, 'ltc-radio-group-label');
-        const first = existing.firstChild;
-        const labelText = first?.nodeType === Node.TEXT_NODE
-            ? first
-            : this.state.labelText;
-        if (!labelText.parentNode) existing.prepend(labelText);
-        this.state.labelText = labelText;
-        this.state.label = existing;
-        return existing;
-    }
-
     adopt() {
         const body = this.host.querySelector(':scope > fieldset[data-slot="body"]');
         if (!body) return false;
         this.body = body;
-        this.adoptLabel() || this.host.prepend(this.createLabel());
         return true;
     }
 
@@ -144,6 +120,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         super.build();
         this.host.setAttribute('role', 'radiogroup');
         this.body.setAttribute('role', 'presentation');
+        this.placePart('label');
         this.updateLabel();
         this.syncDisabled();
         this.syncRadios();

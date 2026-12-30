@@ -3,6 +3,7 @@ import BodyText from '../../mixins/BodyText.js';
 import Closable from '../../mixins/Closable.js';
 import Localized from '../../mixins/Localized.js';
 import { Active, Disabled, Value } from '../../mixins/properties.js';
+import TabCloseButtonPart from './TabCloseButtonPart.js';
 import styles from './tab.css';
 
 export default class TabPresenter extends ComponentPresenter.with(
@@ -15,6 +16,7 @@ export default class TabPresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-tab';
     static styles = styles;
+    static parts = { ...super.parts, closeButton: TabCloseButtonPart };
 
     constructor(host) {
         super(host);
@@ -41,13 +43,6 @@ export default class TabPresenter extends ComponentPresenter.with(
         this.host.setAttribute('role', 'tab');
         this.updateAriaSelected();
         this.updateAriaDisabled();
-    }
-
-    createCloseButton() {
-        const button = this.host.ownerDocument.createElement('span');
-        button.dataset.slot = 'close';
-        button.setAttribute('aria-hidden', 'true');
-        return button;
     }
 
     updateAriaSelected() {

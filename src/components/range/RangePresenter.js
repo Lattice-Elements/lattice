@@ -8,6 +8,7 @@ import {
     RangeStep, RangeTooltip, Size, TooltipFormatter,
 } from '../../mixins/properties.js';
 import RangeValue, { DEFAULT_RANGE_VALUE } from './RangeValue.js';
+import TooltipPart from './TooltipPart.js';
 import styles from './range.css';
 
 export default class RangePresenter extends ComponentPresenter.with(
@@ -29,6 +30,7 @@ export default class RangePresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur') {
     static marker = 'ltc-range';
     static styles = styles;
+    static parts = { ...super.parts, tooltip: TooltipPart };
 
     static get methods() {
         return [...super.methods, 'stepUp', 'stepDown'];
@@ -46,7 +48,7 @@ export default class RangePresenter extends ComponentPresenter.with(
 
     get slots() {
         return {
-            label: () => this.state.label,
+            label: () => this.part('label'),
             reference: null,
             'help-text': null,
         };
@@ -86,11 +88,8 @@ export default class RangePresenter extends ComponentPresenter.with(
     }
 
     createTooltip() {
-        if (this.state.tooltip || this.tooltip === 'none') return;
-        const tooltip = this.host.ownerDocument.createElement('output');
-        tooltip.ariaHidden = 'true';
-        this.state.tooltip = tooltip;
-        this.state.box.append(tooltip);
+        if (this.tooltip === 'none') return;
+        this.placePart('tooltip');
         this.updateTooltip();
     }
 
@@ -109,7 +108,6 @@ export default class RangePresenter extends ComponentPresenter.with(
         if (!box || !control) return false;
         this.adoptControl(control);
         this.state.box = box;
-        this.adoptLabel();
         const references = this.host.querySelector(':scope > .ltc-range-references');
         if (references) this.state.references = references;
         return true;
@@ -120,7 +118,7 @@ export default class RangePresenter extends ComponentPresenter.with(
         super.build();
         const idBase = `${this.host.id || 'ltc-range'}-control`;
         this.control.id ||= uniqueId(this.host.ownerDocument, idBase);
-        this.state.label.htmlFor = this.control.id;
+        this.part('label').htmlFor = this.control.id;
         this.bindControl();
         if (this.state.box.parentNode !== this.host)
             this.host.prepend(this.state.box);

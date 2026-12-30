@@ -16,8 +16,12 @@ export default class Part {
         this.container(presenter).append(node);
     }
 
+    static find(presenter) {
+        return this.container(presenter).querySelector(this.selector);
+    }
+
     static adopt(presenter) {
-        const node = this.container(presenter).querySelector(this.selector);
+        const node = this.find(presenter);
         if (!node) return;
         this.bind(presenter, node);
         presenter.state[this.key] = node;

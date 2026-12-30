@@ -1,40 +1,19 @@
+import LabelPart from '../parts/LabelPart.js';
+
 const FieldLabel = {
     id: 'FieldLabel',
+    parts: { label: LabelPart },
 
     init() {
         this.watch('label', () => this.updateLabel());
-        return this.createLabel();
-    },
-
-    createLabel() {
-        const document = this.host.ownerDocument;
-        const label = document.createElement('label');
-        label.setAttribute('data-slot', 'label');
-        const labelText = document.createTextNode('');
-        label.append(labelText);
-        return { label, labelText };
-    },
-
-    adoptLabel() {
-        const existing = this.host.querySelector(':scope > label[data-slot="label"]');
-        if (!existing) return null;
-        this.state.label = existing;
-        const first = existing.firstChild;
-        const labelText = first?.nodeType === Node.TEXT_NODE
-            ? first
-            : this.host.ownerDocument.createTextNode('');
-        if (!labelText.parentNode) existing.prepend(labelText);
-        this.state.labelText = labelText;
-        return existing;
     },
 
     get hasSlottedLabel() {
-        return this.state.label.childElementCount > 0;
+        return this.part('label').childElementCount > 0;
     },
 
     get hasLabel() {
-        const { label } = this.state;
-        return this.hasSlottedLabel || Boolean(label.textContent.trim());
+        return this.hasSlottedLabel || Boolean(this.part('label').textContent.trim());
     },
 
     updateLabel() {
@@ -49,7 +28,7 @@ const FieldLabel = {
     },
 
     placeLabel() {
-        const { label } = this.state;
+        const label = this.part('label');
         if (!this.hasLabel) return label.remove();
         if (this.host.firstElementChild !== label) this.host.prepend(label);
     },

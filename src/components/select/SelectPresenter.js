@@ -101,7 +101,7 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     get slots() {
         return {
-            label: () => this.state.label,
+            label: () => this.part('label'),
             prefix: null,
             suffix: null,
             'help-text': null,
@@ -133,7 +133,7 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     createTrigger() {
         const document = this.host.ownerDocument;
-        this.state.label.id = uniqueId(document, 'ltc-select-label');
+        this.part('label').id = uniqueId(document, 'ltc-select-label');
         Object.assign(this.state, createTriggerParts(document));
     }
 

@@ -53,7 +53,7 @@ export default class TextareaPresenter extends ComponentPresenter.with(
 
     get slots() {
         return {
-            label: () => this.state.label,
+            label: () => this.part('label'),
             'help-text': null,
         };
     }
@@ -66,7 +66,6 @@ export default class TextareaPresenter extends ComponentPresenter.with(
         const control = this.host.querySelector(':scope > textarea');
         if (!control) return false;
         this.adoptControl(control);
-        this.adoptLabel();
         return true;
     }
 
@@ -75,7 +74,7 @@ export default class TextareaPresenter extends ComponentPresenter.with(
         super.build();
         const idBase = `${this.host.id || 'ltc-textarea'}-control`;
         this.control.id ||= uniqueId(this.host.ownerDocument, idBase);
-        this.state.label.htmlFor = this.control.id;
+        this.part('label').htmlFor = this.control.id;
         if (this.control.parentNode !== this.host)
             this.host.prepend(this.control);
         this.updateLabel();

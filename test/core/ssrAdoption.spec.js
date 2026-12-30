@@ -132,7 +132,7 @@ describe('SSR DOM adoption (data-ssr)', () => {
 
             expect(tabs.querySelectorAll('[data-slot="scroll-start"]').length).toBe(1);
             expect(tabs.querySelectorAll('[data-slot="scroll-end"]').length).toBe(1);
-            expect(tabs.presenter.state.scrollButtons[0]).toBe(start);
+            expect(tabs.presenter.state.scrollStart).toBe(start);
             expect(tab.querySelectorAll('[data-slot="close"]').length).toBe(1);
             expect(tab.presenter.state.closeButton).toBe(close);
         });

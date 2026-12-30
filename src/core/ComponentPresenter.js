@@ -274,6 +274,10 @@ export default class ComponentPresenter {
         return Boolean(this.adoptBodySlot());
     }
 
+    part(key) {
+        return this.constructor.parts[key].resolve(this);
+    }
+
     placePart(key) {
         this.constructor.parts[key].place(this);
     }
@@ -292,6 +296,12 @@ export default class ComponentPresenter {
         for (const Part of Object.values(this.constructor.parts)) Part.adopt(this);
     }
 
+    adoptRendered() {
+        const adopted = this.adopt();
+        this.adoptParts();
+        return adopted;
+    }
+
     afterBuild() {
         for (const mixin of this.constructor.afterBuildMixins)
             mixin.afterBuild.call(this);
@@ -300,10 +310,7 @@ export default class ComponentPresenter {
     build() {
         if (this.state.built) return;
         this.state.built = true;
-        if (this.shouldAdopt() && this.adopt()) {
-            this.adoptParts();
-            return this.afterBuild();
-        }
+        if (this.shouldAdopt() && this.adoptRendered()) return this.afterBuild();
         this.buildSlots();
         this.afterBuild();
     }

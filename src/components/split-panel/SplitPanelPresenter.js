@@ -4,7 +4,7 @@ import Localized from '../../mixins/Localized.js';
 import {
     Disabled, SnapThreshold, SplitPanelPosition, SplitPanelPrimary, Vertical,
 } from '../../mixins/properties.js';
-import DividerDrag from './DividerDrag.js';
+import DividerPart from './DividerPart.js';
 import PositionInPixels from './PositionInPixels.js';
 import SplitPanelSnap from './SplitPanelSnap.js';
 import { snapperFor } from './snappers.js';
@@ -38,10 +38,10 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-split-panel';
     static styles = styles;
+    static parts = { ...super.parts, divider: DividerPart };
 
     constructor(host) {
         super(host);
-        this.state.divider = this.createDivider();
         this.watch('position', () => this.updatePosition());
         this.watch('position', () => this.announcePosition());
         this.watch('primary', () => this.updatePrimary());
@@ -51,7 +51,7 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
     }
 
     get divider() {
-        return this.state.divider;
+        return this.part('divider');
     }
 
     get primaryPanel() {
@@ -112,31 +112,13 @@ export default class SplitPanelPresenter extends ComponentPresenter.with(
         });
     }
 
-    bindDivider(divider) {
-        divider.addEventListener('keydown', event => this.handleKeyDown(event));
-        this.state.drag = new DividerDrag(this, divider);
-        return divider;
-    }
-
-    createDivider() {
-        const divider = this.host.ownerDocument.createElement('div');
-        divider.setAttribute('role', 'separator');
-        divider.setAttribute('aria-valuemin', '0');
-        divider.setAttribute('aria-valuemax', '100');
-        return this.bindDivider(divider);
-    }
-
     adopt() {
-        const divider = this.host.querySelector(':scope > [role="separator"]');
-        if (!divider) return false;
-        this.state.divider = this.bindDivider(divider);
-        return true;
+        return Boolean(DividerPart.find(this));
     }
 
     build() {
         if (this.state.built) return;
         super.build();
-        this.localize(this.divider, 'resize');
         this.updatePosition();
         this.updatePrimary();
         this.updateOrientation();

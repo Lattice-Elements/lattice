@@ -15,6 +15,7 @@ import {
     InputVariant, ValueAsDate, ValueAsNumber,
 } from '../../mixins/properties.js';
 import { focusControlFromBox } from './boxFocus.js';
+import ClearButtonPart from './ClearButtonPart.js';
 import styles from './input.css';
 
 export default class InputPresenter extends ComponentPresenter.with(
@@ -61,6 +62,7 @@ export default class InputPresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-input';
     static styles = styles;
+    static parts = { ...super.parts, clear: ClearButtonPart };
 
     constructor(host) {
         super(host);
@@ -83,7 +85,7 @@ export default class InputPresenter extends ComponentPresenter.with(
 
     get slots() {
         return {
-            label: () => this.state.label,
+            label: () => this.part('label'),
             prefix: null,
             suffix: null,
             'help-text': null,
@@ -117,20 +119,19 @@ export default class InputPresenter extends ComponentPresenter.with(
         if (!box || !control) return false;
         this.adoptControl(control);
         this.box = box;
-        this.adoptLabel();
         return true;
     }
 
     build() {
         if (this.state.built) return;
-        const adopted = this.shouldAdopt() && this.adopt();
+        const adopted = this.shouldAdopt() && this.adoptRendered();
         if (!adopted) {
             this.box.append(this.control);
             this.host.append(this.box);
         }
         const idBase = `${this.host.id || 'ltc-input'}-control`;
         this.control.id ||= uniqueId(this.host.ownerDocument, idBase);
-        this.state.label.htmlFor = this.control.id;
+        this.part('label').htmlFor = this.control.id;
         this.bindBox();
         if (adopted) {
             this.state.built = true;
@@ -156,36 +157,8 @@ export default class InputPresenter extends ComponentPresenter.with(
 
     updateClearButton() {
         if (!this.state.built) return;
-        if (this.clearable) {
-            this.state.clear ??= (this.shouldAdopt() && this.adoptClearButton())
-                || this.createClearButton();
-        }
+        if (this.clearable) this.placePart('clear');
         this.syncClearButton();
-    }
-
-    bindClearButton(clear) {
-        clear.addEventListener('click', () => this.clearValue());
-        this.control.addEventListener('input', () => this.syncClearButton());
-        this.watch(['value', 'disabled', 'readonly'], () => this.syncClearButton());
-        return clear;
-    }
-
-    adoptClearButton() {
-        const existing = this.box.querySelector(':scope > .ltc-input-clear');
-        if (!existing) return null;
-        this.localize(existing, 'clearEntry');
-        return this.bindClearButton(existing);
-    }
-
-    createClearButton() {
-        const clear = this.host.ownerDocument.createElement('button');
-        clear.type = 'button';
-        clear.className = 'ltc-input-clear';
-        clear.tabIndex = -1;
-        this.localize(clear, 'clearEntry');
-        clear.append(...this.slottedIcon('clear-icon'));
-        this.control.after(clear);
-        return this.bindClearButton(clear);
     }
 
     syncClearButton() {
