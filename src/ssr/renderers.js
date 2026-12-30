@@ -1,4 +1,4 @@
-import { CHEVRON_SVG, CONTROL_RENDERERS } from './controls.js';
+import { CHEVRON_ATTRS, CHEVRON_SVG, CONTROL_RENDERERS } from './controls.js';
 import { bodyContent, escapeHtml, hostElement, wrapSlot } from './html.js';
 
 const CLOSE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" '
@@ -98,7 +98,7 @@ function renderTreeItem(attrs, options) {
     const slots = options.slots || {};
     const hasNodes = Boolean(slots.nodes);
     const chevron = hasNodes
-        ? hostElement('ltc-icon', { library: 'core', name: 'chevron-right' }, CHEVRON_SVG)
+        ? hostElement('ltc-icon', CHEVRON_ATTRS, CHEVRON_SVG)
         : '';
     const body = `<div data-slot="body">${chevron}${bodyContent(options)}</div>`;
     const nodes = hasNodes

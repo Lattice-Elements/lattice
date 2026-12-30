@@ -121,6 +121,60 @@ describe('SSR HTML generator (@lattice-elements/lattice/ssr)', () => {
         expect(fixture.querySelector('ltc-progress-bar').getAttribute('aria-valuenow')).toBe('45');
     });
 
+    it('renders an ltc-button with href as an adoptable link', async () => {
+        fixture = document.createElement('div');
+        fixture.innerHTML = render('ltc-button', {
+            attrs: { href: '/docs', target: '_blank', type: 'submit' },
+            text: 'Docs',
+        }) + render('ltc-button', {
+            attrs: { href: '/off', disabled: true },
+            text: 'Off',
+        });
+        const [link, disabledLink] = fixture.querySelectorAll('ltc-button > a');
+
+        document.body.append(fixture);
+        await flushBuild();
+
+        const [button, disabledButton] = fixture.querySelectorAll('ltc-button');
+        expect(button.presenter.control).toBe(link);
+        expect(button.querySelectorAll(':scope > a, :scope > button').length).toBe(1);
+        expect(link.getAttribute('href')).toBe('/docs');
+        expect(link.getAttribute('target')).toBe('_blank');
+        expect(link.hasAttribute('type')).toBe(false);
+        expect(disabledButton.presenter.control).toBe(disabledLink);
+        expect(disabledLink.hasAttribute('href')).toBe(false);
+        expect(disabledLink.getAttribute('aria-disabled')).toBe('true');
+
+        const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+        disabledLink.dispatchEvent(click);
+        expect(click.defaultPrevented).toBe(true);
+    });
+
+    it('renders one adoptable chevron for ltc-details and expandable ltc-tree-item', async () => {
+        fixture = document.createElement('div');
+        fixture.innerHTML = render('ltc-details', {
+            attrs: { summary: 'More' },
+            text: 'Body',
+        }) + render('ltc-tree', {
+            body: render('ltc-tree-item', {
+                text: 'Root',
+                slots: { nodes: render('ltc-tree-item', { text: 'Leaf' }) },
+            }),
+        });
+
+        document.body.append(fixture);
+        await flushBuild();
+        await flushBuild();
+
+        const summary = fixture.querySelector('ltc-details summary');
+        const root = fixture.querySelector('ltc-tree-item');
+        const rootBody = root.querySelector(':scope > [data-slot="body"]');
+        expect(summary.querySelectorAll(':scope > .ltc-chevron').length).toBe(1);
+        expect(rootBody.querySelectorAll(':scope > .ltc-chevron').length).toBe(1);
+        expect(root.presenter.state.expandIcons)
+            .toEqual([...rootBody.querySelectorAll(':scope > .ltc-chevron')]);
+    });
+
     it('renders unsupported Tier 3 tags without data-ssr so they fall back to :not(:defined)', () => {
         const html = render('ltc-dialog', {
             attrs: { label: 'Confirm' },

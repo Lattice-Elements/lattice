@@ -19,9 +19,20 @@ const BUTTON_FORWARDED = [
     'aria-controls', 'aria-describedby', 'aria-expanded', 'aria-haspopup',
 ];
 
+const LINK_FORWARDED = [
+    'href', 'target', 'rel', 'download', 'autofocus', 'aria-label',
+    'aria-controls', 'aria-describedby', 'aria-expanded', 'aria-haspopup',
+];
+
 const CHECKBOX_FORWARDED = ['name', 'value', 'checked', 'disabled', 'required'];
 const RADIO_FORWARDED = ['name', 'value', 'checked', 'disabled', 'required'];
 const RANGE_FORWARDED = ['name', 'value', 'min', 'max', 'step', 'disabled'];
+
+export const CHEVRON_ATTRS = {
+    class: 'ltc-chevron',
+    library: 'core',
+    name: 'chevron-right',
+};
 
 export const CHEVRON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" '
     + 'fill="currentColor" aria-hidden="true">'
@@ -52,21 +63,35 @@ function renderHelpText(slots) {
     return wrapSlot('div', 'help-text', slots['help-text']);
 }
 
-function renderButton(attrs, options) {
-    const slots = options.slots || {};
+function buttonControlAttrs(attrs) {
     const controlAttrs = {
         type: 'button',
         ...pickAttrs(attrs, BUTTON_FORWARDED),
     };
     if (attrs.loading) controlAttrs.disabled = true;
+    return ['button', controlAttrs];
+}
+
+function linkControlAttrs(attrs) {
+    const controlAttrs = pickAttrs(attrs, LINK_FORWARDED);
+    if (!attrs.loading && !attrs.disabled) return ['a', controlAttrs];
+    const inactiveAttrs = { href: undefined, role: 'link', 'aria-disabled': 'true' };
+    return ['a', { ...controlAttrs, ...inactiveAttrs }];
+}
+
+function renderButton(attrs, options) {
+    const slots = options.slots || {};
+    const [tag, controlAttrs] = attrs.href
+        ? linkControlAttrs(attrs)
+        : buttonControlAttrs(attrs);
     const prefix = wrapSlot('span', 'prefix', slots.prefix);
     const body = `<span data-slot="body">${bodyContent(options)}</span>`;
     const suffix = wrapSlot('span', 'suffix', slots.suffix);
     const caret = attrs.caret
         ? '<span class="ltc-caret" aria-hidden="true">▾</span>'
         : '';
-    const inner = `<button${renderAttrs(controlAttrs)}>`
-        + `${prefix}${body}${suffix}${caret}</button>`;
+    const inner = `<${tag}${renderAttrs(controlAttrs)}>`
+        + `${prefix}${body}${suffix}${caret}</${tag}>`;
     return hostElement('ltc-button', attrs, inner);
 }
 
@@ -132,7 +157,7 @@ function renderDetails(attrs, options) {
     const summaryContent = slots.summary ?? escapeHtml(attrs.summary ?? '');
     const chevron = hostElement(
         'ltc-icon',
-        { library: 'core', name: 'chevron-right' },
+        CHEVRON_ATTRS,
         CHEVRON_SVG
     );
     const detailsAttrs = pickAttrs(attrs, ['open', 'name']);
