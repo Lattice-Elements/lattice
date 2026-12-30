@@ -48,7 +48,7 @@ const button = document.createElement('ltc-button');
 assertType<Equal<typeof button, LatticeButton>>();
 button.text = 'Save';
 button.variant = 'outline';
-button.control.setCustomValidity('');
+assertType<Equal<typeof button.control, HTMLButtonElement | HTMLAnchorElement>>();
 button.focus({ preventScroll: true });
 // @ts-expect-error Unknown variants are rejected.
 button.variant = 'primary';
