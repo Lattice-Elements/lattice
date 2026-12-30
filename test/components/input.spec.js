@@ -425,6 +425,25 @@ describe('ltc-input', () => {
 
         expect(help.id).toBeTruthy();
         expect(controlOf(el).getAttribute('aria-describedby')).toBe(help.id);
+
+        el.remove();
+        document.body.append(el);
+        expect(controlOf(el).getAttribute('aria-describedby')).toBe(help.id);
+    });
+
+    it('links help-text present at custom-element upgrade', () => {
+        const tag = 'ltc-test-input-help-upgrade';
+        const el = document.createElement(tag);
+        el.innerHTML = '<span data-slot="help-text" id="upgrade-help">Details</span>';
+        document.body.append(el);
+        hosts.push(el);
+
+        const Component = class extends LatticeComponent.present(InputPresenter) {};
+        customElements.define(tag, Component);
+
+        const help = el.querySelector('[data-slot="help-text"]');
+        expect(help.id).toBe('upgrade-help');
+        expect(controlOf(el).getAttribute('aria-describedby')).toBe('upgrade-help');
     });
     it('rounds its box fully when pill is set', () => {
         const style = document.createElement('style');
