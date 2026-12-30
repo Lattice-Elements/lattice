@@ -288,10 +288,12 @@ describe('ltc-tabs closing and scroll controls', () => {
         expect(changes).toEqual([]);
     });
 
-    it('adds hidden scroll arrows unless no-scroll-controls is set', () => {
+    it('adds hidden scroll arrows on first hover unless no-scroll-controls is set', () => {
         mount();
         const buttons = () => [...tabs.querySelectorAll(':scope > [data-slot^="scroll-"]')];
 
+        expect(buttons()).toEqual([]);
+        tabs.dispatchEvent(new PointerEvent('pointerenter'));
         expect(buttons().map(button => button.dataset.slot)).toEqual(['scroll-start', 'scroll-end']);
         expect(buttons().every(button => button.ariaHidden === 'true')).toBeTrue();
 
@@ -302,8 +304,16 @@ describe('ltc-tabs closing and scroll controls', () => {
         expect(buttons().length).toBe(2);
     });
 
+    it('adds the scroll arrows when focus first enters the tabs', () => {
+        mount();
+        tabs.querySelector('.ltc-tab').focus();
+
+        expect(tabs.querySelectorAll(':scope > [data-slot^="scroll-"]').length).toBe(2);
+    });
+
     it('scrolls the tab bar while an arrow is hovered', async () => {
         mount('style="width: 60px"');
+        tabs.dispatchEvent(new PointerEvent('pointerenter'));
         const [start, end] = tabs.querySelectorAll(':scope > [data-slot^="scroll-"]');
         const hover = button => button.dispatchEvent(new PointerEvent('pointerenter'));
         const leave = button => button.dispatchEvent(new PointerEvent('pointerleave'));

@@ -128,7 +128,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         super.build();
         this.bindControl();
         if (this.control.parentNode !== this.body)
-            this.body.prepend(this.box, this.control);
+            this.body.prepend(this.control, this.box);
         this.host.toggleAttribute('checked', this.checked);
         this.updateCheckIcon();
     }

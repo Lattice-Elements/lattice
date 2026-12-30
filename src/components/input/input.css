@@ -77,6 +77,7 @@
     }
 
     &[label-position="start"] {
+        /* stylelint-disable-next-line declaration-property-value-disallowed-list -- label-position="start" is an opt-in two-column layout */
         display: grid;
         grid-template-columns:
             var(--ltc-input-label-width, max-content) minmax(0, 1fr);
@@ -185,12 +186,20 @@
             }
         }
 
-        > [data-slot="prefix"]:not(.ltc-button[variant="icon"]) {
+        > [data-slot="prefix"] {
             margin-inline-start: var(--ltc-input-spacing);
         }
 
-        > [data-slot="suffix"]:not(.ltc-button[variant="icon"]) {
+        > [data-slot="suffix"] {
             margin-inline-end: var(--ltc-input-spacing);
+        }
+
+        > .ltc-button[variant="icon"][data-slot="prefix"] {
+            margin-inline-start: 0;
+        }
+
+        > .ltc-button[variant="icon"][data-slot="suffix"] {
+            margin-inline-end: 0;
         }
 
         > .ltc-input-clear {
@@ -211,7 +220,7 @@
                 background-color: var(--ltc-color-neutral-700);
             }
 
-            &:has(> [data-slot="clear-icon"]) {
+            &[data-custom-icon] {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;

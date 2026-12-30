@@ -1,4 +1,5 @@
 .ltc-router {
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- views share one grid cell so transitions can overlap them without losing height */
     display: grid;
 
     > .ltc-view {

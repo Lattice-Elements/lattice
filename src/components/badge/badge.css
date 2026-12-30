@@ -67,7 +67,8 @@
     }
 }
 
-.ltc-button > :is(button, a) > [data-slot="body"] > .ltc-badge {
+.ltc-button > button > [data-slot="body"] > .ltc-badge,
+.ltc-button > a > [data-slot="body"] > .ltc-badge {
     position: absolute;
     top: 0;
     right: 0;

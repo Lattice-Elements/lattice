@@ -15,6 +15,10 @@ export function radiosIn(container) {
     return radios;
 }
 
+export function isButtonRadio(radio) {
+    return radio.getAttribute('variant') === 'button';
+}
+
 export function radioValue(radio) {
     return radio?.getAttribute('value') ?? null;
 }

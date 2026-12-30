@@ -36,6 +36,8 @@ export default class RadioPresenter extends ComponentPresenter.with(
         this.control = document.createElement('input');
         this.control.type = 'radio';
         this.state.label = document.createElement('label');
+        this.state.content = document.createElement('span');
+        this.state.content.dataset.slot = 'body';
         this.watch('disabled', () => { this.control.disabled = this.disabled; });
         this.watch('value', () => writeAttribute(this.control, 'value', this.value));
     }
@@ -57,15 +59,17 @@ export default class RadioPresenter extends ComponentPresenter.with(
     }
 
     attach(key, ...nodes) {
-        this.state.label.append(...nodes);
+        this.state.content.append(...nodes);
     }
 
     adopt() {
         const label = this.host.querySelector(':scope > label');
         const control = label?.querySelector(':scope > input[type="radio"]');
-        if (!label || !control) return false;
+        const content = label?.querySelector(':scope > [data-slot="body"]');
+        if (!control || !content) return false;
         this.adoptControl(control);
         this.state.label = label;
+        this.state.content = content;
         return true;
     }
 
@@ -74,6 +78,8 @@ export default class RadioPresenter extends ComponentPresenter.with(
         super.build();
         if (this.control.parentNode !== this.state.label)
             this.state.label.prepend(this.control);
+        if (this.state.content.parentNode !== this.state.label)
+            this.state.label.append(this.state.content);
         if (this.state.label.parentNode !== this.host)
             this.appendToHost(this.state.label);
     }

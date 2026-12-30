@@ -12,7 +12,7 @@ import {
 } from '../../mixins/properties.js';
 import surfaceStyles from '../button/buttonSurface.css';
 import GroupLabelPart from './GroupLabelPart.js';
-import { closestRadio, radiosIn, radioValue } from './radioItems.js';
+import { closestRadio, isButtonRadio, radiosIn, radioValue } from './radioItems.js';
 import styles from './radioGroup.css';
 
 let generatedNames = 0;
@@ -124,6 +124,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         this.updateLabel();
         this.syncDisabled();
         this.syncRadios();
+        this.syncButtonLayout();
         this.syncChecked();
         this.state.defaultValue = this.value;
     }
@@ -182,6 +183,10 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
             radio.form = this.host.getAttribute('form');
         }
         if (this.state.customValidity) this.syncCustomValidity();
+    }
+
+    syncButtonLayout() {
+        this.body.toggleAttribute('data-buttons', this.radios.some(isButtonRadio));
     }
 
     syncChecked() {

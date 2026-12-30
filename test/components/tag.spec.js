@@ -85,6 +85,16 @@ describe('ltc-tag', () => {
         expect(tag.text).toBe('Changed');
     });
 
+    function startInset(tag, child) {
+        const border = parseFloat(getComputedStyle(tag).borderInlineStartWidth);
+        return child.getBoundingClientRect().left - tag.getBoundingClientRect().left - border;
+    }
+
+    function endInset(tag, child) {
+        const border = parseFloat(getComputedStyle(tag).borderInlineEndWidth);
+        return tag.getBoundingClientRect().right - child.getBoundingClientRect().right - border;
+    }
+
     it('halves its spacing beside icons at every size', () => {
         for (const size of ['small', 'medium', 'large']) {
             const plain = mount(`<ltc-tag size="${size}">Keyword</ltc-tag>`);
@@ -97,13 +107,16 @@ describe('ltc-tag', () => {
                 Keyword
                 <ltc-button data-slot="suffix" variant="icon"></ltc-button>
             </ltc-tag>`);
-            expect(getComputedStyle(both).paddingInline).toBe(iconSpacing);
+            const prefix = both.querySelector('[data-slot="prefix"]');
+            const suffix = both.querySelector('[data-slot="suffix"]');
+            expect(`${startInset(both, prefix)}px`).toBe(iconSpacing);
+            expect(`${endInset(both, suffix)}px`).toBe(iconSpacing);
             expect(getComputedStyle(both).columnGap).toBe(iconSpacing);
             container.remove();
 
             const removable = mount(`<ltc-tag size="${size}" removable>Keyword</ltc-tag>`);
-            expect(getComputedStyle(removable).paddingInline)
-                .toBe(`${spacing} ${iconSpacing}`);
+            expect(`${endInset(removable, removeButton(removable))}px`).toBe(iconSpacing);
+            expect(getComputedStyle(removable).paddingInlineStart).toBe(spacing);
             container.remove();
         }
     });

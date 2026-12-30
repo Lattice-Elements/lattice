@@ -1,5 +1,6 @@
 import '../../src/all.js';
 import colorStyles from '../../src/theme/colors.css';
+import themeRoleStyles from '../../src/theme/theme-roles.css';
 import geometryStyles from '../../src/theme/geometry.css';
 
 function press(target, key) {
@@ -426,6 +427,23 @@ describe('ltc-select', () => {
             expect(select.querySelector('ltc-menu')).not.toBeNull();
             expect(displayText(select)).toBe('Frame / Silver');
             expect(select.querySelector('[value="silver"]').checked).toBeTrue();
+        });
+
+        it('highlights the submenu item that holds the chosen item', () => {
+            const style = document.createElement('style');
+            style.textContent = `${colorStyles}\n${themeRoleStyles}`;
+            document.head.append(style);
+            const select = mount('value="silver"', nestedChoices());
+            select.parentElement.className = 'ltc-theme-light';
+            const [frame, none] = select.querySelectorAll('ltc-menu > ltc-menu-item');
+            const background = item => getComputedStyle(item).backgroundColor;
+            const highlighted = background(frame);
+
+            expect(highlighted).not.toBe(background(none));
+            select.value = 'none';
+            expect(background(none)).toBe(highlighted);
+            expect(background(frame)).not.toBe(highlighted);
+            style.remove();
         });
 
         it('selects an item from a submenu and closes', () => {

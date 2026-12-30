@@ -1,6 +1,7 @@
 .ltc-button {
     position: relative;
     display: inline-flex;
+    vertical-align: middle;
     width: auto;
     cursor: pointer;
 
@@ -10,14 +11,17 @@
 
     /* COLOR */
     &[color="default"], &:not([color]) {
-        > :is(button, a):hover:not(:disabled, [aria-disabled="true"]),
-        > :is(button, a)[aria-expanded="true"] {
+        > button:hover:not(:disabled):not([aria-disabled="true"]),
+        > a:hover:not(:disabled):not([aria-disabled="true"]),
+        > button[aria-expanded="true"],
+        > a[aria-expanded="true"] {
             --ltc-button-border-hover-color: var(--ltc-color-primary-300);
             --ltc-button-icon-hover-color: var(--ltc-color-primary-600);
             --ltc-button-font-color: var(--ltc-color-primary-700);
         }
 
-        > :is(button, a):active:not(:disabled, [aria-disabled="true"]) {
+        > button:active:not(:disabled):not([aria-disabled="true"]),
+        > a:active:not(:disabled):not([aria-disabled="true"]) {
             --ltc-button-background-color: var(--ltc-color-primary-100);
             --ltc-button-border-color: var(--ltc-color-primary-400);
         }
@@ -53,65 +57,77 @@
     }
 
     /* VARIANT */
-    &[variant="solid"] > :is(button, a),
-    &:not([variant]) > :is(button, a),
-    &[variant="outline"]:is([color="default"], :not([color])) > :is(button, a) {
-        &:hover:not(:disabled, [aria-disabled="true"]),
+    &[variant="solid"] > button,
+    &[variant="solid"] > a,
+    &:not([variant]) > button,
+    &:not([variant]) > a,
+    &[variant="outline"][color="default"] > button,
+    &[variant="outline"][color="default"] > a,
+    &[variant="outline"]:not([color]) > button,
+    &[variant="outline"]:not([color]) > a {
+        &:hover:not(:disabled):not([aria-disabled="true"]),
         &[aria-expanded="true"] {
             background-color: var(--ltc-button-hover-color);
             border-color: var(--ltc-button-border-hover-color, var(--ltc-button-hover-color));
         }
 
-        &:active:not(:disabled, [aria-disabled="true"]) {
+        &:active:not(:disabled):not([aria-disabled="true"]) {
             background-color: var(--ltc-button-background-color);
             border-color: var(--ltc-button-border-color);
         }
     }
 
-    &[variant="outline"] > :is(button, a) {
+    &[variant="outline"] > button,
+    &[variant="outline"] > a {
         background-color: transparent;
         border: 1px solid;
         border-color: var(--ltc-button-background-color);
         color: var(--ltc-button-background-color);
 
-        &:hover:not(:disabled, [aria-disabled="true"]),
+        &:hover:not(:disabled):not([aria-disabled="true"]),
         &[aria-expanded="true"] {
             color: var(--ltc-button-font-color);
             background-color: var(--ltc-button-background-color);
         }
 
-        &:active:not(:disabled, [aria-disabled="true"]) {
+        &:active:not(:disabled):not([aria-disabled="true"]) {
             background-color: var(--ltc-button-background-color);
             border-color: var(--ltc-button-border-color);
         }
     }
 
-    &[variant="outline"]:is([color="default"], :not([color])) > :is(button, a) {
+    &[variant="outline"][color="default"] > button,
+    &[variant="outline"][color="default"] > a,
+    &[variant="outline"]:not([color]) > button,
+    &[variant="outline"]:not([color]) > a {
         border-color: var(--ltc-button-border-color);
         color: var(--ltc-button-font-color);
     }
 
-    &[variant="text"]:is([color="default"], :not([color])) {
+    &[variant="text"][color="default"],
+    &[variant="text"]:not([color]) {
         --ltc-button-text-color: var(--ltc-color-primary-600);
         --ltc-button-hover-color: var(--ltc-color-primary-500);
     }
 
-    &[variant="text"] > :is(button, a) {
+    &[variant="text"] > button,
+    &[variant="text"] > a {
         background-color: transparent;
         border: 1px solid transparent;
         color: var(--ltc-button-text-color, var(--ltc-button-background-color));
 
-        &:hover:not(:disabled, [aria-disabled="true"]),
+        &:hover:not(:disabled):not([aria-disabled="true"]),
         &[aria-expanded="true"] {
             color: var(--ltc-button-hover-color);
         }
 
-        &:active:not(:disabled, [aria-disabled="true"]) {
+        &:active:not(:disabled):not([aria-disabled="true"]) {
             filter: brightness(1.5);
         }
     }
 
-    &[variant="icon"] > :is(button, a) {
+    &[variant="icon"] > button,
+    &[variant="icon"] > a {
         display: flex;
         align-items: center;
         min-height: 0;
@@ -128,11 +144,11 @@
             pointer-events: none;
         }
 
-        &:hover:not(:disabled, [aria-disabled="true"]) {
+        &:hover:not(:disabled):not([aria-disabled="true"]) {
             color: var(--ltc-button-icon-hover-color, var(--ltc-button-hover-color));
         }
 
-        &:active:not(:disabled, [aria-disabled="true"]) {
+        &:active:not(:disabled):not([aria-disabled="true"]) {
             filter: brightness(1.5);
         }
     }
@@ -141,20 +157,24 @@
     &[loading] {
         cursor: wait;
 
-        > :is(button, a) > [data-slot="body"] {
+        > button > [data-slot="body"],
+        > a > [data-slot="body"] {
             display: inline-flex;
             align-items: center;
             gap: inherit;
             opacity: 0;
         }
 
-        > :is(button, a):is(:disabled, [aria-disabled="true"]) {
+        > button:disabled,
+        > button[aria-disabled="true"],
+        > a[aria-disabled="true"] {
             cursor: inherit;
         }
     }
 
     /* CONTROL */
-    > :is(button, a) {
+    > button,
+    > a {
         cursor: inherit;
         text-decoration: none;
 
@@ -164,7 +184,8 @@
             outline-offset: var(--ltc-focus-ring-offset, 1px);
         }
 
-        &:is(:disabled, [aria-disabled="true"]) {
+        &:disabled,
+        &[aria-disabled="true"] {
             opacity: 0.5;
             cursor: not-allowed;
         }

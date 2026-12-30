@@ -67,6 +67,7 @@
     }
 
     &[label-position="start"] {
+        /* stylelint-disable-next-line declaration-property-value-disallowed-list -- label-position="start" is an opt-in two-column layout */
         display: grid;
         grid-template-columns:
             var(--ltc-textarea-label-width, max-content) minmax(0, 1fr);

@@ -22,7 +22,8 @@
         --ltc-tree-font-size: var(--ltc-font-size-large);
     }
 
-    > :is([data-slot="expand-icon"], [data-slot="collapse-icon"]) {
+    > [data-slot="expand-icon"],
+    > [data-slot="collapse-icon"] {
         display: none;
     }
 }

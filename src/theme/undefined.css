@@ -39,6 +39,7 @@
     }
 
     ltc-router:not(:defined):not([data-ssr]):not([hidden]) {
+        /* stylelint-disable-next-line declaration-property-value-disallowed-list -- matches the upgraded router layout */
         display: grid;
     }
 
@@ -241,9 +242,9 @@
 
     ltc-radio-group:not(:defined):not([data-ssr]):not([hidden]) {
         display: flex;
-        flex-direction: column;
+        flex-wrap: wrap;
         align-items: flex-start;
-        gap: var(--ltc-spacing-2x-small);
+        row-gap: var(--ltc-spacing-2x-small);
 
         &[size="small"] {
             --ltc-radio-font-size: var(--ltc-font-size-small);
@@ -259,9 +260,8 @@
             --ltc-button-spacing: var(--ltc-spacing-large);
         }
 
-        &:has(> ltc-radio[variant="button"]) {
-            flex-direction: row;
-            gap: 0;
+        > ltc-radio:not([variant="button"]) {
+            flex-basis: 100%;
         }
     }
 
@@ -375,6 +375,7 @@
     }
 
     ltc-split-panel:not(:defined):not([data-ssr]):not([hidden]) {
+        /* stylelint-disable-next-line declaration-property-value-disallowed-list -- matches the upgraded split panel layout */
         display: grid;
         grid-template-columns:
             minmax(0, 1fr) var(--ltc-split-panel-divider-width, 4px) minmax(0, 1fr);

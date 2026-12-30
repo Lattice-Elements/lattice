@@ -2,6 +2,17 @@ import { hasItems } from '../../core/provision.js';
 import { closestMenuItem, isMenuItem, menuItemsOf } from '../menu/menuItems.js';
 import SelectMode from './SelectMode.js';
 
+function parentMenuItem(item) {
+    return closestMenuItem(item.parentElement);
+}
+
+function menuItemAncestors(item) {
+    const ancestors = [];
+    for (let parent = parentMenuItem(item); parent; parent = parentMenuItem(parent))
+        ancestors.push(parent);
+    return ancestors;
+}
+
 function isLeaf(item) {
     return !item.hasSubmenu && !item.querySelector('ltc-menu-item');
 }
@@ -61,6 +72,14 @@ export default class MenuMode extends SelectMode {
         this.createSubmenusHolding(values);
         for (const item of this.choices)
             item.checked = values.includes(item.value ?? '');
+        this.markCheckedPaths();
+    }
+
+    markCheckedPaths() {
+        const checked = this.choices.filter(choice => choice.checked);
+        const holding = new Set(checked.flatMap(menuItemAncestors));
+        for (const item of this.list.querySelectorAll('ltc-menu-item'))
+            item.toggleAttribute('data-holds-checked', holding.has(item));
     }
 
     labelOf(item) {

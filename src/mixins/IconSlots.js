@@ -27,6 +27,12 @@ const IconSlots = {
         return this.slottedIcon(key).length > 0;
     },
 
+    placeSlottedIcon(container, key) {
+        const icons = this.slottedIcon(key);
+        container.append(...icons);
+        container.toggleAttribute('data-custom-icon', icons.length > 0);
+    },
+
     adoptExpandIcons(container) {
         const icons = [...container.querySelectorAll(EXPAND_ICON_SELECTOR)];
         return icons.length ? icons : null;

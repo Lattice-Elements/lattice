@@ -34,7 +34,7 @@
         border: 0;
     }
 
-    &:has(> [data-slot="body"] > .ltc-radio[variant="button"]) > [data-slot="body"] {
+    > [data-slot="body"][data-buttons] {
         flex-direction: row;
         gap: 0;
     }

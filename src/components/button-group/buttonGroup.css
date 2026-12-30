@@ -3,11 +3,12 @@
     flex-wrap: nowrap;
 
     > .ltc-button,
+    /* stylelint-disable-next-line selector-max-universal -- buttons may sit inside a wrapper such as a tooltip; the universal part is not the subject */
     > * > .ltc-button {
         position: relative;
 
         &:hover,
-        &:has(> :is(button, a):focus-visible) {
+        &:focus-within {
             z-index: 1;
         }
     }
@@ -16,7 +17,8 @@
     > :not(:first-child) > .ltc-button {
         margin-inline-start: -1px;
 
-        > :is(button, a) {
+        > button,
+        > a {
             border-start-start-radius: 0;
             border-end-start-radius: 0;
         }
@@ -24,7 +26,8 @@
 
     > .ltc-button:not(:last-child),
     > :not(:last-child) > .ltc-button {
-        > :is(button, a) {
+        > button,
+        > a {
             border-start-end-radius: 0;
             border-end-end-radius: 0;
         }

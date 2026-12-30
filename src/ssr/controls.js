@@ -153,7 +153,7 @@ function renderCheckbox(attrs, options) {
         ...pickAttrs(attrs, CHECKBOX_FORWARDED),
     };
     const box = '<span class="ltc-checkbox-box"></span>';
-    const label = `<label data-slot="body">${box}<input${renderAttrs(controlAttrs)}>`
+    const label = `<label data-slot="body"><input${renderAttrs(controlAttrs)}>${box}`
         + `${bodyContent(options)}</label>`;
     return hostElement('ltc-checkbox', attrs, `${label}${renderHelpText(slots)}`);
 }
@@ -208,8 +208,9 @@ function renderRadio(attrs, options) {
     };
     const prefix = wrapSlot('span', 'prefix', slots.prefix);
     const suffix = wrapSlot('span', 'suffix', slots.suffix);
-    const label = `<label><input${renderAttrs(controlAttrs)}>`
-        + `${prefix}${bodyContent(options)}${suffix}</label>`;
+    const body = `${prefix}${bodyContent(options)}${suffix}`;
+    const content = `<span data-slot="body">${body}</span>`;
+    const label = `<label><input${renderAttrs(controlAttrs)}>${content}</label>`;
     return hostElement('ltc-radio', attrs, label);
 }
 

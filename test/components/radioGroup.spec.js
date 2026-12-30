@@ -1,4 +1,6 @@
 import '../../src/all.js';
+import colorStyles from '../../src/theme/colors.css';
+import themeRoleStyles from '../../src/theme/theme-roles.css';
 
 describe('ltc-radio-group', () => {
     let container;
@@ -220,6 +222,42 @@ describe('ltc-radio-group', () => {
         expect(group.querySelectorAll('fieldset').length).toBe(1);
         expect(group.querySelectorAll('input').length).toBe(3);
         expect(input('small').checked).toBeTrue();
+    });
+
+    it('lays button radios out in a row', () => {
+        mount('', `
+            <ltc-radio variant="button" value="small">Small</ltc-radio>
+            <ltc-radio variant="button" value="medium">Medium</ltc-radio>`);
+        const [first, second] = group.querySelectorAll('ltc-radio');
+
+        expect(second.getBoundingClientRect().top).toBe(first.getBoundingClientRect().top);
+        expect(second.getBoundingClientRect().left).toBeGreaterThan(first.getBoundingClientRect().left);
+    });
+
+    it('stacks plain radios', () => {
+        mount();
+        const [first, second] = group.querySelectorAll('ltc-radio');
+
+        expect(second.getBoundingClientRect().top).toBeGreaterThan(first.getBoundingClientRect().top);
+    });
+
+    it('draws the checked button radio with its own surface color', () => {
+        const style = document.createElement('style');
+        style.textContent = `${colorStyles}\n${themeRoleStyles}`;
+        document.head.append(style);
+        mount('value="medium"', `
+            <ltc-radio variant="button" value="small">Small</ltc-radio>
+            <ltc-radio variant="button" value="medium">Medium</ltc-radio>`);
+        container.className = 'ltc-theme-light';
+        const surface = value => radio(value).querySelector('label > [data-slot="body"]');
+        const background = value => getComputedStyle(surface(value)).backgroundColor;
+        const checkedBackground = background('medium');
+
+        expect(checkedBackground).not.toBe(background('small'));
+        radio('small').click();
+        expect(background('small')).toBe(checkedBackground);
+        expect(background('medium')).not.toBe(checkedBackground);
+        style.remove();
     });
 });
 

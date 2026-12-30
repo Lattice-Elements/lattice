@@ -51,6 +51,7 @@
     }
 
     &[label-position="start"] {
+        /* stylelint-disable-next-line declaration-property-value-disallowed-list -- label-position="start" is an opt-in two-column layout */
         display: grid;
         grid-template-columns:
             var(--ltc-range-label-width, max-content) minmax(0, 1fr);
@@ -179,7 +180,8 @@
                 outline-offset: var(--ltc-focus-ring-offset);
             }
 
-            &:is(:focus-visible, :active) ~ output {
+            &:focus-visible ~ output,
+            &:active ~ output {
                 opacity: 1;
             }
         }

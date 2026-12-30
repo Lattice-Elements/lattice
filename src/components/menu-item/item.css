@@ -69,7 +69,7 @@
         cursor: not-allowed;
     }
 
-    &:hover:not([disabled], :focus-visible) {
+    &:hover:not([disabled]):not(:focus-visible) {
         background-color: var(--ltc-color-neutral-100);
         color: var(--ltc-color-neutral-1000);
     }

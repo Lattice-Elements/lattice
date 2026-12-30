@@ -335,7 +335,7 @@ describe('ltc-button', () => {
         style.remove();
     });
 
-    it('keeps buttons with prefix and suffix icons on the text baseline', async () => {
+    it('keeps buttons with prefix and suffix icons aligned in a row', async () => {
         const style = document.createElement('style');
         style.textContent = `${geometryStyles}\n${typographyStyles}`;
         document.head.append(style);

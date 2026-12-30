@@ -92,7 +92,8 @@
     "build": "node tasks/build.js",
     "prepare": "npm run build",
     "build:docs": "node tasks/docs/build.js",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "eslint . --max-warnings 0 && npm run lint:css",
+    "lint:css": "stylelint \"src/**/*.css\" --max-warnings 0",
     "test": "node tasks/test.js",
     "test:unit": "node tasks/test.js",
     "test:firefox": "node tasks/test.js --browser firefox",
@@ -109,6 +110,7 @@
     "bench:compare": "node tasks/bench-compare.js",
     "bench:install": "npm ci --prefix bench",
     "bench:capacity": "node tasks/capacity.js",
+    "bench:css": "node tasks/css-cost.js",
     "bench:reproduce": "npm run bench:install && node tasks/capacity.js --ignore-history",
     "bench:capacity:summary": "node tasks/capacity-summary.js",
     "bench:capacity:publish": "npm run bench:capacity:summary && node tasks/capacity-publish.js",
@@ -133,6 +135,7 @@
     "js-yaml": "^5.4.2",
     "lucide-static": "^1.96.0",
     "playwright": "^1.63.0",
+    "stylelint": "^18.3.0",
     "typescript": "^7.1.2"
   },
   "dependencies": {

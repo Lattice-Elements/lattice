@@ -20,6 +20,10 @@ function typeahead(menu, event) {
     menu.focusMatchingItem(event.key);
 }
 
+function hasPrefix(item) {
+    return item.querySelector(':scope > [data-slot="prefix"]') !== null;
+}
+
 export default class MenuPresenter extends ComponentPresenter.with(RovingFocus) {
     static marker = 'ltc-menu';
     static styles = styles;
@@ -52,7 +56,12 @@ export default class MenuPresenter extends ComponentPresenter.with(RovingFocus) 
         if (this.state.built) return;
         super.build();
         this.host.setAttribute('role', 'menu');
+        this.syncPrefixAlignment();
         this.setCurrentItem(this.items[0]);
+    }
+
+    syncPrefixAlignment() {
+        this.host.toggleAttribute('data-prefixed', this.items.some(hasPrefix));
     }
 
     provision(provision) {
@@ -61,7 +70,9 @@ export default class MenuPresenter extends ComponentPresenter.with(RovingFocus) 
         this.host.replaceChildren(
             ...provisionNodes(document, provision, 'ltc-menu-item', nest)
         );
-        if (this.built) this.setCurrentItem(this.items[0]);
+        if (!this.built) return;
+        this.syncPrefixAlignment();
+        this.setCurrentItem(this.items[0]);
     }
 
     focusMatchingItem(key) {

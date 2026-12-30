@@ -1,6 +1,6 @@
 .ltc-button,
 .ltc-radio-group,
-.ltc-radio:not(:where(.ltc-radio-group *)) {
+.ltc-radio {
     &[size="small"] {
         --ltc-button-height: 1.875rem;
         --ltc-button-font-size: var(--ltc-font-size-x-small);
@@ -26,7 +26,16 @@
     }
 }
 
-.ltc-button:is([color="default"], :not([color])),
+.ltc-radio-group .ltc-radio {
+    --ltc-button-height: inherit;
+    --ltc-button-font-size: inherit;
+    --ltc-button-gap: inherit;
+    --ltc-button-spacing: inherit;
+    --ltc-button-radius: inherit;
+}
+
+.ltc-button[color="default"],
+.ltc-button:not([color]),
 .ltc-radio[variant="button"] {
     --ltc-button-border-color: var(--ltc-color-neutral-400);
     --ltc-button-background-color: var(--ltc-color-neutral-0);
@@ -35,23 +44,27 @@
 }
 
 .ltc-button[color="primary"],
-.ltc-radio[variant="button"]:has(> label > input:checked) {
+.ltc-radio[variant="button"] > label > input:checked + [data-slot="body"] {
     --ltc-button-border-color: var(--ltc-color-primary-600);
     --ltc-button-background-color: var(--ltc-color-primary-600);
     --ltc-button-hover-color: var(--ltc-color-primary-500);
     --ltc-button-font-color: var(--ltc-color-neutral-0);
 }
 
-.ltc-button:is([variant="solid"], :not([variant])) > :is(button, a),
-.ltc-radio[variant="button"] > label {
+.ltc-button[variant="solid"] > button,
+.ltc-button[variant="solid"] > a,
+.ltc-button:not([variant]) > button,
+.ltc-button:not([variant]) > a,
+.ltc-radio[variant="button"] > label > [data-slot="body"] {
     background-color: var(--ltc-button-background-color);
     color: var(--ltc-button-font-color);
     border: 1px solid;
     border-color: var(--ltc-button-border-color);
 }
 
-.ltc-button > :is(button, a),
-.ltc-radio[variant="button"] > label {
+.ltc-button > button,
+.ltc-button > a,
+.ltc-radio[variant="button"] > label > [data-slot="body"] {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -76,17 +89,12 @@
         flex: none;
     }
 
-    &:has(> [data-slot="prefix"]) {
-        padding-inline-start: var(--ltc-button-gap);
-
-        &::before {
-            content: '\200b';
-            inline-size: 0;
-            margin-inline-end: calc(-1 * var(--ltc-button-gap));
-        }
+    > [data-slot="prefix"] {
+        margin-inline-start: calc(var(--ltc-button-gap) - var(--ltc-button-spacing));
     }
 
-    &:has(> :is([data-slot="suffix"], .ltc-caret)) {
-        padding-inline-end: var(--ltc-button-gap);
+    > [data-slot="suffix"],
+    > .ltc-caret {
+        margin-inline-end: calc(var(--ltc-button-gap) - var(--ltc-button-spacing));
     }
 }

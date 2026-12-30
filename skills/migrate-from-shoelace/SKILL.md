@@ -123,7 +123,7 @@ Because `sl-*` and `ltc-*` do not collide, you can migrate incrementally or in o
 7. **`ltc-tree` DOM & API**:
    - `selection` → `selection-mode` / `selectionMode`; indentation token is `--ltc-tree-indent`.
    - `ltc-selection-change` emits `{ selection: string[], source }` (`item.selectionValue`), not DOM elements.
-   - Child items live inside `<div data-slot="nodes" role="group">`: `item.parentElement` is NOT the parent `ltc-tree-item` (use `item.parentTreeItem` and `item.childTreeItems`, which replaces `getChildrenItems()`), and `:has(> ltc-tree-item)` fails (use `:has(> [data-slot="nodes"] > ltc-tree-item)` or `[aria-expanded]`).
+   - Child items live inside `<div data-slot="nodes" role="group">`: `item.parentElement` is NOT the parent `ltc-tree-item` (use `item.parentTreeItem` and `item.childTreeItems`, which replaces `getChildrenItems()`), and `:has(> ltc-tree-item)` fails (use `[aria-expanded]`, which is also far cheaper than any `:has()`).
    - Non-tree children live inside `<div data-slot="body">` (use `item.text` and append badges into `:scope > [data-slot="body"]`).
 8. **Control & token gotchas**:
    - Use **`ltc-textarea.control`** (not `.input`).

@@ -11,6 +11,7 @@
     );
     --ltc-split-panel-start-track: var(--ltc-split-panel-primary-track);
     --ltc-split-panel-end-track: minmax(0, 1fr);
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- the panels and divider are grid tracks sized from the position */
     display: grid;
     grid-template-areas: "start divider end";
     grid-template-columns:
@@ -33,12 +34,14 @@
             var(--ltc-split-panel-end-track);
     }
 
+    /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- a hidden panel must collapse the tracks, and no later sibling can do it */
     &:has(> [data-slot="end"][hidden]) {
         --ltc-split-panel-divider: 0px;
         --ltc-split-panel-start-track: minmax(0, 1fr);
         --ltc-split-panel-end-track: 0px;
     }
 
+    /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- a hidden panel must collapse the tracks, and no later sibling can do it */
     &:has(> [data-slot="start"][hidden]) {
         --ltc-split-panel-divider: 0px;
         --ltc-split-panel-start-track: 0px;
@@ -102,6 +105,7 @@
         }
     }
 
+    /* stylelint-disable-next-line selector-pseudo-class-disallowed-list -- the divider hides with either panel, including the end panel after it */
     &:has(> [data-slot][hidden]) > [role="separator"] {
         display: none;
     }

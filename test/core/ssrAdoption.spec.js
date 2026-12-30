@@ -249,8 +249,8 @@ describe('SSR DOM adoption (data-ssr)', () => {
             fixture = mount(`
                 <ltc-checkbox class="ltc-checkbox" data-ssr>
                     <label data-slot="body">
-                        <span class="ltc-checkbox-box"></span>
                         <input type="checkbox" checked>
+                        <span class="ltc-checkbox-box"></span>
                         Remember me
                     </label>
                 </ltc-checkbox>
@@ -318,10 +318,10 @@ describe('SSR DOM adoption (data-ssr)', () => {
                     <div data-slot="label" id="plan-label">Plan</div>
                     <fieldset data-slot="body" role="presentation">
                         <ltc-radio class="ltc-radio" value="free" data-ssr>
-                            <label><input type="radio" value="free">Free</label>
+                            <label><input type="radio" value="free"><span data-slot="body">Free</span></label>
                         </ltc-radio>
                         <ltc-radio class="ltc-radio" value="pro" data-ssr>
-                            <label><input type="radio" value="pro" checked>Pro</label>
+                            <label><input type="radio" value="pro" checked><span data-slot="body">Pro</span></label>
                         </ltc-radio>
                     </fieldset>
                 </ltc-radio-group>
@@ -333,6 +333,7 @@ describe('SSR DOM adoption (data-ssr)', () => {
 
             expect(group.querySelectorAll('fieldset').length).toBe(1);
             expect(radios[1].presenter.control).toBe(proInput);
+            expect(radios[1].querySelectorAll('[data-slot="body"]').length).toBe(1);
             expect(group.value).toBe('pro');
             expect(proInput.checked).toBe(true);
         });

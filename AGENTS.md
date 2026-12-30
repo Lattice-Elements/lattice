@@ -2,7 +2,7 @@
 
 Before completing a code-changing task:
 - Run `npm test` after the final edit. Do not introduce new failures; compare against the failures present before your change.
-- Run `npm run lint` after the final edit. It must exit cleanly with no warnings; do not add `eslint-disable` comments or relax rules to get there.
+- Run `npm run lint` after the final edit. It runs ESLint and Stylelint and must exit cleanly with no warnings; do not add `eslint-disable` comments or relax rules to get there. Stylelint disables are allowed only as `CSS-PERFORMANCE.md` describes.
 - After changing docs examples, component doc blocks, or docs tooling, also run `npm run build:docs` and `npm run test:docs`.
 - After changing a component's docs examples or CSS, run `npm run review:docs -- <slug>` and inspect every contact sheet in `build/docs-review/<slug>/`. Check that each example demonstrates its feature at 1920x1080, that controls stay reachable, and that the report's warnings are deliberate.
 - After changing exports, entry points, or the build, also run `npm run build`, `npm run validate:package`, `npm run test:types`, and `npm run test:package`.
@@ -132,7 +132,7 @@ Before completing a code-changing task:
 
 **8.1.** CSS is welcome when it materially improves layout, hierarchy, readability, or consistency. Avoid both speculative styling and overcorrecting toward an under-designed result.
 
-**8.2.** Scope every rule under the component class, `.ltc-<slug>`, which `LatticeComponent` adds on connect. Use nested CSS and `>` direct-child selectors throughout so nested components never inherit each other's internal styles. Target `[data-slot]` children, native controls, and attributes rather than adding bespoke classes. Styles are wrapped in `@layer lattice.components` automatically; a later `lattice.states` layer hides components that have the `hidden` attribute, so component `display` rules need no `[hidden]` override.
+**8.2.** Scope every rule under the component class, `.ltc-<slug>`, which `LatticeComponent` adds on connect. Use nested CSS and `>` direct-child selectors throughout so nested components never inherit each other's internal styles. Target `[data-slot]` children, native controls, and attributes rather than adding bespoke classes. Styles are wrapped in `@layer lattice.components` automatically; a later `lattice.states` layer hides components that have the `hidden` attribute, so component `display` rules need no `[hidden]` override. The build flattens nesting into plain selectors, so nesting costs nothing at runtime.
 
 **8.3.** Express variants and states with attribute selectors such as `&[size="small"]` and `&:not([size])`, setting component-scoped custom properties named `--ltc-<component>-*` that the base rules consume.
 
@@ -147,6 +147,8 @@ Before completing a code-changing task:
 **8.8.** Give spacing ownership to one layer. Prefer a parent container's `gap` or its children's external margins, not both, unless the combined spacing is deliberate.
 
 **8.9.** Verify edited CSS in a browser, for example through `npm run dev:docs`, as well as through the build. Browsers and esbuild may silently discard malformed declarations.
+
+**8.10.** Write plain CSS, for speed and readability. Follow `CSS-PERFORMANCE.md`, which lists the expensive and moderate patterns with their measured costs and their replacements. Do not use `:has()`, `:is()`, `:where()`, the `:nth-*()` family, or a selector list inside `:not()`. When state lives in a native control, put the control before the element it styles and use a sibling combinator; when the presenter knows the state, reflect it as an attribute.
 
 ## 9. Tests, Docs, and Benchmarks
 

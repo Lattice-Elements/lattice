@@ -111,9 +111,19 @@
                     display: none;
                 }
 
-                &:hover > [data-resize-handle]::after,
-                &:has(+ th:hover) > [data-resize-handle]::after {
+                &:hover > [data-resize-handle]::after {
                     background: var(--ltc-data-table-border-color);
+                }
+
+                & + th:hover::before {
+                    content: "";
+                    position: absolute;
+                    inset-block: 0;
+                    inset-inline-start: 0;
+                    z-index: 1;
+                    inline-size: 1px;
+                    background: var(--ltc-data-table-border-color);
+                    pointer-events: none;
                 }
 
                 > [data-resize-handle]:hover::after {

@@ -1,30 +1,25 @@
-.ltc-radio:not(:where(.ltc-radio-group *)) {
+.ltc-radio {
+    display: block;
+
     &[size="small"] {
         --ltc-radio-font-size: var(--ltc-font-size-small);
-    }
-
-    &[size="medium"], &:not([size]) {
-        --ltc-radio-font-size: var(--ltc-font-size-medium);
     }
 
     &[size="large"] {
         --ltc-radio-font-size: var(--ltc-font-size-large);
     }
-}
-
-.ltc-radio {
-    display: block;
 
     > label {
         display: inline-flex;
         align-items: center;
         gap: 0.5em;
-        font-size: var(--ltc-radio-font-size);
+        font-size: var(--ltc-radio-font-size, var(--ltc-font-size-medium));
         cursor: pointer;
         user-select: none;
     }
 
-    > label:has(> input:disabled) {
+    > label > input:disabled,
+    > label > input:disabled + [data-slot="body"] {
         opacity: 0.5;
         cursor: not-allowed;
     }
@@ -47,7 +42,7 @@
                 background-color var(--ltc-transition-fast);
         }
 
-        &:hover > input:not(:checked, :disabled) {
+        &:hover > input:not(:checked):not(:disabled) {
             border-color: var(--ltc-color-primary-500);
         }
 
@@ -71,34 +66,40 @@
 
         > label {
             position: relative;
+            flex: 1;
+        }
+
+        > label > [data-slot="body"] {
+            position: relative;
             transition:
                 background-color var(--ltc-transition-fast),
                 border-color var(--ltc-transition-fast),
                 color var(--ltc-transition-fast);
         }
 
-        &:not(:has(> label > input:checked, > label > input:disabled)) > label:hover {
+        > label:hover > input:not(:checked):not(:disabled) + [data-slot="body"] {
             --ltc-button-border-hover-color: var(--ltc-color-primary-300);
             --ltc-button-font-color: var(--ltc-color-primary-700);
         }
 
-        &:not(:has(> label > input:disabled)) > label:hover {
+        > label:hover > input:not(:disabled) + [data-slot="body"] {
             background-color: var(--ltc-button-hover-color);
             border-color: var(--ltc-button-border-hover-color, var(--ltc-button-hover-color));
         }
 
-        &:has(> label > input:focus-visible) > label {
+        > label > input:focus-visible + [data-slot="body"] {
             outline: var(--ltc-focus-ring-width, 2px) solid;
             outline-color: var(--ltc-focus-ring-color, Highlight);
             outline-offset: var(--ltc-focus-ring-offset, 1px);
         }
 
-        &:is(:hover, :has(> label > input:checked, > label > input:focus-visible)) {
-            position: relative;
+        > label:hover > [data-slot="body"],
+        > label > input:checked + [data-slot="body"],
+        > label > input:focus-visible + [data-slot="body"] {
             z-index: 1;
         }
 
-        &[pill] > label {
+        &[pill] > label > [data-slot="body"] {
             border-radius: var(--ltc-border-radius-pill);
         }
 
@@ -112,23 +113,27 @@
     }
 }
 
+.ltc-radio-group .ltc-radio {
+    --ltc-radio-font-size: inherit;
+}
+
 .ltc-radio[variant="button"] + .ltc-radio[variant="button"] {
     margin-inline-start: -1px;
 
-    > label {
+    > label > [data-slot="body"] {
         border-start-start-radius: 0;
         border-end-start-radius: 0;
     }
 }
 
-.ltc-radio[variant="button"]:has(+ .ltc-radio[variant="button"]) > label {
+.ltc-radio[variant="button"]:not(:last-child) > label > [data-slot="body"] {
     border-start-end-radius: 0;
     border-end-end-radius: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ltc-radio > label,
-    .ltc-radio > label > input {
+    .ltc-radio > label > input,
+    .ltc-radio > label > [data-slot="body"] {
         transition: none;
     }
 }

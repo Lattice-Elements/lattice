@@ -109,21 +109,24 @@
     }
 
     /* children */
-    &:has(> [data-slot="prefix"]) {
-        padding-inline-start: var(--ltc-tag-icon-spacing);
+    > [data-slot="prefix"] {
+        margin-inline-start: calc(var(--ltc-tag-icon-spacing) - var(--ltc-tag-spacing));
     }
 
-    &:has(> :is([data-slot="suffix"], [data-slot="remove"])) {
-        padding-inline-end: var(--ltc-tag-icon-spacing);
+    > [data-slot="suffix"],
+    > [data-slot="remove"] {
+        margin-inline-end: calc(var(--ltc-tag-icon-spacing) - var(--ltc-tag-spacing));
     }
 
-    > :is([data-slot="prefix"], [data-slot="suffix"]) {
+    > [data-slot="prefix"],
+    > [data-slot="suffix"] {
         flex: none;
         display: inline-flex;
         align-items: center;
     }
 
-    > img:is([data-slot="prefix"], [data-slot="suffix"]) {
+    > img[data-slot="prefix"],
+    > img[data-slot="suffix"] {
         block-size: 1.25em;
         inline-size: auto;
         border-radius: var(--ltc-border-radius-small);

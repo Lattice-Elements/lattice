@@ -6,7 +6,8 @@ const SOURCE_FILES = ['src/**/*.js', 'docs/_scripts/**/*.js'];
 const NODE_FILES = ['tasks/**/*.js', 'eslint.config.js'];
 const TEST_FILES = ['test/**/*.js', 'bench/**/*.js'];
 const BROWSER_DRIVER_FILES = [
-    'tasks/bench.js', 'tasks/browser.js', 'tasks/capacity.js', 'tasks/test.js',
+    'tasks/bench.js', 'tasks/browser.js', 'tasks/capacity.js', 'tasks/css-cost.js',
+    'tasks/test.js',
     'tasks/test-package.js', 'tasks/test-templates.js', 'tasks/test-types.js',
     'tasks/templates/**/*.js',
     'tasks/docs/test.js', 'tasks/docs/capacityChecks.js',

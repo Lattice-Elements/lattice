@@ -11,7 +11,9 @@
                 var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em) + 2em
         );
 
-        > :is(.ltc-chevron, [data-slot="expand-icon"], [data-slot="collapse-icon"]) {
+        > .ltc-chevron,
+        > [data-slot="expand-icon"],
+        > [data-slot="collapse-icon"] {
             position: absolute;
             inset-inline-start: calc(var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em));
             inset-block: 0;

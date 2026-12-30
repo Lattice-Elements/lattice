@@ -143,8 +143,8 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.state.mode = new Mode(this);
         this.state.popup.append(this.mode.list);
         super.build();
-        this.state.clear.append(...this.slottedIcon('clear-icon'));
-        this.trigger.append(...this.slottedIcon('expand-icon'));
+        this.placeSlottedIcon(this.state.clear, 'clear-icon');
+        this.placeSlottedIcon(this.trigger, 'expand-icon');
         this.localize(this.state.clear, 'clearEntry');
         this.state.popup.before(this.trigger, ...this.state.helpText);
         this.updateLabel();

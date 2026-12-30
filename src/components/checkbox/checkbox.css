@@ -24,12 +24,13 @@
 
     /* states */
     &:not([variant="switch"]) {
-        &:is([checked], [indeterminate], :has(> label > input:checked)) > label > .ltc-checkbox-box {
+        > label > input:checked + .ltc-checkbox-box,
+        > label > input:indeterminate + .ltc-checkbox-box {
             border-color: var(--ltc-color-primary-600);
             background-color: var(--ltc-color-primary-600);
         }
 
-        &:not(:defined):has(> label > input:checked) > label > .ltc-checkbox-box::after {
+        &:not(:defined) > label > input:checked + .ltc-checkbox-box::after {
             content: "";
             width: 0.35em;
             height: 0.65em;
@@ -39,7 +40,7 @@
             translate: 0 -0.08em;
         }
 
-        &:has(> label > input:focus-visible) > label > .ltc-checkbox-box {
+        > label > input:focus-visible + .ltc-checkbox-box {
             outline: var(--ltc-focus-ring);
             outline-offset: var(--ltc-focus-ring-offset);
         }
@@ -75,7 +76,7 @@
             }
         }
 
-        &:is([checked], :has(> label > input:checked)) > label > .ltc-checkbox-box {
+        > label > input:checked + .ltc-checkbox-box {
             border-color: var(--ltc-color-primary-600);
             background-color: var(--ltc-color-primary-600);
 
@@ -85,7 +86,7 @@
             }
         }
 
-        &:has(> label > input:focus-visible) > label > .ltc-checkbox-box::before {
+        > label > input:focus-visible + .ltc-checkbox-box::before {
             outline: var(--ltc-focus-ring);
             outline-offset: var(--ltc-focus-ring-offset);
         }

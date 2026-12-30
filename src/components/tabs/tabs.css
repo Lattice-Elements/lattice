@@ -7,6 +7,7 @@
     --ltc-tabs-scroll-button-background: var(--ltc-color-neutral-0);
 
     display: flex;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- scroll-state queries show the scroll arrows without script */
     container-type: scroll-state;
     scroll-behavior: smooth;
     scroll-padding-inline: var(--ltc-tabs-scroll-button-size);
@@ -20,7 +21,8 @@
         display: none;
         position: sticky;
         z-index: 1;
-        place-content: center;
+        align-items: center;
+        justify-content: center;
         flex: none;
         align-self: stretch;
         width: var(--ltc-tabs-scroll-button-size);
@@ -49,8 +51,9 @@
             scale: -1 1;
         }
 
+        /* stylelint-disable-next-line at-rule-disallowed-list -- shows the start arrow only while the tab bar can scroll back */
         @container scroll-state(scrollable: inline-start) {
-            display: grid;
+            display: flex;
         }
     }
 
@@ -59,8 +62,9 @@
         inset-inline-end: 0;
         margin-inline-start: calc(-1 * var(--ltc-tabs-scroll-button-size));
 
+        /* stylelint-disable-next-line at-rule-disallowed-list -- shows the end arrow only while the tab bar can scroll forward */
         @container scroll-state(scrollable: inline-end) {
-            display: grid;
+            display: flex;
         }
     }
 

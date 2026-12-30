@@ -13,7 +13,7 @@ export default class ClearButtonPart extends Part {
         clear.type = 'button';
         clear.className = 'ltc-input-clear';
         clear.tabIndex = -1;
-        clear.append(...presenter.slottedIcon('clear-icon'));
+        presenter.placeSlottedIcon(clear, 'clear-icon');
         return clear;
     }
 
