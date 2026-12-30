@@ -70,9 +70,7 @@
         display: grid;
         grid-template-columns:
             var(--ltc-input-label-width, max-content) minmax(0, 1fr);
-        grid-template-areas:
-            "label control"
-            ". help-text";
+        grid-template-areas: "label control";
         column-gap: var(--ltc-spacing-medium);
 
         > label {
@@ -210,7 +208,8 @@
     }
 
     > [data-slot="help-text"] {
-        grid-area: help-text;
+        grid-column: 2;
+        grid-row: 2;
         float: inline-start;
         inline-size: 100%;
         contain: inline-size;
