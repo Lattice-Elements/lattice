@@ -10,7 +10,7 @@ import reports from 'istanbul-reports';
 import jasmineCore from 'jasmine-core';
 import { BROWSER_NAMES, discover, getBrowserType, withBrowser } from './browser.js';
 import { runInDocker } from './docker.js';
-import { textAssetLoaders } from './esbuild.js';
+import { flatCssPlugin, textAssetLoaders } from './esbuild.js';
 import { createDeclarations } from './types/declarations.js';
 
 async function verifyModuleContracts(browser) {
@@ -30,6 +30,7 @@ async function verifyModuleContracts(browser) {
         metafile: true,
         target: 'es2022',
         loader: textAssetLoaders,
+        plugins: [flatCssPlugin],
     });
     const output = Object.values(selectiveBundle.metafile.outputs)[0];
     const componentInputs = Object.keys(output.inputs)

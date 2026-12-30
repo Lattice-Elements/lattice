@@ -1,6 +1,6 @@
 import { gzipSync } from 'node:zlib';
 import esbuild from 'esbuild';
-import { textAssetLoaders } from '../esbuild.js';
+import { flatCssPlugin, textAssetLoaders } from '../esbuild.js';
 import { escapeHtml } from './templates/html.js';
 
 const KILOBYTE = 1024;
@@ -41,7 +41,7 @@ async function bundleEntry(entryPoint, options = {}) {
         metafile: Boolean(options.metafile),
         target: ['es2022'],
         loader: textAssetLoaders,
-        plugins: options.plugins ?? [],
+        plugins: [flatCssPlugin, ...options.plugins ?? []],
     });
     return {
         ...measureBytes(result.outputFiles[0].contents),

@@ -28,7 +28,7 @@ import css from 'highlight.js/lib/languages/css';
 import json from 'highlight.js/lib/languages/json';
 
 import { build } from '../build.js';
-import { textAssetLoaders } from '../esbuild.js';
+import { flatCssPlugin, textAssetLoaders } from '../esbuild.js';
 import { copyStaticAssets } from './assets.js';
 import { renderBundleSizesHtml } from './bundleSizes.js';
 import { loadComponentPages } from './components.js';
@@ -275,6 +275,7 @@ async function bundleComponentsScript() {
         sourcemap: true,
         target: ['es2022'],
         loader: textAssetLoaders,
+        plugins: [flatCssPlugin],
     });
 }
 

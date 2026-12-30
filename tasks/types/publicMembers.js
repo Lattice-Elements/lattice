@@ -1,5 +1,5 @@
 import esbuild from 'esbuild';
-import { textAssetLoaders } from '../esbuild.js';
+import { flatCssPlugin, textAssetLoaders } from '../esbuild.js';
 
 const LIFECYCLE_CALLBACK_PATTERN = /Callback$/;
 const INTERNAL_MEMBERS = new Set(['constructor', 'presenter', 'on', 'build']);
@@ -14,6 +14,7 @@ export async function loadLattice() {
         format: 'esm',
         target: 'es2022',
         loader: textAssetLoaders,
+        plugins: [flatCssPlugin],
     });
     const source = Buffer.from(bundle.outputFiles[0].contents).toString('base64');
     globalThis.HTMLElement ??= HTMLElement;

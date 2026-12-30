@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import { discoverFiles } from './discover.js';
-import { textAssetLoaders } from './esbuild.js';
+import { flatCssPlugin, flatCssSupport, textAssetLoaders } from './esbuild.js';
 import { writeManifests } from './manifests.js';
 import { writeDeclarations } from './types/declarations.js';
 
@@ -29,7 +29,8 @@ async function buildIife({ minify, outdir, filename }) {
         sourcesContent: true,
         minify,
         target: ['es2022'],
-        loader: textAssetLoaders
+        loader: textAssetLoaders,
+        plugins: [flatCssPlugin]
     });
 }
 
@@ -46,7 +47,7 @@ async function buildEsm({ outdir }) {
         sourcesContent: true,
         target: ['es2022'],
         loader: textAssetLoaders,
-        plugins: [relativeJavaScriptPlugin]
+        plugins: [flatCssPlugin, relativeJavaScriptPlugin]
     });
 }
 
@@ -68,7 +69,11 @@ async function buildComponentStyles({ minify, outdir }) {
         `@layer lattice.components {\n${parts.join('\n')}\n}`,
         `@layer lattice.states {\n${hiddenRules}\n}`,
     ].join('\n');
-    const { code } = await esbuild.transform(source, { loader: 'css', minify });
+    const { code } = await esbuild.transform(source, {
+        loader: 'css',
+        supported: flatCssSupport,
+        minify
+    });
     const target = `${outdir}/css/components.css`;
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, code);
@@ -88,6 +93,7 @@ async function buildThemes({ minify, outdir }) {
         ],
         bundle: true,
         outdir: `${outdir}/css/theme`,
+        supported: flatCssSupport,
         minify
     });
 }

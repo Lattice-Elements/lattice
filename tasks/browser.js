@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { build } from 'esbuild';
 import { chromium, firefox, webkit } from 'playwright';
 import { discoverFiles } from './discover.js';
-import { textAssetLoaders } from './esbuild.js';
+import { flatCssPlugin, textAssetLoaders } from './esbuild.js';
 
 const RUNNER_HTML = '<!doctype html><html><head><title>Lattice runner</title>'
     + '</head><body><script src="/runner.js"></script></body></html>';
@@ -33,7 +33,7 @@ async function bundleRunner(source, plugins) {
         banner: { js: '"use strict";' },
         target: 'es2022',
         loader: textAssetLoaders,
-        plugins
+        plugins: [flatCssPlugin, ...plugins]
     });
     return bundle.outputFiles[0].text;
 }

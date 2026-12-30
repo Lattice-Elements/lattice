@@ -8,6 +8,8 @@ import { createDeclarations } from './types/declarations.js';
 const IMPORT_PATTERN = /(?:from\s*|import\s*(?:\(\s*)?)["']([^"']+)["']/g;
 const TEXT_ASSET_IMPORT_PATTERN = /from\s*["'][^"']+\.(?:css|html|svg)["']/;
 const INSTALL_SCRIPTS = ['preinstall', 'install', 'postinstall'];
+const NESTED_CSS_PATTERN = /&/;
+const NESTED_CSS_STRING_PATTERN = /\\n\s*&[[:.>\s]/;
 const THEMES = [
     'colors.css',
     'colors-light.css',
@@ -78,6 +80,21 @@ function validateModuleImports(path, source) {
     }
 }
 
+async function validateFlatStyles(modules) {
+    const stylesheets = [
+        'dist/css/components.css',
+        ...THEMES.map(theme => `dist/css/theme/${theme}`),
+    ];
+    for (const path of stylesheets) {
+        const css = await readFile(path, 'utf8');
+        assert(!NESTED_CSS_PATTERN.test(css), `${path} ships nested CSS`);
+    }
+    for (const path of modules) {
+        const source = await readFile(path, 'utf8');
+        assert(!NESTED_CSS_STRING_PATTERN.test(source), `${path} ships nested CSS`);
+    }
+}
+
 function validateSupplyChain(manifest) {
     assert.equal(
         manifest.publishConfig?.provenance,
@@ -117,6 +134,7 @@ export async function validatePackage() {
         assert(await exists(`dist/css/theme/${theme}`), `Missing theme: ${theme}`);
 
     assert(await exists('dist/css/components.css'), 'Missing dist/css/components.css');
+    await validateFlatStyles(await discover('dist/esm', '.js'));
 
     assert(!await exists('dist/css/index.css'), 'Obsolete dist/css/index.css exists');
     assert.deepEqual(
