@@ -10,6 +10,8 @@ import styles from './tree.css';
 
 const ITEM_SELECTOR = '.ltc-tree-item';
 const COLLAPSED_ITEM_SELECTOR = '.ltc-tree-item:not([expanded])';
+const ICON_TEMPLATE_SELECTOR = ':scope > [data-slot="expand-icon"], '
+    + ':scope > [data-slot="collapse-icon"]';
 
 export default class TreePresenter extends ComponentPresenter.with(
     RovingFocus,
@@ -42,6 +44,27 @@ export default class TreePresenter extends ComponentPresenter.with(
 
     get direction() {
         return this.host.matches(':dir(rtl)') ? 'rtl' : 'ltr';
+    }
+
+    get iconTemplates() {
+        this.state.iconTemplates ??= this.findIconTemplates();
+        return this.state.iconTemplates;
+    }
+
+    findIconTemplates() {
+        const templates = {};
+        for (const icon of this.host.querySelectorAll(ICON_TEMPLATE_SELECTOR))
+            templates[icon.dataset.slot] ??= icon;
+        return templates;
+    }
+
+    iconFor(key) {
+        const template = this.iconTemplates[key];
+        if (!template) return null;
+        const icon = template.cloneNode(true);
+        for (const element of [icon, ...icon.querySelectorAll('[id]')])
+            element.removeAttribute('id');
+        return icon;
     }
 
     canFocusItem(item) {

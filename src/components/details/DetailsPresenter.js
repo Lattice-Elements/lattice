@@ -1,11 +1,13 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
 import Chevron from '../../mixins/Chevron.js';
+import IconSlots, { EXPAND_ICON_SLOTS } from '../../mixins/IconSlots.js';
 import { Disabled, Name, Open, Summary } from '../../mixins/properties.js';
 import styles from './details.css';
 
 export default class DetailsPresenter extends ComponentPresenter.with(
     Chevron,
     Disabled,
+    IconSlots,
     Name,
     Open,
     Summary,
@@ -37,8 +39,8 @@ export default class DetailsPresenter extends ComponentPresenter.with(
     }
 
     attachChevron() {
-        this.state.chevron ||= this.createChevron();
-        this.state.summary.append(this.state.chevron);
+        const icons = this.iconsFor(EXPAND_ICON_SLOTS, this.createChevron);
+        this.state.summary.append(...icons);
     }
 
     get slots() {
@@ -47,11 +49,14 @@ export default class DetailsPresenter extends ComponentPresenter.with(
             summary: () => {
                 this.state.summary ||= this.host.ownerDocument.createElement('summary');
                 return this.state.summary;
-            }
+            },
+            'expand-icon': null,
+            'collapse-icon': null,
         };
     }
 
     attach(key, ...nodes) {
+        if (EXPAND_ICON_SLOTS.includes(key)) return this.attachIcon(key, nodes);
         if (!nodes.length) return;
         this.control.append(...nodes);
     }

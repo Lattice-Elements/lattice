@@ -26,6 +26,9 @@ import SelectPresenter from './SelectPresenter.js';
  * @slot prefix - Content displayed inside the select before its value.
  * @slot suffix - Content displayed inside the select after its value.
  * @slot help-text - Text that describes how to use the select.
+ * @slot expand-icon - An icon shown instead of the chevron. It turns over while the list
+ * is open.
+ * @slot clear-icon - An icon shown in the clear button instead of the default one.
  * @default-slot body - The choices: `ltc-option` or `ltc-menu-item` elements, with
  * `ltc-divider` between groups.
  *

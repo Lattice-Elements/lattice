@@ -228,4 +228,59 @@ describe('ltc-details', () => {
         expect(el.open).toBeTrue();
         expect(shown).not.toHaveBeenCalled();
     });
+
+    describe('icon slots', () => {
+        function summaryOf(el) {
+            return controlOf(el).querySelector(':scope > summary');
+        }
+
+        function shown(node) {
+            return getComputedStyle(node).display !== 'none';
+        }
+
+        it('swaps slotted expand and collapse icons for the chevron', () => {
+            const el = mount('ltc-details', `<span data-slot="summary">Title</span>
+                <ltc-icon data-slot="expand-icon" library="core" name="check"></ltc-icon>
+                <ltc-icon data-slot="collapse-icon" library="core" name="close"></ltc-icon>
+                Body`);
+            const expand = el.querySelector('[data-slot="expand-icon"]');
+            const collapse = el.querySelector('[data-slot="collapse-icon"]');
+
+            expect(expand.parentNode).toBe(summaryOf(el));
+            expect(collapse.parentNode).toBe(summaryOf(el));
+            expect(el.querySelector('.ltc-chevron')).toBeNull();
+            expect(el.querySelector('[data-slot="body"]').textContent.trim()).toBe('Body');
+            expect(shown(expand)).toBeTrue();
+            expect(shown(collapse)).toBeFalse();
+            el.open = true;
+            expect(shown(expand)).toBeFalse();
+            expect(shown(collapse)).toBeTrue();
+            expect(getComputedStyle(collapse).rotate).toBe('none');
+        });
+
+        it('keeps the chevron for the state without a slotted icon', () => {
+            const el = mount('ltc-details', `<span data-slot="summary">Title</span>
+                <ltc-icon data-slot="expand-icon" library="core" name="check"></ltc-icon>`);
+            const chevron = summaryOf(el).querySelector('.ltc-chevron');
+
+            expect(chevron.dataset.slot).toBe('collapse-icon');
+            expect(shown(chevron)).toBeFalse();
+            el.open = true;
+            expect(shown(chevron)).toBeTrue();
+            expect(shown(el.querySelector('ltc-icon[name="check"]'))).toBeFalse();
+        });
+
+        it('keeps one chevron without slotted icons and across reconnects', () => {
+            const el = mount('ltc-details', `<span data-slot="summary">Title</span>
+                <ltc-icon data-slot="collapse-icon" library="core" name="close"></ltc-icon>`);
+            el.remove();
+            document.body.append(el);
+
+            expect(summaryOf(el).querySelectorAll('.ltc-chevron').length).toBe(1);
+            expect(summaryOf(el).querySelectorAll('[name="close"]').length).toBe(1);
+            const plain = mount('ltc-details', 'Body');
+            expect(summaryOf(plain).querySelector('.ltc-chevron').hasAttribute('data-slot'))
+                .toBeFalse();
+        });
+    });
 });

@@ -11,7 +11,7 @@
                 var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em) + 2em
         );
 
-        > [name="chevron-right"] {
+        > :is(.ltc-chevron, [data-slot="expand-icon"], [data-slot="collapse-icon"]) {
             position: absolute;
             inset-inline-start: calc(var(--ltc-tree-depth, 0) * var(--ltc-tree-indent, 1.5em));
             inset-block: 0;
@@ -27,9 +27,21 @@
             > svg {
                 position: relative;
                 flex-shrink: 0;
-                transition: transform 0.2s ease-in-out;
             }
         }
+
+        > .ltc-chevron > svg {
+            transition: transform 0.2s ease-in-out;
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
+        }
+    }
+
+    &[expanded] > [data-slot="body"] > [data-slot="expand-icon"],
+    &:not([expanded]) > [data-slot="body"] > [data-slot="collapse-icon"] {
+        display: none;
     }
 
     &:not([expanded]) {
@@ -62,7 +74,7 @@
     }
 
     &[expanded] {
-        > [data-slot="body"] > .ltc-icon[name="chevron-right"] > svg {
+        > [data-slot="body"] > .ltc-chevron > svg {
             transform: rotate(90deg);
         }
     }

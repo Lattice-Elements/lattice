@@ -406,6 +406,27 @@ describe('ltc-input', () => {
             return el.querySelector('.ltc-input-clear');
         }
 
+        it('shows a slotted clear icon in the clear button', () => {
+            const el = document.createElement('ltc-input');
+            el.setAttribute('value', 'Bolt');
+            const icon = document.createElement('span');
+            icon.dataset.slot = 'clear-icon';
+            icon.textContent = 'x';
+            el.append(icon);
+            document.body.append(el);
+            hosts.push(el);
+
+            expect(icon.isConnected).toBeFalse();
+            el.clearable = true;
+            expect(icon.parentNode).toBe(clearOf(el));
+            expect(getComputedStyle(clearOf(el)).maskImage).toBe('none');
+            icon.click();
+            expect(el.value).toBe('');
+            el.remove();
+            document.body.append(el);
+            expect(el.querySelectorAll('[data-slot="clear-icon"]').length).toBe(1);
+        });
+
         it('creates no clear button unless clearable', () => {
             const el = mount({ value: 'Bolt' });
 

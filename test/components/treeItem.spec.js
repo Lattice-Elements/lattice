@@ -279,4 +279,80 @@ describe('ltc-tree-item', () => {
         expect(leaf.disabled).toBeTrue();
         expect(leaf.expanded).toBeTrue();
     });
+
+    describe('icon slots', () => {
+        function iconsOf(node) {
+            return [...node.querySelector(':scope > [data-slot="body"]').children]
+                .filter(child => child.matches('.ltc-chevron, [data-slot$="-icon"]'));
+        }
+
+        function shown(node) {
+            return getComputedStyle(node).display !== 'none';
+        }
+
+        it('swaps its own expand and collapse icons for the chevron', () => {
+            container.innerHTML = `<ltc-tree><ltc-tree-item>Parent
+                <span data-slot="expand-icon">+</span>
+                <span data-slot="collapse-icon">-</span>
+                <ltc-tree-item>Child</ltc-tree-item>
+            </ltc-tree-item></ltc-tree>`;
+            const parent = container.querySelector('ltc-tree-item');
+            const [expand, collapse] = iconsOf(parent);
+
+            expect(iconsOf(parent).length).toBe(2);
+            expect(expand.textContent).toBe('+');
+            expect(parent.text).toBe('Parent');
+            expect(shown(expand)).toBeTrue();
+            expect(shown(collapse)).toBeFalse();
+            expand.click();
+            expect(parent.expanded).toBeTrue();
+            expect(parent.selected).toBeFalse();
+            expect(shown(expand)).toBeFalse();
+            expect(shown(collapse)).toBeTrue();
+            collapse.click();
+            expect(parent.expanded).toBeFalse();
+        });
+
+        it('copies the tree icons into items that have none of their own', () => {
+            container.innerHTML = `<ltc-tree>
+                <span data-slot="expand-icon" id="tree-expand"><b id="tree-mark">+</b></span>
+                <span data-slot="collapse-icon">-</span>
+                <ltc-tree-item>First<ltc-tree-item>A</ltc-tree-item></ltc-tree-item>
+                <ltc-tree-item>Second
+                    <i data-slot="expand-icon">open</i>
+                    <ltc-tree-item>B</ltc-tree-item>
+                </ltc-tree-item>
+                <ltc-tree-item>Leaf</ltc-tree-item>
+            </ltc-tree>`;
+            const tree = container.querySelector('ltc-tree');
+            const [first, second, leaf] = tree.querySelectorAll(':scope > ltc-tree-item');
+
+            expect(shown(tree.querySelector(':scope > [data-slot="expand-icon"]'))).toBeFalse();
+            expect(iconsOf(first).map(icon => icon.textContent)).toEqual(['+', '-']);
+            expect(iconsOf(first)[0].hasAttribute('id')).toBeFalse();
+            expect(iconsOf(first)[0].querySelector('[id]')).toBeNull();
+            expect(iconsOf(second).map(icon => icon.textContent)).toEqual(['open', '-']);
+            expect(iconsOf(leaf)).toEqual([]);
+            expect(container.querySelectorAll('#tree-expand').length).toBe(1);
+        });
+
+        it('removes and restores its icons with its last child, without duplicates', () => {
+            container.innerHTML = `<ltc-tree><ltc-tree-item>Parent
+                <span data-slot="expand-icon">+</span>
+                <ltc-tree-item>Child</ltc-tree-item>
+            </ltc-tree-item></ltc-tree>`;
+            const parent = container.querySelector('ltc-tree-item');
+            const child = parent.querySelector('ltc-tree-item');
+
+            expect(iconsOf(parent).length).toBe(2);
+            child.remove();
+            expect(iconsOf(parent)).toEqual([]);
+            parent.append(child);
+            parent.remove();
+            container.querySelector('ltc-tree').append(parent);
+            expect(iconsOf(parent).length).toBe(2);
+            expect(iconsOf(parent)[1].matches('.ltc-chevron[data-slot="collapse-icon"]'))
+                .toBeTrue();
+        });
+    });
 });

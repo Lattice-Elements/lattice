@@ -16,6 +16,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @slot prefix - Content to display inside the input before the editable area.
  * @slot suffix - Content to display inside the input after the editable area.
  * @slot help-text - The input's help text.
+ * @slot clear-icon - An icon shown in the clear button instead of the default one.
  *
  * @prop {string|null} label - The input's label text.
  * @prop {string} [variant=standard] - The input's style variant.

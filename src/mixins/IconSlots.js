@@ -1,0 +1,35 @@
+import { writeAttribute } from '../core/shared.js';
+
+export const EXPAND_ICON_SLOTS = ['expand-icon', 'collapse-icon'];
+
+const NO_ICONS = [];
+
+const IconSlots = {
+    id: 'IconSlots',
+
+    attachIcon(key, nodes) {
+        if (!nodes.length) return;
+        for (const node of nodes) node.remove();
+        this.state.slottedIcons ??= {};
+        this.state.slottedIcons[key] = nodes;
+    },
+
+    slottedIcon(key) {
+        return this.state.slottedIcons?.[key] ?? NO_ICONS;
+    },
+
+    hasSlottedIcon(key) {
+        return this.slottedIcon(key).length > 0;
+    },
+
+    iconsFor(keys, createDefault) {
+        const icons = keys.flatMap(key => this.slottedIcon(key));
+        const missing = keys.filter(key => !this.hasSlottedIcon(key));
+        if (!missing.length) return icons;
+        const fallback = createDefault.call(this);
+        writeAttribute(fallback, 'data-slot', missing.length === 1 ? missing[0] : null);
+        return [...icons, fallback];
+    },
+};
+
+export default IconSlots;

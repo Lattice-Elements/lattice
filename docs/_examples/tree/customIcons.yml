@@ -1,0 +1,22 @@
+name: Custom Expand and Collapse Icons
+description: |-
+  Put icons in the tree's `expand-icon` and `collapse-icon` slots to replace the chevron
+  on every item with children. An item's own icon slots take precedence.
+source: |-
+  <ltc-tree>
+    <ltc-icon data-slot="expand-icon" name="square-plus"></ltc-icon>
+    <ltc-icon data-slot="collapse-icon" name="square-minus"></ltc-icon>
+    <ltc-tree-item expanded>Deciduous
+      <ltc-tree-item>Birch</ltc-tree-item>
+      <ltc-tree-item>Maple
+        <ltc-tree-item>Field maple</ltc-tree-item>
+        <ltc-tree-item>Red maple</ltc-tree-item>
+      </ltc-tree-item>
+    </ltc-tree-item>
+    <ltc-tree-item>Coniferous
+      <ltc-icon data-slot="expand-icon" name="folder"></ltc-icon>
+      <ltc-icon data-slot="collapse-icon" name="folder-open"></ltc-icon>
+      <ltc-tree-item>Cedar</ltc-tree-item>
+      <ltc-tree-item>Pine</ltc-tree-item>
+    </ltc-tree-item>
+  </ltc-tree>

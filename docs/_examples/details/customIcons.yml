@@ -1,0 +1,11 @@
+name: Custom Icons
+description: |-
+  Put icons in the `expand-icon` and `collapse-icon` slots to replace the chevron. The
+  details show the expand icon while closed and the collapse icon while open.
+source: |-
+  <ltc-details summary="Toggle me">
+    <ltc-icon data-slot="expand-icon" name="square-plus"></ltc-icon>
+    <ltc-icon data-slot="collapse-icon" name="square-minus"></ltc-icon>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+    incididunt ut labore et dolore magna aliqua.
+  </ltc-details>

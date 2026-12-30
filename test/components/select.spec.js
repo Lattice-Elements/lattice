@@ -279,6 +279,29 @@ describe('ltc-select', () => {
             expect(events).toEqual(['ltc-clear', 'input', 'change']);
         });
 
+        it('shows slotted expand and clear icons in place of the defaults', () => {
+            const icons = `<ltc-icon data-slot="expand-icon" library="core" name="arrow-up">
+                </ltc-icon><ltc-icon data-slot="clear-icon" library="core" name="close">
+                </ltc-icon>`;
+            const select = mount('clearable value="gold"', frameOptions() + icons);
+            const expand = select.querySelector('[data-slot="expand-icon"]');
+            const clear = select.querySelector('.ltc-select-clear');
+            const clearIcon = select.querySelector('[data-slot="clear-icon"]');
+
+            expect(expand.parentNode).toBe(combobox(select));
+            expect(combobox(select).lastElementChild).toBe(expand);
+            expect(getComputedStyle(combobox(select), '::after').display).toBe('none');
+            expect(clearIcon.parentNode).toBe(clear);
+            expect(getComputedStyle(clear).maskImage).toBe('none');
+            expect(options(select).length).toBe(4);
+            expect(select.querySelector('.ltc-select-listbox [data-slot$="-icon"]')).toBeNull();
+            select.show();
+            expect(getComputedStyle(expand).rotate).toBe('-180deg');
+            select.hide();
+            clearIcon.click();
+            expect(select.value).toBe('');
+        });
+
         it('does not open while disabled', () => {
             const select = mount('disabled');
 

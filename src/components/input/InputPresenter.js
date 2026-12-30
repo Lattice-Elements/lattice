@@ -4,6 +4,7 @@ import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
 import FormControl from '../../mixins/FormControl.js';
 import HelpText from '../../mixins/HelpText.js';
+import IconSlots from '../../mixins/IconSlots.js';
 import Localized from '../../mixins/Localized.js';
 import Type from '../../mixins/Type.js';
 import ControlValue from '../../mixins/ControlValue.js';
@@ -28,6 +29,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     FieldLabel,
     FormControl,
     HelpText,
+    IconSlots,
     Inputmode,
     InputVariant,
     Label,
@@ -82,6 +84,7 @@ export default class InputPresenter extends ComponentPresenter.with(
             prefix: null,
             suffix: null,
             'help-text': null,
+            'clear-icon': null,
         };
     }
 
@@ -101,6 +104,7 @@ export default class InputPresenter extends ComponentPresenter.with(
             prefix(nodes) { this.box.prepend(...nodes); },
             suffix(nodes) { this.box.append(...nodes); },
             'help-text'(nodes) { this.host.append(...nodes); },
+            'clear-icon'(nodes) { this.attachIcon('clear-icon', nodes); },
         });
     }
 
@@ -141,6 +145,7 @@ export default class InputPresenter extends ComponentPresenter.with(
         clear.className = 'ltc-input-clear';
         clear.tabIndex = -1;
         this.localize(clear, 'clearEntry');
+        clear.append(...this.slottedIcon('clear-icon'));
         clear.addEventListener('click', () => this.clearValue());
         this.control.addEventListener('input', () => this.syncClearButton());
         this.watch(['value', 'disabled', 'readonly'], () => this.syncClearButton());

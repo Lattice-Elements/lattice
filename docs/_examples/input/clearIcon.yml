@@ -1,0 +1,7 @@
+name: Custom Clear Icon
+description: |-
+  Put an icon in the `clear-icon` slot to replace the clear button's icon.
+source: |-
+  <ltc-input clearable label="Card name" value="Lightning Bolt">
+    <ltc-icon data-slot="clear-icon" name="x"></ltc-icon>
+  </ltc-input>

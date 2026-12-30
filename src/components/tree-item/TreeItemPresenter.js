@@ -2,6 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { writeAttribute } from '../../core/shared.js';
 import BodyText from '../../mixins/BodyText.js';
 import Chevron from '../../mixins/Chevron.js';
+import IconSlots, { EXPAND_ICON_SLOTS } from '../../mixins/IconSlots.js';
 import { Disabled, Expanded, Value, Selected } from '../../mixins/properties.js';
 import styles from './treeItem.css';
 
@@ -10,6 +11,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
     Chevron,
     Disabled,
     Expanded,
+    IconSlots,
     Selected,
     Value
 ) {
@@ -61,14 +63,36 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         this.state.tree = null;
     }
 
+    get expandIcons() {
+        this.state.expandIcons ??= this.createExpandIcons();
+        return this.state.expandIcons;
+    }
+
+    createExpandIcons() {
+        this.adoptTreeIcons();
+        const icons = this.iconsFor(EXPAND_ICON_SLOTS, this.createChevron);
+        for (const icon of icons)
+            icon.addEventListener('click', event => this.handleExpandIconClick(event));
+        return icons;
+    }
+
+    adoptTreeIcons() {
+        for (const key of EXPAND_ICON_SLOTS) {
+            if (this.hasSlottedIcon(key)) continue;
+            const icon = this.state.tree?.iconFor(key);
+            if (icon) this.attachIcon(key, [icon]);
+        }
+    }
+
+    handleExpandIconClick(event) {
+        event.stopPropagation();
+        this.toggle();
+    }
+
     attachChevron() {
-        if (this.state.chevron) return;
-        this.state.chevron = this.createChevron();
-        this.body.prepend(this.state.chevron);
-        this.state.chevron.addEventListener('click', event => {
-            event.stopPropagation();
-            this.toggle();
-        });
+        const icons = this.expandIcons;
+        if (icons[0].parentNode === this.body) return;
+        this.body.prepend(...icons);
     }
 
     syncChevron() {
@@ -76,8 +100,7 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
         this.updateAriaExpanded();
         if (this.hasChildren)
             return this.attachChevron();
-        this.state.chevron?.remove();
-        delete this.state.chevron;
+        for (const icon of this.state.expandIcons ?? []) icon.remove();
     }
 
     isTreeNode(node) {
@@ -95,17 +118,24 @@ export default class TreeItemPresenter extends ComponentPresenter.with(
 
     get slots() {
         return {
+            'expand-icon': null,
+            'collapse-icon': null,
             body: () => this.createBodySlot(),
             nodes: () => {
                 this.nodes ||= this.host.ownerDocument.createElement('div');
                 this.nodes.setAttribute('data-slot', 'nodes');
                 return this.nodes;
-            }
+            },
         };
     }
 
+    attach(key, ...nodes) {
+        if (EXPAND_ICON_SLOTS.includes(key)) return this.attachIcon(key, nodes);
+        super.attach(key, ...nodes);
+    }
+
     get managedChildNodes() {
-        return [this.body, this.state.chevron];
+        return [this.body, ...(this.state.expandIcons ?? [])];
     }
 
     get parentItem() {

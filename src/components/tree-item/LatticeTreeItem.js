@@ -12,6 +12,10 @@ import TreeItemPresenter from './TreeItemPresenter.js';
  * @default-slot body - The tree item's content.
  * @slot nodes - The child nodes of the tree item. Child tree items are appended to this
  * slot automatically.
+ * @slot expand-icon - An icon shown instead of the chevron while the item is collapsed.
+ * Defaults to the tree's `expand-icon`.
+ * @slot collapse-icon - An icon shown instead of the chevron while the item is expanded.
+ * Defaults to the tree's `collapse-icon`.
  *
  * @prop {string} text - The item's label text without its child items. Set it to change
  * the label after the item is built.

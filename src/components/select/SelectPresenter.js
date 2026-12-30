@@ -4,6 +4,7 @@ import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
 import FormValidity from '../../mixins/FormValidity.js';
 import HelpText from '../../mixins/HelpText.js';
+import IconSlots from '../../mixins/IconSlots.js';
 import Localized from '../../mixins/Localized.js';
 import {
     Label, LabelPosition, MaxOptionsVisible, Multiple, ReflectedName,
@@ -12,6 +13,7 @@ import {
 import PanelPresenter from '../dropdown/PanelPresenter.js';
 import { displayNodes } from './selectDisplay.js';
 import SelectForm from './SelectForm.js';
+import { createTriggerParts } from './selectTrigger.js';
 import { selectModeFor, selectModeForItems } from './selectModes.js';
 import SelectValue from './SelectValue.js';
 import { sameValues, toggled } from './selectValues.js';
@@ -24,6 +26,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     FieldLabel,
     FormValidity,
     HelpText,
+    IconSlots,
     Label,
     LabelPosition,
     Localized,
@@ -100,6 +103,8 @@ export default class SelectPresenter extends PanelPresenter.with(
             prefix: null,
             suffix: null,
             'help-text': null,
+            'clear-icon': null,
+            'expand-icon': null,
             body: null,
         };
     }
@@ -114,6 +119,8 @@ export default class SelectPresenter extends PanelPresenter.with(
             prefix(nodes) { this.state.trigger.prepend(...nodes); },
             suffix(nodes) { this.state.trigger.append(...nodes); },
             'help-text'(nodes) { this.state.helpText = nodes; },
+            'clear-icon'(nodes) { this.attachIcon('clear-icon', nodes); },
+            'expand-icon'(nodes) { this.attachIcon('expand-icon', nodes); },
             body(nodes) { this.mode.list.append(...nodes); },
         });
     }
@@ -125,16 +132,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     createTrigger() {
         const document = this.host.ownerDocument;
         this.state.label.id = uniqueId(document, 'ltc-select-label');
-        const trigger = document.createElement('div');
-        trigger.className = 'ltc-select-combobox';
-        const display = document.createElement('span');
-        display.className = 'ltc-select-display';
-        const clear = document.createElement('button');
-        clear.type = 'button';
-        clear.className = 'ltc-select-clear';
-        clear.tabIndex = -1;
-        trigger.append(display, clear);
-        Object.assign(this.state, { trigger, display, clear });
+        Object.assign(this.state, createTriggerParts(document));
     }
 
     build() {
@@ -143,6 +141,8 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.state.mode = new Mode(this);
         this.state.popup.append(this.mode.list);
         super.build();
+        this.state.clear.append(...this.slottedIcon('clear-icon'));
+        this.trigger.append(...this.slottedIcon('expand-icon'));
         this.localize(this.state.clear, 'clearEntry');
         this.state.popup.before(this.trigger, ...this.state.helpText);
         this.updateLabel();

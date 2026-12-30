@@ -93,8 +93,20 @@
             transition: var(--ltc-transition-medium) rotate;
         }
 
-        &[aria-expanded="true"]::after {
+        &[aria-expanded="true"]::after,
+        &[aria-expanded="true"] > [data-slot="expand-icon"] {
             rotate: -180deg;
+        }
+
+        &:has(> [data-slot="expand-icon"])::after {
+            display: none;
+        }
+
+        > [data-slot="expand-icon"] {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            transition: var(--ltc-transition-medium) rotate;
         }
 
         > [data-slot="prefix"],
@@ -158,6 +170,22 @@
 
             &:hover {
                 background-color: var(--ltc-color-neutral-700);
+            }
+
+            &:has(> [data-slot="clear-icon"]) {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: auto;
+                height: auto;
+                margin: 0;
+                background: none;
+                color: var(--ltc-color-neutral-500);
+                mask: none;
+
+                &:hover {
+                    color: var(--ltc-color-neutral-700);
+                }
             }
 
             &[hidden] {
@@ -281,7 +309,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ltc-select > .ltc-select-combobox::after {
+    .ltc-select > .ltc-select-combobox::after,
+    .ltc-select > .ltc-select-combobox > [data-slot="expand-icon"] {
         transition: none;
     }
 }

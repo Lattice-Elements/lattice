@@ -14,6 +14,10 @@ import TreePresenter from './TreePresenter.js';
  * name via `aria-label` or `aria-labelledby`.
  *
  * @default-slot body - The tree's content.
+ * @slot expand-icon - An icon that items with children show instead of the chevron
+ * while collapsed. Each item gets a copy unless it has its own.
+ * @slot collapse-icon - An icon that items with children show instead of the chevron
+ * while expanded. Each item gets a copy unless it has its own.
  *
  * @prop {string} [selection-mode=single] - The selection mode to use for items in the
  * tree.

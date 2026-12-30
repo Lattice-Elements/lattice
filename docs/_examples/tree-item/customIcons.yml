@@ -1,0 +1,13 @@
+name: Custom Icons
+description: |-
+  Put icons in an item's `expand-icon` and `collapse-icon` slots to replace its chevron.
+source: |-
+  <ltc-tree>
+    <ltc-tree-item>Projects
+      <ltc-icon data-slot="expand-icon" name="folder"></ltc-icon>
+      <ltc-icon data-slot="collapse-icon" name="folder-open"></ltc-icon>
+      <ltc-tree-item>Lattice</ltc-tree-item>
+      <ltc-tree-item>Card Magician</ltc-tree-item>
+    </ltc-tree-item>
+    <ltc-tree-item>Archive</ltc-tree-item>
+  </ltc-tree>

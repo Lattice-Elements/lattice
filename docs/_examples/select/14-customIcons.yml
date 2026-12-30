@@ -1,0 +1,12 @@
+name: Custom Icons
+description: |-
+  Put icons in the `expand-icon` and `clear-icon` slots to replace the chevron and the
+  clear button's icon. The expand icon turns over while the list is open.
+source: |-
+  <ltc-select label="Frame" value="silver" clearable style="max-width: 300px;">
+    <ltc-icon data-slot="expand-icon" name="chevrons-up-down"></ltc-icon>
+    <ltc-icon data-slot="clear-icon" name="x"></ltc-icon>
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+    <ltc-option value="bronze">Bronze</ltc-option>
+  </ltc-select>

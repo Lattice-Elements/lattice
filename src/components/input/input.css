@@ -211,6 +211,22 @@
                 background-color: var(--ltc-color-neutral-700);
             }
 
+            &:has(> [data-slot="clear-icon"]) {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: auto;
+                height: auto;
+                margin-block: 0;
+                background: none;
+                color: var(--ltc-color-neutral-500);
+                mask: none;
+
+                &:hover {
+                    color: var(--ltc-color-neutral-700);
+                }
+            }
+
             &[hidden] {
                 display: none;
             }

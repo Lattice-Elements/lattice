@@ -13,6 +13,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @slot summary - The clickable summary shown when the details are collapsed. Use the
  * summary attribute for plain text.
  * @default-slot body - The content revealed when the details are open.
+ * @slot expand-icon - An icon shown instead of the chevron while the details are closed.
+ * @slot collapse-icon - An icon shown instead of the chevron while the details are open.
  *
  * @prop {boolean} [disabled=false] - Disables the details.
  * @prop {boolean} [open=false] - Expands the details.
