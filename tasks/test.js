@@ -84,7 +84,7 @@ async function prepareCoverage(enabled) {
     return { coverageMap, plugins: [createCoveragePlugin(instrumented)] };
 }
 
-function buildRunnerSource(specs) {
+function buildRunnerSource(specs, seed) {
     const imports = specs
         .map(path => `await import(${JSON.stringify(path)});`)
         .join('\n');
@@ -92,7 +92,7 @@ function buildRunnerSource(specs) {
         import jasmineCore from ${JSON.stringify(JASMINE_PATH)};
         jasmineCore.installGlobals();
         const env = jasmine.getEnv();
-        env.configure({ random: true });
+        env.configure({ random: true, seed: ${JSON.stringify(seed ?? null)} });
         const describeFailure = f => f.message + '\\n' + (f.stack || '');
         window.runTests = async () => {
             const specs = [];
@@ -162,6 +162,7 @@ function resolveBrowsers(value) {
 function dockerArgs(values) {
     const args = ['--browser', values.browser];
     if (values.coverage) args.push('--coverage');
+    if (values.seed) args.push('--seed', values.seed);
     return args;
 }
 
@@ -171,6 +172,7 @@ async function main() {
             browser: { type: 'string', default: 'chromium' },
             coverage: { type: 'boolean', default: false },
             docker: { type: 'boolean', default: false },
+            seed: { type: 'string' },
         }
     });
     if (values.docker) {
@@ -182,7 +184,7 @@ async function main() {
     const specs = await discover('test', '.spec.js');
     if (!specs.length) throw new Error('No Jasmine specs found in test/');
     const { coverageMap, plugins } = await prepareCoverage(values.coverage);
-    const source = buildRunnerSource(specs);
+    const source = buildRunnerSource(specs, values.seed);
     for (const browser of browsers) {
         const result = await withBrowser({
             browser,

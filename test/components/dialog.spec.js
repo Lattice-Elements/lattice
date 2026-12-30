@@ -164,6 +164,7 @@ describe('ltc-dialog', () => {
         expect(sources).toEqual(['close-button', 'keyboard']);
         expect(dialogOf(el).open).toBeTrue();
         expect(el.open).toBeTrue();
+        await Promise.all(dialogOf(el).getAnimations().map(animation => animation.finished));
     });
 
     it('closes from the close button and from Escape', async () => {
