@@ -26,7 +26,7 @@ export default [1, 16, 32].map(depth => ({
         const { container, parent, leaf } = context;
         try {
             if (leaf.parentNode !== parent.presenter.nodes
-                || !parent.presenter.state.chevron?.isConnected)
+                || !parent.querySelector(':scope > [data-slot="body"] > .ltc-chevron'))
                 throw new Error('Tree mutation benchmark lost its child or chevron');
         } finally {
             container.remove();
