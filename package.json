@@ -85,6 +85,7 @@
   ],
   "scripts": {
     "build": "node tasks/build.js",
+    "prepare": "npm run build",
     "build:docs": "node tasks/docs/build.js",
     "lint": "eslint . --max-warnings 0",
     "test": "node tasks/test.js",
