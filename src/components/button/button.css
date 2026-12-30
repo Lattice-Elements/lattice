@@ -1,7 +1,6 @@
 .ltc-button {
     position: relative;
     display: inline-flex;
-    vertical-align: middle;
     width: auto;
     cursor: pointer;
 
@@ -196,6 +195,7 @@
 
         > .ltc-caret {
             flex: none;
+            align-self: center;
             font-size: 0.75em;
             line-height: 1;
         }

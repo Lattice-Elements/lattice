@@ -76,7 +76,7 @@ These are within noise: custom properties (including 20 per host), `@layer`, att
 
 **`:focus-within`** instead of `:has(:focus-visible)` for highlighting a container.
 
-**`vertical-align: middle`** keeps inline-block buttons with icons aligned in a row, instead of an always-present baseline `::before`.
+**Flex baseline participation** keeps buttons with icons on the text baseline. A flex container takes its baseline from the items aligned with `align-items: baseline`, so the button aligns its label by baseline, centers icons and the caret with `align-self: center`, and sets `line-height` to the button's inner height to center the label. This replaced a `:has()` rule that added a zero-width `::before`, and needs no pseudo-element.
 
 **Lazy parts.** Generated nodes that most instances never show belong behind a trigger. Tabs adds its scroll arrows on the first pointer hover or focus instead of on build.
 

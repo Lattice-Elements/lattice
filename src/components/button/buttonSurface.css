@@ -67,7 +67,7 @@
 .ltc-radio[variant="button"] > label > [data-slot="body"] {
     box-sizing: border-box;
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: center;
     gap: var(--ltc-button-gap);
     min-width: 0;
@@ -80,13 +80,14 @@
     font-family: inherit;
     font-size: var(--ltc-button-font-size);
     font-weight: 400;
-    line-height: var(--ltc-line-height-normal, 1.5);
+    line-height: calc(var(--ltc-button-height) - 2px);
     white-space: nowrap;
     user-select: none;
     -webkit-user-select: none;
 
     > .ltc-icon {
         flex: none;
+        align-self: center;
     }
 
     > [data-slot="prefix"] {

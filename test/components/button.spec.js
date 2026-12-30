@@ -358,6 +358,31 @@ describe('ltc-button', () => {
         style.remove();
     });
 
+    it('puts button labels on the surrounding text baseline at every size', async () => {
+        const style = document.createElement('style');
+        style.textContent = `${geometryStyles}\n${typographyStyles}`;
+        document.head.append(style);
+        const textBottom = node => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getBoundingClientRect().bottom;
+        };
+        for (const size of ['small', 'medium', 'large']) {
+            const row = mount(`<ltc-button size="${size}"><ltc-icon data-slot="prefix" library="core" name="check"></ltc-icon>Label</ltc-button>`)
+                .parentElement;
+            await new Promise(requestAnimationFrame);
+            const button = controlOf(row.querySelector('ltc-button'));
+            const label = [...button.querySelector('[data-slot="body"]').childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+            const reference = document.createElement('span');
+            reference.style.font = getComputedStyle(button).font;
+            reference.textContent = 'Label';
+            row.append(' ', reference);
+
+            expect(textBottom(label)).withContext(size).toBeCloseTo(textBottom(reference.firstChild), 0);
+        }
+        style.remove();
+    });
+
     it('shows a pointer cursor over an enabled native button', () => {
         const enabled = controlOf(mount('<ltc-button>Save</ltc-button>'));
         expect(getComputedStyle(enabled).cursor).toBe('pointer');
