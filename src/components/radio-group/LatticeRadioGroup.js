@@ -36,6 +36,8 @@ import RadioGroupPresenter from './RadioGroupPresenter.js';
  * read-only.
  * @method checkValidity(): boolean - Returns whether the group satisfies its
  * constraints.
+ * @method focus(options?: FocusOptions): void - Focuses the checked radio, or the first
+ * enabled radio when none is checked.
  * @method reportValidity(): boolean - Checks validity and shows the browser's message if
  * invalid.
  * @method setCustomValidity(message: string): void - Sets a custom validation message;

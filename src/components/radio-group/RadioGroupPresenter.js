@@ -34,7 +34,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     }
 
     static get methods() {
-        return ['checkValidity', 'reportValidity', 'setCustomValidity'];
+        return ['checkValidity', 'focus', 'reportValidity', 'setCustomValidity'];
     }
 
     constructor(host) {
@@ -70,6 +70,13 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     get validationTarget() {
         const radios = this.radios;
         return radios.find(radio => !radio.disabled) ?? radios[0] ?? null;
+    }
+
+    get focusTarget() {
+        const radios = this.radios;
+        return radios.find(radio => radio.checked && !radio.disabled)
+            ?? radios.find(radio => !radio.disabled)
+            ?? null;
     }
 
     get form() {
@@ -141,6 +148,10 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
 
     checkValidity() {
         return this.validationTarget?.checkValidity() ?? true;
+    }
+
+    focus(options) {
+        this.focusTarget?.focus(options);
     }
 
     reportValidity() {

@@ -197,6 +197,20 @@ describe('ltc-radio-group', () => {
         form.remove();
     });
 
+    it('focuses its checked radio, or else its first enabled radio', () => {
+        mount('', `
+            <ltc-radio value="small" disabled>Small</ltc-radio>
+            <ltc-radio value="medium">Medium</ltc-radio>
+            <ltc-radio value="large">Large</ltc-radio>`);
+
+        group.focus();
+        expect(document.activeElement).toBe(input('medium'));
+
+        group.value = 'large';
+        group.focus({ preventScroll: true });
+        expect(document.activeElement).toBe(input('large'));
+    });
+
     it('builds once across reconnects', () => {
         mount('label="Size" value="small"');
 
