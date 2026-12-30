@@ -7,7 +7,7 @@ import HelpText from '../../mixins/HelpText.js';
 import IconSlots from '../../mixins/IconSlots.js';
 import Localized from '../../mixins/Localized.js';
 import {
-    Label, LabelPosition, MaxOptionsVisible, Multiple, ReflectedName,
+    InputVariant, Label, LabelPosition, MaxOptionsVisible, Multiple, Pill, ReflectedName,
     ReflectedRequired, RenderDisplay, SelectDisplay, SelectPlaceholder, Size, Tags,
 } from '../../mixins/properties.js';
 import PanelPresenter from '../dropdown/PanelPresenter.js';
@@ -27,11 +27,13 @@ export default class SelectPresenter extends PanelPresenter.with(
     FormValidity,
     HelpText,
     IconSlots,
+    InputVariant,
     Label,
     LabelPosition,
     Localized,
     MaxOptionsVisible,
     Multiple,
+    Pill,
     ReflectedName,
     ReflectedRequired,
     RenderDisplay,

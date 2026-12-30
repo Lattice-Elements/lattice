@@ -30,6 +30,20 @@
         --ltc-select-help-text-font-size: var(--ltc-font-size-medium);
     }
 
+    &[pill] {
+        --ltc-select-border-radius: var(--ltc-border-radius-pill);
+    }
+
+    /* VARIANT */
+    &[variant="filled"] > .ltc-select-combobox {
+        background-color: var(--ltc-color-neutral-100);
+        border: none;
+
+        > .ltc-select-display[data-placeholder] {
+            color: var(--ltc-color-neutral-700);
+        }
+    }
+
     &[label-position="start"] {
         display: grid;
         grid-template-columns: var(--ltc-select-label-width, max-content) minmax(0, 1fr);

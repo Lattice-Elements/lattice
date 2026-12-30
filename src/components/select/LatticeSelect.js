@@ -58,6 +58,9 @@ import SelectPresenter from './SelectPresenter.js';
  * @prop {boolean} [open=false] - Whether the list is open.
  * @prop {string} [size=medium] - The select's size.
  * @values size: small, medium, large
+ * @prop {string} [variant=standard] - The select's style variant.
+ * @values variant: standard, filled
+ * @prop {boolean} [pill=false] - Draws the select with fully rounded ends.
  * @prop {string} [placement=bottom-start] - The preferred placement of the list.
  * @values placement: top, top-start, top-end, bottom, bottom-start, bottom-end, right,
  * right-start, right-end, left, left-start, left-end

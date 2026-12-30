@@ -1,0 +1,19 @@
+name: Filled and Pill Selects
+description: |-
+  Use `variant="filled"` to draw a filled select and `pill` to round its ends, as on
+  `ltc-input`.
+source: |-
+  <ltc-select variant="filled" label="Filled" placeholder="Choose a frame" style="max-width: 300px;">
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+  </ltc-select>
+  <br>
+  <ltc-select pill label="Pill" placeholder="Choose a frame" style="max-width: 300px;">
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+  </ltc-select>
+  <br>
+  <ltc-select pill variant="filled" label="Filled pill" value="gold" clearable style="max-width: 300px;">
+    <ltc-option value="gold">Gold</ltc-option>
+    <ltc-option value="silver">Silver</ltc-option>
+  </ltc-select>

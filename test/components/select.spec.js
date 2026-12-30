@@ -1,4 +1,5 @@
 import '../../src/all.js';
+import colorStyles from '../../src/theme/colors.css';
 import geometryStyles from '../../src/theme/geometry.css';
 
 function press(target, key) {
@@ -309,6 +310,48 @@ describe('ltc-select', () => {
 
             expect(select.open).toBeFalse();
             expect(combobox(select).tabIndex).toBe(-1);
+        });
+    });
+
+    describe('variants', () => {
+        function boxStyles(control) {
+            const style = getComputedStyle(control);
+            return {
+                background: style.backgroundColor,
+                border: style.borderTopStyle,
+                radius: style.borderTopLeftRadius,
+                height: style.height,
+            };
+        }
+
+        function inputBox(attributes) {
+            const host = document.createElement('div');
+            host.innerHTML = `<ltc-input ${attributes}></ltc-input>`;
+            document.body.append(host);
+            hosts.push(host);
+            return host.querySelector('.ltc-input-box');
+        }
+
+        it('draws filled and pill selects exactly like filled and pill inputs', () => {
+            const style = document.createElement('style');
+            style.textContent = `${colorStyles}\n${geometryStyles}`;
+            document.head.append(style);
+            for (const attributes of ['', 'variant="filled"', 'pill', 'variant="filled" pill']) {
+                const select = mount(attributes);
+                expect(boxStyles(combobox(select))).toEqual(boxStyles(inputBox(attributes)));
+            }
+            style.remove();
+        });
+
+        it('reflects variant and pill', () => {
+            const select = mount();
+
+            expect(select.variant).toBe('standard');
+            expect(select.pill).toBeFalse();
+            select.variant = 'filled';
+            select.pill = true;
+            expect(select.getAttribute('variant')).toBe('filled');
+            expect(select.hasAttribute('pill')).toBeTrue();
         });
     });
 
