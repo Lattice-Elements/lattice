@@ -46,6 +46,11 @@
             stroke-linecap: round;
             stroke-dasharray: 150%, 75%;
             animation: spin var(--ltc-icon-spinner-speed) linear infinite;
+
+            @media (prefers-reduced-motion: reduce) {
+                stroke-dasharray: 1.375em, 1.75em;
+                animation: none;
+            }
         }
     }
 }
