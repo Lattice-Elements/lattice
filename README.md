@@ -2,7 +2,7 @@
 
 **Light DOM for a faster web.**
 
-Lattice is an open source library of 37 browser-native custom elements. It builds on
+Lattice is an open source library of 38 browser-native custom elements. It builds on
 the patterns and success of [Shoelace](https://shoelace.style/), with improvements to
 performance and customization.
 

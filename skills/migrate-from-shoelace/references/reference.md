@@ -7,8 +7,8 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 | Shoelace tag | Lattice equivalent | Key API differences |
 | --- | --- | --- |
 | `sl-alert` | `ltc-alert` | `variant` → `color`; adds `LatticeAlert.toast(message, options)`. |
-| `sl-badge` | `ltc-badge` | `variant` → `color`; no `pulse`. |
-| `sl-button` | `ltc-button` | Splits `variant` (`solid\|outline\|text\|icon`) + `color`; no `href`/`circle`; forwards `aria-label`/`aria-describedby`/`aria-expanded`/`aria-haspopup`. |
+| `sl-badge` | `ltc-badge` | `variant` → `color`. |
+| `sl-button` | `ltc-button` | Splits `variant` (`solid\|outline\|text\|icon`) + `color`; `href` renders an inner `<a>` (with `target`, `rel`, `download`); no `circle`; forwards `aria-label`/`aria-describedby`/`aria-expanded`/`aria-haspopup`. |
 | `sl-icon-button` | `ltc-button variant="icon"` | Wrap `<ltc-icon name="...">` inside; set `aria-label` on button. |
 | `sl-button-group` | `ltc-button-group` | 1:1. |
 | `sl-card` | `ltc-card` | `slot="image"` → `data-slot="media"`; adds `size`, `variant`; `--ltc-card-padding`. |
@@ -26,11 +26,13 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 | `sl-option` | `ltc-option` | Adds reflected `selected` and `current`. |
 | `sl-popup` | `ltc-popup` | Always top-layer (`popover="manual"`, no `strategy`); single `boundary="viewport\|scroll"`. |
 | `sl-progress-bar` | `ltc-progress-bar` | Adds `color`; `--ltc-progress-bar-*` tokens. |
+| `sl-progress-ring` | `ltc-progress-bar variant="ring"` | Consolidated; adds `color` and `indeterminate`; `--size`/`--track-width` → `--ltc-progress-bar-size`/`--ltc-progress-bar-track-width`. |
 | `sl-radio` | `ltc-radio` | Native events; adds `variant="button"`, `pill`, `prefix`/`suffix`. |
 | `sl-radio-button` | `ltc-radio variant="button"` | Consolidated. |
 | `sl-radio-group` | `ltc-radio-group` | Adds group-level `disabled`; native `input`/`change`. |
 | `sl-range` | `ltc-range` | Adds `size`, `label-position`, `data-slot="reference"`; native events. |
-| `sl-select` | `ltc-select` | Native `input`/`change` on host + `ltc-clear`/`ltc-show`/`ltc-hide`; `multiple tags` for chips; kebab-case `max-options-visible`; nested `MenuMode` + `provision()`. |
+| `sl-select` | `ltc-select` | `filled` → `variant="filled"`; native `input`/`change` on host + `ltc-clear`/`ltc-show`/`ltc-hide`; `multiple tags` for chips; kebab-case `max-options-visible`; nested `MenuMode` + `provision()`. |
+| `sl-skeleton` | `ltc-skeleton` | Host is the indicator: shape it with plain `width`/`height`/`border-radius`; `--ltc-skeleton-color`, `--ltc-skeleton-sheen-color`. |
 | `sl-split-panel` | `ltc-split-panel` | `ltc-reposition` includes `{ source }`. |
 | `sl-tab-group` + `sl-tab-panel` | `ltc-tabs` + `ltc-router` + `ltc-view` | Wired via `publish`/`subscribe` (scope repeating instances with `ltc-scope`). |
 | `sl-tab` | `ltc-tab` | `panel` → `value`; no `slot="nav"`. |
@@ -72,7 +74,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 | `sl-selection-change` (`{ selection: SlTreeItem[] }`) | `ltc-selection-change` (`{ selection: string[], source }`) | Uses `item.selectionValue` (`item.value ?? item.getTextLabel()`). |
 | `sl-expand` / `sl-collapse` | `ltc-expand` / `ltc-collapse` | No `ltc-after-expand`/`ltc-after-collapse`. |
 | `sl-remove` / `sl-close` / `sl-reposition` | `ltc-remove` / `ltc-close` / `ltc-reposition` | `ltc-split-panel`'s `ltc-reposition` adds `{ source }`. |
-| `el.getForm()`, `el.checkValidity()`, `textarea.input` | `el.control.form`, `el.control.checkValidity()`, `textarea.control` | Read-only `.control` getter on `ltc-button`, `ltc-checkbox`, `ltc-input`, `ltc-radio`, `ltc-range`, `ltc-textarea`. (`ltc-select` exposes validity/form directly on host.) |
+| `el.getForm()`, `el.checkValidity()`, `textarea.input` | `el.form`, `el.checkValidity()`, `textarea.control` | Form controls expose `form` (settable to a form id), validity, and `checkValidity()` on the host; read-only `.control` on `ltc-button`, `ltc-checkbox`, `ltc-input`, `ltc-radio`, `ltc-range`, `ltc-textarea` reaches the native element. |
 | `help-text="..."` attribute | `<span data-slot="help-text">...</span>` | Attribute form planned. |
 
 ---
@@ -81,7 +83,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 
 | Shoelace `::part()` | Lattice light-DOM selector |
 | --- | --- |
-| `sl-button::part(base)` | `ltc-button > button` |
+| `sl-button::part(base)` | `ltc-button > button` (`ltc-button > a` with `href`) |
 | `sl-button::part(label)` | **`ltc-button > button`** for box styles, OR `ltc-button > button > [data-slot="body"]` with explicit **`display: block`** (default is `display: contents`!) |
 | `sl-button::part(prefix)` | `ltc-button > button > [data-slot="prefix"]` |
 | `sl-icon-button::part(base)` | `ltc-button[variant="icon"] > button` |
@@ -109,7 +111,8 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 - **Omitted global tokens**: `--sl-input-*` and `--sl-panel-*` do not exist. Style `.ltc-input > .ltc-input-box`, `.ltc-textarea > textarea`, and `.ltc-select > .ltc-select-combobox` directly in `@layer overrides`.
 - **Component-scoped tokens**:
   - `ltc-card`: `--ltc-card-padding`, `--ltc-card-background`, `--ltc-card-border-color`, `--ltc-card-border-radius`, `--ltc-card-gap`.
-  - `ltc-progress-bar`: `--ltc-progress-bar-height`, `--ltc-progress-bar-indicator-color`, `--ltc-progress-bar-track-color`, `--ltc-progress-bar-label-color`.
+  - `ltc-progress-bar`: `--ltc-progress-bar-height`, `--ltc-progress-bar-indicator-color`, `--ltc-progress-bar-track-color`, `--ltc-progress-bar-label-color`; with `variant="ring"` also `--ltc-progress-bar-size`, `--ltc-progress-bar-track-width`.
+  - `ltc-skeleton`: `--ltc-skeleton-color`, `--ltc-skeleton-sheen-color`.
   - `ltc-tree`: `--ltc-tree-indent`, `--ltc-tree-indent-guide-color`, `--ltc-tree-indent-guide-width`, `--ltc-tree-indent-guide-style`, `--ltc-tree-indent-guide-offset`.
   - `ltc-icon name="spinner"`: `--ltc-icon-spinner-indicator-color`, `--ltc-icon-spinner-track-color`, `--ltc-icon-spinner-track-width`, `--ltc-icon-spinner-speed`.
   - `ltc-tooltip`: `--ltc-tooltip-max-width`, `--ltc-tooltip-show-delay`, `--ltc-tooltip-hide-delay`, `--ltc-tooltip-background`.
@@ -174,9 +177,7 @@ const body = item.querySelector(':scope > [data-slot="body"]') ?? item;
 body.append(badge);
 ```
 
-### Button-styled link (no `href` on `ltc-button`)
+### Button-styled link
 ```html
-<a href="/settings" aria-label="Settings">
-  <ltc-button inert>Settings</ltc-button>
-</a>
+<ltc-button href="/settings">Settings</ltc-button>
 ```

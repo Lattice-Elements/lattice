@@ -34,8 +34,9 @@ textarea.control.scrollTop = 0;</code></pre>
 <p>
     <a href="./button"><code>ltc-button</code></a> splits <code>variant</code> (solid, outline,
     text, or icon) from <code>color</code>, consolidates icon buttons into
-    <code>variant="icon"</code>, and omits <code>href</code> in favor of a real anchor. ARIA
-    label, description, expanded, and popup attributes forward to the inner native button.
+    <code>variant="icon"</code>, and renders a native link instead of a native button when
+    <code>href</code> is set. ARIA label, description, expanded, and popup attributes forward to
+    that inner control.
 </p>
 
 <div class="code-comparison">
@@ -50,9 +51,7 @@ textarea.control.scrollTop = 0;</code></pre>
   &lt;ltc-icon name="gear"&gt;&lt;/ltc-icon&gt;
 &lt;/ltc-button&gt;
 
-&lt;a href="/docs"&gt;
-  &lt;ltc-button inert&gt;Read docs&lt;/ltc-button&gt;
-&lt;/a&gt;</code></pre>
+&lt;ltc-button href="/docs"&gt;Read docs&lt;/ltc-button&gt;</code></pre>
 </div>
 
 <h2 id="inputs-and-toggles">Inputs, textareas, toggles, and radios</h2>

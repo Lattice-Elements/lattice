@@ -18,17 +18,17 @@
             <tr>
                 <td><code>sl-alert</code></td>
                 <td><a href="./alert"><code>ltc-alert</code></a></td>
-                <td><code>variant</code> &rarr; <code>color</code>; no <code>toast()</code>.</td>
+                <td><code>variant</code> &rarr; <code>color</code>; adds a static <code>LatticeAlert.toast(message, options)</code>.</td>
             </tr>
             <tr>
                 <td><code>sl-badge</code></td>
                 <td><a href="./badge"><code>ltc-badge</code></a></td>
-                <td><code>variant</code> &rarr; <code>color</code>; no <code>pulse</code>.</td>
+                <td><code>variant</code> &rarr; <code>color</code>.</td>
             </tr>
             <tr>
                 <td><code>sl-button</code></td>
                 <td><a href="./button"><code>ltc-button</code></a></td>
-                <td>Splits <code>variant</code> (<code>solid|outline|text|icon</code>) and <code>color</code>; no <code>href</code> or <code>circle</code>.</td>
+                <td>Splits <code>variant</code> (<code>solid|outline|text|icon</code>) and <code>color</code>; <code>href</code> renders an <code>&lt;a&gt;</code> control; no <code>circle</code>.</td>
             </tr>
             <tr>
                 <td><code>sl-icon-button</code></td>
@@ -116,6 +116,11 @@
                 <td>Adds <code>color</code>; tokens prefixed with <code>--ltc-progress-bar-*</code>.</td>
             </tr>
             <tr>
+                <td><code>sl-progress-ring</code></td>
+                <td><a href="./progress-bar"><code>ltc-progress-bar</code></a> (<code>variant="ring"</code>)</td>
+                <td>Consolidated; adds <code>color</code> and <code>indeterminate</code>.</td>
+            </tr>
+            <tr>
                 <td><code>sl-radio</code></td>
                 <td><a href="./radio"><code>ltc-radio</code></a></td>
                 <td>Native radio events; adds <code>variant="button"</code>, <code>pill</code>, <code>prefix</code>/<code>suffix</code> slots.</td>
@@ -138,7 +143,12 @@
             <tr>
                 <td><code>sl-select</code></td>
                 <td><a href="./select"><code>ltc-select</code></a></td>
-                <td>Native <code>input</code>/<code>change</code>; <code>tags</code> opt-in with <code>multiple</code>; nested <code>MenuMode</code> &amp; <code>provision()</code>.</td>
+                <td><code>filled</code> &rarr; <code>variant="filled"</code>; native <code>input</code>/<code>change</code>; <code>tags</code> opt-in with <code>multiple</code>; nested <code>MenuMode</code> &amp; <code>provision()</code>.</td>
+            </tr>
+            <tr>
+                <td><code>sl-skeleton</code></td>
+                <td><a href="./skeleton"><code>ltc-skeleton</code></a></td>
+                <td>The host is the indicator, so shape it with ordinary CSS; tokens prefixed with <code>--ltc-skeleton-*</code>.</td>
             </tr>
             <tr>
                 <td><code>sl-split-panel</code></td>
@@ -220,7 +230,7 @@
                 <td>Use the browser's <code>MutationObserver</code> and <code>ResizeObserver</code> APIs directly.</td>
             </tr>
             <tr>
-                <td><code>sl-animated-image</code>, <code>sl-animation</code>, <code>sl-avatar</code>, <code>sl-breadcrumb</code>, <code>sl-carousel</code>, <code>sl-copy-button</code>, <code>sl-image-comparer</code>, <code>sl-include</code>, <code>sl-menu-label</code>, <code>sl-progress-ring</code>, <code>sl-rating</code>, <code>sl-skeleton</code></td>
+                <td><code>sl-animated-image</code>, <code>sl-animation</code>, <code>sl-avatar</code>, <code>sl-breadcrumb</code>, <code>sl-carousel</code>, <code>sl-copy-button</code>, <code>sl-image-comparer</code>, <code>sl-include</code>, <code>sl-menu-label</code>, <code>sl-rating</code></td>
                 <td>Use native HTML/CSS (Web Animations API, <code>navigator.clipboard</code>, semantic headings in menus) or small app-specific components.</td>
             </tr>
         </tbody>
@@ -383,6 +393,16 @@
                 <td><a href="./progress-bar"><code>ltc-progress-bar</code></a></td>
                 <td><code>--height</code>, <code>--indicator-color</code>, <code>--track-color</code>, <code>--label-color</code></td>
                 <td><code>--ltc-progress-bar-height</code>, <code>--ltc-progress-bar-indicator-color</code>, <code>--ltc-progress-bar-track-color</code>, <code>--ltc-progress-bar-label-color</code></td>
+            </tr>
+            <tr>
+                <td><a href="./progress-bar"><code>ltc-progress-bar</code></a> (<code>variant="ring"</code>)</td>
+                <td><code>--size</code>, <code>--track-width</code>, <code>--indicator-color</code>, <code>--track-color</code></td>
+                <td><code>--ltc-progress-bar-size</code>, <code>--ltc-progress-bar-track-width</code>, <code>--ltc-progress-bar-indicator-color</code>, <code>--ltc-progress-bar-track-color</code></td>
+            </tr>
+            <tr>
+                <td><a href="./skeleton"><code>ltc-skeleton</code></a></td>
+                <td><code>--color</code>, <code>--sheen-color</code>, <code>--border-radius</code></td>
+                <td><code>--ltc-skeleton-color</code>, <code>--ltc-skeleton-sheen-color</code>, and a plain <code>border-radius</code></td>
             </tr>
             <tr>
                 <td><a href="./tree"><code>ltc-tree</code></a></td>
