@@ -5,6 +5,20 @@
     --ltc-tree-indent-guide-offset: 0;
     --ltc-tree-indent-guide-style: solid;
     --ltc-tree-indent-guide-width: 0;
+    font-size: var(--ltc-tree-font-size);
     line-height: var(--ltc-line-height-dense);
     color: var(--ltc-color-neutral-700);
+
+    &[size="small"] {
+        --ltc-tree-font-size: var(--ltc-font-size-small);
+    }
+
+    &[size="medium"],
+    &:not([size]) {
+        --ltc-tree-font-size: var(--ltc-font-size-medium);
+    }
+
+    &[size="large"] {
+        --ltc-tree-font-size: var(--ltc-font-size-large);
+    }
 }

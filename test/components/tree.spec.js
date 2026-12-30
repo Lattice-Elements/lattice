@@ -27,10 +27,17 @@ describe('ltc-tree single selection', () => {
     });
 
     it('reflects selection mode and size in both directions', () => {
+        tree.style.setProperty('--ltc-font-size-small', '12px');
+        tree.style.setProperty('--ltc-font-size-medium', '16px');
+        tree.style.setProperty('--ltc-font-size-large', '20px');
+
+        expect(getComputedStyle(tree).fontSize).toBe('16px');
         tree.size = 'small';
         expect(tree.getAttribute('size')).toBe('small');
+        expect(getComputedStyle(tree).fontSize).toBe('12px');
         tree.setAttribute('size', 'large');
         expect(tree.size).toBe('large');
+        expect(getComputedStyle(tree).fontSize).toBe('20px');
         tree.selectionMode = 'single';
         expect(tree.getAttribute('selection-mode')).toBe('single');
     });
