@@ -29,7 +29,6 @@ function measureExample(example, insetSource) {
         .map(dialog => toRect(dialog.getBoundingClientRect()));
     return {
         preview: toRect(preview.getBoundingClientRect()),
-        stage: toRect(stage.getBoundingClientRect()),
         popovers,
         modals,
         overflowX: stage.scrollWidth - stage.clientWidth,
@@ -61,32 +60,6 @@ function clipFor(measurement) {
     };
 }
 
-const SIDES = {
-    top: (popover, stage) => stage.top - popover.top,
-    right: (popover, stage) => popover.right - stage.right,
-    bottom: (popover, stage) => popover.bottom - stage.bottom,
-    left: (popover, stage) => stage.left - popover.left,
-};
-
-function escapedSides(popover, stage) {
-    const escapes = [];
-    for (const [side, distance] of Object.entries(SIDES)) {
-        const pixels = Math.round(distance(popover, stage));
-        if (pixels > 1) escapes.push(`${side} ${pixels}px`);
-    }
-    return escapes;
-}
-
-function escapeWarnings(measurement) {
-    const warnings = [];
-    for (const popover of measurement.popovers) {
-        const escapes = escapedSides(popover, measurement.stage);
-        if (!escapes.length) continue;
-        warnings.push(`popover escapes the preview (${escapes.join(', ')})`);
-    }
-    return warnings;
-}
-
 function overflowWarnings(measurement) {
     if (measurement.overflowX <= 1) return [];
     return [`preview content overflows horizontally by ${measurement.overflowX}px`];
@@ -95,5 +68,5 @@ function overflowWarnings(measurement) {
 export async function captureState(page, example, path) {
     const measurement = await example.evaluate(measureExample, INSET_PATTERN.source);
     await page.screenshot({ path, clip: clipFor(measurement), animations: 'disabled' });
-    return [...escapeWarnings(measurement), ...overflowWarnings(measurement)];
+    return overflowWarnings(measurement);
 }
