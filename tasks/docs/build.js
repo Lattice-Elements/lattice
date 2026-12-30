@@ -74,6 +74,7 @@ const LIVE_EXAMPLE_OPEN_TAG_PATTERN = new RegExp(
 );
 const LAYOUT_PLACEHOLDER_PATTERN = /\{\{(\w+)}}/g;
 const BUNDLE_SIZES_PLACEHOLDER = '{{bundleSizes}}';
+const COMPONENT_COUNT_PLACEHOLDER = '{{componentCount}}';
 const PAGE_SCRIPTS = {
     capacity: './assets/capacity.js',
 };
@@ -176,9 +177,9 @@ function renderPageScripts(scripts = []) {
 async function buildPage(page, allPages, neighbors, layoutHtml, version, fragments) {
     const sourceContent = page.content
         ?? await readFile(PAGE_FRAGMENT_PATH(page.slug), 'utf8');
-    const rawContent = sourceContent.includes(BUNDLE_SIZES_PLACEHOLDER)
-        ? sourceContent.replaceAll(BUNDLE_SIZES_PLACEHOLDER, fragments.bundleSizes)
-        : sourceContent;
+    const rawContent = sourceContent
+        .replaceAll(BUNDLE_SIZES_PLACEHOLDER, fragments.bundleSizes)
+        .replaceAll(COMPONENT_COUNT_PLACEHOLDER, fragments.componentCount);
 
     const tableOfContents = buildTableOfContents(rawContent);
     const withHighlightedCode = highlightCodeBlocks(rawContent);
@@ -208,7 +209,10 @@ async function buildAllPages() {
     const componentPages = await loadComponentPages();
     const componentDocs = componentPages.map((page) => page.doc);
     const bundleSizes = await renderBundleSizesHtml(componentDocs);
-    const fragments = { bundleSizes };
+    const fragments = {
+        bundleSizes,
+        componentCount: String(componentPages.length),
+    };
     const pages = [...staticPages, ...componentPages];
     const layoutHtml = await readFile(LAYOUT_PATH, 'utf8');
     const builtPages = pages.filter((page) => !page.href);

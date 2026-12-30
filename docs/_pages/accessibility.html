@@ -15,7 +15,7 @@
 <h2 id="automated-verification">Automated Verification</h2>
 <p>Accessibility regressions are caught automatically on every test run using <a href="https://github.com/dequelabs/axe-core" rel="noopener noreferrer">axe-core</a> against WCAG 2.0/2.1 A &amp; AA and WAI-ARIA best-practice rules:</p>
 <ul>
-    <li><strong>Component suite (<code>npm test</code>):</strong> Every one of the 34 components is mounted in real Chromium DOM across its interactive states (default, open, closed, disabled, loading, checked, indeterminate, switch, closable, single/multiple/menu select, modal/contained drawer) and audited with axe-core alongside unit assertions for roles, states, roving focus, and keyboard navigation.</li>
+    <li><strong>Component suite (<code>npm test</code>):</strong> Every one of the {{componentCount}} components is mounted in real Chromium DOM across its interactive states (default, open, closed, disabled, loading, checked, indeterminate, switch, closable, single/multiple/menu select, modal/contained drawer) and audited with axe-core alongside unit assertions for roles, states, roving focus, and keyboard navigation.</li>
     <li><strong>Documentation site (<code>npm run test:docs</code>):</strong> Every generated HTML page on this documentation site—including live component previews, code blocks, tables, navigation, and both dark and light themes—is audited with axe-core for zero violations, including color contrast and link distinguishability.</li>
 </ul>
 

@@ -5,9 +5,9 @@ description: Build web application interfaces with Lattice (@lattice-elements/la
 
 # Build UI with Lattice
 
-Lattice (`@lattice-elements/lattice`) is a library of 34 light-DOM custom elements with a Shoelace-compatible API and `@floating-ui/dom` as its only runtime dependency. Because Lattice uses **light DOM**, **CSS cascade layers**, and **explicit registration**, follow these conventions carefully to avoid the most common pitfalls.
+Lattice (`@lattice-elements/lattice`) is a library of 37 light-DOM custom elements with a Shoelace-compatible API and `@floating-ui/dom` as its only runtime dependency. Because Lattice uses **light DOM**, **CSS cascade layers**, and **explicit registration**, follow these conventions carefully to avoid the most common pitfalls.
 
-Consult [references/components.md](references/components.md) for the quick-reference catalog of all 34 components, their tags, class names, slots, and events.
+Consult [references/components.md](references/components.md) for the quick-reference catalog of all 37 components, their tags, class names, slots, and events.
 
 ---
 
@@ -34,7 +34,7 @@ register(LatticeButton, LatticeDialog, LatticeInput, LatticeSelect);
 ```
 
 - `register()` resolves `static dependencies` recursively (for example, registering `LatticeSelect` automatically registers `LatticeIcon`, `LatticePopup`, and `LatticeTag`).
-- To register all 34 components at once (prototypes, static pages, or non-bundled apps), import `@lattice-elements/lattice/all` or include `@lattice-elements/lattice/lattice.min.js`.
+- To register all 37 components at once (prototypes, static pages, or non-bundled apps), import `@lattice-elements/lattice/all` or include `@lattice-elements/lattice/lattice.min.js`.
 
 ---
 

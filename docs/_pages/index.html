@@ -11,7 +11,7 @@
     <p class="docs-eyebrow">Web Component Library</p>
     <h1>Light DOM for a faster web.</h1>
     <p class="docs-lead">
-        Lattice is an open source library of 37 custom elements.
+        Lattice is an open source library of {{componentCount}} custom elements.
         It builds on the public interface of the Shoelace library,
         offering improved performance and easier customization.
     </p>
@@ -161,9 +161,9 @@ register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
         how many components render and present in under one second across
         Lattice, Shoelace, Web Awesome, Spectrum, UI5, and Lion—Lattice leads or
         ties in <strong>34 of 36 benchmarked components</strong>, with roughly
-        3&times; higher median capacity than Shoelace and 20&times; to 49&times;
-        more capacity on composite menus, dropdowns, and lazily provisioned
-        nested menus.
+        3&times; higher median capacity than Shoelace and 23&times; to 49&times;
+        more capacity on composite menus, dropdowns, and nested menus
+        (118&times; when lazily provisioned).
     </p>
     <div class="component-performance" data-capacity-embed data-capacity-component="select">
         <p>
@@ -180,7 +180,7 @@ register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
 <section>
     <h2 id="components">Components</h2>
     <p>
-        Lattice ships 36 components covering form controls, overlays, navigation,
+        Lattice ships {{componentCount}} components covering form controls, overlays, navigation,
         layout, and feedback. Use the sidebar filter (press <kbd>/</kbd>) or
         jump directly to a category below.
     </p>
