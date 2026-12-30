@@ -226,11 +226,14 @@ export default class ComponentPresenter {
 
     get slotChildNodes() {
         const managed = this.managedChildNodes;
+        const isManaged = managed.length > 0
+            ? node => managed.includes(node)
+            : () => false;
         const children = [];
         for (const node of this.state.authoredNodes ?? EMPTY_NODES)
-            if (!managed.includes(node)) children.push(node);
+            if (!isManaged(node)) children.push(node);
         for (let node = this.host.firstChild; node; node = node.nextSibling) {
-            if (node === this.control || managed.includes(node)) continue;
+            if (node === this.control || isManaged(node)) continue;
             children.push(node);
         }
         return children;

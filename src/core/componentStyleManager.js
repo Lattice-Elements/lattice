@@ -30,8 +30,7 @@ function createStyleCollection(element, root) {
     return styleEntry;
 }
 
-function stylesForElement(element) {
-    const root = element.getRootNode();
+function stylesForElement(element, root) {
     const existing = styleCollections.get(root);
     if (!existing) return createStyleCollection(element, root);
     if (!existing.styleElement.isConnected)
@@ -50,9 +49,10 @@ export function registerStyles(element) {
     if (!styles) return;
 
     const root = element.getRootNode();
-    if (hasStaticComponentStyles(element, root)) return;
+    const registered = styleCollections.get(root)?.styles.has(styles);
+    if (!registered && hasStaticComponentStyles(element, root)) return;
 
-    const styleCollection = stylesForElement(element);
+    const styleCollection = stylesForElement(element, root);
     if (styleCollection.styles.has(styles)) return;
 
     for (const part of [].concat(styles))
