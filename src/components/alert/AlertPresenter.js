@@ -39,11 +39,7 @@ export default class AlertPresenter extends ComponentPresenter.with(
     constructor(host) {
         super(host);
 
-        this.watch('open', () => {
-            return this.open
-                ? this.onShow()
-                : this.onHide();
-        });
+        this.watch('open', () => this.toggleOpen());
         this.watch('color', () => this.updateRole());
         this.watch('countdown', () => this.syncCountdown());
         this.watch('duration', () => this.restartAutoHide());
@@ -150,6 +146,11 @@ export default class AlertPresenter extends ComponentPresenter.with(
         await Promise.allSettled(
             this.host.getAnimations().map(animation => animation.finished)
         );
+    }
+
+    toggleOpen() {
+        if (!this.state.built) return;
+        return this.open ? this.onShow() : this.onHide();
     }
 
     async onHide() {

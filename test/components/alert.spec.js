@@ -65,13 +65,14 @@ describe('ltc-alert', () => {
         expect(events).toEqual(['ltc-show', 'ltc-after-show', 'ltc-hide', 'ltc-after-hide']);
     });
 
-    it('emits nothing for an alert that starts open', () => {
+    it('emits nothing for an alert that starts open', async () => {
         container = document.createElement('div');
         const el = document.createElement('ltc-alert');
-        el.setAttribute('open', '');
         const events = eventsOf(el);
+        el.setAttribute('open', '');
         container.append(el);
         document.body.append(container);
+        await new Promise(requestAnimationFrame);
 
         expect(events).toEqual([]);
         expect(el.open).toBeTrue();
