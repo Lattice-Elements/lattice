@@ -87,6 +87,7 @@ function renderInput(attrs, options) {
             type: 'button',
             class: 'ltc-input-clear',
             tabindex: '-1',
+            'aria-label': 'Clear entry',
             hidden: clearHidden,
         })}></button>`
         : '';

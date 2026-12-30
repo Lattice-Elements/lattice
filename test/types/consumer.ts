@@ -211,4 +211,29 @@ register(Note);
 class PlainDivider extends LatticeComponent.present(DividerPresenter) {}
 class PlainButton extends LatticeComponent.present(ButtonPresenterModule) {}
 
-export { PlainButton, PlainDivider, folderExpanded, folderGridExpanded, opened };
+import {
+    escapeHtml,
+    render,
+    supportedSsrTags,
+    type SsrRenderOptions,
+} from '@lattice-elements/lattice/ssr';
+
+const ssrOptions: SsrRenderOptions = {
+    attrs: { id: 'email', required: true, tabindex: 0 },
+    text: 'Email',
+    slots: { prefix: '<span>@</span>' },
+};
+const ssrHtml: string = render('ltc-input', ssrOptions);
+const ssrEscaped: string = escapeHtml('<tag>');
+const ssrTags: readonly string[] = supportedSsrTags;
+
+export {
+    PlainButton,
+    PlainDivider,
+    folderExpanded,
+    folderGridExpanded,
+    opened,
+    ssrEscaped,
+    ssrHtml,
+    ssrTags,
+};

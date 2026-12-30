@@ -173,6 +173,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     adoptClearButton() {
         const existing = this.box.querySelector(':scope > .ltc-input-clear');
         if (!existing) return null;
+        this.localize(existing, 'clearEntry');
         return this.bindClearButton(existing);
     }
 

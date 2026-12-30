@@ -105,6 +105,8 @@ describe('SSR HTML generator (@lattice-elements/lattice/ssr)', () => {
         expect(fixture.querySelector('#ssr-email').presenter.control).toBe(nativeInput);
         expect(fixture.querySelector('#ssr-email').value).toBe('ada@example.com');
         expect(fixture.querySelector('#ssr-email label').htmlFor).toBe('ssr-email-control');
+        expect(fixture.querySelector('#ssr-email .ltc-input-clear').getAttribute('aria-label'))
+            .toBe('Clear entry');
         expect(fixture.querySelector('ltc-button[color="primary"]').presenter.control).toBe(nativeButton);
         expect(fixture.querySelector('ltc-checkbox').presenter.control).toBe(nativeCheckbox);
         expect(fixture.querySelector('ltc-checkbox').checked).toBe(true);
