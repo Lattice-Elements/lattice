@@ -35,7 +35,6 @@ export default class ButtonControl {
     replaceControl(element) {
         const provisional = this.presenter.control;
         this.transferAttributes(provisional, element);
-        if (provisional.firstChild) element.append(...provisional.childNodes);
         this.presenter.control = element;
     }
 

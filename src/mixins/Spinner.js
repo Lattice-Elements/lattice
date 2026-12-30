@@ -1,36 +1,15 @@
+import SpinnerPart from '../parts/SpinnerPart.js';
+
 const Spinner = {
     id: 'Spinner',
+    parts: { spinner: SpinnerPart },
 
     init() {
-        this.watch('loading', () => {
-            const { spinner } = this.state;
-            if (this.loading && !spinner?.isConnected)
-                this.attachSpinner();
-            if (!this.loading && spinner?.isConnected)
-                spinner.remove();
-        });
+        this.watch('loading', () => Spinner.afterBuild.call(this));
     },
 
-    createSpinner() {
-        const spinner = this.host.ownerDocument.createElement('ltc-icon');
-        spinner.className = 'ltc-loading-spinner';
-        spinner.setAttribute('library', 'core');
-        spinner.setAttribute('name', 'spinner');
-        return spinner;
-    },
-
-    adoptSpinner(container = this.host) {
-        const existing = container.querySelector(':scope > .ltc-loading-spinner');
-        if (!existing) return null;
-        this.state.spinner = existing;
-        return existing;
-    },
-
-    attachSpinner() {
-        this.state.spinner ||= (this.shouldAdopt() && this.adoptSpinner())
-            || this.createSpinner();
-        if (this.state.spinner.parentNode !== this.host)
-            this.host.prepend(this.state.spinner);
+    afterBuild() {
+        this.togglePart('spinner', this.loading);
     },
 };
 

@@ -176,6 +176,25 @@ describe('SSR DOM adoption (data-ssr)', () => {
             expect(nativeButton.disabled).toBe(true);
         });
 
+        it('adopts the loading spinner of an ltc-button without duplicating it', async () => {
+            fixture = mount(`
+                <ltc-button class="ltc-button" loading data-ssr>
+                    <button type="button" disabled><ltc-icon class="ltc-loading-spinner"
+                        library="core" name="spinner"></ltc-icon><span data-slot="body">Save</span></button>
+                </ltc-button>
+            `);
+            const button = fixture.querySelector('ltc-button');
+            const spinner = button.querySelector('.ltc-loading-spinner');
+            await flushBuild();
+
+            expect(button.presenter.state.spinner).toBe(spinner);
+            expect(button.querySelectorAll('.ltc-loading-spinner').length).toBe(1);
+            button.loading = false;
+            expect(spinner.isConnected).toBe(false);
+            button.loading = true;
+            expect(button.control.firstElementChild).toBe(spinner);
+        });
+
         it('adopts ltc-input label, box, native input, and clear button while preserving id and value', async () => {
             fixture = mount(`
                 <ltc-input class="ltc-input" label="Email" placeholder="ada@example.com" clearable data-ssr>

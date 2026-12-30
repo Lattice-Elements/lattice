@@ -89,7 +89,6 @@ export default class MenuItemPresenter extends ItemPresenter.with(
         if (!super.adopt()) return false;
         const submenu = [...this.host.querySelectorAll(':scope > [data-slot="submenu"]')];
         if (submenu.length) this.state.submenuItems = submenu;
-        this.adoptSpinner();
         return true;
     }
 

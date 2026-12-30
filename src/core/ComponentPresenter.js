@@ -41,6 +41,7 @@ export default class ComponentPresenter {
     static initMixins = [];
     static afterBuildMixins = [];
     static mixinsByProperty = new Map();
+    static parts = {};
 
     static with(...mixins) {
         const allMixins = [...(this.mixins || []), ...mixins];
@@ -56,6 +57,7 @@ export default class ComponentPresenter {
             mixin => typeof mixin.afterBuild === 'function'
         );
         const mixinsByProperty = indexMixinsByProperty(allMixins);
+        const parts = Object.assign({}, this.parts, ...mixins.map(mixin => mixin.parts));
 
         const ownGetters = mixins.flatMap(mixin => mixin.getters || []);
         const ownMethods = mixins.flatMap(mixin => mixin.methods || []);
@@ -76,6 +78,7 @@ export default class ComponentPresenter {
             static initMixins = initMixins;
             static afterBuildMixins = afterBuildMixins;
             static mixinsByProperty = mixinsByProperty;
+            static parts = parts;
         }
 
         const owner = new Map();
@@ -88,6 +91,7 @@ export default class ComponentPresenter {
             delete descriptors.methods;
             delete descriptors.attributes;
             delete descriptors.reflectedProps;
+            delete descriptors.parts;
             delete descriptors.attributeChanged;
             delete descriptors.init;
             delete descriptors.afterBuild;
@@ -270,6 +274,24 @@ export default class ComponentPresenter {
         return Boolean(this.adoptBodySlot());
     }
 
+    placePart(key) {
+        this.constructor.parts[key].place(this);
+    }
+
+    removePart(key) {
+        this.constructor.parts[key].remove(this);
+    }
+
+    togglePart(key, present) {
+        if (!this.state.built) return;
+        if (present) return this.placePart(key);
+        this.removePart(key);
+    }
+
+    adoptParts() {
+        for (const Part of Object.values(this.constructor.parts)) Part.adopt(this);
+    }
+
     afterBuild() {
         for (const mixin of this.constructor.afterBuildMixins)
             mixin.afterBuild.call(this);
@@ -278,8 +300,10 @@ export default class ComponentPresenter {
     build() {
         if (this.state.built) return;
         this.state.built = true;
-        if (this.shouldAdopt() && this.adopt())
+        if (this.shouldAdopt() && this.adopt()) {
+            this.adoptParts();
             return this.afterBuild();
+        }
         this.buildSlots();
         this.afterBuild();
     }

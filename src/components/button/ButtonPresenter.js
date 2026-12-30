@@ -26,6 +26,7 @@ import {
     Size,
     Variant,
 } from '../../mixins/properties.js';
+import ButtonSpinnerPart from './ButtonSpinnerPart.js';
 import { buttonControlFor } from './buttonControls.js';
 import surfaceStyles from './buttonSurface.css';
 import styles from './button.css';
@@ -65,6 +66,7 @@ export default class ButtonPresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur', 'click') {
     static marker = 'ltc-button';
     static styles = [surfaceStyles, styles];
+    static parts = { ...super.parts, spinner: ButtonSpinnerPart };
 
     constructor(host) {
         super(host);
@@ -90,13 +92,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         for (const node of nodes) this.control.appendChild(node);
     }
 
-    attachSpinner() {
-        this.state.spinner ||= (this.shouldAdopt() && this.adoptSpinner(this.control))
-            || this.createSpinner();
-        if (this.state.spinner.parentNode !== this.control)
-            this.control.prepend(this.state.spinner);
-    }
-
     get managedChildNodes() {
         return [...super.managedChildNodes, this.control];
     }
@@ -110,7 +105,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     adopt() {
         if (!this.state.controlStrategy.authored) return false;
         this.adoptBodySlot(this.control);
-        this.adoptSpinner(this.control);
         return true;
     }
 
