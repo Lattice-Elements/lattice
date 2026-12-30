@@ -7,7 +7,7 @@ const STATIC_STYLE_SELECTOR
 function hasStaticComponentStyles(element, root) {
     if (root !== element.ownerDocument) return false;
     if (staticRoots.has(root)) return true;
-    if (!root.querySelector(STATIC_STYLE_SELECTOR)) return false;
+    if (!root.head?.querySelector(STATIC_STYLE_SELECTOR)) return false;
     staticRoots.add(root);
     return true;
 }

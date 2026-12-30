@@ -65,8 +65,9 @@
 &lt;script defer src="/vendor/lattice.min.js"&gt;&lt;/script&gt;</code></pre>
 
 <p>
-    Adding <code>data-lattice-components</code> to the stylesheet link tells Lattice's runtime style
-    manager that component styles are already loaded in the document, skipping duplicate
+    Adding <code>data-lattice-components</code> to the stylesheet link in the document head tells
+    Lattice's runtime style manager that component styles are already loaded in the document,
+    skipping duplicate
     <code>&lt;style data-lattice&gt;</code> injection while still injecting styles inside isolated
     <code>ltc-shadow</code> roots.
 </p>
