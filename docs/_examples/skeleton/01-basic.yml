@@ -1,0 +1,10 @@
+name: Basic Skeleton
+description: |-
+  Skeletons fill the width of their container and stand in for content that is still
+  loading. Give the loading region `aria-busy="true"` while they show.
+source: |-
+  <div aria-busy="true" style="display: grid; gap: var(--ltc-spacing-small); max-width: 28rem;">
+    <ltc-skeleton></ltc-skeleton>
+    <ltc-skeleton style="width: 80%;"></ltc-skeleton>
+    <ltc-skeleton style="width: 60%;"></ltc-skeleton>
+  </div>

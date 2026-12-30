@@ -18,6 +18,7 @@ import '@awesome.me/webawesome/dist/components/progress-bar/progress-bar.js';
 import '@awesome.me/webawesome/dist/components/radio-group/radio-group.js';
 import '@awesome.me/webawesome/dist/components/radio/radio.js';
 import '@awesome.me/webawesome/dist/components/select/select.js';
+import '@awesome.me/webawesome/dist/components/skeleton/skeleton.js';
 import '@awesome.me/webawesome/dist/components/slider/slider.js';
 import '@awesome.me/webawesome/dist/components/split-panel/split-panel.js';
 import '@awesome.me/webawesome/dist/components/switch/switch.js';
@@ -264,6 +265,11 @@ export const fixtures = {
         </wa-select>`,
         'value',
         'archived'
+    ),
+    skeleton: fixture(
+        '<wa-skeleton style="width: 12rem;"></wa-skeleton>',
+        'effect',
+        'pulse'
     ),
     'split-panel': fixture(
         `<wa-split-panel position="35">

@@ -6344,6 +6344,135 @@
             "resultFile": "benchmark-results/capacity/shadow/lattice.json"
         },
         {
+            "id": "components/skeleton/lattice",
+            "component": "skeleton",
+            "implementation": "lattice",
+            "status": "capped",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 50000,
+            "failingCountUpperBound": null,
+            "passing": {
+                "count": 50000,
+                "samples": 6,
+                "median": 395.94999999925494,
+                "p95": 457.5,
+                "min": 386.79999999701977,
+                "max": 457.5,
+                "phases": {
+                    "constructMs": 32.900000002235174,
+                    "connectMs": 197.29999999701977,
+                    "settleMs": 15.849999994039536,
+                    "layoutAndFramesMs": 155.89999999850988
+                },
+                "counts": {
+                    "fixtureRoots": 50000,
+                    "customElements": 50000,
+                    "domElements": 50000
+                }
+            },
+            "failing": null,
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/skeleton/lattice.json"
+        },
+        {
+            "id": "components/skeleton/shoelace",
+            "component": "skeleton",
+            "implementation": "shoelace",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 36584,
+            "failingCountUpperBound": 36722,
+            "passing": {
+                "count": 36584,
+                "samples": 9,
+                "median": 888.7999999970198,
+                "p95": 1073.9000000059605,
+                "min": 842.0999999940395,
+                "max": 1073.9000000059605,
+                "phases": {
+                    "constructMs": 17.299999997019768,
+                    "connectMs": 166.5,
+                    "settleMs": 207.70000000298023,
+                    "layoutAndFramesMs": 478.3999999985099
+                },
+                "counts": {
+                    "fixtureRoots": 36584,
+                    "customElements": 36584,
+                    "domElements": 36584
+                }
+            },
+            "failing": {
+                "count": 36722,
+                "samples": 10,
+                "median": 1006.9499999992549,
+                "p95": 1343.8000000044703,
+                "min": 901.6999999955297,
+                "max": 1343.8000000044703,
+                "phases": {
+                    "constructMs": 18.75,
+                    "connectMs": 188.59999999776483,
+                    "settleMs": 230.04999999701977,
+                    "layoutAndFramesMs": 536.5999999977648
+                },
+                "counts": {
+                    "fixtureRoots": 36722,
+                    "customElements": 36722,
+                    "domElements": 36722
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/skeleton/shoelace.json"
+        },
+        {
+            "id": "components/skeleton/web-awesome",
+            "component": "skeleton",
+            "implementation": "web-awesome",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 35369,
+            "failingCountUpperBound": 35532,
+            "passing": {
+                "count": 35369,
+                "samples": 10,
+                "median": 997.1500000022352,
+                "p95": 1127,
+                "min": 892.7999999970198,
+                "max": 1127,
+                "phases": {
+                    "constructMs": 18.199999999254942,
+                    "connectMs": 281.69999999552965,
+                    "settleMs": 239.30000000074506,
+                    "layoutAndFramesMs": 430.5999999977648
+                },
+                "counts": {
+                    "fixtureRoots": 35369,
+                    "customElements": 35369,
+                    "domElements": 35369
+                }
+            },
+            "failing": {
+                "count": 35532,
+                "samples": 6,
+                "median": 1126.1000000014901,
+                "p95": 1428.2999999970198,
+                "min": 1027.1000000014901,
+                "max": 1428.2999999970198,
+                "phases": {
+                    "constructMs": 21.049999997019768,
+                    "connectMs": 327.3499999977648,
+                    "settleMs": 282.55000000074506,
+                    "layoutAndFramesMs": 473.44999999925494
+                },
+                "counts": {
+                    "fixtureRoots": 35532,
+                    "customElements": 35532,
+                    "domElements": 35532
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/skeleton/web-awesome.json"
+        },
+        {
             "id": "components/split-panel/lattice",
             "component": "split-panel",
             "implementation": "lattice",

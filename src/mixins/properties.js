@@ -57,6 +57,7 @@ export const Distance = Attribute('distance', numberValue(0));
 export const Duration = Attribute('duration', numberValue(Infinity));
 export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
 export const DefaultValue = ControlProperty('defaultValue');
+export const Effect = Attribute('effect', fallback('none'));
 export const Enterkeyhint = ControlAttribute('enterkeyhint');
 export const Expanded = Attribute('expanded', attributePresence);
 export const Flip = Attribute('flip', attributePresence);

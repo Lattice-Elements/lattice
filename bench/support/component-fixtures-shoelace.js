@@ -21,6 +21,7 @@ import '@shoelace-style/shoelace/dist/components/radio-group/radio-group.js';
 import '@shoelace-style/shoelace/dist/components/radio/radio.js';
 import '@shoelace-style/shoelace/dist/components/range/range.js';
 import '@shoelace-style/shoelace/dist/components/select/select.js';
+import '@shoelace-style/shoelace/dist/components/skeleton/skeleton.js';
 import '@shoelace-style/shoelace/dist/components/split-panel/split-panel.js';
 import '@shoelace-style/shoelace/dist/components/switch/switch.js';
 import '@shoelace-style/shoelace/dist/components/tab-group/tab-group.js';
@@ -272,6 +273,11 @@ export const fixtures = {
         </sl-select>`,
         ready: litReady,
         ...litTreeUpdate('value', 'review')
+    },
+    skeleton: {
+        markup: '<sl-skeleton style="width: 12rem;"></sl-skeleton>',
+        ready: litReady,
+        ...litUpdate('effect', 'pulse')
     },
     'split-panel': {
         markup: `<sl-split-panel position="40">

@@ -1,0 +1,9 @@
+name: Custom Colors
+description: |-
+  Set `--ltc-skeleton-color` and `--ltc-skeleton-sheen-color` on a skeleton or any of its
+  ancestors to change its colors.
+source: |-
+  <div style="--ltc-skeleton-color: var(--ltc-color-primary-200);
+    --ltc-skeleton-sheen-color: var(--ltc-color-primary-300); max-width: 28rem;">
+    <ltc-skeleton effect="sheen"></ltc-skeleton>
+  </div>

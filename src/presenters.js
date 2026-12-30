@@ -43,6 +43,9 @@ export {
     default as SelectPresenter
 } from './components/select/SelectPresenter.js';
 export {
+    default as SkeletonPresenter
+} from './components/skeleton/SkeletonPresenter.js';
+export {
     default as SplitPanelPresenter
 } from './components/split-panel/SplitPanelPresenter.js';
 export { default as TabPresenter } from './components/tab/TabPresenter.js';

@@ -1,0 +1,12 @@
+name: Placeholder Card
+description: Combine skeletons to sketch the layout of the content that will replace them.
+source: |-
+  <ltc-card aria-busy="true" style="max-width: 24rem;">
+    <div style="display: flex; align-items: center; gap: var(--ltc-spacing-medium);">
+      <ltc-skeleton effect="sheen" style="flex: none; width: 3rem; height: 3rem; border-radius: 50%;"></ltc-skeleton>
+      <div style="flex: 1; display: grid; gap: var(--ltc-spacing-x-small);">
+        <ltc-skeleton effect="sheen" style="width: 60%;"></ltc-skeleton>
+        <ltc-skeleton effect="sheen" style="width: 40%;"></ltc-skeleton>
+      </div>
+    </div>
+  </ltc-card>

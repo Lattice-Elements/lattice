@@ -1,0 +1,8 @@
+name: Shapes
+description: Use `width`, `height`, and `border-radius` to give a skeleton any shape.
+source: |-
+  <div style="display: flex; align-items: center; gap: var(--ltc-spacing-large);">
+    <ltc-skeleton style="width: 3rem; height: 3rem; border-radius: 50%;"></ltc-skeleton>
+    <ltc-skeleton style="width: 3rem; height: 3rem; border-radius: var(--ltc-border-radius-medium);"></ltc-skeleton>
+    <ltc-skeleton style="width: 8rem; height: 3rem; border-radius: 0;"></ltc-skeleton>
+  </div>

@@ -1,0 +1,10 @@
+name: Effects
+description: |-
+  Set `effect` to `pulse` or `sheen` to show that content is loading. Both stop when the
+  user prefers reduced motion.
+source: |-
+  <div style="display: grid; gap: var(--ltc-spacing-medium); max-width: 28rem;">
+    <div>No effect <ltc-skeleton></ltc-skeleton></div>
+    <div>Pulse <ltc-skeleton effect="pulse"></ltc-skeleton></div>
+    <div>Sheen <ltc-skeleton effect="sheen"></ltc-skeleton></div>
+  </div>

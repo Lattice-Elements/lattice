@@ -304,6 +304,10 @@ export const fixtures = {
             <template><ltc-button>Details</ltc-button></template>
         </ltc-shadow>`
     },
+    skeleton: {
+        markup: '<ltc-skeleton style="width: 12rem;"></ltc-skeleton>',
+        update: element => { element.effect = 'pulse'; }
+    },
     'split-panel': {
         markup: `<ltc-split-panel position="40">
             <section data-slot="start">Project files</section>
