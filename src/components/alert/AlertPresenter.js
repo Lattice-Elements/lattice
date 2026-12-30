@@ -3,7 +3,6 @@ import BodyText from '../../mixins/BodyText.js';
 import Closable from '../../mixins/Closable.js';
 import Localized from '../../mixins/Localized.js';
 import {
-    Countdown,
     Duration,
     ProgressColor,
     ReflectedOpen,
@@ -16,7 +15,6 @@ const TOAST_DURATION = 5000;
 export default class AlertPresenter extends ComponentPresenter.with(
     BodyText,
     Closable,
-    Countdown,
     Duration,
     Localized,
     ProgressColor,

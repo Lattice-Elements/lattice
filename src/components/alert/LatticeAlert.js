@@ -34,10 +34,6 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * will show before closing itself. If the user interacts with the alert before it closes
  * (e.g. moves the mouse over it), the timer will restart. Defaults to Infinity, meaning
  * the alert will not close on its own.
- * @prop {string|null} countdown - Enables a countdown that indicates the remaining time
- * the alert will be displayed. Typically used to indicate the remaining time before a
- * whole app refresh.
- * @values countdown: rtl, ltr
  *
  * @method show(): Promise<void> - Shows the alert.
  * @method hide(): Promise<void> - Hides the alert.
