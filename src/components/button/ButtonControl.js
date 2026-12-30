@@ -1,11 +1,4 @@
-const NO_NODES = [];
-
-function childNodesOf(element) {
-    if (!element) return NO_NODES;
-    const nodes = [];
-    for (let node = element.firstChild; node; node = node.nextSibling) nodes.push(node);
-    return nodes;
-}
+import { childNodesOf } from '../../core/shared.js';
 
 export default class ButtonControl {
     static matches() {
@@ -15,7 +8,6 @@ export default class ButtonControl {
     constructor(presenter, authored) {
         this.presenter = presenter;
         this.authored = authored;
-        this.authoredNodes = childNodesOf(authored);
     }
 
     get element() {
@@ -35,6 +27,8 @@ export default class ButtonControl {
     replaceControl(element) {
         const provisional = this.presenter.control;
         this.transferAttributes(provisional, element);
+        if (element === this.authored)
+            this.presenter.state.authoredNodes = childNodesOf(element);
         this.presenter.control = element;
     }
 

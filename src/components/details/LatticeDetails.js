@@ -6,6 +6,9 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @name Details
  * @tag ltc-details
  * @description Details hide supplementary content behind an expandable summary.
+ * @usage Write a native `details` element, with its `summary`, as a direct child to use
+ * it as the control, so the disclosure works before Lattice loads. Its content fills the
+ * body, and its own attributes win over the forwarded ones.
  * @accessibility Built on native details and summary elements for built-in disclosure
  * semantics and Enter/Space toggling. When `disabled` is set, reflects
  * `aria-disabled="true"` on the summary and prevents toggling.

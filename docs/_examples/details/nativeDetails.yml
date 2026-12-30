@@ -1,0 +1,19 @@
+name: Native Details
+description: |-
+  Write native details elements inside the components to use them as the controls. The
+  disclosures and their exclusive `name` group work before Lattice loads.
+source: |-
+  <div style="display: flex; flex-direction: column; gap: var(--ltc-spacing-x-small);">
+    <ltc-details>
+      <details name="native-faq" open>
+        <summary>Shipping</summary>
+        Orders ship within two business days.
+      </details>
+    </ltc-details>
+    <ltc-details>
+      <details name="native-faq">
+        <summary>Returns</summary>
+        Return unused items within 30 days.
+      </details>
+    </ltc-details>
+  </div>

@@ -177,6 +177,15 @@ const body = item.querySelector(':scope > [data-slot="body"]') ?? item;
 body.append(badge);
 ```
 
+### Native attributes Lattice doesn't forward
+Write the native control as a direct child; it becomes the component's control and its own attributes win.
+```html
+<ltc-input label="Country"><input list="countries" autocomplete="country-name"></ltc-input>
+<ltc-checkbox><input type="checkbox" name="terms" form="signup">I agree</ltc-checkbox>
+<ltc-details><details name="faq"><summary>Shipping</summary>Ships in two days.</details></ltc-details>
+```
+Works for `ltc-button` (`a` or `button`), `ltc-input`, `ltc-textarea`, `ltc-checkbox`, `ltc-radio`, `ltc-range`, and `ltc-details`.
+
 ### Button-styled link
 ```html
 <ltc-button href="/settings">Settings</ltc-button>

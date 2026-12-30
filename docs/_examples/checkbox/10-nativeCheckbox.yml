@@ -1,0 +1,9 @@
+name: Native Checkbox
+description: |-
+  Write a native checkbox inside the component to use it as the control. The remaining
+  content becomes the label, and the checkbox submits with its form before Lattice loads.
+source: |-
+  <ltc-checkbox>
+    <input type="checkbox" name="updates" value="weekly" checked>
+    Send me weekly updates
+  </ltc-checkbox>

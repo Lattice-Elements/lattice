@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { transferValue } from '../../core/controlState.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
@@ -63,6 +64,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     static marker = 'ltc-input';
     static styles = styles;
     static parts = { ...super.parts, clear: ClearButtonPart };
+    static controlSelector = 'input';
 
     constructor(host) {
         super(host);
@@ -77,6 +79,10 @@ export default class InputPresenter extends ComponentPresenter.with(
             () => this.changed('value')
         );
         this.watch('form', () => this.connected());
+    }
+
+    transferControl(provisional, authored) {
+        transferValue(provisional, authored);
     }
 
     bindBox() {

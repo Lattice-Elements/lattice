@@ -7,6 +7,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @description Textareas collect multi-line text from the user.
  * To build a label from other elements, wrap the textarea in a native label element;
  * keep buttons and links outside it.
+ * @usage Write a native `textarea` as a direct child to use it as the control. Its
+ * content is the default value, and its own attributes win over the forwarded ones.
  * @accessibility Wraps a native textarea associated with its label and linked to
  * `help-text` via `aria-describedby`. Always provide a `label` attribute, slot, or
  * wrapping native label.

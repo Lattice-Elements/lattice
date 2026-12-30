@@ -92,16 +92,6 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         for (const node of nodes) this.control.appendChild(node);
     }
 
-    get managedChildNodes() {
-        return [...super.managedChildNodes, this.control];
-    }
-
-    get slotChildNodes() {
-        const { authoredNodes } = this.state.controlStrategy;
-        const hostNodes = super.slotChildNodes;
-        return authoredNodes.length ? [...authoredNodes, ...hostNodes] : hostNodes;
-    }
-
     adopt() {
         if (!this.state.controlStrategy.authored) return false;
         this.adoptBodySlot(this.control);

@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { transferChecked } from '../../core/controlState.js';
 import { writeAttribute } from '../../core/shared.js';
 import FormControl from '../../mixins/FormControl.js';
 import {
@@ -27,6 +28,7 @@ export default class RadioPresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur', 'click') {
     static marker = 'ltc-radio';
     static styles = [surfaceStyles, styles];
+    static controlSelector = 'input[type="radio"]';
 
     constructor(host) {
         super(host);
@@ -36,6 +38,10 @@ export default class RadioPresenter extends ComponentPresenter.with(
         this.state.label = document.createElement('label');
         this.watch('disabled', () => { this.control.disabled = this.disabled; });
         this.watch('value', () => writeAttribute(this.control, 'value', this.value));
+    }
+
+    transferControl(provisional, authored) {
+        transferChecked(provisional, authored);
     }
 
     get slots() {

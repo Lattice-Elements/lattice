@@ -83,3 +83,9 @@ export function createFacade(Presenter, custom = {}) {
         facade[name] = methodDescriptor(name);
     return facade;
 }
+
+export function childNodesOf(element) {
+    const nodes = [];
+    for (let node = element.firstChild; node; node = node.nextSibling) nodes.push(node);
+    return nodes;
+}

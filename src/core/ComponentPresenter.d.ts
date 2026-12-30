@@ -1,5 +1,8 @@
+import type Part from './Part.js';
+
 export interface PresenterMixin {
     id: string;
+    parts?: Record<string, typeof Part>;
     props?: string[];
     getters?: string[];
     methods?: string[];
@@ -17,6 +20,9 @@ export default class ComponentPresenter {
     static readonly properties: string[];
     static readonly methods?: string[];
     static readonly getters?: string[];
+    static readonly parts: Record<string, typeof Part>;
+    static controlSelector: string;
+    static controlHoldsContent: boolean;
     static with(...mixins: PresenterMixin[]): typeof ComponentPresenter;
     static proxy(...methods: string[]): typeof ComponentPresenter;
 
@@ -36,6 +42,13 @@ export default class ComponentPresenter {
     appendToHost(...nodes: (Node | string)[]): void;
     attach(key: string, ...nodes: Node[]): void;
     createBodySlot(tagName?: string): HTMLElement;
+    part(key: string): Element;
+    placePart(key: string): void;
+    removePart(key: string): void;
+    togglePart(key: string, present: boolean): void;
+    findAuthoredControl(): Element | null;
+    adoptAuthoredControl(): void;
+    transferControl(provisional: Element, authored: Element): void;
     build(): void;
     connected?(): void;
     disconnected?(): void;

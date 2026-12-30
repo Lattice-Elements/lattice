@@ -14,6 +14,8 @@ export default class DetailsPresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur', 'click') {
     static marker = 'ltc-details';
     static styles = styles;
+    static controlSelector = 'details';
+    static controlHoldsContent = true;
 
     static get methods() {
         return [...super.methods, 'show', 'hide'];
@@ -31,6 +33,15 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         this.watch('disabled', () => this.updateDisabled());
 
         this.watch('summary', () => this.updateSummaryText());
+    }
+
+    transferControl(provisional, authored) {
+        const summary = authored.querySelector(':scope > summary');
+        if (summary) this.state.summary = summary;
+    }
+
+    get managedChildNodes() {
+        return [...super.managedChildNodes, this.state.summary];
     }
 
     bindControl() {
@@ -140,7 +151,6 @@ export default class DetailsPresenter extends ComponentPresenter.with(
         this.state.summary.addEventListener('click', this.handleSummaryClick.bind(this));
         if (this.control.parentNode !== this.host)
             this.host.append(this.control);
-        if (this.shouldAdopt())
-            this.host.toggleAttribute('open', this.open);
+        this.host.toggleAttribute('open', this.open);
     }
 }

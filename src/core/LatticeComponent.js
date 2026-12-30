@@ -76,6 +76,7 @@ export default class LatticeComponent extends HTMLElement {
         this.classList.add(...this.constructor.markerClasses);
         if (!this.presenter) return;
         if (!this.presenter.built) {
+            this.presenter.adoptAuthoredControl();
             this.presenter.replay(this.constructor.properties);
             queueBuild(this.presenter);
         }

@@ -7,6 +7,9 @@ import RadioPresenter from './RadioPresenter.js';
  * @description Radios are the choices inside `ltc-radio-group`, wrapping native radio
  * inputs so radios sharing a name also work standalone. Set `variant="button"` to render
  * adjacent radios as a segmented button row.
+ * @usage Write a native radio `input` as a direct child to use it as the control. The
+ * remaining content becomes the label, and the input's own attributes win over the
+ * forwarded ones.
  * @accessibility Wraps a native `<input type="radio">` inside a `<label>` so screen
  * readers announce the option name, checked state, position in set, and disabled state
  * natively.

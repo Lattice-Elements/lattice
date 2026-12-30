@@ -1,0 +1,8 @@
+name: Native Textarea
+description: |-
+  Write a native textarea inside the field to use it as the control. Its content is the
+  default value, and native attributes such as `wrap` work on it directly.
+source: |-
+  <ltc-textarea label="Log line" rows="2">
+    <textarea wrap="off">2026-12-30T12:04:51Z worker-3 INFO request completed method=GET path=/api/v2/collections/sets?include=cards,prices&amp;sort=-updated status=200 duration_ms=184 bytes=48213 cache=miss region=us-east-1</textarea>
+  </ltc-textarea>

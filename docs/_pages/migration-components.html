@@ -71,6 +71,19 @@ textarea.control.scrollTop = 0;</code></pre>
     buttons consolidate into <code>ltc-checkbox</code> and <code>ltc-radio</code>. On text inputs
     and textareas, unset length limits return <code>null</code> instead of Shoelace's undefined.
 </p>
+<p>
+    Attributes Shoelace has no property for, such as a datalist <code>list</code>, have a direct
+    route: write the native input, textarea, checkbox, radio, or range inside the component and it
+    becomes the control, with its own attributes taking priority over forwarded ones.
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Shoelace"><code class="language-html">&lt;sl-input label="Country"&gt;&lt;/sl-input&gt;
+&lt;!-- no way to set list="countries" on the inner input --&gt;</code></pre>
+    <pre data-label="Lattice"><code class="language-html">&lt;ltc-input label="Country"&gt;
+  &lt;input list="countries" autocomplete="country-name"&gt;
+&lt;/ltc-input&gt;</code></pre>
+</div>
 
 <div class="code-comparison">
     <pre data-label="Shoelace"><code class="language-html">&lt;sl-input label="Name" filled clearable&gt;&lt;/sl-input&gt;

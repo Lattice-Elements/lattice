@@ -4,6 +4,7 @@ import LatticeDividerModule from '@lattice-elements/lattice/components/divider/L
 import ButtonPresenterModule from '@lattice-elements/lattice/components/button/ButtonPresenter.js';
 import LatticeComponent from '@lattice-elements/lattice/core/LatticeComponent.js';
 import ComponentPresenter from '@lattice-elements/lattice/core/ComponentPresenter.js';
+import Part from '@lattice-elements/lattice/core/Part.js';
 import { DividerPresenter } from '@lattice-elements/lattice/presenters';
 import {
     IconLibrary,
@@ -193,13 +194,31 @@ document.createElement('ltc-popup').anchor = {
 };
 const opened: Promise<void> = document.createElement('ltc-dialog').show();
 
-class NotePresenter extends ComponentPresenter.with({ id: 'Note', props: ['note'] }) {
+class NoteBadgePart extends Part {
+    static key = 'badge';
+    static selector = ':scope > .my-note-badge';
+
+    static create(presenter: ComponentPresenter): Element {
+        const badge = presenter.host.ownerDocument.createElement('span');
+        badge.className = 'my-note-badge';
+        return badge;
+    }
+}
+
+class NotePresenter extends ComponentPresenter.with({
+    id: 'Note',
+    props: ['note'],
+    parts: { badge: NoteBadgePart },
+}) {
     static styles = '.my-note { display: block; }';
+    static controlSelector = 'textarea';
 
     build() {
         if (this.state.built) return;
         super.build();
-        this.emit('note-ready', { host: this.host });
+        this.placePart('badge');
+        const badge: Element = this.part('badge');
+        this.emit('note-ready', { host: this.host, badge });
     }
 }
 

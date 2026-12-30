@@ -1,0 +1,13 @@
+name: Native Input
+description: |-
+  Write a native input inside the field to use it as the control. Every native attribute
+  works on it, including ones the field doesn't forward, such as `list` for suggestions.
+source: |-
+  <ltc-input label="Country" clearable>
+    <input list="native-input-countries" autocomplete="country-name">
+  </ltc-input>
+  <datalist id="native-input-countries">
+    <option value="Canada"></option>
+    <option value="Japan"></option>
+    <option value="Kenya"></option>
+  </datalist>

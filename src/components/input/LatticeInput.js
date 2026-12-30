@@ -7,6 +7,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @description Inputs collect data from the user.
  * To build a label from other elements, wrap the input in a native label element;
  * keep buttons and links outside it.
+ * @usage Write a native `input` as a direct child to use it as the control. Its own
+ * attributes win over the ones the input forwards, so every native attribute works on it.
  * @accessibility Wraps a native input associated with its label and linked to `help-text`
  * via `aria-describedby`. The clear button is localized and outside the tab order so
  * keyboard users can clear text directly. Always provide a `label` attribute, slot, or

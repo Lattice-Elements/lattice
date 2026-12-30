@@ -1,0 +1,9 @@
+name: Native Radios
+description: |-
+  Write native radios inside each radio to use them as the controls. The group still names
+  them and tracks the checked value.
+source: |-
+  <ltc-radio-group label="Shipping" value="standard">
+    <ltc-radio value="standard"><input type="radio" value="standard">Standard</ltc-radio>
+    <ltc-radio value="express"><input type="radio" value="express">Express</ltc-radio>
+  </ltc-radio-group>

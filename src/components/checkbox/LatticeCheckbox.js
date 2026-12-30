@@ -8,6 +8,9 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @description Checkboxes let users toggle an option between checked and unchecked
  * states. Set `variant="switch"` to draw the checkbox as an on/off switch; it keeps
  * the same properties, events, and form behavior.
+ * @usage Write a native checkbox `input` as a direct child to use it as the control.
+ * The remaining content becomes the label, and the input's own attributes win over the
+ * forwarded ones.
  * @accessibility Wraps a native checkbox input inside a label, adding `role="switch"`
  * when `variant="switch"` is set and linking `help-text` with `aria-describedby`. Toggles
  * with Space and participates in native form validation.

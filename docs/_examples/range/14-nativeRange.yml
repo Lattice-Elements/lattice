@@ -1,0 +1,8 @@
+name: Native Range
+description: |-
+  Write a native range input inside the component to use it as the control. Its bounds,
+  `step`, and starting `value` come straight from its own attributes.
+source: |-
+  <ltc-range label="Quality">
+    <input type="range" min="0" max="10" step="2" value="6">
+  </ltc-range>

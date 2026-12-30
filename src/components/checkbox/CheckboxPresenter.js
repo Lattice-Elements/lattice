@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { transferChecked } from '../../core/controlState.js';
 import { writeAttribute } from '../../core/shared.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import FormControl from '../../mixins/FormControl.js';
@@ -30,6 +31,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
 ).proxy('focus', 'blur', 'click') {
     static marker = 'ltc-checkbox';
     static styles = styles;
+    static controlSelector = 'input[type="checkbox"]';
 
     constructor(host) {
         super(host);
@@ -75,6 +77,10 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
                 this.changed('checked');
             });
         };
+    }
+
+    transferControl(provisional, authored) {
+        transferChecked(provisional, authored);
     }
 
     bindControl() {
@@ -123,10 +129,8 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
         this.bindControl();
         if (this.control.parentNode !== this.body)
             this.body.prepend(this.box, this.control);
-        if (this.shouldAdopt()) {
-            this.host.toggleAttribute('checked', this.checked);
-            this.updateCheckIcon();
-        }
+        this.host.toggleAttribute('checked', this.checked);
+        this.updateCheckIcon();
     }
 
     connected() {

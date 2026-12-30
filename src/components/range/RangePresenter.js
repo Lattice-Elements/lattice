@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { transferValue } from '../../core/controlState.js';
 import { uniqueId } from '../../core/shared.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
 import FormControl from '../../mixins/FormControl.js';
@@ -31,6 +32,7 @@ export default class RangePresenter extends ComponentPresenter.with(
     static marker = 'ltc-range';
     static styles = styles;
     static parts = { ...super.parts, tooltip: TooltipPart };
+    static controlSelector = 'input[type="range"]';
 
     static get methods() {
         return [...super.methods, 'stepUp', 'stepDown'];
@@ -79,6 +81,11 @@ export default class RangePresenter extends ComponentPresenter.with(
         box.className = 'ltc-range-box';
         box.append(this.control);
         this.state.box = box;
+    }
+
+    transferControl(provisional, authored) {
+        transferValue(provisional, authored);
+        provisional.replaceWith(authored);
     }
 
     bindControl() {

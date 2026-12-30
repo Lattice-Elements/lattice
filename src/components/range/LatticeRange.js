@@ -7,6 +7,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @description Ranges let the user select a single value within a range using a slider.
  * To build a label from other elements, wrap the range in a native label element;
  * keep buttons and links outside it.
+ * @usage Write a native range `input` as a direct child to use it as the control, for
+ * example to connect a `list` of ticks. Its own attributes win over the forwarded ones.
  * @accessibility Wraps a native range input linked to its label and `help-text` via
  * `aria-describedby`. The visual value tooltip is marked `aria-hidden="true"` to avoid
  * duplicate announcements alongside the native slider value. Always provide a `label`.

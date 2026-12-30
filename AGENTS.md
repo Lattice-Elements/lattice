@@ -104,7 +104,7 @@ Before completing a code-changing task:
 
 **7.3.** Compose properties from mixins. Reuse the shared mixins in `src/mixins/properties.js` before creating new ones, and create new ones with the `Attribute`, `ControlAttribute`, and `ControlProperty` factories. Use `Attribute` for state reflected on the host, `ControlAttribute` for attributes forwarded to the native control, and `ControlProperty` for IDL properties forwarded to the native control.
 
-**7.4.** Put reusable behavior in a behavior mixin under `src/mixins/` following the existing shape: an `id`, optional `init` that registers watchers, optional `afterBuild` run after build, and `create*` and `attach*` methods that presenters may override. A presenter overrides `attach*` to place a generated node, as `DetailsPresenter.attachChevron` does.
+**7.4.** Put reusable behavior in a behavior mixin under `src/mixins/` following the existing shape: an `id`, optional `init` that registers watchers, and optional `afterBuild` run after build. Model each node a component generates, such as a close button, spinner, or label, as a part: a static class extending `src/core/Part.js` with a `key`, the `selector` that finds a server-rendered copy, `create`, `bind` for listeners and localized terms, and optional `container` and `attach` to place it. Shared parts live in `src/parts/`; component parts live beside their presenter. A mixin contributes default parts through `parts`, and `togglesParts` (`src/mixins/factories/togglesParts.js`) shows or hides them from an attribute. A presenter swaps a part by key with `static parts = { ...super.parts, spinner: ButtonSpinnerPart }`, and reaches parts through `part`, `placePart`, and `togglePart`, never by building the node itself.
 
 **7.5.** React to state through `watch(key, callback)` and `changed(key)`. Reflected `Attribute` properties notify through `attributeChangedCallback`; do not call `changed` for them from the host's own presenter.
 
@@ -112,7 +112,7 @@ Before completing a code-changing task:
 
 **7.7.** Lattice uses light DOM. Do not use Shadow DOM outside `ltc-shadow`. Slots are `data-slot` attributes on children, mapped by the presenter's `slots` getter; nodes without a recognized slot go to `body`. Generated nodes that must survive slot grouping belong in `managedChildNodes`.
 
-**7.8.** Respect custom element constructor rules: the constructor may create detached nodes and register listeners and watchers, but must not add attributes or children to the host or read its children. Do that work in `build()` or `connected()`.
+**7.8.** Respect custom element constructor rules: the constructor may create detached nodes and register listeners and watchers, but must not add attributes or children to the host or read its children. Do that work in `build()` or `connected()`. The constructor's native control is a placeholder that an authored or server-rendered control may replace before build (rule 7.15), so register listeners on `this.control` in a `bindControl()` called from `build()`, not in the constructor.
 
 **7.9.** Begin every `build()` override with `if (this.state.built) return;` and call `super.build()`. Builds are queued through `queueBuild`; do not assume a child has built when its parent builds.
 
@@ -125,6 +125,8 @@ Before completing a code-changing task:
 **7.13.** Meet WAI-ARIA expectations. Follow the corresponding APG pattern for composite widgets, including roles, states, roving `tabindex`, and keyboard interaction. Maintain ARIA state from watchers, as `MenuItemPresenter` does for `role` and `aria-checked`.
 
 **7.14.** Lattice's public API intentionally mirrors Shoelace. When designing or completing a component, start from the Shoelace and Web Awesome APIs (sources at `~/git/shoelace` and `~/git/webawesome`) and deviate only for a clear reason, such as light DOM, performance, or a simpler native-element design.
+
+**7.15.** A component that wraps one native control lets authors write that control as a direct child, as the escape hatch for any native attribute Lattice does not forward. Declare `static controlSelector` (and `static controlHoldsContent` when the control's children are slot content, as for `details`); the framework adopts the match before replaying pre-upgrade properties, copies forwarded attributes onto it only where it lacks them, and calls `transferControl(provisional, authored)` so the presenter can carry live state such as `value` or `checked` from the placeholder. Native attributes win over forwarded ones. Document the authored form with an `@usage` tag and a docs example.
 
 ## 8. CSS and Visual Iteration
 

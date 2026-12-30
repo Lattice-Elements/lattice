@@ -1,4 +1,5 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
+import { transferValue } from '../../core/controlState.js';
 import { uniqueId } from '../../core/shared.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
 import FormControl from '../../mixins/FormControl.js';
@@ -43,12 +44,17 @@ export default class TextareaPresenter extends ComponentPresenter.with(
 ) {
     static marker = 'ltc-textarea';
     static styles = styles;
+    static controlSelector = 'textarea';
 
     constructor(host) {
         super(host);
         this.control = host.ownerDocument.createElement('textarea');
         this.control.rows = 4;
         this.watch('rows', () => this.updateRows());
+    }
+
+    transferControl(provisional, authored) {
+        transferValue(provisional, authored);
     }
 
     get slots() {

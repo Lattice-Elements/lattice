@@ -1,4 +1,4 @@
-import { applyProperty, buildState } from './shared.js';
+import { applyProperty, buildState, childNodesOf } from './shared.js';
 
 const UPPERCASE_LETTER = /[A-Z]/g;
 
@@ -42,6 +42,8 @@ export default class ComponentPresenter {
     static afterBuildMixins = [];
     static mixinsByProperty = new Map();
     static parts = {};
+    static controlSelector = '';
+    static controlHoldsContent = false;
 
     static with(...mixins) {
         const allMixins = [...(this.mixins || []), ...mixins];
@@ -224,10 +226,11 @@ export default class ComponentPresenter {
 
     get slotChildNodes() {
         const managed = this.managedChildNodes;
-        const hasManaged = managed.length > 0;
         const children = [];
+        for (const node of this.state.authoredNodes ?? EMPTY_NODES)
+            if (!managed.includes(node)) children.push(node);
         for (let node = this.host.firstChild; node; node = node.nextSibling) {
-            if (hasManaged && managed.includes(node)) continue;
+            if (node === this.control || managed.includes(node)) continue;
             children.push(node);
         }
         return children;
@@ -249,16 +252,37 @@ export default class ComponentPresenter {
         return this.host.hasAttribute('data-ssr');
     }
 
+    findAuthoredControl() {
+        const { controlSelector } = this.constructor;
+        if (!controlSelector) return null;
+        let child = this.host.firstElementChild;
+        for (; child; child = child.nextElementSibling)
+            if (child.matches(controlSelector)) return child;
+        return null;
+    }
+
+    adoptAuthoredControl() {
+        if (this.state.built) return;
+        const control = this.findAuthoredControl();
+        if (!this.adoptControl(control)) return;
+        if (this.constructor.controlHoldsContent)
+            this.state.authoredNodes = childNodesOf(control);
+    }
+
     adoptControl(existing) {
         const detached = this.control;
         if (!existing || existing === detached) return false;
-        for (const { name, value } of detached.attributes) {
-            if (!existing.hasAttribute(name))
-                existing.setAttribute(name, value);
+        const { attributes } = detached;
+        for (let index = 0; index < attributes.length; index++) {
+            const { name, value } = attributes[index];
+            if (!existing.hasAttribute(name)) existing.setAttribute(name, value);
         }
+        if (!this.shouldAdopt()) this.transferControl(detached, existing);
         this.control = existing;
         return true;
     }
+
+    transferControl() {}
 
     adoptSlot(key, container = this.host) {
         return container.querySelector(`:scope > [data-slot="${key}"]`);
