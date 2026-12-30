@@ -51,6 +51,7 @@ export const Current = Attribute('current', attributePresence);
 export const Disabled = Attribute('disabled', attributePresence);
 export const DrawerPlacement = Attribute('placement', fallback('end'));
 export const DropdownSync = Attribute('sync', fallback('min-width'));
+export const Download = ControlAttribute('download');
 export const Distance = Attribute('distance', numberValue(0));
 export const Duration = Attribute('duration', numberValue(Infinity));
 export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
@@ -78,6 +79,7 @@ export const FormNoValidate = ControlAttribute(
     'formnovalidate'
 );
 export const FormTarget = ControlAttribute('formTarget', identity, 'formtarget');
+export const Href = Attribute('href');
 export const HoverBridge = Attribute('hoverBridge', attributePresence, 'hover-bridge');
 export const Indeterminate = ControlProperty('indeterminate', booleanValue);
 export const Inputmode = ControlAttribute('inputmode');
@@ -89,6 +91,7 @@ export const LabelPosition = Attribute(
 );
 export const IconName = Attribute('name');
 export const Label = Attribute('label');
+export const LinkTarget = ControlAttribute('target');
 export const LightDismiss = Attribute('lightDismiss', attributePresence, 'light-dismiss');
 export const Library = Attribute('library', fallback('default'));
 export const Max = ControlAttribute('max');
@@ -130,6 +133,7 @@ export const ReflectedIndeterminate = Attribute('indeterminate', attributePresen
 export const ReflectedName = Attribute('name');
 export const ReflectedOpen = Attribute('open', attributePresence);
 export const ReflectedRequired = Attribute('required', attributePresence);
+export const Rel = ControlAttribute('rel');
 export const RenderDisplay = StateProperty('renderDisplay');
 export const Required = ControlAttribute('required', attributePresence);
 export const Resize = Attribute('resize', fallback('vertical'));

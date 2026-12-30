@@ -42,7 +42,7 @@
     --ltc-button-font-color: var(--ltc-color-neutral-0);
 }
 
-.ltc-button:is([variant="solid"], :not([variant])) > button,
+.ltc-button:is([variant="solid"], :not([variant])) > :is(button, a),
 .ltc-radio[variant="button"] > label {
     background-color: var(--ltc-button-background-color);
     color: var(--ltc-button-font-color);
@@ -50,7 +50,7 @@
     border-color: var(--ltc-button-border-color);
 }
 
-.ltc-button > button,
+.ltc-button > :is(button, a),
 .ltc-radio[variant="button"] > label {
     box-sizing: border-box;
     display: inline-flex;

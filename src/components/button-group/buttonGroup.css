@@ -7,7 +7,7 @@
         position: relative;
 
         &:hover,
-        &:has(> button:focus-visible) {
+        &:has(> :is(button, a):focus-visible) {
             z-index: 1;
         }
     }
@@ -16,7 +16,7 @@
     > :not(:first-child) > .ltc-button {
         margin-inline-start: -1px;
 
-        > button {
+        > :is(button, a) {
             border-start-start-radius: 0;
             border-end-start-radius: 0;
         }
@@ -24,7 +24,7 @@
 
     > .ltc-button:not(:last-child),
     > :not(:last-child) > .ltc-button {
-        > button {
+        > :is(button, a) {
             border-start-end-radius: 0;
             border-end-end-radius: 0;
         }

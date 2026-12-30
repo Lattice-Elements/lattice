@@ -110,6 +110,104 @@ describe('ltc-button', () => {
         expect(submitted.get('action')).toBe('draft');
     });
 
+    describe('with href', () => {
+        function linkOf(button) {
+            return button.querySelector(':scope > a');
+        }
+
+        it('wraps a native link with the forwarded link attributes', () => {
+            const button = mount(`<ltc-button href="/sets" target="_blank" rel="noopener"
+                download="sets.csv" aria-label="Open sets">Sets</ltc-button>`);
+            const link = linkOf(button);
+
+            expect(controlOf(button)).toBeNull();
+            expect(button.control).toBe(link);
+            expect(link.getAttribute('href')).toBe('/sets');
+            expect(link.target).toBe('_blank');
+            expect(link.rel).toBe('noopener');
+            expect(link.download).toBe('sets.csv');
+            expect(link.getAttribute('aria-label')).toBe('Open sets');
+            expect(link.hasAttribute('type')).toBeFalse();
+            expect(link.querySelector('[data-slot="body"]').textContent).toBe('Sets');
+            button.target = '_self';
+            button.href = '/cards';
+            expect(link.target).toBe('_self');
+            expect(link.getAttribute('href')).toBe('/cards');
+        });
+
+        it('keeps the link from navigating while disabled', () => {
+            const button = mount('<ltc-button href="#ltc-button-link" disabled>Go</ltc-button>');
+            const link = linkOf(button);
+            let clicks = 0;
+            button.addEventListener('click', () => clicks++);
+
+            expect(link.hasAttribute('href')).toBeFalse();
+            expect(link.getAttribute('role')).toBe('link');
+            expect(link.getAttribute('aria-disabled')).toBe('true');
+            link.click();
+            expect(clicks).toBe(0);
+            expect(location.hash).not.toBe('#ltc-button-link');
+
+            button.disabled = false;
+            expect(link.getAttribute('href')).toBe('#ltc-button-link');
+            expect(link.hasAttribute('role')).toBeFalse();
+            expect(link.hasAttribute('aria-disabled')).toBeFalse();
+            link.addEventListener('click', event => event.preventDefault());
+            link.click();
+            expect(clicks).toBe(1);
+        });
+
+        it('carries a loading spinner and caret into the link', () => {
+            const button = mount('<ltc-button href="/sets" loading caret>Sets</ltc-button>');
+            const link = linkOf(button);
+
+            expect(link.querySelector(':scope > .ltc-loading-spinner')).not.toBeNull();
+            expect(link.querySelector(':scope > .ltc-caret')).not.toBeNull();
+            expect(link.getAttribute('aria-disabled')).toBe('true');
+            button.loading = false;
+            expect(link.getAttribute('href')).toBe('/sets');
+        });
+
+        it('replaces an icon button with an icon link', () => {
+            const button = mount(`<ltc-button variant="icon" href="/settings" aria-label="Settings">
+                <ltc-icon library="core" name="close"></ltc-icon>
+            </ltc-button>`);
+            const link = linkOf(button);
+
+            expect(link.getAttribute('aria-label')).toBe('Settings');
+            expect(link.querySelector('.ltc-icon')).not.toBeNull();
+            expect(getComputedStyle(link).textDecorationLine).toBe('none');
+            expect(getComputedStyle(link).display).toBe('flex');
+            button.focus();
+            expect(document.activeElement).toBe(link);
+        });
+
+        it('reports itself valid and outside any form', () => {
+            const form = document.createElement('form');
+            form.innerHTML = '<ltc-button href="/sets" type="submit">Sets</ltc-button>';
+            document.body.append(form);
+            hosts.push(form);
+            const button = form.querySelector('ltc-button');
+
+            expect(button.form).toBeNull();
+            expect(button.willValidate).toBeFalse();
+            expect(button.checkValidity()).toBeTrue();
+            expect(button.validity.valid).toBeTrue();
+        });
+
+        it('chooses its control once, from href when it builds', () => {
+            const button = mount('<ltc-button>Save</ltc-button>');
+            button.href = '/sets';
+
+            expect(controlOf(button)).not.toBeNull();
+            expect(linkOf(button)).toBeNull();
+            button.remove();
+            document.body.append(button);
+            expect(button.querySelectorAll(':scope > :is(a, button)').length).toBe(1);
+            button.remove();
+        });
+    });
+
     it('rounds its ends fully when pill is set', () => {
         const style = document.createElement('style');
         style.textContent = geometryStyles;

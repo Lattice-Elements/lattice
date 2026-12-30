@@ -14,17 +14,22 @@ import {
     Autofocus,
     Color,
     Disabled,
+    Download,
     ButtonType,
     FormAction,
     FormEnctype,
     FormMethod,
     FormNoValidate,
     FormTarget,
+    Href,
+    LinkTarget,
     Name,
     Pill,
+    Rel,
     Size,
     Variant,
 } from '../../mixins/properties.js';
+import { buttonControlFor } from './buttonControls.js';
 import surfaceStyles from './buttonSurface.css';
 import styles from './button.css';
 
@@ -45,15 +50,19 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Caret,
     Color,
     Disabled,
+    Download,
     FormAction,
     FormControl,
     FormEnctype,
     FormMethod,
     FormNoValidate,
     FormTarget,
+    Href,
+    LinkTarget,
     Loading,
     Name,
     Pill,
+    Rel,
     Size,
     Spinner,
     ButtonType,
@@ -67,9 +76,16 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         super(host);
         this.control = host.ownerDocument.createElement('button');
         this.control.type = 'button';
-        this.watch(['loading', 'disabled'], () => {
-            this.control.disabled = this.loading || this.disabled;
-        });
+        this.state.button = this.control;
+        this.watch(['loading', 'disabled', 'href'], () => this.updateControl());
+    }
+
+    get inactive() {
+        return this.loading || this.disabled;
+    }
+
+    get validityTarget() {
+        return this.state.button;
     }
 
     get slots() {
@@ -85,9 +101,22 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         this.control.prepend(this.state.spinner);
     }
 
+    adoptControl() {
+        const Control = buttonControlFor(this.host);
+        this.state.controlStrategy = new Control(this);
+        this.state.controlStrategy.adopt();
+    }
+
+    updateControl() {
+        if (!this.state.built) return;
+        this.state.controlStrategy.update();
+    }
+
     build() {
         if (this.state.built) return;
+        this.adoptControl();
         super.build();
+        this.updateControl();
         this.host.appendChild(this.control);
     }
 };
