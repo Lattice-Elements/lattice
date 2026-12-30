@@ -117,6 +117,7 @@ export const NoSpinButtons = Attribute(
 export const Open = ControlProperty('open', booleanValue);
 export const Pattern = ControlAttribute('pattern');
 export const Pill = Attribute('pill', attributePresence);
+export const Pulse = Attribute('pulse', attributePresence);
 export const Placeholder = ControlAttribute('placeholder');
 export const Placement = Attribute('placement', fallback('bottom-start'));
 export const PopupAnchor = StateProperty('anchor');

@@ -1,0 +1,10 @@
+name: Pulsating Badges
+description: Use the `pulse` attribute to draw attention to a badge with a pulsing ring.
+source: |-
+  <div style="display: flex; gap: var(--ltc-spacing-large);">
+    <ltc-badge color="primary" pill pulse>1</ltc-badge>
+    <ltc-badge color="success" pill pulse>1</ltc-badge>
+    <ltc-badge color="neutral" pill pulse>1</ltc-badge>
+    <ltc-badge color="warning" pill pulse>1</ltc-badge>
+    <ltc-badge color="danger" pill pulse>1</ltc-badge>
+  </div>

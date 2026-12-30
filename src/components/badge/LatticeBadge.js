@@ -15,6 +15,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string} [color=primary] - The badge's color.
  * @values color: neutral, primary, success, warning, danger
  * @prop {boolean} [pill=false] - Draws the badge with fully rounded ends.
+ * @prop {boolean} [pulse=false] - Pulses the badge to draw attention. The pulse stops
+ * when the user prefers reduced motion.
  */
 class LatticeBadge extends LatticeComponent.present(BadgePresenter) {
     static defaultTagName = 'ltc-badge';

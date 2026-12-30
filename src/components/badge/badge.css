@@ -40,6 +40,31 @@
     &[pill] {
         border-radius: var(--ltc-border-radius-pill);
     }
+
+    /* pulse */
+    &[pulse] {
+        animation: ltc-badge-pulse 1.5s infinite;
+    }
+}
+
+@keyframes ltc-badge-pulse {
+    0% {
+        box-shadow: 0 0 0 0 var(--ltc-badge-background-color);
+    }
+
+    70% {
+        box-shadow: 0 0 0 0.5rem transparent;
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ltc-badge[pulse] {
+        animation: none;
+    }
 }
 
 .ltc-button > :is(button, a) > [data-slot="body"] > .ltc-badge {
