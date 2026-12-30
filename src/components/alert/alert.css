@@ -73,6 +73,31 @@
         margin-inline-end: var(--ltc-spacing-medium);
         align-self: center;
     }
+
+    > [data-slot="countdown"] {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 3px;
+        background-color: var(--ltc-color-neutral-200);
+
+        > div {
+            height: 100%;
+            background-color: var(--ltc-alert-color);
+            transform-origin: left;
+            animation: ltc-alert-countdown var(--ltc-alert-countdown-duration) linear forwards;
+        }
+    }
+
+    &[countdown="ltr"] > [data-slot="countdown"] > div {
+        transform-origin: right;
+    }
+}
+
+@keyframes ltc-alert-countdown {
+    to {
+        scale: 0 1;
+    }
 }
 
 @starting-style {
@@ -131,5 +156,9 @@
     .ltc-alert,
     .ltc-toast-stack > .ltc-alert {
         transition-duration: 0ms;
+    }
+
+    .ltc-alert > [data-slot="countdown"] > div {
+        animation-timing-function: steps(10, end);
     }
 }

@@ -94,6 +94,58 @@ describe('ltc-alert', () => {
         expect(el.open).toBeFalse();
     });
 
+    describe('countdown', () => {
+        function bar(el) {
+            return el.querySelector(':scope > [data-slot="countdown"]');
+        }
+
+        function animationOf(el) {
+            return bar(el).firstElementChild.getAnimations()[0];
+        }
+
+        it('shrinks a bar over the duration only when the alert closes itself', () => {
+            const el = mount('<ltc-alert open countdown="rtl">Saved</ltc-alert>');
+            expect(bar(el)).toBeNull();
+
+            el.duration = 4000;
+            expect(bar(el).hidden).toBeFalse();
+            expect(bar(el).getAttribute('aria-hidden')).toBe('true');
+            expect(animationOf(el).effect.getComputedTiming().duration).toBe(4000);
+            expect(getComputedStyle(bar(el).firstElementChild).transformOrigin).toMatch(/^0px/);
+
+            el.countdown = null;
+            expect(bar(el).hidden).toBeTrue();
+        });
+
+        it('shrinks toward the right with ltr', () => {
+            const el = mount('<ltc-alert open duration="4000" countdown="ltr">Saved</ltc-alert>');
+            const { transformOrigin } = getComputedStyle(bar(el).firstElementChild);
+            const width = bar(el).firstElementChild.getBoundingClientRect().width;
+            expect(parseFloat(transformOrigin)).toBeCloseTo(width, 0);
+        });
+
+        it('pauses while hovered and restarts when the alert opens again', () => {
+            const el = mount('<ltc-alert open duration="4000" countdown="rtl">Saved</ltc-alert>');
+            el.dispatchEvent(new MouseEvent('mouseenter'));
+            expect(animationOf(el).playState).toBe('paused');
+
+            el.dispatchEvent(new MouseEvent('mouseleave'));
+            expect(animationOf(el).playState).toBe('running');
+
+            animationOf(el).currentTime = 3000;
+            el.open = false;
+            el.open = true;
+            expect(animationOf(el).currentTime).toBe(0);
+        });
+
+        it('keeps its bar out of the body when the text changes', () => {
+            const el = mount('<ltc-alert open duration="4000" countdown="rtl">Saved</ltc-alert>');
+            el.text = 'Updated';
+            expect(el.textContent.trim()).toBe('Updated');
+            expect(bar(el).parentElement).toBe(el);
+        });
+    });
+
     it('replays open assigned before custom-element upgrade', () => {
         const tag = 'ltc-test-alert-replay';
         const el = document.createElement(tag);

@@ -48,6 +48,7 @@ export const Columns = StateProperty('columns', fallback([]));
 export const Content = Attribute('content');
 export const Contained = Attribute('contained', attributePresence);
 export const Current = Attribute('current', attributePresence);
+export const Countdown = Attribute('countdown');
 export const Disabled = Attribute('disabled', attributePresence);
 export const DrawerPlacement = Attribute('placement', fallback('end'));
 export const DropdownSync = Attribute('sync', fallback('min-width'));

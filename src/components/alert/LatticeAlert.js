@@ -32,8 +32,12 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * dismiss the alert.
  * @prop {number} [duration=Infinity] - The length of time, in milliseconds, the alert
  * will show before closing itself. If the user interacts with the alert before it closes
- * (e.g. moves the mouse over it), the timer will restart. Defaults to Infinity, meaning
+ * (e.g. moves the mouse over it), the timer will pause. Defaults to Infinity, meaning
  * the alert will not close on its own.
+ * @prop {string|null} countdown - Shows a bar that shrinks over the duration, indicating
+ * the time left before the alert closes. It shrinks toward the left with rtl and toward
+ * the right with ltr, and pauses with the timer.
+ * @values countdown: rtl, ltr
  *
  * @method show(): Promise<void> - Shows the alert.
  * @method hide(): Promise<void> - Hides the alert.
