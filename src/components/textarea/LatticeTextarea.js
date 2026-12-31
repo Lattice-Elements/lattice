@@ -8,7 +8,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * To build a label from other elements, wrap the textarea in a native label element;
  * keep buttons and links outside it.
  * @usage Write a native `textarea` as a direct child to use it as the control. Its
- * content is the default value, and its own attributes win over the forwarded ones.
+ * content is the default value, and its own attributes win over the forwarded ones, so
+ * it takes virtual keyboard hints such as `inputmode` and `enterkeyhint`. The native
+ * textarea inherits `spellcheck` from the host.
  * @accessibility Wraps a native textarea associated with its label and linked to
  * `help-text` via `aria-describedby`. Always provide a `label` attribute, slot, or
  * wrapping native label.
@@ -29,17 +31,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * textarea to fit its content.
  * @values resize: none, vertical, horizontal, both, auto
  * @prop {boolean} [disabled=false] - Disables the textarea.
- * @prop {string|null} autocapitalize - Controls automatic capitalization while editing.
- * @values autocapitalize: none, sentences, words, characters
  * @prop {string|null} autocomplete - Provides an autocomplete hint to the browser.
- * @prop {string|null} autocorrect - Controls automatic spelling correction while editing.
- * @values autocorrect: on, off
  * @prop {boolean} [autofocus=false] - Focuses the textarea when the page loads.
- * @prop {string|null} enterkeyhint - Hints at the action label to display on a virtual
- * keyboard's enter key.
- * @values enterkeyhint: enter, done, go, next, previous, search, send
- * @prop {string|null} inputmode - Hints at the type of virtual keyboard to display.
- * @values inputmode: none, text, decimal, numeric, tel, search, email, url
  * @prop {number|null} maxlength - The maximum number of characters accepted by the
  * textarea.
  * @prop {number|null} minlength - The minimum number of characters accepted by the
@@ -49,8 +42,6 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * empty.
  * @prop {boolean} [readonly=false] - Prevents the textarea's value from being edited.
  * @prop {boolean} [required=false] - Marks the textarea as required.
- * @prop {boolean} [spellcheck=true] - Whether the browser checks the textarea's
- * spelling.
  * @prop {string} value - The current value of the textarea. The value attribute sets
  * the default value that a form reset restores.
  * @prop {string} defaultValue - The value a form reset restores.

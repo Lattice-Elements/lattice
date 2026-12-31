@@ -164,12 +164,8 @@ describe('ltc-input', () => {
 
     it('matches native input attribute behavior', () => {
         const attributes = [
-            ['autocapitalize', 'words', 'autocapitalize'],
             ['autocomplete', 'email', 'autocomplete'],
-            ['autocorrect', 'off', 'autocorrect'],
             ['autofocus', 'false', 'autofocus'],
-            ['enterkeyhint', 'go', 'enterKeyHint'],
-            ['inputmode', 'email', 'inputMode'],
             ['max', '10', 'max'],
             ['maxlength', '12', 'maxLength'],
             ['min', '1', 'min'],
@@ -318,18 +314,13 @@ describe('ltc-input', () => {
         expect(el.value).toBe('live');
     });
 
-    it('forwards spellcheck to the native input as true or false', () => {
+    it('lets the native input inherit spellcheck from the host', () => {
         const el = mount({ spellcheck: 'false' });
 
-        expect(controlOf(el).getAttribute('spellcheck')).toBe('false');
         expect(el.spellcheck).toBeFalse();
         expect(controlOf(el).spellcheck).toBeFalse();
         el.spellcheck = true;
-        expect(controlOf(el).getAttribute('spellcheck')).toBe('true');
-        expect(el.spellcheck).toBeTrue();
-        el.removeAttribute('spellcheck');
-        expect(controlOf(el).hasAttribute('spellcheck')).toBeFalse();
-        expect(el.spellcheck).toBeTrue();
+        expect(controlOf(el).spellcheck).toBeTrue();
     });
 
     it('sets the reset default through defaultValue and updates the clear button', () => {

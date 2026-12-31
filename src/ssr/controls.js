@@ -4,24 +4,23 @@ import {
 
 const INPUT_FORWARDED = [
     'name', 'type', 'value', 'placeholder', 'disabled', 'readonly', 'required',
-    'autofocus', 'autocomplete', 'autocapitalize', 'autocorrect', 'enterkeyhint',
-    'inputmode', 'min', 'max', 'step', 'minlength', 'maxlength', 'pattern',
+    'autofocus', 'autocomplete', 'min', 'max', 'step', 'minlength', 'maxlength',
+    'pattern',
 ];
 
 const TEXTAREA_FORWARDED = [
     'name', 'placeholder', 'disabled', 'readonly', 'required', 'autofocus',
-    'autocomplete', 'autocapitalize', 'autocorrect', 'enterkeyhint', 'inputmode',
-    'minlength', 'maxlength', 'rows',
+    'autocomplete', 'minlength', 'maxlength', 'rows',
 ];
 
 const BUTTON_FORWARDED = [
     'type', 'name', 'value', 'disabled', 'autofocus', 'aria-label',
-    'aria-controls', 'aria-describedby', 'aria-expanded', 'aria-haspopup',
+    'aria-describedby', 'aria-expanded', 'aria-haspopup',
 ];
 
 const LINK_FORWARDED = [
     'href', 'autofocus', 'aria-label',
-    'aria-controls', 'aria-describedby', 'aria-expanded', 'aria-haspopup',
+    'aria-describedby', 'aria-expanded', 'aria-haspopup',
 ];
 
 const CHECKBOX_FORWARDED = ['name', 'value', 'checked', 'disabled', 'required'];

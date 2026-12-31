@@ -10,29 +10,24 @@ import Localized from '../../mixins/Localized.js';
 import Type from '../../mixins/Type.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import {
-    Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled, DefaultValue,
-    Enterkeyhint, Inputmode, Label, LabelPosition, Max, Maxlength, Min, Minlength, Name,
-    NoSpinButtons, Pattern, Pill, Placeholder, Readonly, Required, Size, Spellcheck, Step,
-    InputVariant, ValueAsDate, ValueAsNumber,
+    Autocomplete, Autofocus, ControlDisabled, DefaultValue, Label, LabelPosition, Max,
+    Maxlength, Min, Minlength, Name, NoSpinButtons, Pattern, Pill, Placeholder,
+    Readonly, Required, Size, Step, InputVariant, ValueAsDate, ValueAsNumber,
 } from '../../mixins/properties.js';
 import { focusControlFromBox } from './boxFocus.js';
 import ClearButtonPart from './ClearButtonPart.js';
 import styles from './input.css';
 
 export default class InputPresenter extends ComponentPresenter.with(
-    Autocapitalize,
     Autocomplete,
-    Autocorrect,
     Autofocus,
     Clearable,
     ControlDisabled,
     DefaultValue,
-    Enterkeyhint,
     FieldLabel,
     FormControl,
     HelpText,
     IconSlots,
-    Inputmode,
     InputVariant,
     Label,
     LabelPosition,
@@ -49,7 +44,6 @@ export default class InputPresenter extends ComponentPresenter.with(
     Readonly,
     Required,
     Size,
-    Spellcheck,
     Step,
     Type,
     ControlValue,

@@ -6,7 +6,6 @@ import FormControl from '../../mixins/FormControl.js';
 import Loading from '../../mixins/Loading.js';
 import Spinner from '../../mixins/Spinner.js';
 import {
-    AriaControls,
     AriaDescribedBy,
     AriaExpanded,
     AriaHasPopup,
@@ -15,11 +14,6 @@ import {
     Color,
     Disabled,
     ButtonType,
-    FormAction,
-    FormEnctype,
-    FormMethod,
-    FormNoValidate,
-    FormTarget,
     Href,
     Name,
     Pill,
@@ -38,7 +32,6 @@ const BUTTON_SLOTS = {
 };
 
 export default class ButtonPresenter extends ComponentPresenter.with(
-    AriaControls,
     AriaDescribedBy,
     AriaExpanded,
     AriaHasPopup,
@@ -48,12 +41,7 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Caret,
     Color,
     Disabled,
-    FormAction,
     FormControl,
-    FormEnctype,
-    FormMethod,
-    FormNoValidate,
-    FormTarget,
     Href,
     Loading,
     Name,

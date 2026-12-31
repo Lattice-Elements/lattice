@@ -73,32 +73,14 @@ describe('ltc-button', () => {
         expect(submitted.get('action')).toBe('publish');
     });
 
-    it('forwards form submission overrides to the native button', () => {
-        const button = mount(`<ltc-button type="submit" formaction="/save" formmethod="post"
-            formenctype="multipart/form-data" formtarget="_blank" formnovalidate>Save</ltc-button>`);
-        const control = controlOf(button);
-
-        expect(control.formAction).toContain('/save');
-        expect(control.formMethod).toBe('post');
-        expect(control.formEnctype).toBe('multipart/form-data');
-        expect(control.formTarget).toBe('_blank');
-        expect(control.formNoValidate).toBeTrue();
-        expect(button.formNoValidate).toBeTrue();
-        button.formNoValidate = false;
-        button.formMethod = 'get';
-        expect(control.hasAttribute('formnovalidate')).toBeFalse();
-        expect(control.getAttribute('formmethod')).toBe('get');
-        expect(button.formAction).toBe('/save');
-    });
-
-    it('submits a form it names by id without validating when formnovalidate is set', () => {
+    it('submits a form it names by id without validating through an authored formnovalidate', () => {
         const form = document.createElement('form');
         form.id = 'ltc-button-outside-form';
         form.innerHTML = '<input name="title" required>';
         document.body.append(form);
         hosts.push(form);
-        const button = mount(`<ltc-button type="submit" form="${form.id}" formnovalidate
-            name="action" value="draft">Save draft</ltc-button>`);
+        const button = mount(`<ltc-button form="${form.id}" name="action" value="draft">
+            <button type="submit" formnovalidate>Save draft</button></ltc-button>`);
         let submitted;
         form.addEventListener('submit', event => {
             event.preventDefault();
@@ -285,7 +267,7 @@ describe('ltc-button', () => {
             expect(button.control).toBe(control);
             expect(button.querySelectorAll(':scope > button').length).toBe(1);
             expect(button.type).toBe('submit');
-            expect(button.formMethod).toBe('post');
+            expect(control.formMethod).toBe('post');
             expect(button.form).toBe(form);
             expect(control.querySelector(':scope > [data-slot="body"]').textContent).toBe('Publish');
             control.click();

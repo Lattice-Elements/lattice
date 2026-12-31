@@ -9,7 +9,8 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * link or button inside one to style it as a Lattice button, or give it an `href` to
  * render a link.
  * @usage A native `a` or `button` written as a direct child becomes the button's
- * control, so every native attribute works on it directly. Its content fills the body,
+ * control, so every native attribute works on it directly, including form overrides
+ * such as `formaction` and `formnovalidate`. Its content fills the body,
  * prefix, and suffix slots. Attributes set on the host for the control fill in the
  * ones the native element leaves out, and an adopted button still defaults to
  * `type="button"`.
@@ -49,21 +50,7 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * @prop {string} value - The value submitted with the button's name.
  * @prop {string|null} href - Renders the button as a link to this address, or sets the
  * address of an adopted link.
- * @prop {string|null} formAction - Overrides the form's `action` when this button
- * submits it.
- * @prop {string|null} formEnctype - Overrides the form's `enctype` when this button
- * submits it.
- * @values formEnctype: application/x-www-form-urlencoded, multipart/form-data,
- * text/plain
- * @prop {string|null} formMethod - Overrides the form's `method` when this button
- * submits it.
- * @values formMethod: get, post, dialog
- * @prop {boolean} [formNoValidate=false] - Skips the form's validation when this button
- * submits it.
- * @prop {string|null} formTarget - Overrides the form's `target` when this button
- * submits it.
  * @prop {string|null} ariaLabel - Names the native button. Give icon buttons one.
- * @prop {string|null} ariaControls - The ids of elements controlled by the native button.
  * @prop {string|null} ariaDescribedBy - The ids of elements that describe the native
  * button.
  * @prop {string|null} ariaExpanded - Whether the element the native button controls is

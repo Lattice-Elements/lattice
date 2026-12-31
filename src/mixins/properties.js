@@ -6,7 +6,6 @@ import StateProperty from './factories/StateProperty.js';
 import {
     attributePresence,
     booleanValue,
-    enumeratedBoolean,
     fallback, identity, numberValue, optionalNumber, percentValue,
     replaceNullish,
     wordList,
@@ -14,7 +13,6 @@ import {
 
 export const Activation = Attribute('activation', fallback('auto'));
 export const Active = Attribute('active', attributePresence);
-export const AriaControls = ControlAttribute('ariaControls', identity, 'aria-controls');
 export const AriaDescribedBy = ControlAttribute(
     'ariaDescribedBy',
     identity,
@@ -29,9 +27,7 @@ export const ArrowPlacement = Attribute(
     fallback('anchor'),
     'arrow-placement'
 );
-export const Autocapitalize = ControlAttribute('autocapitalize');
 export const Autocomplete = ControlAttribute('autocomplete');
-export const Autocorrect = ControlAttribute('autocorrect');
 export const Autofocus = ControlAttribute('autofocus', attributePresence);
 export const AutoSize = Attribute('autoSize', identity, 'auto-size');
 export const AutoSizePadding = Attribute(
@@ -57,7 +53,6 @@ export const Duration = Attribute('duration', numberValue(Infinity));
 export const DefaultChecked = ControlProperty('defaultChecked', booleanValue);
 export const DefaultValue = ControlProperty('defaultValue');
 export const Effect = Attribute('effect', fallback('none'));
-export const Enterkeyhint = ControlAttribute('enterkeyhint');
 export const Expanded = Attribute('expanded', attributePresence);
 export const Flip = Attribute('flip', attributePresence);
 export const FlipFallbackPlacements = Attribute(
@@ -71,19 +66,9 @@ export const FlipFallbackStrategy = Attribute(
     'flip-fallback-strategy'
 );
 export const FlipPadding = Attribute('flipPadding', numberValue(0), 'flip-padding');
-export const FormAction = ControlAttribute('formAction', identity, 'formaction');
-export const FormEnctype = ControlAttribute('formEnctype', identity, 'formenctype');
-export const FormMethod = ControlAttribute('formMethod', identity, 'formmethod');
-export const FormNoValidate = ControlAttribute(
-    'formNoValidate',
-    attributePresence,
-    'formnovalidate'
-);
-export const FormTarget = ControlAttribute('formTarget', identity, 'formtarget');
 export const Href = Attribute('href');
 export const HoverBridge = Attribute('hoverBridge', attributePresence, 'hover-bridge');
 export const Indeterminate = ControlProperty('indeterminate', booleanValue);
-export const Inputmode = ControlAttribute('inputmode');
 export const InputVariant = Attribute('variant', fallback('standard'));
 export const LabelPosition = Attribute(
     'labelPosition',
@@ -152,7 +137,6 @@ export const Shift = Attribute('shift', attributePresence);
 export const ShiftPadding = Attribute('shiftPadding', numberValue(0), 'shift-padding');
 export const Size = Attribute('size', fallback('medium'));
 export const Skidding = Attribute('skidding', numberValue(0));
-export const Spellcheck = ControlAttribute('spellcheck', enumeratedBoolean);
 export const StayOpenOnSelect = Attribute(
     'stayOpenOnSelect',
     attributePresence,

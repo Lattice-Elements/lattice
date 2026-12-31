@@ -148,10 +148,14 @@ form.addEventListener('invalid', event =&gt; {
 </p>
 <p>
     Attributes written on your authored control always take priority over forwarded attributes on
-    the host. This is especially useful for <code>list</code> (datalists), <code>inputmode</code>,
-    <code>enterkeyhint</code>, and native link attributes like <code>download</code> or
-    <code>target</code>:
+    the host. Hosts forward the attributes most forms need. Use an authored control for the rest:
 </p>
+<ul>
+    <li><code>list</code>, for datalists.</li>
+    <li>Virtual keyboard hints such as <code>inputmode</code> and <code>enterkeyhint</code>.</li>
+    <li>A button's form overrides such as <code>formaction</code> and <code>formnovalidate</code>.</li>
+    <li>Native link attributes such as <code>download</code> and <code>target</code>.</li>
+</ul>
 
 <pre data-label="Authored native input and link button"><code class="language-html">&lt;ltc-input label="Country" clearable&gt;
   &lt;input list="countries" autocomplete="country-name" enterkeyhint="next"&gt;
@@ -166,6 +170,10 @@ form.addEventListener('invalid', event =&gt; {
 &lt;ltc-button variant="outline" color="primary"&gt;
   &lt;a href="/exports/report.csv" download="report.csv"&gt;Download CSV&lt;/a&gt;
 &lt;/ltc-button&gt;</code></pre>
+<p>
+    The native control inherits <code>spellcheck</code> from the host, so it needs no authored
+    control.
+</p>
 
 <h2 id="labels-help-text-alignment">Labels, help text, and row alignment</h2>
 

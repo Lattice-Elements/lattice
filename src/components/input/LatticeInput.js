@@ -8,7 +8,9 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * To build a label from other elements, wrap the input in a native label element;
  * keep buttons and links outside it.
  * @usage Write a native `input` as a direct child to use it as the control. Its own
- * attributes win over the ones the input forwards, so every native attribute works on it.
+ * attributes win over the ones the input forwards, so every native attribute works on it,
+ * including virtual keyboard hints such as `inputmode` and `enterkeyhint`. The native
+ * input inherits `spellcheck` from the host.
  * @accessibility Wraps a native input associated with its label and linked to `help-text`
  * via `aria-describedby`. The clear button is localized and outside the tab order so
  * keyboard users can clear text directly. Always provide a `label` attribute, slot, or
@@ -32,17 +34,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {boolean} [clearable=false] - Adds a clear button when the input has content.
  * @prop {boolean} [noSpinButtons=false] - Hides the browser's increment and decrement
  * buttons on number inputs.
- * @prop {string|null} autocapitalize - Controls automatic capitalization while editing.
- * @values autocapitalize: none, sentences, words, characters
  * @prop {string|null} autocomplete - Provides an autocomplete hint to the browser.
- * @prop {string|null} autocorrect - Controls automatic spelling correction while editing.
- * @values autocorrect: on, off
  * @prop {boolean} [autofocus=false] - Focuses the input when the page loads.
- * @prop {string|null} enterkeyhint - Hints at the action label to display on a virtual
- * keyboard's enter key.
- * @values enterkeyhint: enter, done, go, next, previous, search, send
- * @prop {string|null} inputmode - Hints at the type of virtual keyboard to display.
- * @values inputmode: none, text, decimal, numeric, tel, search, email, url
  * @prop {string|null} max - The maximum value accepted by the input.
  * @prop {number|null} maxlength - The maximum number of characters accepted by the input.
  * @prop {string|null} min - The minimum value accepted by the input.
@@ -52,7 +45,6 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {string|null} placeholder - Placeholder text displayed when the input is empty.
  * @prop {boolean} [readonly=false] - Prevents the input's value from being edited.
  * @prop {boolean} [required=false] - Marks the input as required.
- * @prop {boolean} [spellcheck=true] - Whether the browser checks the input's spelling.
  * @prop {string|null} step - The interval between valid numeric values.
  * @prop {string} [type=text] - The type of the underlying native input.
  * @values type: date, datetime-local, email, number, password, search, tel, text, time,

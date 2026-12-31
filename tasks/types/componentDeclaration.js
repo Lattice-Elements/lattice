@@ -9,8 +9,6 @@ const TYPE_NAME_PATTERN = /\b[A-Z]\w+/g;
 
 const ATTRIBUTE_ONLY = new Set(['publish', 'subscribe']);
 
-const HTML_ELEMENT_TYPES = { autocapitalize: 'string', autocorrect: 'any' };
-
 const WRITE_TYPES = { form: 'string | null' };
 
 export function normalizeAttributeName(name) {
@@ -31,8 +29,6 @@ export function propertyNameOf(property) {
 }
 
 export function propertyTypeOf(property) {
-    const inherited = HTML_ELEMENT_TYPES[property.name];
-    if (inherited) return inherited;
     if (!property.values) return property.type;
     const values = property.values.split(VALUE_SEPARATOR_PATTERN)
         .map(value => `'${value}'`);

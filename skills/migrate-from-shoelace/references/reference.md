@@ -8,7 +8,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 | --- | --- | --- |
 | `sl-alert` | `ltc-alert` | `variant` → `color`; adds `LatticeAlert.toast(message, options)`. |
 | `sl-badge` | `ltc-badge` | `variant` → `color`. |
-| `sl-button` | `ltc-button` | Splits `variant` (`solid\|outline\|text\|icon`) + `color`; `href` renders an inner `<a>`; for `target`/`rel`/`download`, write the `<a>` (or a `<button>`) as a direct child and it becomes the control; no `circle`; forwards `aria-label`/`aria-describedby`/`aria-expanded`/`aria-haspopup`. |
+| `sl-button` | `ltc-button` | Splits `variant` (`solid\|outline\|text\|icon`) + `color`; `href` renders an inner `<a>`; for `target`/`rel`/`download`, write the `<a>` (or a `<button>`) as a direct child and it becomes the control; no `circle`; forwards `aria-label`/`aria-describedby`/`aria-expanded`/`aria-haspopup`; for `formaction`/`formmethod`/`formnovalidate`/etc., write the `<button>`. |
 | `sl-icon-button` | `ltc-button variant="icon"` | Wrap `<ltc-icon name="...">` inside; set `aria-label` on button. |
 | `sl-button-group` | `ltc-button-group` | 1:1. |
 | `sl-card` | `ltc-card` | `slot="image"` → `data-slot="media"`; adds `size`, `variant`; `--ltc-card-padding`. |
@@ -20,7 +20,7 @@ Compact lookup tables for the `migrate-from-shoelace` skill.
 | `sl-drawer` | `ltc-drawer` | Same `ModalPresenter` as `ltc-dialog`; opt-in `light-dismiss`. |
 | `sl-dropdown` | `ltc-dropdown` | No `hoist` (top-layer Popover API); `ltc-show`/`ltc-hide` only; `sync` defaults to `min-width`. |
 | `sl-icon` | `ltc-icon` | Same `name`, `library`, and `src` (`name` wins); no `label` prop (use `role="img" aria-label="..."`). |
-| `sl-input` | `ltc-input` | `filled` → `variant="filled"`; native events + `ltc-clear`; adds `label-position`; no password toggle. |
+| `sl-input` | `ltc-input` | `filled` → `variant="filled"`; native events + `ltc-clear`; adds `label-position`; no password toggle; for `inputmode`/`enterkeyhint`/`autocapitalize`/`autocorrect`, write the `<input>` as a direct child. |
 | `sl-menu` | `ltc-menu` | Adds `provision()`; auto-closes sibling submenus; no `getAllItems`/`getCurrentItem`. |
 | `sl-menu-item` | `ltc-menu-item` | Adds `type="radio"`, `provision()`, flat `<ltc-menu-item data-slot="submenu">` children. |
 | `sl-option` | `ltc-option` | Adds reflected `selected` and `current`. |

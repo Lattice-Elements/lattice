@@ -152,8 +152,7 @@ describe('ltc-textarea', () => {
 
     it('forwards field attributes to the native textarea', () => {
         const el = mount(`<ltc-textarea name="bio" placeholder="About you" maxlength="200"
-            minlength="10" required readonly autocomplete="off" inputmode="text"
-            enterkeyhint="done" autocapitalize="sentences" autocorrect="on"
+            minlength="10" required readonly autocomplete="off"
         ></ltc-textarea>`);
         const control = controlOf(el);
 
@@ -164,24 +163,18 @@ describe('ltc-textarea', () => {
         expect(control.required).toBeTrue();
         expect(control.readOnly).toBeTrue();
         expect(control.getAttribute('autocomplete')).toBe('off');
-        expect(control.getAttribute('inputmode')).toBe('text');
-        expect(control.getAttribute('enterkeyhint')).toBe('done');
-        expect(control.getAttribute('autocapitalize')).toBe('sentences');
-        expect(control.getAttribute('autocorrect')).toBe('on');
         el.readonly = false;
         el.disabled = true;
         expect(control.readOnly).toBeFalse();
         expect(control.disabled).toBeTrue();
     });
 
-    it('forwards spellcheck to the native textarea', () => {
+    it('lets the native textarea inherit spellcheck from the host', () => {
         const el = mount('<ltc-textarea spellcheck="false"></ltc-textarea>');
 
-        expect(controlOf(el).getAttribute('spellcheck')).toBe('false');
         expect(el.spellcheck).toBeFalse();
         expect(controlOf(el).spellcheck).toBeFalse();
         el.spellcheck = true;
-        expect(controlOf(el).getAttribute('spellcheck')).toBe('true');
         expect(controlOf(el).spellcheck).toBeTrue();
     });
 

@@ -5,25 +5,21 @@ import FieldLabel from '../../mixins/FieldLabel.js';
 import FormControl from '../../mixins/FormControl.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
-    Autocapitalize, Autocomplete, Autocorrect, Autofocus, ControlDisabled, DefaultValue,
-    Enterkeyhint, Inputmode, InputVariant, Label, LabelPosition, Maxlength, Minlength,
-    Name, Placeholder, Readonly, Required, Resize, Rows, Size, Spellcheck,
+    Autocomplete, Autofocus, ControlDisabled, DefaultValue, InputVariant, Label,
+    LabelPosition, Maxlength, Minlength, Name, Placeholder, Readonly, Required, Resize,
+    Rows, Size,
 } from '../../mixins/properties.js';
 import TextareaValue from './TextareaValue.js';
 import styles from './textarea.css';
 
 export default class TextareaPresenter extends ComponentPresenter.with(
-    Autocapitalize,
     Autocomplete,
-    Autocorrect,
     Autofocus,
     ControlDisabled,
     DefaultValue,
-    Enterkeyhint,
     FieldLabel,
     FormControl,
     HelpText,
-    Inputmode,
     InputVariant,
     Label,
     LabelPosition,
@@ -36,7 +32,6 @@ export default class TextareaPresenter extends ComponentPresenter.with(
     Resize,
     Rows,
     Size,
-    Spellcheck,
     TextareaValue,
 ).proxy(
     'focus', 'blur',
