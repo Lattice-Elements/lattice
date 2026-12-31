@@ -4,6 +4,7 @@ import { renderComponentMarkdown } from './templates/componentMarkdown.js';
 const PACKAGE_JSON_PATH = 'package.json';
 const DEFAULT_BASE_URL = 'https://matortheeternal.github.io/lattice';
 const TRAILING_SLASH_PATTERN = /\/+$/;
+const OPTIONAL_GROUPS = new Set(['Performance']);
 
 const CONVENTIONS = [
     'Package: `@lattice-elements/lattice` (only runtime dependency: `@floating-ui/dom`).',
@@ -55,13 +56,26 @@ function toComponentLink(page, baseUrl) {
     };
 }
 
+function renderStaticGroupSections(staticPages, baseUrl) {
+    const primaryPages = staticPages.filter((page) => !OPTIONAL_GROUPS.has(page.group));
+    const groupNames = [...new Set(primaryPages.map((page) => page.group))];
+    const sections = [];
+
+    for (const groupName of groupNames) {
+        const links = primaryPages
+            .filter((page) => page.group === groupName)
+            .map((page) => toStaticLink(page, baseUrl));
+        sections.push(`## ${groupName}`, '', renderLinkList(links), '');
+    }
+
+    return sections;
+}
+
 function renderLlmsIndex({ staticPages, componentPages, baseUrl }) {
-    const guideLinks = staticPages
-        .filter((page) => page.group === 'Guide')
-        .map((page) => toStaticLink(page, baseUrl));
+    const staticSections = renderStaticGroupSections(staticPages, baseUrl);
     const optionalLinks = [
         ...staticPages
-            .filter((page) => page.group !== 'Guide')
+            .filter((page) => OPTIONAL_GROUPS.has(page.group))
             .map((page) => toStaticLink(page, baseUrl)),
         {
             label: 'Full component reference (llms-full.txt)',
@@ -83,10 +97,7 @@ function renderLlmsIndex({ staticPages, componentPages, baseUrl }) {
         '',
         ...CONVENTIONS,
         '',
-        '## Guides',
-        '',
-        renderLinkList(guideLinks),
-        '',
+        ...staticSections,
         '## Components',
         '',
         renderLinkList(componentLinks),

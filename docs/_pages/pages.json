@@ -3,90 +3,68 @@
     "slug": "index",
     "title": "Introduction",
     "description": "Fast, light-DOM web components with a Shoelace-compatible API.",
-    "group": "Guide",
+    "group": "Getting Started",
     "scripts": ["capacity"]
-  },
-  {
-    "slug": "styling-and-light-dom",
-    "title": "Styling & Light DOM",
-    "description": "The light-DOM CSS tradeoff and three ways to handle global resets: CSS @layer, scoped selectors, and ltc-shadow.",
-    "group": "Guide"
-  },
-  {
-    "slug": "ssr",
-    "title": "Server-Side Rendering",
-    "description": "Automatic :not(:defined) layout-shift protection and opt-in pre-rendered DOM adoption with @lattice-elements/lattice/ssr.",
-    "group": "Guide"
-  },
-  {
-    "slug": "accessibility",
-    "title": "Accessibility",
-    "description": "WAI-ARIA 1.2 patterns, automated axe-core testing, keyboard contracts, and author responsibilities.",
-    "group": "Guide"
-  },
-  {
-    "slug": "with-frameworks",
-    "title": "Using with Frameworks",
-    "description": "Use Lattice custom elements with React, Vue, Svelte, and Angular, including TypeScript and editor setup.",
-    "group": "Guide"
   },
   {
     "slug": "starter-templates",
     "title": "Starter Templates",
     "description": "Ready-made project starters for Vite, Tailwind CSS v4, Astro, zero-build HTML, HTMX, React 19, and custom presenters.",
-    "group": "Guide"
+    "group": "Getting Started"
   },
   {
-    "slug": "policies",
-    "title": "Support & Policies",
-    "description": "Browser support, SemVer and deprecation policy, Shoelace 2 and Web Awesome 3 compatibility, and security practices.",
-    "group": "Guide"
+    "slug": "styling-and-light-dom",
+    "title": "Styling & Light DOM",
+    "description": "The light-DOM CSS tradeoff and three ways to handle global resets: CSS @layer, scoped selectors, and ltc-shadow.",
+    "group": "Getting Started"
   },
   {
-    "slug": "scope-and-non-goals",
-    "title": "Scope & Non-Goals",
-    "description": "Performance rules, core vs. extended component boundaries, explicit non-goals, and how to extend Lattice.",
-    "group": "Guide"
+    "slug": "with-frameworks",
+    "title": "Using with Frameworks",
+    "description": "Use Lattice custom elements with React, Vue, Svelte, and Angular, including TypeScript and editor setup.",
+    "group": "Getting Started"
+  },
+  {
+    "slug": "ssr",
+    "title": "Server-Side Rendering",
+    "description": "Automatic :not(:defined) layout-shift protection and opt-in pre-rendered DOM adoption with @lattice-elements/lattice/ssr.",
+    "group": "Getting Started"
   },
   {
     "slug": "migration-guide",
     "title": "Migrating from Shoelace",
     "description": "Move an application from Shoelace 2.x or Web Awesome 3.x to Lattice.",
-    "group": "Guide"
+    "group": "Migration"
   },
   {
     "slug": "migration-setup",
     "title": "Setup, Themes & Icons",
     "description": "Install Lattice, register components explicitly, wire TypeScript and themes, and replace Bootstrap Icons.",
-    "group": "Guide",
-    "parent": "migration-guide"
+    "group": "Migration"
   },
   {
     "slug": "migration-light-dom",
     "title": "Light DOM & Styling",
     "description": "CSS cascade layers, data-slot, post-build DOM writes, native events, focus, and replacing ::part().",
-    "group": "Guide",
-    "parent": "migration-guide"
+    "group": "Migration"
   },
   {
     "slug": "migration-components",
     "title": "Component Patterns",
     "description": "Before-and-after code recipes for buttons, forms, select, dialogs, menus, tabs, routers, and trees.",
-    "group": "Guide",
-    "parent": "migration-guide"
+    "group": "Migration"
   },
   {
     "slug": "migration-reference",
     "title": "Reference Tables",
     "description": "Quick-lookup tables for Shoelace and Web Awesome 3 tag mappings, ::part() selectors, and component tokens.",
-    "group": "Guide",
-    "parent": "migration-guide"
+    "group": "Migration"
   },
   {
     "slug": "capacity",
-    "title": "Capacity benchmark",
+    "title": "Capacity Benchmark",
     "description": "Interactive comparisons of component capacity across web component libraries.",
-    "group": "Benchmarks",
+    "group": "Performance",
     "tag": "Data",
     "scripts": [
       "capacity"
@@ -96,21 +74,39 @@
     "slug": "capacity-methodology",
     "title": "Methodology",
     "description": "Benchmark methodology, one-command reproduction, where Lattice loses, and fixture review.",
-    "group": "Benchmarks",
+    "group": "Performance",
     "parent": "capacity"
   },
   {
     "slug": "bundle-sizes",
-    "title": "Bundle sizes",
+    "title": "Bundle Sizes",
     "description": "Full-bundle, theme, and per-component minified and gzipped sizes for Lattice.",
-    "group": "Benchmarks",
+    "group": "Performance",
     "tag": "Size"
   },
   {
     "slug": "card-magician-case-study",
-    "title": "Card Magician case study",
+    "title": "Card Magician Case Study",
     "description": "Real-world performance results from migrating Card Magician (411 files) from Shoelace 2.20.1 to Lattice.",
-    "group": "Benchmarks",
+    "group": "Performance",
     "tag": "Results"
+  },
+  {
+    "slug": "accessibility",
+    "title": "Accessibility",
+    "description": "WAI-ARIA 1.2 patterns, automated axe-core testing, keyboard contracts, and author responsibilities.",
+    "group": "Resources"
+  },
+  {
+    "slug": "scope-and-non-goals",
+    "title": "Scope & Non-Goals",
+    "description": "Performance rules, core vs. extended component boundaries, explicit non-goals, and how to extend Lattice.",
+    "group": "Resources"
+  },
+  {
+    "slug": "policies",
+    "title": "Support & Policies",
+    "description": "Browser support, SemVer and deprecation policy, Shoelace 2 and Web Awesome 3 compatibility, and security practices.",
+    "group": "Resources"
   }
 ]
