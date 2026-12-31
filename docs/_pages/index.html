@@ -110,64 +110,39 @@ register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
         difficult and unintuitive. Lattice makes your pages run faster and makes
         customization painless.
     </p>
-    <div class="docs-feature-grid">
-        <div class="docs-feature-card">
-            <h3>Light DOM by default</h3>
-            <p>
-                Controls render ordinary native elements in the document tree,
-                so forms, labels, developer tools, and stylesheets work as
-                expected. The tradeoff: unlayered global resets (Tailwind
-                Preflight, Bootstrap, or bare <code>button</code> rules) can
-                reach into components unless ordered with CSS
-                <code>@layer</code>, scoped with direct-child selectors, or
-                isolated with <a href="./shadow"><code>ltc-shadow</code></a>.
-                See <a href="./styling-and-light-dom">Styling &amp; Light DOM</a>.
-            </p>
-        </div>
-        <div class="docs-feature-card">
-            <h3>Themeable with CSS variables</h3>
-            <p>
-                Light and dark themes define semantic
-                <code class="nowrap">--ltc-*</code>
-                tokens for color, spacing, radii, and typography. Override the
-                <code class="nowrap">--ltc-color-primary-*</code> scale to
-                rebrand every component at once—this documentation site
-                overrides only those primary variables to apply its sage-mint
-                accent.
-            </p>
-        </div>
-        <div class="docs-feature-card">
-            <h3>Tree-shakable, one dependency</h3>
-            <p>
-                Importing a component class has no side effects until you pass
-                it to <code>register()</code>. Unused components drop out of
-                production bundles, <code>@floating-ui/dom</code> is the
-                library's only runtime dependency, and releases ship with zero
-                install scripts and npm provenance attestations.
-            </p>
-        </div>
-        <div class="docs-feature-card">
-            <h3>Composable presenters and mixins</h3>
-            <p>
-                Each custom element is a thin facade generated from a presenter
-                and focused behavior mixins. Attributes convert cleanly to typed
-                properties, and shared behaviors can be reused or overridden in
-                your own elements.
-            </p>
-        </div>
-    </div>
+    <ul>
+        <li>
+            <strong>Light DOM by default:</strong> Native elements live in the document tree, so
+            forms, labels, devtools, and standard CSS work directly. Use CSS <code>@layer</code>
+            or <a href="./shadow"><code>ltc-shadow</code></a> to handle global resets (see
+            <a href="./styling-and-light-dom">Styling &amp; Light DOM</a>).
+        </li>
+        <li>
+            <strong>Themeable with CSS variables:</strong> Built-in dark and light themes expose
+            semantic <code class="nowrap">--ltc-*</code> tokens. Override
+            <code class="nowrap">--ltc-color-primary-*</code> to rebrand every component at once
+            (see <a href="./themes">Themes &amp; Design Tokens</a>).
+        </li>
+        <li>
+            <strong>Tree-shakable, one dependency:</strong> Component imports have no side effects
+            until passed to <code>register()</code>, and <code>@floating-ui/dom</code> is the only
+            runtime dependency.
+        </li>
+        <li>
+            <strong>Composable architecture:</strong> Thin custom elements delegate to presenters
+            and behavior mixins that you can reuse or override in your own components.
+        </li>
+    </ul>
     <p>
-        In the <a href="./capacity">capacity benchmark</a>—which measures
-        how many components render and present in under one second across
-        Lattice, Shoelace, Web Awesome, Spectrum, UI5, and Lion—Lattice leads or
-        ties in <strong>34 of 36 benchmarked components</strong>, with roughly
-        3&times; higher median capacity than Shoelace and 23&times; to 49&times;
-        more capacity on composite menus, dropdowns, and nested menus
-        (118&times; when lazily provisioned).
+        The <a href="./capacity">capacity benchmark</a> measures how many components render and
+        present in under one second across Lattice, Shoelace, Web Awesome, Spectrum, UI5, and Lion.
+        Lattice leads or ties in <strong>34 of 36 benchmarked components</strong>, with roughly
+        3&times; higher median capacity than Shoelace and 23&times; to 49&times; more capacity on
+        composite menus, dropdowns, and nested menus (118&times; when lazily provisioned).
     </p>
     <div class="component-performance" data-capacity-embed data-capacity-component="select">
         <p>
-            <strong>Select capacity</strong> — how many <code>select</code>
+            <strong>Select capacity:</strong> how many <code>select</code>
             components each library renders in under one second.
             <a href="./capacity">Explore all 36 components</a>.
         </p>
@@ -262,22 +237,22 @@ register(LatticeButton, LatticeInput, LatticeSelect);</code></pre>
     </p>
     <ul>
         <li>
-            <strong>Shoelace</strong> — Lattice's public API is modeled on
+            <strong>Shoelace:</strong> Lattice's public API is modeled on
             <a href="https://shoelace.style/">Shoelace</a>, and the light and
             dark theme palettes are derived from Shoelace's MIT-licensed themes
             (Copyright &copy; 2020 A Beautiful Site, LLC).
         </li>
         <li>
-            <strong>Floating UI</strong> — Positioning for popups, dropdowns,
+            <strong>Floating UI:</strong> Positioning for popups, dropdowns,
             selects, and tooltips uses
             <a href="https://floating-ui.com/"><code>@floating-ui/dom</code></a>.
         </li>
         <li>
-            <strong>Lucide</strong> — Documentation examples render icons from
+            <strong>Lucide:</strong> Documentation examples render icons from
             <a href="https://lucide.dev/">Lucide</a> (ISC license).
         </li>
         <li>
-            <strong>highlight.js &amp; CodeJar</strong> — Documentation syntax
+            <strong>highlight.js &amp; CodeJar:</strong> Documentation syntax
             highlighting and live editors use
             <a href="https://highlightjs.org/">highlight.js</a> and
             <a href="https://medv.io/codejar/">CodeJar</a>.

@@ -9,7 +9,7 @@
 <p>
     Importing a Lattice component module never registers it as a side effect, so bundlers can
     tree-shake unused components cleanly. Call <code>register()</code> with the component classes
-    you use—it recursively registers each component's <code>static dependencies</code> (for example,
+    you use. It recursively registers each component's <code>static dependencies</code> (for example,
     registering <code>LatticeDialog</code> automatically registers its button and icon dependencies).
 </p>
 
@@ -72,8 +72,8 @@ import '@lattice-elements/lattice/all';
     host element would wipe out those internal nodes.
 </p>
 <p>
-    Instead, components that display a text label—buttons, badges, tags, alerts, tabs, menu items,
-    options, and tree items—expose a <code>text</code> property that safely reads and replaces only
+    Instead, components that display a text label (buttons, badges, tags, alerts, tabs, menu items,
+    options, and tree items) expose a <code>text</code> property that safely reads and replaces only
     the body content while preserving icons and controls:
 </p>
 
@@ -86,7 +86,7 @@ tag.text = 'Updated';</code></pre>
 
 <h3 id="provisioning">Dynamic collections with provision</h3>
 <p>
-    Collection components—menus, selects, trees, and data views—accept a <code>provision()</code>
+    Collection components (menus, selects, trees, and data views) accept a <code>provision()</code>
     configuration object so you can populate or refresh dynamic items from data without manually
     diffing DOM nodes or paying for a <code>MutationObserver</code>.
 </p>
@@ -213,8 +213,8 @@ registerIconLibrary('brand', BrandIconLibrary);</code></pre>
 <ul>
     <li>
         <strong>Native events stay native.</strong> Form controls and buttons emit standard browser
-        events—such as <code>click</code>, <code>input</code>, and <code>change</code>, along with
-        focus and validation events—directly from their light-DOM native elements. Lattice does not
+        events (such as <code>click</code>, <code>input</code>, and <code>change</code>, along with
+        focus and validation events) directly from their light-DOM native elements. Lattice does not
         duplicate them with custom wrapper events.
     </li>
     <li>

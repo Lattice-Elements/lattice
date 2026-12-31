@@ -64,8 +64,8 @@
 <h2 id="forms-and-formdata">Native form submission and FormData</h2>
 <p>
     Because the inner native inputs, textareas, checkboxes, radios, ranges, and buttons live in the
-    light DOM—and <a href="./select"><code>ltc-select</code></a> participates as a form-associated
-    custom element—standard HTML forms work with zero extra glue. Submitting a form, reading
+    light DOM (and <a href="./select"><code>ltc-select</code></a> participates as a form-associated
+    custom element), standard HTML forms work with zero extra glue. Submitting a form, reading
     <code>new FormData(form)</code>, calling <code>form.reset()</code>, and associating distant
     controls with the <code>form</code> attribute all behave identically to plain HTML.
 </p>
@@ -107,8 +107,8 @@ form.addEventListener('submit', event =&gt; {
 
 <h2 id="constraint-validation">Constraint validation</h2>
 <p>
-    Standard HTML validation attributes—such as <code>required</code>, <code>pattern</code>, and
-    range or length limits—forward directly to the inner control. Every form control exposes the
+    Standard HTML validation attributes (such as <code>required</code>, <code>pattern</code>, and
+    range or length limits) forward directly to the inner control. Every form control exposes the
     native Constraint Validation API directly on the host element:
 </p>
 <ul>
@@ -141,8 +141,8 @@ form.addEventListener('invalid', event =&gt; {
 
 <h2 id="authored-native-control">Authored native-control escape hatch</h2>
 <p>
-    Any Lattice component that wraps a single native control—inputs, textareas, checkboxes, radios,
-    ranges, and buttons—accepts that native element as a direct child. When you write the native
+    Any Lattice component that wraps a single native control (inputs, textareas, checkboxes, radios,
+    ranges, and buttons) accepts that native element as a direct child. When you write the native
     control yourself, Lattice adopts it instead of creating a placeholder, so every native HTML
     attribute works directly even if Lattice does not explicitly forward it.
 </p>
