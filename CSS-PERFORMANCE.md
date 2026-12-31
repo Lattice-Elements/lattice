@@ -89,7 +89,7 @@ The December 2026 capacity regressions came from these patterns. Each figure is 
 | Button | `:has()` rules for prefix and suffix padding | −18% |
 | Button, tag | `:is(button, a)` | −6 to −8% |
 | Button | Always-on baseline `::before` (tried as a `:has()` replacement) | −16% |
-| Input | `inline-flex` on the prefix and suffix spans | −8% |
+| Input | `inline-flex` on the prefix and suffix spans | −2% (kept: block slots would split an icon from its text) |
 | Tabs | Building both scroll arrows eagerly | the whole regression; lazy arrows render 20% more |
 | Popup, tag, select, button, menu, input | Shipping nested CSS unflattened | −17%, −10%, −4%, −3%, −3%, −1% |
 
