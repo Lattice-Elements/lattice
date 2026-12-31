@@ -6,7 +6,7 @@ Lattice is an open source library of 38 browser-native custom elements. It build
 the patterns and success of [Shoelace](https://shoelace.style/), with improvements to
 performance and customization.
 
-- **Fast.** Lattice leads or ties in 34 of 36 components in our capacity benchmark
+- **Fast.** Lattice leads or ties in 35 of 37 components in our capacity benchmark
   against Shoelace, Web Awesome, Spectrum, UI5, and Lion, with roughly 3× the median
   capacity of Shoelace.
 - **Easy to style.** Components render ordinary elements in the light DOM, so normal

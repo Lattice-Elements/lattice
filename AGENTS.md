@@ -5,6 +5,7 @@ Before completing a code-changing task:
 - Run `npm run lint` after the final edit. It runs ESLint and Stylelint and must exit cleanly with no warnings; do not add `eslint-disable` comments or relax rules to get there. Stylelint disables are allowed only as `CSS-PERFORMANCE.md` describes.
 - After changing docs examples, component doc blocks, or docs tooling, also run `npm run build:docs` and `npm run test:docs`.
 - After changing a component's docs examples or CSS, run `npm run review:docs -- <slug>` and inspect every contact sheet in `build/docs-review/<slug>/`. Check that each example demonstrates its feature at 1920x1080, that controls stay reachable, and that the report's warnings are deliberate.
+- After adding or removing a component, or publishing capacity results, run `npm run fix:counts` so written component counts in the README, skills, `context7.json`, and docs pages match; `npm run test:counts` and `test:docs` fail when they drift.
 - After changing exports, entry points, or the build, also run `npm run build`, `npm run validate:package`, `npm run test:types`, and `npm run test:package`.
 - Fix failures rather than weakening tests or checks.
 - Report validation results and any unresolved blockers, including failures that predate your change.

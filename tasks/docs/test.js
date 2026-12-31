@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import { checkDocsAccessibility } from './accessibilityChecks.js';
 import { checkCapacityCharts, checkCapacityScenarioCoverage } from './capacityChecks.js';
 import { checkChrome, checkNoOverflow, checkSeedExamples } from './chromeChecks.js';
+import { checkWrittenCounts } from './countChecks.js';
 import { checkEventDocumentation } from './eventChecks.js';
 import { checkComponentStylesOutrankDocs } from './layerChecks.js';
 import { checkLlmsDocs } from './llmsChecks.js';
@@ -242,6 +243,7 @@ try {
     await checkLocalLinks(ctx);
     await checkSeedExamples(ctx);
     await checkCapacityScenarioCoverage();
+    await checkWrittenCounts();
     await checkEventDocumentation(ctx);
     await checkLlmsDocs(ctx);
     await checkProseInlineCode(root);
