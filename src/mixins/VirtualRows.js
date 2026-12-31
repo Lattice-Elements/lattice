@@ -98,7 +98,7 @@ const VirtualRows = {
         const position = this.tabPosition;
         this.state.window.pin(position);
         this.state.window.scrollToIndex(position);
-        this.state.window.elementAt(position).focus(options);
+        this.state.window.elementAt(position).focus({ ...options, preventScroll: true });
     },
 
     rowPositionOf(node) {
