@@ -99,6 +99,16 @@ export const NoSpinButtons = Attribute(
     'no-spin-buttons'
 );
 export const Open = ControlProperty('open', booleanValue);
+export const PasswordToggle = Attribute(
+    'passwordToggle',
+    attributePresence,
+    'password-toggle'
+);
+export const PasswordVisible = Attribute(
+    'passwordVisible',
+    attributePresence,
+    'password-visible'
+);
 export const Pattern = ControlAttribute('pattern');
 export const Pill = Attribute('pill', attributePresence);
 export const Pulse = Attribute('pulse', attributePresence);

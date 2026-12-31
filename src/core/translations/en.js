@@ -7,4 +7,5 @@ export default {
     progress: 'Progress',
     remove: 'Remove',
     resize: 'Resize',
+    showPassword: 'Show password',
 };

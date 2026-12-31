@@ -13,14 +13,19 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * input inherits `spellcheck` from the host.
  * @accessibility Wraps a native input associated with its label and linked to `help-text`
  * via `aria-describedby`. The clear button is localized and outside the tab order so
- * keyboard users can clear text directly. Always provide a `label` attribute, slot, or
- * wrapping native label.
+ * keyboard users can clear text directly. The password toggle is a localized button in
+ * the tab order that reports its state with `aria-pressed`. Always provide a `label`
+ * attribute, slot, or wrapping native label.
  *
  * @slot label - The input's label. Use the label attribute for plain text.
  * @slot prefix - Content to display inside the input before the editable area.
  * @slot suffix - Content to display inside the input after the editable area.
  * @slot help-text - The input's help text.
  * @slot clear-icon - An icon shown in the clear button instead of the default one.
+ * @slot show-password-icon - An icon shown in the password toggle while the password is
+ * visible.
+ * @slot hide-password-icon - An icon shown in the password toggle while the password is
+ * hidden.
  *
  * @prop {string|null} label - The input's label text.
  * @prop {string} [variant=standard] - The input's style variant.
@@ -32,6 +37,10 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * @prop {boolean} [disabled=false] - Disables the input.
  * @prop {boolean} [pill=false] - Draws the input with fully rounded ends.
  * @prop {boolean} [clearable=false] - Adds a clear button when the input has content.
+ * @prop {boolean} [passwordToggle=false] - Adds a button that shows or hides the
+ * password. Only applies when `type` is `password`.
+ * @prop {boolean} [passwordVisible=false] - Shows the password as plain text. Only
+ * applies when `type` is `password`, and turns off when the input's form submits.
  * @prop {boolean} [noSpinButtons=false] - Hides the browser's increment and decrement
  * buttons on number inputs.
  * @prop {string|null} autocomplete - Provides an autocomplete hint to the browser.

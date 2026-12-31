@@ -1,12 +1,33 @@
-import ControlProperty from './factories/ControlProperty.js';
 import { writeAttribute } from '../core/shared.js';
 
-const Type = ControlProperty('type');
+function keepsRevealedPassword(presenter, value) {
+    return presenter.state.passwordRevealed && value === 'password';
+}
 
-Type.attributeChanged = function(value) {
-    const oldValue = this.type;
-    writeAttribute(this.control, 'type', value);
-    if (oldValue !== this.type) this.changed('type');
+function writeType(presenter, write) {
+    const oldValue = presenter.type;
+    presenter.state.passwordRevealed = false;
+    write();
+    if (oldValue !== presenter.type) presenter.changed('type');
+}
+
+const Type = {
+    id: 'Type',
+    props: ['type'],
+
+    get type() {
+        return this.state.passwordRevealed ? 'password' : this.control.type;
+    },
+
+    set type(value) {
+        if (keepsRevealedPassword(this, value)) return;
+        writeType(this, () => { this.control.type = value; });
+    },
+
+    attributeChanged(value) {
+        if (keepsRevealedPassword(this, value)) return;
+        writeType(this, () => writeAttribute(this.control, 'type', value));
+    },
 };
 
 export default Type;

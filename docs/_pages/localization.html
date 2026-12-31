@@ -43,6 +43,7 @@ registerTranslation(
         progress: 'Progreso',
         remove: 'Eliminar',
         resize: 'Cambiar tamaño',
+        showPassword: 'Mostrar contraseña',
     },
     {
         $code: 'fr',
@@ -53,6 +54,7 @@ registerTranslation(
         progress: 'Progression',
         remove: 'Supprimer',
         resize: 'Redimensionner',
+        showPassword: 'Afficher le mot de passe',
     }
 );</code></pre>
 
@@ -183,6 +185,12 @@ function setLanguage(code, dir = 'ltr') {
                 <td>Resize</td>
                 <td><a href="./split-panel"><code>ltc-split-panel</code></a></td>
                 <td>Divider <code>aria-label</code></td>
+            </tr>
+            <tr>
+                <td><code>showPassword</code></td>
+                <td>Show password</td>
+                <td><a href="./input"><code>ltc-input</code></a></td>
+                <td>Password toggle <code>aria-label</code></td>
             </tr>
         </tbody>
     </table>

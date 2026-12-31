@@ -12,11 +12,14 @@ import Type from '../../mixins/Type.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import {
     Autocomplete, Autofocus, ControlDisabled, DefaultValue, Label, LabelPosition, Max,
-    Maxlength, Min, Minlength, Name, NoSpinButtons, Pattern, Pill, Placeholder,
-    Readonly, Required, Size, Step, InputVariant, ValueAsDate, ValueAsNumber,
+    Maxlength, Min, Minlength, Name, NoSpinButtons, PasswordToggle, PasswordVisible,
+    Pattern, Pill, Placeholder, Readonly, Required, Size, Step, InputVariant, ValueAsDate,
+    ValueAsNumber,
 } from '../../mixins/properties.js';
 import { focusControlFromBox } from './boxFocus.js';
 import ClearButtonPart from './ClearButtonPart.js';
+import PasswordReveal from './PasswordReveal.js';
+import passwordStyles from './passwordToggle.css';
 import styles from './input.css';
 
 export default class InputPresenter extends ComponentPresenter.with(
@@ -40,6 +43,9 @@ export default class InputPresenter extends ComponentPresenter.with(
     Minlength,
     Name,
     NoSpinButtons,
+    PasswordReveal,
+    PasswordToggle,
+    PasswordVisible,
     Pattern,
     Pill,
     Placeholder,
@@ -58,7 +64,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     'showPicker',
 ) {
     static marker = 'ltc-input';
-    static styles = styles;
+    static styles = [styles, passwordStyles];
     static parts = { ...super.parts, clear: ClearButtonPart };
     static controlSelector = 'input';
 
@@ -92,6 +98,8 @@ export default class InputPresenter extends ComponentPresenter.with(
             suffix: null,
             'help-text': null,
             'clear-icon': null,
+            'show-password-icon': null,
+            'hide-password-icon': null,
         };
     }
 
@@ -112,6 +120,8 @@ export default class InputPresenter extends ComponentPresenter.with(
             suffix(nodes) { this.box.append(...nodes); },
             'help-text'(nodes) { this.host.append(...nodes); },
             'clear-icon'(nodes) { this.attachIcon('clear-icon', nodes); },
+            'show-password-icon'(nodes) { this.attachIcon('show-password-icon', nodes); },
+            'hide-password-icon'(nodes) { this.attachIcon('hide-password-icon', nodes); },
         });
     }
 
@@ -145,6 +155,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     }
 
     connected() {
+        this.trackRevealedPasswordForm(this.revealedPasswordForm);
         const form = this.control.form;
         if (form === (this.state.form ?? null)) return;
         this.state.form?.removeEventListener('reset', this.handleReset);
@@ -153,6 +164,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     }
 
     disconnected() {
+        this.trackRevealedPasswordForm(null);
         this.state.form?.removeEventListener('reset', this.handleReset);
         if (this.state.form) this.state.form = null;
     }
