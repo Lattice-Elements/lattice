@@ -8,10 +8,10 @@ import {
 } from '../../mixins/properties.js';
 import RowSelection from '../../mixins/RowSelection.js';
 import VirtualRows from '../../mixins/VirtualRows.js';
+import ColumnHeaders from './ColumnHeaders.js';
 import ColumnResizer from './ColumnResizer.js';
 import ColumnTypeahead from './ColumnTypeahead.js';
 import { dataTableKeyAction } from './dataTableKeyboard.js';
-import { nextSort } from './sortGestures.js';
 import { renderHeader, renderSortState } from './tableHeader.js';
 import TableColumn from './TableColumn.js';
 import TableRows, { sortSpecs } from './TableRows.js';
@@ -34,6 +34,7 @@ function createTable(document) {
 
 export default class DataTablePresenter extends ComponentPresenter.with(
     AriaLabel,
+    ColumnHeaders,
     Columns,
     RowSelection,
     SelectAdded,
@@ -226,31 +227,6 @@ export default class DataTablePresenter extends ComponentPresenter.with(
     isTableCell(node) {
         const row = node.parentNode;
         return row === this.state.headerRow || row?.parentNode === this.state.body;
-    }
-
-    headerCellOf(node) {
-        const cell = node.closest('th');
-        return cell?.parentNode === this.state.headerRow ? cell : null;
-    }
-
-    colFor(cell) {
-        return this.state.colgroup.children[cell.cellIndex];
-    }
-
-    finishResize(column, width) {
-        this.state.widths.set(column, width);
-        this.emit('ltc-column-resize', { column, width });
-    }
-
-    sortBy(cell, event) {
-        this.state.sortSource = event.detail === 0 ? 'keyboard' : 'pointer';
-        const column = cell.getAttribute('data-column');
-        this.sort = nextSort(this.sort, column, event, id => this.isSortedBySource(id));
-    }
-
-    isSortedBySource(id) {
-        const column = this.state.columns.find(candidate => candidate.id === id);
-        return Boolean(column?.sortedBySource);
     }
 
     handleClick(event) {

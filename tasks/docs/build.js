@@ -18,7 +18,6 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import esbuild from 'esbuild';
 import hljs from 'highlight.js/lib/core';
 import xml from 'highlight.js/lib/languages/xml';
 import bash from 'highlight.js/lib/languages/bash';
@@ -28,8 +27,8 @@ import css from 'highlight.js/lib/languages/css';
 import json from 'highlight.js/lib/languages/json';
 
 import { build } from '../build.js';
-import { flatCssPlugin, textAssetLoaders } from '../esbuild.js';
 import { copyStaticAssets } from './assets.js';
+import { bundleComponentsScript, bundlePageScripts } from './bundles.js';
 import { renderBundleSizesHtml } from './bundleSizes.js';
 import { loadComponentPages } from './components.js';
 import { buildLlmsDocs } from './llms.js';
@@ -51,15 +50,7 @@ const OUTPUT_PAGE_PATH = (slug) => `build/docs/${slug}.html`;
 
 const OUTPUT_DIR = 'build/docs';
 
-const HIGHLIGHT_ENTRYPOINT = 'docs/_scripts/highlight.js';
-const HIGHLIGHT_OUTFILE = 'build/docs/assets/highlight.js';
-const DOCS_SCRIPT_ENTRYPOINT = 'docs/_scripts/docs.js';
-const DOCS_SCRIPT_OUTFILE = 'build/docs/assets/docs.js';
-const CAPACITY_SCRIPT_ENTRYPOINT = 'docs/_scripts/capacity.js';
-const CAPACITY_SCRIPT_OUTFILE = 'build/docs/assets/capacity.js';
 const COMPONENT_SNAPSHOT_OUTDIR = 'build/docs/assets/components';
-const COMPONENTS_SCRIPT_ENTRYPOINT = 'docs/_scripts/components.js';
-const COMPONENTS_SCRIPT_OUTFILE = 'build/docs/assets/lattice.js';
 
 const HEADING_PATTERN = /<h([123])\s+id="([^"]+)">([^<]+)<\/h[123]>/g;
 const CODE_BLOCK_PATTERN = new RegExp(
@@ -233,52 +224,6 @@ async function buildAllPages() {
     return { pageCount: builtPages.length, markdownCount };
 }
 
-async function bundleHighlightScript() {
-    await esbuild.build({
-        entryPoints: [HIGHLIGHT_ENTRYPOINT],
-        outfile: HIGHLIGHT_OUTFILE,
-        bundle: true,
-        format: 'iife',
-        minify: true,
-        target: ['es2022'],
-    });
-}
-
-async function bundleDocsScript() {
-    await esbuild.build({
-        entryPoints: [DOCS_SCRIPT_ENTRYPOINT],
-        outfile: DOCS_SCRIPT_OUTFILE,
-        bundle: true,
-        format: 'iife',
-        minify: true,
-        target: ['es2022'],
-    });
-}
-
-async function bundleCapacityScript() {
-    await esbuild.build({
-        entryPoints: [CAPACITY_SCRIPT_ENTRYPOINT],
-        outfile: CAPACITY_SCRIPT_OUTFILE,
-        bundle: true,
-        format: 'iife',
-        minify: true,
-        target: ['es2022'],
-    });
-}
-
-async function bundleComponentsScript() {
-    await esbuild.build({
-        entryPoints: [COMPONENTS_SCRIPT_ENTRYPOINT],
-        outfile: COMPONENTS_SCRIPT_OUTFILE,
-        bundle: true,
-        format: 'iife',
-        sourcemap: true,
-        target: ['es2022'],
-        loader: textAssetLoaders,
-        plugins: [flatCssPlugin],
-    });
-}
-
 async function snapshotComponentsForPages() {
     await build({ outdir: COMPONENT_SNAPSHOT_OUTDIR });
 }
@@ -286,9 +231,7 @@ async function snapshotComponentsForPages() {
 export async function buildDocs() {
     const { pageCount, markdownCount } = await buildAllPages();
 
-    await bundleHighlightScript();
-    await bundleDocsScript();
-    await bundleCapacityScript();
+    await bundlePageScripts();
     await snapshotComponentsForPages();
     await bundleComponentsScript();
     await copyStaticAssets();

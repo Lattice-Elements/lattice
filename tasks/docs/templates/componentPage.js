@@ -1,28 +1,12 @@
-import { escapeHtml } from './html.js';
+import { nativeControlFor, nativeEventUrl } from '../nativeApiLinks.js';
 import {
-    nativeControlFor,
-    nativeEventUrl,
-    nativeMethodUrl,
-} from '../nativeApiLinks.js';
+    heading, proseHtml, renderApiList, renderMdnLink, renderNativeNote, sectionHeading,
+} from './apiHtml.js';
+import { renderMethods } from './componentMethods.js';
+import { escapeHtml } from './html.js';
 
-const INLINE_CODE_PATTERN = /`([^`]+)`/g;
 const TAG_PREFIX_PATTERN = /^ltc-/;
 const VALUES_SPLIT_PATTERN = /\s*,\s*/;
-const METHOD_SIGNATURE_PATTERN = /^(\w+(?:<[^>]+>)?)\((.*)\)(?::\s*(.+))?$/;
-const METHOD_PARAM_PATTERN = /^(\.{0,3}\w+\??):\s*(.+)$/;
-
-function proseHtml(text) {
-    return escapeHtml(text)
-        .replaceAll(INLINE_CODE_PATTERN, (match, code) => `<code>${code}</code>`);
-}
-
-function heading(level, id, html) {
-    return `<h${level} id="${id}">${html}</h${level}>`;
-}
-
-function sectionHeading(id, title) {
-    return heading(2, id, title);
-}
 
 function renderSubheader({ tag, className }) {
     return (
@@ -57,10 +41,6 @@ function renderExamples(examples) {
         `${sectionHeading('examples', 'Examples')}\n`
         + examples.map(renderExample).join('\n')
     );
-}
-
-function renderApiList(items) {
-    return `<dl class="api-list">\n${items.join('\n')}\n</dl>`;
 }
 
 function renderSlotItem(slot) {
@@ -125,101 +105,6 @@ function renderProperties(properties) {
 
     const title = sectionHeading('properties', 'Properties');
     return `${title}\n${renderApiList(properties.map(renderPropertyItem))}`;
-}
-
-const BRACKET_DELTA = { '<': 1, '(': 1, '{': 1, '>': -1, ')': -1, '}': -1 };
-
-function splitMethodParams(rawParams) {
-    if (!rawParams.trim()) return [];
-    const params = [];
-    let depth = 0;
-    let start = 0;
-    for (let index = 0; index < rawParams.length; index++) {
-        const char = rawParams[index];
-        depth += BRACKET_DELTA[char] ?? 0;
-        if (char !== ',' || depth !== 0) continue;
-        params.push(rawParams.slice(start, index).trim());
-        start = index + 1;
-    }
-    params.push(rawParams.slice(start).trim());
-    return params.filter(Boolean);
-}
-
-function renderMethodParam(param) {
-    const match = param.match(METHOD_PARAM_PATTERN);
-    if (!match) return escapeHtml(param);
-    const [, name, type] = match;
-    return `${escapeHtml(name)}: <span class="api-type">${escapeHtml(type)}</span>`;
-}
-
-function renderMethodHeader(signature) {
-    const match = signature.trim().match(METHOD_SIGNATURE_PATTERN);
-    if (!match) return `<code class="api-name">${escapeHtml(signature)}</code>`;
-    const [, name, rawParams, returnType] = match;
-    const paramsHtml = splitMethodParams(rawParams).map(renderMethodParam).join(', ');
-    const returnHtml = returnType
-        ? ` <span class="api-return">&rarr; `
-            + `<code class="api-type">${escapeHtml(returnType)}</code></span>`
-        : '';
-    return (
-        `<code class="api-name">${escapeHtml(name)}</code>`
-        + `<span class="api-params">(${paramsHtml})</span>`
-        + returnHtml
-    );
-}
-
-function renderStaticModifier(method) {
-    return method.isStatic ? '<span class="api-modifier">static</span> ' : '';
-}
-
-function renderMethodItem(method) {
-    return (
-        `<div class="api-item">\n`
-        + `<dt>${renderStaticModifier(method)}`
-        + `${renderMethodHeader(method.signature)}</dt>\n`
-        + `<dd>${proseHtml(method.description)}</dd>\n`
-        + `</div>`
-    );
-}
-
-function methodNameOf(signature) {
-    const match = signature.trim().match(METHOD_SIGNATURE_PATTERN);
-    return match ? match[1] : signature.trim();
-}
-
-function renderMdnLink(label, url) {
-    return (
-        `<a href="${url}" rel="noopener noreferrer">`
-        + `<code>${escapeHtml(label)}</code></a>`
-    );
-}
-
-function renderNativeNote(prefix, links) {
-    return `<p class="api-native-note">${prefix} ${links.join(', ')}.</p>`;
-}
-
-function renderMethods(methods, tag) {
-    if (!methods.length) return '';
-
-    const custom = [];
-    const nativeLinks = [];
-    for (const method of methods) {
-        const name = methodNameOf(method.signature);
-        const url = !method.isStatic && nativeMethodUrl(name, tag);
-        if (url) {
-            nativeLinks.push(renderMdnLink(`${name}()`, url));
-            continue;
-        }
-        custom.push(method);
-    }
-
-    const parts = [sectionHeading('methods', 'Methods')];
-    if (custom.length) parts.push(renderApiList(custom.map(renderMethodItem)));
-    if (nativeLinks.length) {
-        const { label } = nativeControlFor(tag);
-        parts.push(renderNativeNote(`Forwards to the ${label}:`, nativeLinks));
-    }
-    return parts.join('\n');
 }
 
 function renderPerformance({ tag, name }) {
