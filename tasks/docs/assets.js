@@ -8,6 +8,8 @@
 import { existsSync } from 'node:fs';
 import { copyFile, cp, readdir, rm } from 'node:fs/promises';
 
+const CNAME_SOURCE = 'docs/CNAME';
+const CNAME_DEST = 'build/docs/CNAME';
 const NOJEKYLL_SOURCE = 'docs/.nojekyll';
 const NOJEKYLL_DEST = 'build/docs/.nojekyll';
 const CAPACITY_RESULTS_SOURCE = 'docs/_data/capacity-results.json';
@@ -63,7 +65,8 @@ async function copyDocsStylesheet() {
     await copyFile(DOCS_STYLESHEET_SOURCE, DOCS_STYLESHEET_DEST);
 }
 
-async function copyNoJekyll() {
+async function copyExtras() {
+    await copyFile(CNAME_SOURCE, CNAME_DEST);
     await copyFile(NOJEKYLL_SOURCE, NOJEKYLL_DEST);
 }
 
@@ -72,7 +75,7 @@ export async function copyStaticAssets() {
     await copyHighlightLicense();
     await copyHighlightThemes();
     await copyDocsStylesheet();
-    await copyNoJekyll();
+    await copyExtras();
     await copyIcons();
     await copyExampleData();
 }
