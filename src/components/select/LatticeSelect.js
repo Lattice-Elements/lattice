@@ -16,6 +16,8 @@ import SelectPresenter from './SelectPresenter.js';
  * path. A single select precedes the chosen label with a copy of the choice's `prefix`
  * unless the select provides its own. To build a label from other elements, wrap the
  * select in a native label element; keep buttons and links outside it.
+ * @usage The list waits hidden inside the select, and its `ltc-popup` is created the
+ * first time the select opens, so styles that target the popup apply from then on.
  * @accessibility Follows the WAI-ARIA Combobox pattern with `ltc-option` children
  * (`role="combobox"` with listbox popup and active-descendant tracking) and the Menu
  * Button pattern with `ltc-menu-item` children (`role="button"`, naming both label and

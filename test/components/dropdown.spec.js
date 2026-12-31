@@ -89,6 +89,7 @@ describe('ltc-dropdown', () => {
 
         it('forwards positioning to its popup', () => {
             const dropdown = mount('placement="top-end" distance="8" skidding="4"');
+            dropdown.show();
             const popup = popupOf(dropdown);
 
             expect(popup.placement).toBe('top-end');
@@ -127,8 +128,24 @@ describe('ltc-dropdown', () => {
     });
 
     describe('structure', () => {
+        it('keeps its panel hidden and creates no popup until it first opens', () => {
+            const dropdown = mount();
+            const menu = dropdown.querySelector('ltc-menu');
+
+            expect(popupOf(dropdown)).toBeNull();
+            expect(menu.checkVisibility()).toBeFalse();
+            expect(menu.querySelector('ltc-menu-item').getAttribute('role')).toBe('menuitem');
+
+            dropdown.show();
+
+            expect(surfaceOf(dropdown).contains(menu)).toBeTrue();
+            expect(menu.checkVisibility()).toBeTrue();
+            expect(dropdown.querySelectorAll(':scope > div[hidden]').length).toBe(0);
+        });
+
         it('keeps the trigger in place and moves the panel into the popup', () => {
             const dropdown = mount();
+            dropdown.show();
             const trigger = dropdown.querySelector(':scope > [data-slot="trigger"]');
 
             expect(trigger).not.toBeNull();
@@ -140,6 +157,9 @@ describe('ltc-dropdown', () => {
             const dropdown = mount();
             const parent = dropdown.parentElement;
 
+            dropdown.remove();
+            parent.prepend(dropdown);
+            dropdown.show();
             dropdown.remove();
             parent.prepend(dropdown);
 

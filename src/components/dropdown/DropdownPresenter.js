@@ -30,8 +30,24 @@ export default class DropdownPresenter extends PanelPresenter.with(StayOpenOnSel
         return this.host.querySelector(':scope > [data-slot="trigger"]');
     }
 
+    get managedChildNodes() {
+        return [this.state.popup, this.state.parked];
+    }
+
+    get panel() {
+        return this.state.popup ?? this.state.parked ?? null;
+    }
+
+    get panelNodes() {
+        const { parked } = this.state;
+        if (!parked) return [];
+        parked.remove();
+        this.state.parked = null;
+        return [...parked.childNodes];
+    }
+
     get menu() {
-        return this.state.popup.querySelector('[role="menu"]');
+        return this.panel?.querySelector('[role="menu"]') ?? null;
     }
 
     get menuItems() {
@@ -42,8 +58,16 @@ export default class DropdownPresenter extends PanelPresenter.with(StayOpenOnSel
 
     attach(key, ...nodes) {
         if (!nodes.length) return;
-        const target = key === 'body' ? this.state.popup : this.host;
+        const target = key === 'body' ? this.parkPanel() : this.host;
         Element.prototype.append.call(target, ...nodes);
+    }
+
+    parkPanel() {
+        const parked = this.host.ownerDocument.createElement('div');
+        parked.hidden = true;
+        this.appendToHost(parked);
+        this.state.parked = parked;
+        return parked;
     }
 
     focusItemAt(index) {

@@ -1,4 +1,3 @@
-import { resolveItems } from '../../core/provision.js';
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
@@ -14,7 +13,8 @@ import PanelPresenter from '../dropdown/PanelPresenter.js';
 import { displayNodes } from './selectDisplay.js';
 import SelectForm from './SelectForm.js';
 import { createTriggerParts } from './selectTrigger.js';
-import { selectModeFor, selectModeForItems } from './selectModes.js';
+import { selectModeFor } from './selectModes.js';
+import SelectProvision from './SelectProvision.js';
 import SelectValue from './SelectValue.js';
 import styles from './select.css';
 
@@ -38,6 +38,7 @@ export default class SelectPresenter extends PanelPresenter.with(
     RenderDisplay,
     SelectDisplay,
     SelectPlaceholder,
+    SelectProvision,
     SelectValue,
     Size,
     Tags,
@@ -111,12 +112,17 @@ export default class SelectPresenter extends PanelPresenter.with(
     }
 
     get managedChildNodes() {
-        return [this.state.popup, this.state.label, this.state.trigger];
+        return [this.state.popup, this.mode?.list, this.state.label, this.state.trigger];
+    }
+
+    get panelNodes() {
+        this.mode.list.hidden = false;
+        return [this.mode.list];
     }
 
     static {
         Object.assign(this.prototype.attach, {
-            label(nodes) { this.appendToHost(...nodes); },
+            label(nodes) { this.host.prepend(...nodes); },
             prefix(nodes) { this.state.trigger.prepend(...nodes); },
             suffix(nodes) { this.state.trigger.append(...nodes); },
             'help-text'(nodes) { this.state.helpText = nodes; },
@@ -140,12 +146,13 @@ export default class SelectPresenter extends PanelPresenter.with(
         if (this.state.built) return;
         const Mode = selectModeFor([...this.host.children]);
         this.state.mode = new Mode(this);
-        this.state.popup.append(this.mode.list);
+        this.mode.list.hidden = true;
+        this.appendToHost(this.trigger, this.mode.list);
         super.build();
         this.placeSlottedIcon(this.state.clear, 'clear-icon');
         this.placeSlottedIcon(this.trigger, 'expand-icon');
         this.localize(this.state.clear, 'clearEntry');
-        this.state.popup.before(this.trigger, ...this.state.helpText);
+        this.trigger.after(...this.state.helpText);
         this.updateLabel();
         this.mode.prepareTrigger();
         this.adoptInitialValues();
@@ -163,29 +170,6 @@ export default class SelectPresenter extends PanelPresenter.with(
     disconnected() {
         super.disconnected();
         this.state.reconnecting = this.built;
-    }
-
-    provision(provision) {
-        this.state.provision = provision;
-        if (this.built) this.applyProvision();
-    }
-
-    applyProvision() {
-        const items = resolveItems(this.state.provision.items);
-        const Mode = selectModeForItems(items);
-        this.replaceMode(new Mode(this));
-        this.mode.provision({ ...this.state.provision, items });
-        this.adoptInitialValues();
-        this.applyValue();
-    }
-
-    replaceMode(mode) {
-        this.hide();
-        this.mode.list.replaceWith(mode.list);
-        this.state.mode = mode;
-        this.prepareTrigger();
-        mode.prepareTrigger();
-        this.linkLabels();
     }
 
     applyValue() {

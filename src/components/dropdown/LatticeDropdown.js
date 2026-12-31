@@ -8,6 +8,9 @@ import DropdownPresenter from './DropdownPresenter.js';
  * @description Dropdowns expose additional content in a floating panel anchored to a
  * trigger. The panel renders in the browser's top layer so ancestors never clip it, and
  * scrolls when taller than the available space.
+ * @usage The panel content waits hidden inside the dropdown, and its `ltc-popup` is
+ * created the first time the dropdown opens, so styles that target the popup apply from
+ * then on.
  * @accessibility Follows the WAI-ARIA Menu Button pattern. Sets `aria-haspopup` and
  * `aria-expanded` on the trigger, opens with ArrowDown, ArrowUp, Enter, or Space and
  * moves focus into the menu, and closes on Escape or focus loss while returning focus to

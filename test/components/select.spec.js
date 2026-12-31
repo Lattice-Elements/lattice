@@ -813,6 +813,32 @@ describe('ltc-select', () => {
         });
     });
 
+    it('keeps its list hidden and creates no popup until it first opens', () => {
+        const select = mount('value="gold"');
+        const listbox = select.querySelector('[role="listbox"]');
+
+        expect(select.querySelector('ltc-popup')).toBeNull();
+        expect(listbox.checkVisibility()).toBeFalse();
+        expect(displayText(select)).toBe('Gold');
+
+        select.show();
+
+        expect(select.querySelector('ltc-popup').contains(listbox)).toBeTrue();
+        expect(listbox.checkVisibility()).toBeTrue();
+        expect(currentOption(select).value).toBe('gold');
+    });
+
+    it('opens with its popup when open is present at upgrade', () => {
+        const select = mount('open value="gold" help-text="Pick one"');
+        const popup = select.querySelector(':scope > ltc-popup');
+        const order = [...select.children].map(child => child.className.split(' ')[0]);
+
+        expect(popup.contains(select.querySelector('[role="listbox"]'))).toBeTrue();
+        expect(popup.querySelector(':scope > [popover]').matches(':popover-open')).toBeTrue();
+        expect(order.indexOf('ltc-select-combobox')).toBeLessThan(order.indexOf('ltc-popup'));
+        expect(select.firstElementChild.localName).toBe('label');
+    });
+
     it('keeps one trigger and list across reconnects', () => {
         const select = mount('value="gold"');
         const parent = select.parentElement;
@@ -901,7 +927,8 @@ describe('ltc-select', () => {
         single.before(theme);
         for (const select of [single, multiple]) {
             select.style.setProperty('--ltc-color-primary-100', 'rgb(1, 2, 3)');
-            select.querySelector('.ltc-popup').active = true;
+            select.show();
+            press(combobox(select), 'ArrowDown');
         }
 
         expect(markerDisplay(singleChoice)).toBe('none');

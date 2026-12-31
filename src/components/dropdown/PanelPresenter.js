@@ -26,7 +26,7 @@ export default class PanelPresenter extends ComponentPresenter.with(
 
     constructor(host) {
         super(host);
-        this.state.popup = this.createPopup();
+        this.state.popup = null;
         this.state.dismissal = new PanelDismissal(this);
         this.watch(POSITIONING_KEYS, () => this.forwardPositioning());
         this.watch('open', () => this.updateOpen());
@@ -45,18 +45,29 @@ export default class PanelPresenter extends ComponentPresenter.with(
         return 'true';
     }
 
+    get popup() {
+        return this.state.popup ?? this.createPopup();
+    }
+
+    get panelNodes() {
+        return [];
+    }
+
     createPopup() {
         const popup = this.host.ownerDocument.createElement('ltc-popup');
         for (const [name, value] of Object.entries(POPUP_ATTRIBUTES))
             popup.setAttribute(name, value);
+        this.state.popup = popup;
+        this.forwardPositioning();
+        popup.append(...this.panelNodes);
+        this.appendToHost(popup);
+        this.anchorPopup();
         return popup;
     }
 
     build() {
         if (this.state.built) return;
         super.build();
-        this.appendToHost(this.state.popup);
-        this.forwardPositioning();
         this.prepareTrigger();
         this.applyOpen();
     }
@@ -79,7 +90,7 @@ export default class PanelPresenter extends ComponentPresenter.with(
     }
 
     reposition() {
-        this.state.popup.reposition();
+        this.state.popup?.reposition();
     }
 
     focusTrigger() {
@@ -87,6 +98,7 @@ export default class PanelPresenter extends ComponentPresenter.with(
     }
 
     forwardPositioning() {
+        if (!this.state.popup) return;
         for (const key of POSITIONING_KEYS) this.forwardPosition(key);
     }
 
@@ -100,7 +112,12 @@ export default class PanelPresenter extends ComponentPresenter.with(
         if (!trigger) return;
         customElements.upgrade(trigger);
         trigger.ariaHasPopup = this.popupKind;
-        this.state.popup.anchor = trigger;
+        this.anchorPopup();
+    }
+
+    anchorPopup() {
+        const { popup } = this.state;
+        if (popup && this.trigger) popup.anchor = this.trigger;
     }
 
     updateOpen() {
@@ -110,9 +127,14 @@ export default class PanelPresenter extends ComponentPresenter.with(
     }
 
     applyOpen() {
-        this.state.popup.active = this.open;
+        this.updatePopupActive();
         this.updateTriggerExpanded();
         this.updateDismissal();
+    }
+
+    updatePopupActive() {
+        if (!this.open && !this.state.popup) return;
+        this.popup.active = this.open;
     }
 
     updateTriggerExpanded() {
