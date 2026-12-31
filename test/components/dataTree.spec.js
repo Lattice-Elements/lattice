@@ -23,6 +23,12 @@ function deferred() {
     return handlers;
 }
 
+function nextScroll(element) {
+    return new Promise(resolve => {
+        element.addEventListener('scroll', resolve, { once: true });
+    });
+}
+
 async function settle(promise) {
     await promise.catch(() => {});
     await null;
@@ -465,8 +471,9 @@ describe('ltc-data-tree', () => {
             tree.virtualize({ items: folders });
             tree.focus();
             const focused = document.activeElement;
+            const scrolled = nextScroll(tree);
             tree.scrollTop = tree.scrollHeight;
-            await new Promise(requestAnimationFrame);
+            await scrolled;
             expect(focused.isConnected).toBeTrue();
             expect(document.activeElement).toBe(focused);
             expect(labels().at(-1)).toBe('Folder 49');
