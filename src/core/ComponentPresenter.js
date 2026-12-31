@@ -3,6 +3,10 @@ import { buildState, childNodesOf } from './shared.js';
 
 const EMPTY_NODES = [];
 
+function watchesKey(keyOrKeys, key) {
+    return keyOrKeys.constructor === String ? keyOrKeys === key : keyOrKeys.includes(key);
+}
+
 function appendNodes(target, nodes) {
     for (const node of nodes) target.appendChild(node);
 }
@@ -45,7 +49,7 @@ export default class ComponentPresenter {
         return Proxied;
     }
 
-    #watchers = {};
+    #watchers = [];
 
     constructor(host, initial) {
         this.host = host;
@@ -62,18 +66,12 @@ export default class ComponentPresenter {
     }
 
     watch(keyOrKeys, callback) {
-        const keys = keyOrKeys.constructor === String
-            ? [keyOrKeys]
-            : keyOrKeys;
-        for (const key of keys) {
-            this.#watchers[key] ||= [];
-            this.#watchers[key].push(callback);
-        }
+        this.#watchers.push({ keys: keyOrKeys, callback });
     }
 
     changed(key) {
-        const watchers = this.#watchers[key] || [];
-        for (const watcher of watchers) watcher();
+        for (const { keys, callback } of this.#watchers)
+            if (watchesKey(keys, key)) callback();
     }
 
     attributeChanged(prop, value) {
@@ -83,9 +81,10 @@ export default class ComponentPresenter {
         this[prop] = value;
     }
 
-    replay(propertyKeys) {
-        for (const prop of propertyKeys) {
-            if (!Object.hasOwn(this.host, prop)) continue;
+    replay(propertyOrder) {
+        const assigned = Object.keys(this.host).filter(prop => propertyOrder.has(prop));
+        assigned.sort((a, b) => propertyOrder.get(a) - propertyOrder.get(b));
+        for (const prop of assigned) {
             const value = this.host[prop];
             delete this.host[prop];
             this.host[prop] = value;

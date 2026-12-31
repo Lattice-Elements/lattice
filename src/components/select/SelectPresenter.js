@@ -150,7 +150,6 @@ export default class SelectPresenter extends PanelPresenter.with(
         this.mode.prepareTrigger();
         this.adoptInitialValues();
         this.applyValue();
-        this.updateControls();
         if (this.state.provision) this.applyProvision();
     }
 
@@ -191,8 +190,7 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     applyValue() {
         if (!this.built) return;
-        this.mode.applySelection(this.state.values);
-        this.updateDisplay();
+        this.displayChoices(this.mode.applySelection(this.state.values));
         this.updateControls();
         this.updateForm();
     }
@@ -237,7 +235,10 @@ export default class SelectPresenter extends PanelPresenter.with(
 
     updateDisplay() {
         if (!this.built) return;
-        const choices = this.mode.selectedChoices;
+        this.displayChoices(this.mode.selectedChoices);
+    }
+
+    displayChoices(choices) {
         const { display } = this.state;
         display.replaceChildren(...displayNodes(this, choices));
         display.toggleAttribute('data-placeholder', !choices.length);

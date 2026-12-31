@@ -22,7 +22,7 @@ const OPEN_KEYS = {
 };
 
 function isOption(element) {
-    return Boolean(customElements.get(element.localName)?.isOption);
+    return Boolean(element.constructor.isOption);
 }
 
 export default class ListboxMode extends SelectMode {
@@ -37,7 +37,11 @@ export default class ListboxMode extends SelectMode {
     }
 
     get choices() {
-        return [...this.list.children].filter(isOption);
+        const choices = [];
+        let child = this.list.firstElementChild;
+        for (; child; child = child.nextElementSibling)
+            if (isOption(child)) choices.push(child);
+        return choices;
     }
 
     get enabledChoices() {
@@ -86,8 +90,10 @@ export default class ListboxMode extends SelectMode {
     }
 
     applySelection(values) {
-        for (const option of this.choices)
-            option.selected = values.includes(option.value ?? '');
+        const choices = this.choices;
+        const selected = choices.filter(option => values.includes(option.value ?? ''));
+        for (const option of choices) option.selected = selected.includes(option);
+        return selected;
     }
 
     opened() {

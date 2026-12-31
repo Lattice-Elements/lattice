@@ -70,13 +70,14 @@ export default class MenuMode extends SelectMode {
 
     applySelection(values) {
         this.createSubmenusHolding(values);
-        for (const item of this.choices)
-            item.checked = values.includes(item.value ?? '');
-        this.markCheckedPaths();
+        const choices = this.choices;
+        const checked = choices.filter(item => values.includes(item.value ?? ''));
+        for (const item of choices) item.checked = checked.includes(item);
+        this.markCheckedPaths(checked);
+        return checked;
     }
 
-    markCheckedPaths() {
-        const checked = this.choices.filter(choice => choice.checked);
+    markCheckedPaths(checked) {
         const holding = new Set(checked.flatMap(menuItemAncestors));
         for (const item of this.list.querySelectorAll('ltc-menu-item'))
             item.toggleAttribute('data-holds-checked', holding.has(item));

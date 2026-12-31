@@ -18,18 +18,20 @@ function collectChainValues(ctor, key, stopAt) {
 
 export default class LatticeComponent extends HTMLElement {
     static dependencies = [];
-    static properties = [];
+    static propertyOrder = new Map();
     static attributeProperties = new Map();
     static reflectedProperties = new Set();
 
     static present(Presenter) {
-        const properties = Presenter.properties;
+        const propertyOrder = new Map(
+            Presenter.properties.map((name, index) => [name, index])
+        );
         const attributeProperties = Presenter.attributeProperties;
         const reflectedProperties = new Set(Presenter.reflectedProperties);
 
         class Component extends LatticeComponent {
             static Presenter = Presenter;
-            static properties = properties;
+            static propertyOrder = propertyOrder;
             static attributeProperties = attributeProperties;
             static reflectedProperties = reflectedProperties;
 
@@ -77,7 +79,7 @@ export default class LatticeComponent extends HTMLElement {
         if (!this.presenter) return;
         if (!this.presenter.built) {
             this.presenter.adoptAuthoredControl();
-            this.presenter.replay(this.constructor.properties);
+            this.presenter.replay(this.constructor.propertyOrder);
             queueBuild(this.presenter);
         }
         this.presenter.connected?.();

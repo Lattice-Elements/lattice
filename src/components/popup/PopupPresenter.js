@@ -57,8 +57,8 @@ export default class PopupPresenter extends ComponentPresenter.with(
         this.state.popup.setAttribute('popover', 'manual');
         this.watch('active', () => this.updateActive());
         this.watch('anchor', () => this.restart());
-        this.watch('sync', () => resetSyncedSize(this.state.popup));
-        this.watch('autoSize', () => resetAvailableSize(this.state.popup));
+        this.watch('sync', () => this.resetSize(resetSyncedSize));
+        this.watch('autoSize', () => this.resetSize(resetAvailableSize));
         this.watch(POSITION_KEYS, () => this.reposition());
     }
 
@@ -144,6 +144,11 @@ export default class PopupPresenter extends ComponentPresenter.with(
         this.state.popup.hidePopover();
         writeAttribute(this.host, 'data-current-placement', null);
         this.host.removeAttribute('data-anchor-hidden');
+    }
+
+    resetSize(reset) {
+        if (!this.state.built) return;
+        reset(this.state.popup);
     }
 
     reposition() {
