@@ -539,6 +539,45 @@ table.table-notes {
     }
 }
 
+.token-swatch-strip {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--ltc-color-neutral-200);
+    border-radius: var(--ltc-border-radius-medium);
+    background-color: var(--docs-panel-background);
+}
+
+.token-swatch {
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--ltc-border-radius-small);
+    border: 1px solid color-mix(in srgb, var(--ltc-color-neutral-1000) 12%, transparent);
+}
+
+.token-bar {
+    display: inline-block;
+    height: 0.75rem;
+    border-radius: var(--ltc-border-radius-small);
+    background-color: var(--ltc-color-primary-600);
+    vertical-align: middle;
+}
+
+.token-radius {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--ltc-color-primary-600);
+    background-color: color-mix(in srgb, var(--ltc-color-primary-600) 18%, transparent);
+    vertical-align: middle;
+}
+
+.token-radius-pill {
+    width: 3.5rem;
+}
+
 .api-list {
     margin: var(--ltc-spacing-small) 0 var(--ltc-spacing-x-large);
     padding: 0;

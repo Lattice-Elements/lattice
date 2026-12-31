@@ -1,0 +1,258 @@
+<h1>Usage</h1>
+<p class="component-description">
+    Lattice components are standard light-DOM custom elements with explicit registration,
+    attribute-driven slots, and native browser events. This guide covers the core patterns you will
+    use across every component.
+</p>
+
+<h2 id="registration">Registering components</h2>
+<p>
+    Importing a Lattice component module never registers it as a side effect, so bundlers can
+    tree-shake unused components cleanly. Call <code>register()</code> with the component classes
+    you use—it recursively registers each component's <code>static dependencies</code> (for example,
+    registering <code>LatticeDialog</code> automatically registers its button and icon dependencies).
+</p>
+
+<pre data-label="Selective registration (recommended)"><code class="language-javascript">import {
+    LatticeButton,
+    LatticeDialog,
+    LatticeInput,
+    register,
+} from '@lattice-elements/lattice';
+
+register(LatticeButton, LatticeDialog, LatticeInput);</code></pre>
+
+<p>
+    You can also import a single component directly, register a component under a custom tag name,
+    or register the entire library at once:
+</p>
+
+<pre data-label="Other registration options"><code class="language-javascript">// Single component subpath
+import { LatticeButton } from '@lattice-elements/lattice/components/button/LatticeButton.js';
+LatticeButton.register();            // registers &lt;ltc-button&gt;
+LatticeButton.register('app-button'); // registers &lt;app-button&gt;
+
+// Register every component at once
+import '@lattice-elements/lattice/all';
+
+// Or load the prebuilt IIFE bundle in a &lt;script&gt; tag:
+// @lattice-elements/lattice/lattice.min.js</code></pre>
+
+<h2 id="slots">Light-DOM slots</h2>
+<p>
+    Every Lattice component except <a href="./shadow"><code>ltc-shadow</code></a> renders in the
+    light DOM rather than a shadow root. Instead of Shadow DOM's <code>slot</code> attribute,
+    Lattice assigns named regions using <code>data-slot</code> attributes on direct children.
+    Children without a recognized slot name go into the component's default body slot.
+</p>
+
+<pre data-label="Named and default slots"><code class="language-html">&lt;ltc-card&gt;
+  &lt;strong data-slot="header"&gt;Account settings&lt;/strong&gt;
+  &lt;p&gt;Manage your profile and notification preferences.&lt;/p&gt;
+  &lt;ltc-button data-slot="footer" color="primary"&gt;Save changes&lt;/ltc-button&gt;
+&lt;/ltc-card&gt;
+
+&lt;ltc-input label="Search" placeholder="Filter components..."&gt;
+  &lt;ltc-icon data-slot="prefix" name="search"&gt;&lt;/ltc-icon&gt;
+  &lt;span data-slot="help-text"&gt;Matches tag names and descriptions.&lt;/span&gt;
+&lt;/ltc-input&gt;</code></pre>
+
+<p>
+    Because component markup lives in the light DOM, normal CSS selectors, forms, and developer
+    tools work directly. See <a href="./styling-and-light-dom">Styling &amp; Light DOM</a> for
+    cascade-layer ordering and customization patterns.
+</p>
+
+<h2 id="updating-text-and-collections">Updating text and collections</h2>
+
+<h3 id="body-text">Updating labels with the text property</h3>
+<p>
+    Once a component connects and builds, its light-DOM children include internal elements such as a
+    button's native control or a tag's remove button. Writing to <code>textContent</code> on the
+    host element would wipe out those internal nodes.
+</p>
+<p>
+    Instead, components that display a text label—buttons, badges, tags, alerts, tabs, menu items,
+    options, and tree items—expose a <code>text</code> property that safely reads and replaces only
+    the body content while preserving icons and controls:
+</p>
+
+<div class="code-comparison">
+    <pre data-label="Avoid (removes internal nodes)"><code class="language-javascript">button.textContent = 'Saving...';
+tag.textContent = 'Updated';</code></pre>
+    <pre data-label="Use (preserves icons and controls)"><code class="language-javascript">button.text = 'Saving...';
+tag.text = 'Updated';</code></pre>
+</div>
+
+<h3 id="provisioning">Dynamic collections with provision</h3>
+<p>
+    Collection components—menus, selects, trees, and data views—accept a <code>provision()</code>
+    configuration object so you can populate or refresh dynamic items from data without manually
+    diffing DOM nodes or paying for a <code>MutationObserver</code>.
+</p>
+<p>
+    Pass an array or a lazy function in <code>items</code>, a <code>render(element, item)</code>
+    callback, and an optional <code>isDivider(item)</code> predicate. Nested <code>item.items</code>
+    arrays automatically create submenus or child tree items:
+</p>
+
+<pre data-label="Provisioning a select or menu"><code class="language-javascript">const select = document.querySelector('ltc-select');
+
+select.provision({
+    items: [
+        { id: 'draft', label: 'Draft' },
+        { id: 'review', label: 'In Review' },
+        { separator: true },
+        {
+            label: 'Published',
+            items: [
+                { id: 'public', label: 'Public' },
+                { id: 'unlisted', label: 'Unlisted' },
+            ],
+        },
+    ],
+    render(element, item) {
+        if (item.id) element.value = item.id;
+        element.text = item.label;
+    },
+    isDivider: item =&gt; Boolean(item.separator),
+});</code></pre>
+
+<p>
+    For large datasets, <a href="./data-table"><code>ltc-data-table</code></a>,
+    <a href="./data-tree"><code>ltc-data-tree</code></a>, and
+    <a href="./data-treegrid"><code>ltc-data-treegrid</code></a> also offer
+    <code>virtualize()</code> alongside <code>provision()</code> to render only rows near the
+    viewport.
+</p>
+
+<h2 id="publish-subscribe">Cross-component coordination</h2>
+<p>
+    Instead of coupling sibling components with manual event wiring or direct element references,
+    Lattice coordinates selection declaratively through <code>publish</code> and
+    <code>subscribe</code> attributes. Publishers such as <a href="./tabs"><code>ltc-tabs</code></a>
+    and <a href="./tree"><code>ltc-tree</code></a> broadcast their selection array under a key, and
+    subscribers such as <a href="./router"><code>ltc-router</code></a> react automatically.
+</p>
+<p>
+    Add the boolean <code>ltc-scope</code> attribute to a shared ancestor whenever you repeat a
+    pattern (for example, inside cards or dialogs) so keys stay local to that subtree. Without
+    <code>ltc-scope</code>, matching happens within the enclosing document or shadow root.
+</p>
+
+<pre data-label="Scoped tabs and router"><code class="language-html">&lt;section ltc-scope&gt;
+  &lt;ltc-tabs publish="workspace"&gt;
+    &lt;ltc-tab value="overview"&gt;Overview&lt;/ltc-tab&gt;
+    &lt;ltc-tab value="activity"&gt;Activity&lt;/ltc-tab&gt;
+    &lt;ltc-tab value="settings"&gt;Settings&lt;/ltc-tab&gt;
+  &lt;/ltc-tabs&gt;
+
+  &lt;ltc-router subscribe="workspace" transition="fade"&gt;
+    &lt;ltc-view value="overview"&gt;Overview content&lt;/ltc-view&gt;
+    &lt;ltc-view value="activity"&gt;Activity log&lt;/ltc-view&gt;
+    &lt;ltc-view value="settings"&gt;Workspace settings&lt;/ltc-view&gt;
+  &lt;/ltc-router&gt;
+&lt;/section&gt;</code></pre>
+
+<p>
+    A subscriber can listen to multiple space-separated keys (<code>subscribe="nav tabs"</code>).
+    Any custom element can participate as a subscriber by implementing
+    <code>onSelectionChange(selection, publisher)</code> and optionally
+    <code>onRemoval(values, publisher)</code>.
+</p>
+
+<h2 id="icon-libraries">Icon libraries</h2>
+<p>
+    Lattice does not bundle a general-purpose icon pack. Only the minimal internal <code>core</code>
+    library (chevrons, checkmarks, close buttons, spinners, and radio/tree indicators) is
+    pre-registered for component chrome. To use named icons in
+    <a href="./icon"><code>ltc-icon</code></a>, register a <code>default</code> icon library at
+    startup:
+</p>
+
+<pre data-label="Registering a URL icon library"><code class="language-javascript">import { registerIconLibrary, UrlIconLibrary } from '@lattice-elements/lattice';
+
+registerIconLibrary(
+    'default',
+    new UrlIconLibrary(name =&gt; `/assets/icons/${name}.svg`)
+);</code></pre>
+
+<p>
+    <code>UrlIconLibrary</code> caches each fetched icon by name and requires the server to respond
+    with <code>image/svg+xml</code>. You can register additional named libraries and reference them
+    with the <code>library</code> attribute, or pass a one-off URL with <code>src</code> (if both
+    name and source are set, <code>name</code> wins):
+</p>
+
+<pre data-label="Named libraries and one-off SVGs"><code class="language-html">&lt;ltc-icon name="search"&gt;&lt;/ltc-icon&gt;
+&lt;ltc-icon library="brand" name="logo"&gt;&lt;/ltc-icon&gt;
+&lt;ltc-icon src="/assets/custom/spark.svg"&gt;&lt;/ltc-icon&gt;</code></pre>
+
+<p>
+    To serve icons from an in-memory map or sprite instead of network fetches, subclass
+    <code>IconLibrary</code> and implement <code>resolveIconSVG(iconName)</code>. Pass
+    <code>true</code> as the third argument to <code>registerIconLibrary()</code> if you want to
+    replace an existing library, including <code>core</code>:
+</p>
+
+<pre data-label="Custom IconLibrary subclass"><code class="language-javascript">import { IconLibrary, registerIconLibrary } from '@lattice-elements/lattice';
+
+class BrandIconLibrary extends IconLibrary {
+    resolveIconSVG(name) {
+        return brandSvgMap[name] ?? null;
+    }
+}
+
+registerIconLibrary('brand', BrandIconLibrary);</code></pre>
+
+<h2 id="events">Events</h2>
+<p>
+    Lattice follows two event conventions depending on whether a component wraps a native browser
+    control or provides custom interactive behavior:
+</p>
+<ul>
+    <li>
+        <strong>Native events stay native.</strong> Form controls and buttons emit standard browser
+        events—such as <code>click</code>, <code>input</code>, and <code>change</code>, along with
+        focus and validation events—directly from their light-DOM native elements. Lattice does not
+        duplicate them with custom wrapper events.
+    </li>
+    <li>
+        <strong>Component events use the <code>ltc-</code> prefix.</strong> Lifecycle and widget
+        events such as <code>ltc-show</code>, <code>ltc-selection-change</code>, and
+        <code>ltc-request-close</code> are bubbling, composed <code>CustomEvent</code> instances.
+        Components never emit state-change events while applying initial state during build.
+    </li>
+</ul>
+<p>
+    Events that can be triggered by either user interaction or programmatic API calls include a
+    <code>detail.source</code> field (for example, <code>'pointer'</code>, <code>'keyboard'</code>,
+    or <code>'api'</code>, plus overlay sources like <code>'overlay'</code>). Use it when you only
+    want to react to user-initiated changes:
+</p>
+
+<pre data-label="Listening to custom and native events"><code class="language-javascript">// Distinguish user selection from programmatic updates
+tree.addEventListener('ltc-selection-change', event =&gt; {
+    if (event.target !== tree) return;
+    if (event.detail.source === 'api') return;
+    loadDetails(event.detail.selection[0]);
+});
+
+// Prevent a dialog from closing when unsaved changes exist
+dialog.addEventListener('ltc-request-close', event =&gt; {
+    if (hasUnsavedChanges &amp;&amp; event.detail.source !== 'close-button')
+        event.preventDefault();
+});
+
+// Native input events work directly on form controls
+input.addEventListener('input', event =&gt; {
+    filterResults(event.target.value);
+});</code></pre>
+
+<div class="docs-callout">
+    <p>
+        Because <code>ltc-*</code> events bubble, guard listeners on container components (such as
+        <code>ltc-tabs</code> or <code>ltc-tree</code>) with <code>event.target === container</code>
+        when similar components may be nested inside them.
+    </p>
+</div>

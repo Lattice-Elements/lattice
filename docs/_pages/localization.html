@@ -1,0 +1,189 @@
+<h1>Localization</h1>
+<p class="component-description">
+    Lattice ships a lightweight localization registry for component UI terms and uses standard HTML
+    <code>lang</code> and <code>dir</code> attributes for per-subtree language resolution and
+    right-to-left (RTL) layouts.
+</p>
+
+<h2 id="how-localization-works">How localization works</h2>
+<p>
+    English (<code>en</code>) is built into Lattice and always acts as the fallback dictionary. When
+    only English is registered, term lookups skip DOM traversal entirely for zero runtime overhead.
+</p>
+<p>
+    Once you register one or more additional translations, each localized component resolves its
+    language from the nearest ancestor with a <code>lang</code> attribute (crossing
+    <a href="./shadow"><code>ltc-shadow</code></a> host boundaries when nested inside a shadow root).
+    Lookups are case-insensitive and fall back in order:
+</p>
+<ol>
+    <li>Exact BCP 47 tag (for example, <code>es-mx</code>).</li>
+    <li>Base language subtag (for example, <code>es</code>).</li>
+    <li>Built-in English fallback (<code>en</code>).</li>
+    <li>The raw term key if no dictionary defines it.</li>
+</ol>
+
+<h2 id="registering-translations">Registering translations</h2>
+<p>
+    Import <code>registerTranslation</code> from <code>@lattice-elements/lattice</code> and pass one
+    or more translation objects. Each object requires a <code>$code</code> language tag and may
+    include optional <code>$name</code> and <code>$dir</code> metadata along with translated term
+    strings (or formatter functions):
+</p>
+
+<pre data-label="Registering Spanish and French translations"><code class="language-javascript">import { registerTranslation } from '@lattice-elements/lattice';
+
+registerTranslation(
+    {
+        $code: 'es',
+        $name: 'Español',
+        $dir: 'ltr',
+        clearEntry: 'Borrar entrada',
+        close: 'Cerrar',
+        progress: 'Progreso',
+        remove: 'Eliminar',
+        resize: 'Cambiar tamaño',
+    },
+    {
+        $code: 'fr',
+        $name: 'Français',
+        $dir: 'ltr',
+        clearEntry: 'Effacer la saisie',
+        close: 'Fermer',
+        progress: 'Progression',
+        remove: 'Supprimer',
+        resize: 'Redimensionner',
+    }
+);</code></pre>
+
+<p>
+    Set <code>lang</code> on <code>&lt;html&gt;</code> for the whole document, or on any container
+    to localize a specific region independently:
+</p>
+
+<pre data-label="Document-level and scoped languages"><code class="language-html">&lt;html lang="es" class="ltc-theme-dark"&gt;
+  &lt;body&gt;
+    &lt;!-- Uses Spanish ("Cerrar") --&gt;
+    &lt;ltc-dialog label="Confirmar"&gt;...&lt;/ltc-dialog&gt;
+
+    &lt;!-- Uses French ("Effacer la saisie") --&gt;
+    &lt;section lang="fr"&gt;
+      &lt;ltc-input label="Recherche" clearable&gt;&lt;/ltc-input&gt;
+    &lt;/section&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<p>
+    Calling <code>registerTranslation()</code> automatically refreshes every mounted localized
+    component in the document (including components inside <code>ltc-shadow</code>), so translations
+    registered lazily after initial render take effect immediately.
+</p>
+
+<h2 id="overriding-terms">Overriding built-in terms</h2>
+<p>
+    <code>registerTranslation()</code> merges new properties into any existing dictionary for the
+    same <code>$code</code>. To customize a single English label—or provide regional overrides on
+    top of a base language—pass only the keys you want to change:
+</p>
+
+<pre data-label="Partial term override"><code class="language-javascript">import { registerTranslation } from '@lattice-elements/lattice';
+
+// Override one English term while keeping the rest of the built-in defaults
+registerTranslation({
+    $code: 'en',
+    close: 'Dismiss',
+});
+
+// Regional override that inherits all other keys from "es"
+registerTranslation({
+    $code: 'es-MX',
+    clearEntry: 'Limpiar campo',
+});</code></pre>
+
+<h2 id="dynamic-language-changes">Changing language at runtime</h2>
+<p>
+    If your application updates <code>document.documentElement.lang</code> (or an ancestor's
+    <code>lang</code> attribute) after components are already mounted, call
+    <code>refreshTranslations()</code> to re-apply localized attributes immediately:
+</p>
+
+<pre data-label="Switching languages dynamically"><code class="language-javascript">import { refreshTranslations } from '@lattice-elements/lattice';
+
+function setLanguage(code, dir = 'ltr') {
+    document.documentElement.lang = code;
+    document.documentElement.dir = dir;
+    refreshTranslations();
+}</code></pre>
+
+<p>
+    <code>refreshTranslations(root)</code> defaults to <code>document</code> and also traverses any
+    nested <code>ltc-shadow</code> roots. Pass a specific container or shadow root if you only want to
+    refresh a subtree.
+</p>
+
+<h2 id="rtl-support">Right-to-left (RTL) support</h2>
+<p>
+    Lattice relies on the standard HTML <code>dir="rtl"</code> attribute and CSS
+    <code>:dir(rtl)</code> pseudo-class rather than a custom component attribute. Set
+    <code>dir="rtl"</code> on <code>&lt;html&gt;</code> or on any container element, and
+    direction-sensitive components adapt automatically:
+</p>
+<ul>
+    <li><strong>Drawers:</strong> <a href="./drawer"><code>ltc-drawer</code></a> mirrors its slide direction for <code>start</code> and <code>end</code> placements.</li>
+    <li><strong>Sliders and progress:</strong> <a href="./range"><code>ltc-range</code></a> and <a href="./progress-bar"><code>ltc-progress-bar</code></a> reverse their track fill and indeterminate animation direction.</li>
+    <li><strong>Tabs:</strong> <a href="./tabs"><code>ltc-tabs</code></a> flips horizontal arrow-key navigation and scroll-button direction.</li>
+    <li><strong>Trees and treegrids:</strong> <a href="./tree"><code>ltc-tree</code></a>, <a href="./data-tree"><code>ltc-data-tree</code></a>, and <a href="./data-treegrid"><code>ltc-data-treegrid</code></a> swap <kbd>ArrowLeft</kbd> and <kbd>ArrowRight</kbd> for expanding and collapsing branches.</li>
+    <li><strong>Split panels and tables:</strong> <a href="./split-panel"><code>ltc-split-panel</code></a> mirrors divider dragging and keyboard movement, and <a href="./data-table"><code>ltc-data-table</code></a> mirrors column resize dragging.</li>
+    <li><strong>Popups:</strong> <a href="./popup"><code>ltc-popup</code></a> mirrors arrow alignment based on computed text direction.</li>
+</ul>
+
+<h2 id="localized-terms-reference">Localized terms and components</h2>
+<p>
+    The table below lists every term in the built-in English dictionary and the components that
+    apply it:
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Term key</th>
+                <th>Default (<code>en</code>)</th>
+                <th>Used by</th>
+                <th>Applied to</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>clearEntry</code></td>
+                <td>Clear entry</td>
+                <td><a href="./input"><code>ltc-input</code></a>, <a href="./select"><code>ltc-select</code></a></td>
+                <td>Clear button <code>aria-label</code></td>
+            </tr>
+            <tr>
+                <td><code>close</code></td>
+                <td>Close</td>
+                <td><a href="./alert"><code>ltc-alert</code></a>, <a href="./dialog"><code>ltc-dialog</code></a>, <a href="./drawer"><code>ltc-drawer</code></a>, <a href="./tab"><code>ltc-tab</code></a></td>
+                <td>Close button <code>aria-label</code></td>
+            </tr>
+            <tr>
+                <td><code>progress</code></td>
+                <td>Progress</td>
+                <td><a href="./progress-bar"><code>ltc-progress-bar</code></a></td>
+                <td>Fallback <code>aria-label</code> when <code>label</code> is unset</td>
+            </tr>
+            <tr>
+                <td><code>remove</code></td>
+                <td>Remove</td>
+                <td><a href="./tag"><code>ltc-tag</code></a></td>
+                <td>Remove button <code>aria-label</code></td>
+            </tr>
+            <tr>
+                <td><code>resize</code></td>
+                <td>Resize</td>
+                <td><a href="./split-panel"><code>ltc-split-panel</code></a></td>
+                <td>Divider <code>aria-label</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

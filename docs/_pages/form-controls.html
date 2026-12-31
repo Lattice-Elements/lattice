@@ -1,0 +1,225 @@
+<h1>Form Controls</h1>
+<p class="component-description">
+    Lattice form controls wrap real native HTML controls in the light DOM, so native forms,
+    <code>FormData</code>, browser autofill, and constraint validation work out of the box without
+    custom form-association shims.
+</p>
+
+<h2 id="native-controls">Light-DOM native controls</h2>
+<p>
+    Every Lattice form control exposes a uniform host API while delegating submission, reset, and
+    validation to standard browser primitives. Native-wrapped controls also expose their inner
+    element via the read-only <code>control</code> property when you need direct DOM access.
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Component</th>
+                <th>Underlying control</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="./input"><code>ltc-input</code></a></td>
+                <td><code>&lt;input&gt;</code></td>
+                <td>Text, email, password, number, search, date, and other native types</td>
+            </tr>
+            <tr>
+                <td><a href="./textarea"><code>ltc-textarea</code></a></td>
+                <td><code>&lt;textarea&gt;</code></td>
+                <td>Multi-line text input with auto-resize option</td>
+            </tr>
+            <tr>
+                <td><a href="./checkbox"><code>ltc-checkbox</code></a></td>
+                <td><code>&lt;input type="checkbox"&gt;</code></td>
+                <td>Supports <code>indeterminate</code> and <code>variant="switch"</code></td>
+            </tr>
+            <tr>
+                <td><a href="./radio-group"><code>ltc-radio-group</code></a> &amp; <a href="./radio"><code>ltc-radio</code></a></td>
+                <td><code>&lt;fieldset&gt;</code> + <code>&lt;input type="radio"&gt;</code></td>
+                <td>Coordinates shared <code>name</code>, <code>required</code>, <code>form</code>, and <code>variant="button"</code></td>
+            </tr>
+            <tr>
+                <td><a href="./range"><code>ltc-range</code></a></td>
+                <td><code>&lt;input type="range"&gt;</code></td>
+                <td>Numeric slider with optional value tooltip</td>
+            </tr>
+            <tr>
+                <td><a href="./select"><code>ltc-select</code></a></td>
+                <td>Form-Associated Custom Element</td>
+                <td>Combobox or nested menu picker using standard <code>ElementInternals</code></td>
+            </tr>
+            <tr>
+                <td><a href="./button"><code>ltc-button</code></a></td>
+                <td><code>&lt;button&gt;</code> or <code>&lt;a&gt;</code></td>
+                <td>Supports <code>type="submit"</code>, <code>type="reset"</code>, and native form override attributes</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="forms-and-formdata">Native form submission and FormData</h2>
+<p>
+    Because the inner native inputs, textareas, checkboxes, radios, ranges, and buttons live in the
+    light DOM—and <a href="./select"><code>ltc-select</code></a> participates as a form-associated
+    custom element—standard HTML forms work with zero extra glue. Submitting a form, reading
+    <code>new FormData(form)</code>, calling <code>form.reset()</code>, and associating distant
+    controls with the <code>form</code> attribute all behave identically to plain HTML.
+</p>
+
+<pre data-label="Standard HTML form"><code class="language-html">&lt;form id="profile-form"&gt;
+  &lt;ltc-input name="name" label="Display name" required&gt;&lt;/ltc-input&gt;
+
+  &lt;ltc-select name="role" label="Role" required&gt;
+    &lt;ltc-option value="designer"&gt;Designer&lt;/ltc-option&gt;
+    &lt;ltc-option value="engineer"&gt;Engineer&lt;/ltc-option&gt;
+  &lt;/ltc-select&gt;
+
+  &lt;ltc-radio-group name="plan" label="Plan" value="pro"&gt;
+    &lt;ltc-radio value="free"&gt;Free&lt;/ltc-radio&gt;
+    &lt;ltc-radio value="pro"&gt;Pro&lt;/ltc-radio&gt;
+  &lt;/ltc-radio-group&gt;
+
+  &lt;ltc-checkbox name="updates" checked&gt;Email me product updates&lt;/ltc-checkbox&gt;
+
+  &lt;ltc-button type="submit" color="primary"&gt;Save&lt;/ltc-button&gt;
+  &lt;ltc-button type="reset" variant="outline"&gt;Reset&lt;/ltc-button&gt;
+&lt;/form&gt;</code></pre>
+
+<pre data-label="Reading FormData on submit"><code class="language-javascript">const form = document.querySelector('#profile-form');
+
+form.addEventListener('submit', event =&gt; {
+    event.preventDefault();
+    const data = new FormData(event.target);
+    console.log(Object.fromEntries(data));
+});</code></pre>
+
+<div class="docs-callout">
+    <p>
+        Native form association does not cross shadow roots. If you use
+        <a href="./shadow"><code>ltc-shadow</code></a> to isolate a widget from hostile page CSS,
+        place the <code>&lt;form&gt;</code> element inside the same shadow template as its controls.
+    </p>
+</div>
+
+<h2 id="constraint-validation">Constraint validation</h2>
+<p>
+    Standard HTML validation attributes—such as <code>required</code>, <code>pattern</code>, and
+    range or length limits—forward directly to the inner control. Every form control exposes the
+    native Constraint Validation API directly on the host element:
+</p>
+<ul>
+    <li><strong>Properties:</strong> <code>form</code>, <code>validity</code>, and <code>validationMessage</code> (plus <code>willValidate</code>).</li>
+    <li><strong>Methods:</strong> <code>checkValidity()</code>, <code>reportValidity()</code>, and <code>setCustomValidity(message)</code>.</li>
+</ul>
+<p>
+    When validation fails, the browser fires a native <code>invalid</code> event on the failing
+    control. Because <code>invalid</code> events do not bubble, attach listeners either directly to
+    the control or on the enclosing form using the capture phase:
+</p>
+
+<pre data-label="Custom validation and invalid events"><code class="language-javascript">const username = document.querySelector('ltc-input[name="username"]');
+
+// Set a custom error message when business rules fail
+username.addEventListener('change', () =&gt; {
+    const reserved = username.value.trim().toLowerCase() === 'admin';
+    username.setCustomValidity(reserved ? 'That username is reserved.' : '');
+});
+
+// Clear custom errors as soon as the user edits the field
+username.addEventListener('input', () =&gt; {
+    username.setCustomValidity('');
+});
+
+// Capture invalid events across all controls in a form
+form.addEventListener('invalid', event =&gt; {
+    console.warn('Invalid control:', event.target.name, event.target.validationMessage);
+}, true);</code></pre>
+
+<h2 id="authored-native-control">Authored native-control escape hatch</h2>
+<p>
+    Any Lattice component that wraps a single native control—inputs, textareas, checkboxes, radios,
+    ranges, and buttons—accepts that native element as a direct child. When you write the native
+    control yourself, Lattice adopts it instead of creating a placeholder, so every native HTML
+    attribute works directly even if Lattice does not explicitly forward it.
+</p>
+<p>
+    Attributes written on your authored control always take priority over forwarded attributes on
+    the host. This is especially useful for <code>list</code> (datalists), <code>inputmode</code>,
+    <code>enterkeyhint</code>, and native link attributes like <code>download</code> or
+    <code>target</code>:
+</p>
+
+<pre data-label="Authored native input and link button"><code class="language-html">&lt;ltc-input label="Country" clearable&gt;
+  &lt;input list="countries" autocomplete="country-name" enterkeyhint="next"&gt;
+&lt;/ltc-input&gt;
+
+&lt;datalist id="countries"&gt;
+  &lt;option value="Canada"&gt;&lt;/option&gt;
+  &lt;option value="Japan"&gt;&lt;/option&gt;
+  &lt;option value="Kenya"&gt;&lt;/option&gt;
+&lt;/datalist&gt;
+
+&lt;ltc-button variant="outline" color="primary"&gt;
+  &lt;a href="/exports/report.csv" download="report.csv"&gt;Download CSV&lt;/a&gt;
+&lt;/ltc-button&gt;</code></pre>
+
+<h2 id="labels-help-text-alignment">Labels, help text, and row alignment</h2>
+
+<h3 id="labeling-controls">Label attribute vs. native label wrapping</h3>
+<p>
+    For plain-text labels, pass the <code>label</code> attribute (or use
+    <code>data-slot="label"</code>). When a label needs rich markup such as emphasis or a status
+    badge, wrap the component in a native <code>&lt;label&gt;</code> element. Because Lattice
+    renders in the light DOM, the wrapping label automatically names and focuses the control:
+</p>
+
+<pre data-label="Wrapping a field in a native label"><code class="language-html">&lt;label&gt;
+  &lt;strong&gt;Display name&lt;/strong&gt; &lt;ltc-badge pill&gt;Public&lt;/ltc-badge&gt;
+  &lt;ltc-input name="displayName" placeholder="How others see you"&gt;&lt;/ltc-input&gt;
+&lt;/label&gt;</code></pre>
+
+<p>
+    Keep interactive buttons and links outside <code>&lt;label&gt;</code>, since everything inside
+    the label becomes part of the control's accessible name.
+</p>
+
+<h3 id="help-text">Help text</h3>
+<p>
+    Provide descriptive hint text with a <code>data-slot="help-text"</code> child. Lattice assigns a
+    unique ID to the help text and links it to the control via <code>aria-describedby</code>
+    automatically:
+</p>
+
+<pre data-label="Accessible help text"><code class="language-html">&lt;ltc-input name="email" type="email" label="Work email"&gt;
+  &lt;span data-slot="help-text"&gt;We only send account and security notices.&lt;/span&gt;
+&lt;/ltc-input&gt;</code></pre>
+
+<h3 id="layout-and-alignment">Horizontal labels and row alignment</h3>
+<p>
+    Inputs, textareas, ranges, and selects accept <code>label-position="start"</code> to place the
+    label beside the control in a two-column grid. To align a column of horizontal fields, set the
+    component's label-width token on the parent container (for example,
+    <code>--ltc-input-label-width: 8rem</code> or <code>--ltc-select-label-width: 8rem</code>).
+</p>
+<p>
+    When placing labelled fields, help text, and checkboxes or switches in a single horizontal row,
+    align the flex container with <code>align-items: last baseline</code>. Inputs and selects expose
+    their text baseline even when help text is present, so their boxes and checkbox labels line up
+    cleanly:
+</p>
+
+<pre data-label="Aligning mixed controls in a row"><code class="language-html">&lt;div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: last baseline;"&gt;
+  &lt;ltc-input label="Card name" placeholder="Lightning Bolt"&gt;
+    &lt;span data-slot="help-text"&gt;As printed on the card.&lt;/span&gt;
+  &lt;/ltc-input&gt;
+  &lt;ltc-select label="Rarity" value="common"&gt;
+    &lt;ltc-option value="common"&gt;Common&lt;/ltc-option&gt;
+    &lt;ltc-option value="rare"&gt;Rare&lt;/ltc-option&gt;
+  &lt;/ltc-select&gt;
+  &lt;ltc-checkbox variant="switch" checked&gt;Foil&lt;/ltc-checkbox&gt;
+  &lt;ltc-checkbox&gt;Promo&lt;/ltc-checkbox&gt;
+&lt;/div&gt;</code></pre>

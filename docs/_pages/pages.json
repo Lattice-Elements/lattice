@@ -7,15 +7,39 @@
     "scripts": ["capacity"]
   },
   {
+    "slug": "usage",
+    "title": "Usage",
+    "description": "Explicit registration, light-DOM data-slot regions, .text and .provision(), publish/subscribe coordination, icon libraries, and events.",
+    "group": "Getting Started"
+  },
+  {
     "slug": "starter-templates",
     "title": "Starter Templates",
     "description": "Ready-made project starters for Vite, Tailwind CSS v4, Astro, zero-build HTML, HTMX, React 19, and custom presenters.",
     "group": "Getting Started"
   },
   {
+    "slug": "themes",
+    "title": "Themes & Design Tokens",
+    "description": "Built-in dark and light themes, custom theming, and the complete reference for Lattice's --ltc-* design tokens.",
+    "group": "Getting Started"
+  },
+  {
     "slug": "styling-and-light-dom",
     "title": "Styling & Light DOM",
     "description": "The light-DOM CSS tradeoff and three ways to handle global resets: CSS @layer, scoped selectors, and ltc-shadow.",
+    "group": "Getting Started"
+  },
+  {
+    "slug": "form-controls",
+    "title": "Form Controls",
+    "description": "Light-DOM native controls, standard FormData submission, constraint validation, authored native controls, labeling, and row alignment.",
+    "group": "Getting Started"
+  },
+  {
+    "slug": "localization",
+    "title": "Localization",
+    "description": "Registering translations, overriding built-in terms, dynamic language switching, RTL support, and localized component terms.",
     "group": "Getting Started"
   },
   {

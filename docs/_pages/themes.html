@@ -1,0 +1,520 @@
+<h1>Themes &amp; Design Tokens</h1>
+<p class="component-description">
+    Lattice ships dark and light themes built on CSS custom properties. Load a built-in theme,
+    override a handful of tokens to match your brand, or compose a custom theme from the modular
+    token stylesheets.
+</p>
+
+<h2 id="built-in-themes">Built-in themes</h2>
+<p>
+    Lattice provides two complete theme bundles: <code>lattice-dark.css</code> and
+    <code>lattice-light.css</code>. Each bundle imports its color palette, semantic role aliases,
+    geometry, typography, transitions, and pre-upgrade <code>:not(:defined)</code> space-reservation
+    rules.
+</p>
+
+<pre data-label="Import one or both built-in themes"><code class="language-css">@import '@lattice-elements/lattice/theme/lattice-dark.css';
+@import '@lattice-elements/lattice/theme/lattice-light.css';</code></pre>
+
+<p>
+    Activate a theme by placing <code>ltc-theme-dark</code> or <code>ltc-theme-light</code> on
+    <code>&lt;html&gt;</code> (or on any container element to theme a subtree independently):
+</p>
+
+<pre data-label="Applying a theme class"><code class="language-html">&lt;html lang="en" class="ltc-theme-dark"&gt;
+  &lt;body&gt;
+    &lt;!-- Uses dark theme tokens --&gt;
+    &lt;section class="ltc-theme-light"&gt;
+      &lt;!-- Uses light theme tokens inside this region --&gt;
+    &lt;/section&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<p>
+    To switch themes at runtime, toggle the class on <code>document.documentElement</code>:
+</p>
+
+<pre data-label="Runtime theme toggle"><code class="language-javascript">function setTheme(mode) {
+    const root = document.documentElement;
+    root.classList.toggle('ltc-theme-dark', mode === 'dark');
+    root.classList.toggle('ltc-theme-light', mode === 'light');
+}</code></pre>
+
+<p>
+    If your app uses a CSS reset such as Tailwind Preflight or Bootstrap Reboot, declare your
+    <code>@layer</code> order before importing the theme. See
+    <a href="./styling-and-light-dom#path-1-css-layers">Styling &amp; Light DOM</a> for the exact
+    layer declaration.
+</p>
+
+<h2 id="custom-themes">Authoring a custom theme</h2>
+<p>
+    The fastest way to brand Lattice is to load a built-in theme and override its semantic color
+    scale (for example, remapping <code>--ltc-color-primary-*</code> to another palette hue or your
+    own HSL values) along with focus ring tokens:
+</p>
+
+<pre data-label="Rebranding the primary scale"><code class="language-css">.ltc-theme-dark,
+.ltc-theme-light {
+    --ltc-color-primary-50: var(--ltc-color-emerald-50);
+    --ltc-color-primary-100: var(--ltc-color-emerald-100);
+    --ltc-color-primary-200: var(--ltc-color-emerald-200);
+    --ltc-color-primary-300: var(--ltc-color-emerald-300);
+    --ltc-color-primary-400: var(--ltc-color-emerald-400);
+    --ltc-color-primary-500: var(--ltc-color-emerald-500);
+    --ltc-color-primary-600: var(--ltc-color-emerald-600);
+    --ltc-color-primary-700: var(--ltc-color-emerald-700);
+    --ltc-color-primary-800: var(--ltc-color-emerald-800);
+    --ltc-color-primary-900: var(--ltc-color-emerald-900);
+    --ltc-color-primary-950: var(--ltc-color-emerald-950);
+}</code></pre>
+
+<p>
+    If you prefer to assemble a theme from scratch without importing the full dark or light bundle,
+    the individual token stylesheets are exported under <code>@lattice-elements/lattice/theme/</code>:
+</p>
+
+<pre data-label="Composing modular token stylesheets"><code class="language-css">@import '@lattice-elements/lattice/theme/geometry.css';
+@import '@lattice-elements/lattice/theme/typography.css';
+@import '@lattice-elements/lattice/theme/transitions.css';
+@import '@lattice-elements/lattice/theme/undefined.css';
+
+.my-theme {
+    color-scheme: light;
+    /* Define --ltc-color-neutral-0..1000, semantic scales, shadows, and focus tokens */
+}</code></pre>
+
+<div class="docs-callout">
+    <p>
+        Built-in dark and light palettes are tuned for WCAG 2.1 AA contrast. When defining custom
+        color scales, verify at least 4.5:1 contrast for body text and 3:1 for large text and
+        interactive control borders.
+    </p>
+</div>
+
+<h2 id="color-tokens">Color tokens</h2>
+<p>
+    Every color token follows the pattern <code>--ltc-color-{name}-{step}</code>, where steps run
+    from 50 (closest to the page background) to 950 (highest contrast against the page background).
+    In dark mode, the scale is inverted so 50 is dark and 950 is bright—meaning semantic tokens
+    adapt automatically when switching themes.
+</p>
+
+<h3 id="semantic-colors">Semantic color scales</h3>
+<p>
+    Components consume semantic scales rather than raw hue names. Toggle this site's theme in the
+    sidebar to see each swatch update live.
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table class="token-table">
+        <thead>
+            <tr>
+                <th>Scale</th>
+                <th>Default alias</th>
+                <th>Swatches (50 &ndash; 950)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>--ltc-color-primary-*</code></td>
+                <td><code>sky</code></td>
+                <td>
+                    <div class="token-swatch-strip" aria-label="Primary color scale">
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-50)" title="--ltc-color-primary-50"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-100)" title="--ltc-color-primary-100"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-200)" title="--ltc-color-primary-200"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-300)" title="--ltc-color-primary-300"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-400)" title="--ltc-color-primary-400"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-500)" title="--ltc-color-primary-500"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-600)" title="--ltc-color-primary-600"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-700)" title="--ltc-color-primary-700"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-800)" title="--ltc-color-primary-800"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-900)" title="--ltc-color-primary-900"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-primary-950)" title="--ltc-color-primary-950"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-success-*</code></td>
+                <td><code>green</code></td>
+                <td>
+                    <div class="token-swatch-strip" aria-label="Success color scale">
+                        <span class="token-swatch" style="background: var(--ltc-color-success-50)" title="--ltc-color-success-50"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-100)" title="--ltc-color-success-100"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-200)" title="--ltc-color-success-200"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-300)" title="--ltc-color-success-300"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-400)" title="--ltc-color-success-400"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-500)" title="--ltc-color-success-500"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-600)" title="--ltc-color-success-600"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-700)" title="--ltc-color-success-700"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-800)" title="--ltc-color-success-800"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-900)" title="--ltc-color-success-900"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-success-950)" title="--ltc-color-success-950"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-warning-*</code></td>
+                <td><code>amber</code></td>
+                <td>
+                    <div class="token-swatch-strip" aria-label="Warning color scale">
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-50)" title="--ltc-color-warning-50"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-100)" title="--ltc-color-warning-100"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-200)" title="--ltc-color-warning-200"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-300)" title="--ltc-color-warning-300"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-400)" title="--ltc-color-warning-400"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-500)" title="--ltc-color-warning-500"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-600)" title="--ltc-color-warning-600"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-700)" title="--ltc-color-warning-700"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-800)" title="--ltc-color-warning-800"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-900)" title="--ltc-color-warning-900"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-warning-950)" title="--ltc-color-warning-950"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-danger-*</code></td>
+                <td><code>red</code></td>
+                <td>
+                    <div class="token-swatch-strip" aria-label="Danger color scale">
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-50)" title="--ltc-color-danger-50"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-100)" title="--ltc-color-danger-100"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-200)" title="--ltc-color-danger-200"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-300)" title="--ltc-color-danger-300"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-400)" title="--ltc-color-danger-400"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-500)" title="--ltc-color-danger-500"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-600)" title="--ltc-color-danger-600"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-700)" title="--ltc-color-danger-700"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-800)" title="--ltc-color-danger-800"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-900)" title="--ltc-color-danger-900"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-danger-950)" title="--ltc-color-danger-950"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-neutral-*</code></td>
+                <td><code>gray</code> (+ <code>0</code>, <code>1000</code>)</td>
+                <td>
+                    <div class="token-swatch-strip" aria-label="Neutral color scale">
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-0)" title="--ltc-color-neutral-0"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-50)" title="--ltc-color-neutral-50"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-100)" title="--ltc-color-neutral-100"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-200)" title="--ltc-color-neutral-200"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-300)" title="--ltc-color-neutral-300"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-400)" title="--ltc-color-neutral-400"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-500)" title="--ltc-color-neutral-500"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-600)" title="--ltc-color-neutral-600"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-700)" title="--ltc-color-neutral-700"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-800)" title="--ltc-color-neutral-800"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-900)" title="--ltc-color-neutral-900"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-950)" title="--ltc-color-neutral-950"></span>
+                        <span class="token-swatch" style="background: var(--ltc-color-neutral-1000)" title="--ltc-color-neutral-1000"></span>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>
+    Note that this documentation site overrides <code>--ltc-color-primary-*</code> with a custom
+    sage-mint scale; the default Lattice themes alias primary to the sky scale.
+    <code>--ltc-color-neutral-0</code> is the page background (dark slate in dark mode, white in
+    light mode) and <code>--ltc-color-neutral-1000</code> is pure white or black.
+</p>
+
+<h3 id="palette-colors">Primitive palette</h3>
+<p>
+    Both <code>colors.css</code> (dark) and <code>colors-light.css</code> (light) define 18 color
+    scales with 11 steps each (50, 100, 200, 300, 400, 500, 600, 700, 800, 900, and 950):
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table class="token-table">
+        <thead>
+            <tr>
+                <th>Token prefix</th>
+                <th>Swatches (50 &ndash; 950)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>--ltc-color-gray-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-gray-50)" title="--ltc-color-gray-50"></span><span class="token-swatch" style="background: var(--ltc-color-gray-100)" title="--ltc-color-gray-100"></span><span class="token-swatch" style="background: var(--ltc-color-gray-200)" title="--ltc-color-gray-200"></span><span class="token-swatch" style="background: var(--ltc-color-gray-300)" title="--ltc-color-gray-300"></span><span class="token-swatch" style="background: var(--ltc-color-gray-400)" title="--ltc-color-gray-400"></span><span class="token-swatch" style="background: var(--ltc-color-gray-500)" title="--ltc-color-gray-500"></span><span class="token-swatch" style="background: var(--ltc-color-gray-600)" title="--ltc-color-gray-600"></span><span class="token-swatch" style="background: var(--ltc-color-gray-700)" title="--ltc-color-gray-700"></span><span class="token-swatch" style="background: var(--ltc-color-gray-800)" title="--ltc-color-gray-800"></span><span class="token-swatch" style="background: var(--ltc-color-gray-900)" title="--ltc-color-gray-900"></span><span class="token-swatch" style="background: var(--ltc-color-gray-950)" title="--ltc-color-gray-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-red-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-red-50)" title="--ltc-color-red-50"></span><span class="token-swatch" style="background: var(--ltc-color-red-100)" title="--ltc-color-red-100"></span><span class="token-swatch" style="background: var(--ltc-color-red-200)" title="--ltc-color-red-200"></span><span class="token-swatch" style="background: var(--ltc-color-red-300)" title="--ltc-color-red-300"></span><span class="token-swatch" style="background: var(--ltc-color-red-400)" title="--ltc-color-red-400"></span><span class="token-swatch" style="background: var(--ltc-color-red-500)" title="--ltc-color-red-500"></span><span class="token-swatch" style="background: var(--ltc-color-red-600)" title="--ltc-color-red-600"></span><span class="token-swatch" style="background: var(--ltc-color-red-700)" title="--ltc-color-red-700"></span><span class="token-swatch" style="background: var(--ltc-color-red-800)" title="--ltc-color-red-800"></span><span class="token-swatch" style="background: var(--ltc-color-red-900)" title="--ltc-color-red-900"></span><span class="token-swatch" style="background: var(--ltc-color-red-950)" title="--ltc-color-red-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-orange-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-orange-50)" title="--ltc-color-orange-50"></span><span class="token-swatch" style="background: var(--ltc-color-orange-100)" title="--ltc-color-orange-100"></span><span class="token-swatch" style="background: var(--ltc-color-orange-200)" title="--ltc-color-orange-200"></span><span class="token-swatch" style="background: var(--ltc-color-orange-300)" title="--ltc-color-orange-300"></span><span class="token-swatch" style="background: var(--ltc-color-orange-400)" title="--ltc-color-orange-400"></span><span class="token-swatch" style="background: var(--ltc-color-orange-500)" title="--ltc-color-orange-500"></span><span class="token-swatch" style="background: var(--ltc-color-orange-600)" title="--ltc-color-orange-600"></span><span class="token-swatch" style="background: var(--ltc-color-orange-700)" title="--ltc-color-orange-700"></span><span class="token-swatch" style="background: var(--ltc-color-orange-800)" title="--ltc-color-orange-800"></span><span class="token-swatch" style="background: var(--ltc-color-orange-900)" title="--ltc-color-orange-900"></span><span class="token-swatch" style="background: var(--ltc-color-orange-950)" title="--ltc-color-orange-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-amber-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-amber-50)" title="--ltc-color-amber-50"></span><span class="token-swatch" style="background: var(--ltc-color-amber-100)" title="--ltc-color-amber-100"></span><span class="token-swatch" style="background: var(--ltc-color-amber-200)" title="--ltc-color-amber-200"></span><span class="token-swatch" style="background: var(--ltc-color-amber-300)" title="--ltc-color-amber-300"></span><span class="token-swatch" style="background: var(--ltc-color-amber-400)" title="--ltc-color-amber-400"></span><span class="token-swatch" style="background: var(--ltc-color-amber-500)" title="--ltc-color-amber-500"></span><span class="token-swatch" style="background: var(--ltc-color-amber-600)" title="--ltc-color-amber-600"></span><span class="token-swatch" style="background: var(--ltc-color-amber-700)" title="--ltc-color-amber-700"></span><span class="token-swatch" style="background: var(--ltc-color-amber-800)" title="--ltc-color-amber-800"></span><span class="token-swatch" style="background: var(--ltc-color-amber-900)" title="--ltc-color-amber-900"></span><span class="token-swatch" style="background: var(--ltc-color-amber-950)" title="--ltc-color-amber-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-yellow-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-yellow-50)" title="--ltc-color-yellow-50"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-100)" title="--ltc-color-yellow-100"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-200)" title="--ltc-color-yellow-200"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-300)" title="--ltc-color-yellow-300"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-400)" title="--ltc-color-yellow-400"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-500)" title="--ltc-color-yellow-500"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-600)" title="--ltc-color-yellow-600"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-700)" title="--ltc-color-yellow-700"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-800)" title="--ltc-color-yellow-800"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-900)" title="--ltc-color-yellow-900"></span><span class="token-swatch" style="background: var(--ltc-color-yellow-950)" title="--ltc-color-yellow-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-lime-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-lime-50)" title="--ltc-color-lime-50"></span><span class="token-swatch" style="background: var(--ltc-color-lime-100)" title="--ltc-color-lime-100"></span><span class="token-swatch" style="background: var(--ltc-color-lime-200)" title="--ltc-color-lime-200"></span><span class="token-swatch" style="background: var(--ltc-color-lime-300)" title="--ltc-color-lime-300"></span><span class="token-swatch" style="background: var(--ltc-color-lime-400)" title="--ltc-color-lime-400"></span><span class="token-swatch" style="background: var(--ltc-color-lime-500)" title="--ltc-color-lime-500"></span><span class="token-swatch" style="background: var(--ltc-color-lime-600)" title="--ltc-color-lime-600"></span><span class="token-swatch" style="background: var(--ltc-color-lime-700)" title="--ltc-color-lime-700"></span><span class="token-swatch" style="background: var(--ltc-color-lime-800)" title="--ltc-color-lime-800"></span><span class="token-swatch" style="background: var(--ltc-color-lime-900)" title="--ltc-color-lime-900"></span><span class="token-swatch" style="background: var(--ltc-color-lime-950)" title="--ltc-color-lime-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-green-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-green-50)" title="--ltc-color-green-50"></span><span class="token-swatch" style="background: var(--ltc-color-green-100)" title="--ltc-color-green-100"></span><span class="token-swatch" style="background: var(--ltc-color-green-200)" title="--ltc-color-green-200"></span><span class="token-swatch" style="background: var(--ltc-color-green-300)" title="--ltc-color-green-300"></span><span class="token-swatch" style="background: var(--ltc-color-green-400)" title="--ltc-color-green-400"></span><span class="token-swatch" style="background: var(--ltc-color-green-500)" title="--ltc-color-green-500"></span><span class="token-swatch" style="background: var(--ltc-color-green-600)" title="--ltc-color-green-600"></span><span class="token-swatch" style="background: var(--ltc-color-green-700)" title="--ltc-color-green-700"></span><span class="token-swatch" style="background: var(--ltc-color-green-800)" title="--ltc-color-green-800"></span><span class="token-swatch" style="background: var(--ltc-color-green-900)" title="--ltc-color-green-900"></span><span class="token-swatch" style="background: var(--ltc-color-green-950)" title="--ltc-color-green-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-emerald-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-emerald-50)" title="--ltc-color-emerald-50"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-100)" title="--ltc-color-emerald-100"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-200)" title="--ltc-color-emerald-200"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-300)" title="--ltc-color-emerald-300"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-400)" title="--ltc-color-emerald-400"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-500)" title="--ltc-color-emerald-500"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-600)" title="--ltc-color-emerald-600"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-700)" title="--ltc-color-emerald-700"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-800)" title="--ltc-color-emerald-800"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-900)" title="--ltc-color-emerald-900"></span><span class="token-swatch" style="background: var(--ltc-color-emerald-950)" title="--ltc-color-emerald-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-teal-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-teal-50)" title="--ltc-color-teal-50"></span><span class="token-swatch" style="background: var(--ltc-color-teal-100)" title="--ltc-color-teal-100"></span><span class="token-swatch" style="background: var(--ltc-color-teal-200)" title="--ltc-color-teal-200"></span><span class="token-swatch" style="background: var(--ltc-color-teal-300)" title="--ltc-color-teal-300"></span><span class="token-swatch" style="background: var(--ltc-color-teal-400)" title="--ltc-color-teal-400"></span><span class="token-swatch" style="background: var(--ltc-color-teal-500)" title="--ltc-color-teal-500"></span><span class="token-swatch" style="background: var(--ltc-color-teal-600)" title="--ltc-color-teal-600"></span><span class="token-swatch" style="background: var(--ltc-color-teal-700)" title="--ltc-color-teal-700"></span><span class="token-swatch" style="background: var(--ltc-color-teal-800)" title="--ltc-color-teal-800"></span><span class="token-swatch" style="background: var(--ltc-color-teal-900)" title="--ltc-color-teal-900"></span><span class="token-swatch" style="background: var(--ltc-color-teal-950)" title="--ltc-color-teal-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-cyan-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-cyan-50)" title="--ltc-color-cyan-50"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-100)" title="--ltc-color-cyan-100"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-200)" title="--ltc-color-cyan-200"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-300)" title="--ltc-color-cyan-300"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-400)" title="--ltc-color-cyan-400"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-500)" title="--ltc-color-cyan-500"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-600)" title="--ltc-color-cyan-600"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-700)" title="--ltc-color-cyan-700"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-800)" title="--ltc-color-cyan-800"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-900)" title="--ltc-color-cyan-900"></span><span class="token-swatch" style="background: var(--ltc-color-cyan-950)" title="--ltc-color-cyan-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-sky-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-sky-50)" title="--ltc-color-sky-50"></span><span class="token-swatch" style="background: var(--ltc-color-sky-100)" title="--ltc-color-sky-100"></span><span class="token-swatch" style="background: var(--ltc-color-sky-200)" title="--ltc-color-sky-200"></span><span class="token-swatch" style="background: var(--ltc-color-sky-300)" title="--ltc-color-sky-300"></span><span class="token-swatch" style="background: var(--ltc-color-sky-400)" title="--ltc-color-sky-400"></span><span class="token-swatch" style="background: var(--ltc-color-sky-500)" title="--ltc-color-sky-500"></span><span class="token-swatch" style="background: var(--ltc-color-sky-600)" title="--ltc-color-sky-600"></span><span class="token-swatch" style="background: var(--ltc-color-sky-700)" title="--ltc-color-sky-700"></span><span class="token-swatch" style="background: var(--ltc-color-sky-800)" title="--ltc-color-sky-800"></span><span class="token-swatch" style="background: var(--ltc-color-sky-900)" title="--ltc-color-sky-900"></span><span class="token-swatch" style="background: var(--ltc-color-sky-950)" title="--ltc-color-sky-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-blue-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-blue-50)" title="--ltc-color-blue-50"></span><span class="token-swatch" style="background: var(--ltc-color-blue-100)" title="--ltc-color-blue-100"></span><span class="token-swatch" style="background: var(--ltc-color-blue-200)" title="--ltc-color-blue-200"></span><span class="token-swatch" style="background: var(--ltc-color-blue-300)" title="--ltc-color-blue-300"></span><span class="token-swatch" style="background: var(--ltc-color-blue-400)" title="--ltc-color-blue-400"></span><span class="token-swatch" style="background: var(--ltc-color-blue-500)" title="--ltc-color-blue-500"></span><span class="token-swatch" style="background: var(--ltc-color-blue-600)" title="--ltc-color-blue-600"></span><span class="token-swatch" style="background: var(--ltc-color-blue-700)" title="--ltc-color-blue-700"></span><span class="token-swatch" style="background: var(--ltc-color-blue-800)" title="--ltc-color-blue-800"></span><span class="token-swatch" style="background: var(--ltc-color-blue-900)" title="--ltc-color-blue-900"></span><span class="token-swatch" style="background: var(--ltc-color-blue-950)" title="--ltc-color-blue-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-indigo-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-indigo-50)" title="--ltc-color-indigo-50"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-100)" title="--ltc-color-indigo-100"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-200)" title="--ltc-color-indigo-200"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-300)" title="--ltc-color-indigo-300"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-400)" title="--ltc-color-indigo-400"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-500)" title="--ltc-color-indigo-500"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-600)" title="--ltc-color-indigo-600"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-700)" title="--ltc-color-indigo-700"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-800)" title="--ltc-color-indigo-800"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-900)" title="--ltc-color-indigo-900"></span><span class="token-swatch" style="background: var(--ltc-color-indigo-950)" title="--ltc-color-indigo-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-violet-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-violet-50)" title="--ltc-color-violet-50"></span><span class="token-swatch" style="background: var(--ltc-color-violet-100)" title="--ltc-color-violet-100"></span><span class="token-swatch" style="background: var(--ltc-color-violet-200)" title="--ltc-color-violet-200"></span><span class="token-swatch" style="background: var(--ltc-color-violet-300)" title="--ltc-color-violet-300"></span><span class="token-swatch" style="background: var(--ltc-color-violet-400)" title="--ltc-color-violet-400"></span><span class="token-swatch" style="background: var(--ltc-color-violet-500)" title="--ltc-color-violet-500"></span><span class="token-swatch" style="background: var(--ltc-color-violet-600)" title="--ltc-color-violet-600"></span><span class="token-swatch" style="background: var(--ltc-color-violet-700)" title="--ltc-color-violet-700"></span><span class="token-swatch" style="background: var(--ltc-color-violet-800)" title="--ltc-color-violet-800"></span><span class="token-swatch" style="background: var(--ltc-color-violet-900)" title="--ltc-color-violet-900"></span><span class="token-swatch" style="background: var(--ltc-color-violet-950)" title="--ltc-color-violet-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-purple-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-purple-50)" title="--ltc-color-purple-50"></span><span class="token-swatch" style="background: var(--ltc-color-purple-100)" title="--ltc-color-purple-100"></span><span class="token-swatch" style="background: var(--ltc-color-purple-200)" title="--ltc-color-purple-200"></span><span class="token-swatch" style="background: var(--ltc-color-purple-300)" title="--ltc-color-purple-300"></span><span class="token-swatch" style="background: var(--ltc-color-purple-400)" title="--ltc-color-purple-400"></span><span class="token-swatch" style="background: var(--ltc-color-purple-500)" title="--ltc-color-purple-500"></span><span class="token-swatch" style="background: var(--ltc-color-purple-600)" title="--ltc-color-purple-600"></span><span class="token-swatch" style="background: var(--ltc-color-purple-700)" title="--ltc-color-purple-700"></span><span class="token-swatch" style="background: var(--ltc-color-purple-800)" title="--ltc-color-purple-800"></span><span class="token-swatch" style="background: var(--ltc-color-purple-900)" title="--ltc-color-purple-900"></span><span class="token-swatch" style="background: var(--ltc-color-purple-950)" title="--ltc-color-purple-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-fuchsia-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-fuchsia-50)" title="--ltc-color-fuchsia-50"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-100)" title="--ltc-color-fuchsia-100"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-200)" title="--ltc-color-fuchsia-200"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-300)" title="--ltc-color-fuchsia-300"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-400)" title="--ltc-color-fuchsia-400"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-500)" title="--ltc-color-fuchsia-500"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-600)" title="--ltc-color-fuchsia-600"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-700)" title="--ltc-color-fuchsia-700"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-800)" title="--ltc-color-fuchsia-800"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-900)" title="--ltc-color-fuchsia-900"></span><span class="token-swatch" style="background: var(--ltc-color-fuchsia-950)" title="--ltc-color-fuchsia-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-pink-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-pink-50)" title="--ltc-color-pink-50"></span><span class="token-swatch" style="background: var(--ltc-color-pink-100)" title="--ltc-color-pink-100"></span><span class="token-swatch" style="background: var(--ltc-color-pink-200)" title="--ltc-color-pink-200"></span><span class="token-swatch" style="background: var(--ltc-color-pink-300)" title="--ltc-color-pink-300"></span><span class="token-swatch" style="background: var(--ltc-color-pink-400)" title="--ltc-color-pink-400"></span><span class="token-swatch" style="background: var(--ltc-color-pink-500)" title="--ltc-color-pink-500"></span><span class="token-swatch" style="background: var(--ltc-color-pink-600)" title="--ltc-color-pink-600"></span><span class="token-swatch" style="background: var(--ltc-color-pink-700)" title="--ltc-color-pink-700"></span><span class="token-swatch" style="background: var(--ltc-color-pink-800)" title="--ltc-color-pink-800"></span><span class="token-swatch" style="background: var(--ltc-color-pink-900)" title="--ltc-color-pink-900"></span><span class="token-swatch" style="background: var(--ltc-color-pink-950)" title="--ltc-color-pink-950"></span></div></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-color-rose-*</code></td>
+                <td><div class="token-swatch-strip"><span class="token-swatch" style="background: var(--ltc-color-rose-50)" title="--ltc-color-rose-50"></span><span class="token-swatch" style="background: var(--ltc-color-rose-100)" title="--ltc-color-rose-100"></span><span class="token-swatch" style="background: var(--ltc-color-rose-200)" title="--ltc-color-rose-200"></span><span class="token-swatch" style="background: var(--ltc-color-rose-300)" title="--ltc-color-rose-300"></span><span class="token-swatch" style="background: var(--ltc-color-rose-400)" title="--ltc-color-rose-400"></span><span class="token-swatch" style="background: var(--ltc-color-rose-500)" title="--ltc-color-rose-500"></span><span class="token-swatch" style="background: var(--ltc-color-rose-600)" title="--ltc-color-rose-600"></span><span class="token-swatch" style="background: var(--ltc-color-rose-700)" title="--ltc-color-rose-700"></span><span class="token-swatch" style="background: var(--ltc-color-rose-800)" title="--ltc-color-rose-800"></span><span class="token-swatch" style="background: var(--ltc-color-rose-900)" title="--ltc-color-rose-900"></span><span class="token-swatch" style="background: var(--ltc-color-rose-950)" title="--ltc-color-rose-950"></span></div></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="surface-and-elevation-tokens">Shadows, overlays, focus, and z-index</h2>
+<p>
+    Elevation, backdrop overlays, focus indicators, and layering tokens are defined across
+    <code>lattice-dark.css</code>, <code>lattice-light.css</code>, and <code>theme-roles.css</code>:
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Token</th>
+                <th>Dark theme</th>
+                <th>Light theme</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>--ltc-shadow-x-small</code></td>
+                <td><code>0 1px 2px rgb(0 0 0 / 18%)</code></td>
+                <td><code>0 1px 2px hsl(240 3.8% 46.1% / 6%)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-shadow-small</code></td>
+                <td><code>0 1px 2px rgb(0 0 0 / 24%)</code></td>
+                <td><code>0 1px 2px hsl(240 3.8% 46.1% / 12%)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-shadow-medium</code></td>
+                <td><code>0 2px 4px rgb(0 0 0 / 24%)</code></td>
+                <td><code>0 2px 4px hsl(240 3.8% 46.1% / 12%)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-shadow-large</code></td>
+                <td><code>0 2px 8px rgb(0 0 0 / 24%)</code></td>
+                <td><code>0 2px 8px hsl(240 3.8% 46.1% / 12%)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-shadow-x-large</code></td>
+                <td><code>0 4px 16px rgb(0 0 0 / 24%)</code></td>
+                <td><code>0 4px 16px hsl(240 3.8% 46.1% / 12%)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-overlay-background-color</code></td>
+                <td><code>hsl(0 0% 0% / 43%)</code></td>
+                <td><code>hsl(240 3.8% 46.1% / 33%)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-focus-ring-color</code></td>
+                <td><code>var(--ltc-color-primary-700)</code></td>
+                <td><code>var(--ltc-color-primary-600)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-focus-ring-style</code></td>
+                <td colspan="2"><code>solid</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-focus-ring-width</code></td>
+                <td colspan="2"><code>3px</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-focus-ring-offset</code></td>
+                <td colspan="2"><code>1px</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-focus-ring</code></td>
+                <td colspan="2"><code>var(--ltc-focus-ring-style) var(--ltc-focus-ring-width) var(--ltc-focus-ring-color)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-focus-shadow</code></td>
+                <td colspan="2"><code>0 0 0 var(--ltc-focus-ring-width) hsl(198.6 88.7% 48.4% / 40%)</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-z-index-dropdown</code></td>
+                <td colspan="2"><code>900</code></td>
+            </tr>
+            <tr>
+                <td><code>--ltc-z-index-tooltip</code></td>
+                <td colspan="2"><code>1000</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="geometry-tokens">Spacing and border radius</h2>
+<p>
+    Geometry tokens live in <code>geometry.css</code> on <code>:root</code> and are shared by both
+    themes.
+</p>
+
+<h3 id="spacing">Spacing scale</h3>
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Token</th>
+                <th>Value</th>
+                <th>Preview</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>--ltc-spacing-3x-small</code></td><td><code>0.125rem</code> (2px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-3x-small)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-2x-small</code></td><td><code>0.25rem</code> (4px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-2x-small)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-x-small</code></td><td><code>0.5rem</code> (8px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-x-small)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-small</code></td><td><code>0.75rem</code> (12px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-small)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-medium</code></td><td><code>1rem</code> (16px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-medium)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-large</code></td><td><code>1.25rem</code> (20px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-large)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-x-large</code></td><td><code>1.75rem</code> (28px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-x-large)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-2x-large</code></td><td><code>2.25rem</code> (36px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-2x-large)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-3x-large</code></td><td><code>3rem</code> (48px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-3x-large)"></span></td></tr>
+            <tr><td><code>--ltc-spacing-4x-large</code></td><td><code>4.5rem</code> (72px)</td><td><span class="token-bar" style="width: var(--ltc-spacing-4x-large)"></span></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<h3 id="border-radius">Border radius</h3>
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Token</th>
+                <th>Value</th>
+                <th>Preview</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>--ltc-border-radius-small</code></td><td><code>0.1875rem</code></td><td><span class="token-radius" style="border-radius: var(--ltc-border-radius-small)"></span></td></tr>
+            <tr><td><code>--ltc-border-radius-medium</code></td><td><code>0.25rem</code></td><td><span class="token-radius" style="border-radius: var(--ltc-border-radius-medium)"></span></td></tr>
+            <tr><td><code>--ltc-border-radius-large</code></td><td><code>0.5rem</code></td><td><span class="token-radius" style="border-radius: var(--ltc-border-radius-large)"></span></td></tr>
+            <tr><td><code>--ltc-border-radius-x-large</code></td><td><code>1rem</code></td><td><span class="token-radius" style="border-radius: var(--ltc-border-radius-x-large)"></span></td></tr>
+            <tr><td><code>--ltc-border-radius-circle</code></td><td><code>50%</code></td><td><span class="token-radius" style="border-radius: var(--ltc-border-radius-circle)"></span></td></tr>
+            <tr><td><code>--ltc-border-radius-pill</code></td><td><code>9999px</code></td><td><span class="token-radius token-radius-pill" style="border-radius: var(--ltc-border-radius-pill)"></span></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="typography-tokens">Typography</h2>
+<p>
+    Typography tokens live in <code>typography.css</code> on <code>:root</code>:
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Token</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>--ltc-font-sans</code></td><td><code>-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"</code></td></tr>
+            <tr><td><code>--ltc-font-serif</code></td><td><code>Georgia, "Times New Roman", serif</code></td></tr>
+            <tr><td><code>--ltc-font-mono</code></td><td><code>SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace</code></td></tr>
+            <tr><td><code>--ltc-font-size-2x-small</code></td><td><code>0.625rem</code> (10px)</td></tr>
+            <tr><td><code>--ltc-font-size-x-small</code></td><td><code>0.75rem</code> (12px)</td></tr>
+            <tr><td><code>--ltc-font-size-small</code></td><td><code>0.875rem</code> (14px)</td></tr>
+            <tr><td><code>--ltc-font-size-medium</code></td><td><code>1rem</code> (16px)</td></tr>
+            <tr><td><code>--ltc-font-size-large</code></td><td><code>1.25rem</code> (20px)</td></tr>
+            <tr><td><code>--ltc-font-size-x-large</code></td><td><code>1.5rem</code> (24px)</td></tr>
+            <tr><td><code>--ltc-font-size-2x-large</code></td><td><code>2.25rem</code> (36px)</td></tr>
+            <tr><td><code>--ltc-font-size-3x-large</code></td><td><code>3rem</code> (48px)</td></tr>
+            <tr><td><code>--ltc-font-size-4x-large</code></td><td><code>4.5rem</code> (72px)</td></tr>
+            <tr><td><code>--ltc-font-weight-light</code></td><td><code>300</code></td></tr>
+            <tr><td><code>--ltc-font-weight-normal</code></td><td><code>400</code></td></tr>
+            <tr><td><code>--ltc-font-weight-semibold</code></td><td><code>500</code></td></tr>
+            <tr><td><code>--ltc-font-weight-bold</code></td><td><code>700</code></td></tr>
+            <tr><td><code>--ltc-letter-spacing-denser</code></td><td><code>-0.03em</code></td></tr>
+            <tr><td><code>--ltc-letter-spacing-dense</code></td><td><code>-0.015em</code></td></tr>
+            <tr><td><code>--ltc-letter-spacing-normal</code></td><td><code>normal</code></td></tr>
+            <tr><td><code>--ltc-letter-spacing-loose</code></td><td><code>0.075em</code></td></tr>
+            <tr><td><code>--ltc-letter-spacing-looser</code></td><td><code>0.15em</code></td></tr>
+            <tr><td><code>--ltc-line-height-denser</code></td><td><code>1</code></td></tr>
+            <tr><td><code>--ltc-line-height-dense</code></td><td><code>1.4</code></td></tr>
+            <tr><td><code>--ltc-line-height-normal</code></td><td><code>1.8</code></td></tr>
+            <tr><td><code>--ltc-line-height-loose</code></td><td><code>2.2</code></td></tr>
+            <tr><td><code>--ltc-line-height-looser</code></td><td><code>2.6</code></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<h2 id="transition-tokens">Transitions</h2>
+<p>
+    Duration tokens live in <code>transitions.css</code> on <code>:root</code>. All built-in
+    component animations and transitions disable themselves under
+    <code>prefers-reduced-motion: reduce</code>.
+</p>
+
+<div class="table-scroll" tabindex="0">
+    <table>
+        <thead>
+            <tr>
+                <th>Token</th>
+                <th>Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>--ltc-transition-x-fast</code></td><td><code>50ms</code></td></tr>
+            <tr><td><code>--ltc-transition-fast</code></td><td><code>150ms</code></td></tr>
+            <tr><td><code>--ltc-transition-medium</code></td><td><code>250ms</code></td></tr>
+            <tr><td><code>--ltc-transition-slow</code></td><td><code>500ms</code></td></tr>
+            <tr><td><code>--ltc-transition-x-slow</code></td><td><code>1000ms</code></td></tr>
+        </tbody>
+    </table>
+</div>
