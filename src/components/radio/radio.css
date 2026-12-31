@@ -62,11 +62,13 @@
     }
 
     &[variant="button"] {
+        position: relative;
         display: inline-flex;
+        cursor: pointer;
+        user-select: none;
 
         > label {
-            position: relative;
-            flex: 1;
+            display: contents;
         }
 
         > label > [data-slot="body"] {

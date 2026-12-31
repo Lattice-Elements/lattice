@@ -87,8 +87,12 @@ export default class PanelPresenter extends ComponentPresenter.with(
     }
 
     forwardPositioning() {
-        for (const key of POSITIONING_KEYS)
-            this.state.popup[key] = this[key];
+        for (const key of POSITIONING_KEYS) this.forwardPosition(key);
+    }
+
+    forwardPosition(key) {
+        const { popup } = this.state;
+        if (popup[key] !== this[key]) popup[key] = this[key];
     }
 
     prepareTrigger() {

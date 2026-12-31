@@ -42,6 +42,7 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
     constructor(host) {
         super(host);
         this.state.generatedName = `ltc-radio-group-${++generatedNames}`;
+        this.state.form = null;
         this.watch('value', () => this.syncChecked());
         this.watch(['name', 'required', 'form'], () => this.syncRadios());
         this.watch('form', () => this.updateFormOwner());
@@ -123,9 +124,10 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         this.placePart('label');
         this.updateLabel();
         this.syncDisabled();
-        this.syncRadios();
-        this.syncButtonLayout();
-        this.syncChecked();
+        const radios = this.radios;
+        this.syncRadios(radios);
+        this.syncButtonLayout(radios);
+        this.syncChecked(radios);
         this.state.defaultValue = this.value;
     }
 
@@ -176,8 +178,8 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         this.body.disabled = this.disabled;
     }
 
-    syncRadios() {
-        for (const radio of this.radios) {
+    syncRadios(radios = this.radios) {
+        for (const radio of radios) {
             radio.name = this.radioName;
             radio.required = this.required;
             radio.form = this.host.getAttribute('form');
@@ -185,12 +187,12 @@ export default class RadioGroupPresenter extends ComponentPresenter.with(
         if (this.state.customValidity) this.syncCustomValidity();
     }
 
-    syncButtonLayout() {
-        this.body.toggleAttribute('data-buttons', this.radios.some(isButtonRadio));
+    syncButtonLayout(radios) {
+        this.body.toggleAttribute('data-buttons', radios.some(isButtonRadio));
     }
 
-    syncChecked() {
-        for (const radio of this.radios)
+    syncChecked(radios = this.radios) {
+        for (const radio of radios)
             radio.checked = radioValue(radio) === this.value;
     }
 

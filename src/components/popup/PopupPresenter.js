@@ -89,10 +89,15 @@ export default class PopupPresenter extends ComponentPresenter.with(
         return this.active && this.state.popup.isConnected && !this.started;
     }
 
+    static {
+        Object.assign(this.prototype.attach, {
+            anchor() {},
+            body(nodes) { this.state.popup.append(...nodes); },
+        });
+    }
+
     attach(key, ...nodes) {
-        if (!nodes.length) return;
-        const target = key === 'body' ? this.state.popup : this.host;
-        Element.prototype.append.call(target, ...nodes);
+        this.attach[key].call(this, nodes);
     }
 
     build() {
