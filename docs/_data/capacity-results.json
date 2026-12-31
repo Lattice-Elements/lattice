@@ -1,13 +1,13 @@
 {
     "metadata": {
         "schemaVersion": 2,
-        "startedAt": "2026-12-25T22:46:52.782Z",
-        "completedAt": "2026-12-25T22:46:58.202Z",
+        "startedAt": "2026-12-31T03:13:45.048Z",
+        "completedAt": "2026-12-31T03:14:39.520Z",
         "nodeVersion": "v24.12.0",
         "platform": "linux",
         "arch": "x64",
         "config": {
-            "filter": "/lattice",
+            "filter": "skeleton/web-awesome",
             "thresholdMs": 1000,
             "searchSamples": 3,
             "validationSamples": 10,
@@ -23,7 +23,7 @@
         "diagnosticStatistic": "nearest-rank p95",
         "unit": "fixture roots",
         "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
-        "hardwareConcurrency": 12,
+        "hardwareConcurrency": 6,
         "viewport": {
             "width": 1280,
             "height": 720
@@ -35,31 +35,49 @@
             "id": "components/alert/lattice",
             "component": "alert",
             "implementation": "lattice",
-            "status": "capped",
+            "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 50000,
-            "failingCountUpperBound": null,
+            "passingCountLowerBound": 29021,
+            "failingCountUpperBound": 29223,
             "passing": {
-                "count": 50000,
-                "samples": 6,
-                "median": 499.1999999973923,
-                "p95": 547.8000000007451,
-                "min": 470.0999999977648,
-                "max": 547.8000000007451,
+                "count": 29021,
+                "samples": 10,
+                "median": 982.6000000014901,
+                "p95": 1073,
+                "min": 889.1000000014901,
+                "max": 1073,
                 "phases": {
-                    "constructMs": 51.84999999962747,
-                    "connectMs": 373.3000000026077,
-                    "settleMs": 7.399999998509884,
-                    "layoutAndFramesMs": 66.75
+                    "constructMs": 22.800000002607703,
+                    "connectMs": 229.64999999850988,
+                    "settleMs": 13.000000001862645,
+                    "layoutAndFramesMs": 715.1500000003725
                 },
                 "counts": {
-                    "fixtureRoots": 50000,
-                    "customElements": 50000,
-                    "domElements": 150000
+                    "fixtureRoots": 29021,
+                    "customElements": 29021,
+                    "domElements": 87063
                 }
             },
-            "failing": null,
-            "historyUsed": true,
+            "failing": {
+                "count": 29223,
+                "samples": 10,
+                "median": 1005.5499999988824,
+                "p95": 1103.300000000745,
+                "min": 914.6999999992549,
+                "max": 1103.300000000745,
+                "phases": {
+                    "constructMs": 23.049999998882413,
+                    "connectMs": 231.5,
+                    "settleMs": 13.050000000745058,
+                    "layoutAndFramesMs": 733.3499999996275
+                },
+                "counts": {
+                    "fixtureRoots": 29223,
+                    "customElements": 29223,
+                    "domElements": 87669
+                }
+            },
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/alert/lattice.json"
         },
         {
@@ -269,15 +287,15 @@
             "passing": {
                 "count": 50000,
                 "samples": 6,
-                "median": 706.6500000022352,
-                "p95": 792.1999999992549,
-                "min": 583.7000000029802,
-                "max": 792.1999999992549,
+                "median": 701.1999999992549,
+                "p95": 760.3000000007451,
+                "min": 580.6999999992549,
+                "max": 760.3000000007451,
                 "phases": {
-                    "constructMs": 27.550000000745058,
-                    "connectMs": 145.94999999925494,
-                    "settleMs": 11.700000001117587,
-                    "layoutAndFramesMs": 524.1000000014901
+                    "constructMs": 24.950000001117587,
+                    "connectMs": 146.55000000074506,
+                    "settleMs": 14.050000000745058,
+                    "layoutAndFramesMs": 504.59999999962747
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -286,56 +304,38 @@
                 }
             },
             "failing": null,
-            "historyUsed": false,
+            "historyUsed": true,
             "resultFile": "benchmark-results/capacity/badge/lattice.json"
         },
         {
             "id": "components/badge/shoelace",
             "component": "badge",
             "implementation": "shoelace",
-            "status": "bounded",
+            "status": "capped",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 27968,
-            "failingCountUpperBound": 28196,
+            "passingCountLowerBound": 50000,
+            "failingCountUpperBound": null,
             "passing": {
-                "count": 27968,
-                "samples": 10,
-                "median": 966.8499999996275,
-                "p95": 1195.800000000745,
-                "min": 905.5,
-                "max": 1195.800000000745,
+                "count": 50000,
+                "samples": 6,
+                "median": 261.09999999962747,
+                "p95": 309.79999999981374,
+                "min": 234.29999999981374,
+                "max": 309.79999999981374,
                 "phases": {
-                    "constructMs": 13.650000000372529,
-                    "connectMs": 134.44999999925494,
-                    "settleMs": 235.59999999962747,
-                    "layoutAndFramesMs": 582.3999999985099
+                    "constructMs": 29.399999999906868,
+                    "connectMs": 14.850000000093132,
+                    "settleMs": 43.049999999813735,
+                    "layoutAndFramesMs": 171.10000000009313
                 },
                 "counts": {
-                    "fixtureRoots": 27968,
-                    "customElements": 27968,
-                    "domElements": 27968
+                    "fixtureRoots": 50000,
+                    "customElements": 50000,
+                    "domElements": 50000
                 }
             },
-            "failing": {
-                "count": 28196,
-                "samples": 7,
-                "median": 1060.2000000029802,
-                "p95": 1113.699999999255,
-                "min": 966.1999999992549,
-                "max": 1113.699999999255,
-                "phases": {
-                    "constructMs": 14.600000001490116,
-                    "connectMs": 149,
-                    "settleMs": 260.3999999985099,
-                    "layoutAndFramesMs": 618.6999999992549
-                },
-                "counts": {
-                    "fixtureRoots": 28196,
-                    "customElements": 28196,
-                    "domElements": 28196
-                }
-            },
-            "historyUsed": false,
+            "failing": null,
+            "historyUsed": true,
             "resultFile": "benchmark-results/capacity/badge/shoelace.json"
         },
         {
@@ -491,47 +491,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 9423,
-            "failingCountUpperBound": 9514,
+            "passingCountLowerBound": 11131,
+            "failingCountUpperBound": 11191,
             "passing": {
-                "count": 9423,
-                "samples": 7,
-                "median": 915.8999999985099,
-                "p95": 1438.5999999977648,
-                "min": 843.8000000007451,
-                "max": 1438.5999999977648,
+                "count": 11131,
+                "samples": 8,
+                "median": 981.9499999992549,
+                "p95": 1047.800000000745,
+                "min": 916.3000000007451,
+                "max": 1047.800000000745,
                 "phases": {
-                    "constructMs": 14,
-                    "connectMs": 218.80000000074506,
-                    "settleMs": 1.4000000022351742,
-                    "layoutAndFramesMs": 681.1000000014901
+                    "constructMs": 16,
+                    "connectMs": 246.35000000149012,
+                    "settleMs": 13.099999999627471,
+                    "layoutAndFramesMs": 704.7999999988824
                 },
                 "counts": {
-                    "fixtureRoots": 9423,
-                    "customElements": 37692,
-                    "domElements": 94230
+                    "fixtureRoots": 11131,
+                    "customElements": 44524,
+                    "domElements": 111310
                 }
             },
             "failing": {
-                "count": 9514,
-                "samples": 6,
-                "median": 1022.5999999996275,
-                "p95": 1170.300000000745,
-                "min": 1002,
-                "max": 1170.300000000745,
+                "count": 11191,
+                "samples": 10,
+                "median": 1027.9999999981374,
+                "p95": 1067.8999999985099,
+                "min": 943.5,
+                "max": 1067.8999999985099,
                 "phases": {
-                    "constructMs": 18.399999998509884,
-                    "connectMs": 240.69999999925494,
-                    "settleMs": 1.450000001117587,
-                    "layoutAndFramesMs": 766.8000000007451
+                    "constructMs": 16.550000000745058,
+                    "connectMs": 255.10000000149012,
+                    "settleMs": 1.699999999254942,
+                    "layoutAndFramesMs": 751.4500000011176
                 },
                 "counts": {
-                    "fixtureRoots": 9514,
-                    "customElements": 38056,
-                    "domElements": 95140
+                    "fixtureRoots": 11191,
+                    "customElements": 44764,
+                    "domElements": 111910
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/button-group/lattice.json"
         },
         {
@@ -736,47 +736,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 25281,
-            "failingCountUpperBound": 25378,
+            "passingCountLowerBound": 24610,
+            "failingCountUpperBound": 24825,
             "passing": {
-                "count": 25281,
-                "samples": 9,
-                "median": 966.1999999992549,
-                "p95": 1246,
-                "min": 939.4000000022352,
-                "max": 1246,
+                "count": 24610,
+                "samples": 10,
+                "median": 955.9000000003725,
+                "p95": 1041.9000000022352,
+                "min": 929.5999999977648,
+                "max": 1041.9000000022352,
                 "phases": {
-                    "constructMs": 29.600000001490116,
-                    "connectMs": 232.80000000074506,
-                    "settleMs": 3.800000000745058,
-                    "layoutAndFramesMs": 695
+                    "constructMs": 27.849999997764826,
+                    "connectMs": 228.9500000011176,
+                    "settleMs": 3.5,
+                    "layoutAndFramesMs": 693.3499999996275
                 },
                 "counts": {
-                    "fixtureRoots": 25281,
-                    "customElements": 25281,
-                    "domElements": 126405
+                    "fixtureRoots": 24610,
+                    "customElements": 24610,
+                    "domElements": 123050
                 }
             },
             "failing": {
-                "count": 25378,
+                "count": 24825,
                 "samples": 10,
-                "median": 1002.3000000007451,
-                "p95": 1281.8999999985099,
-                "min": 927.3999999985099,
-                "max": 1281.8999999985099,
+                "median": 1008.6000000014901,
+                "p95": 1074.800000000745,
+                "min": 941,
+                "max": 1074.800000000745,
                 "phases": {
-                    "constructMs": 28.75,
-                    "connectMs": 232.84999999962747,
+                    "constructMs": 29.350000001490116,
+                    "connectMs": 242.0499999988824,
                     "settleMs": 3.800000000745058,
-                    "layoutAndFramesMs": 702.3999999985099
+                    "layoutAndFramesMs": 737.3000000026077
                 },
                 "counts": {
-                    "fixtureRoots": 25378,
-                    "customElements": 25378,
-                    "domElements": 126890
+                    "fixtureRoots": 24825,
+                    "customElements": 24825,
+                    "domElements": 124125
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/button/lattice.json"
         },
         {
@@ -1030,47 +1030,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 21905,
-            "failingCountUpperBound": 22048,
+            "passingCountLowerBound": 22296,
+            "failingCountUpperBound": 22507,
             "passing": {
-                "count": 21905,
+                "count": 22296,
                 "samples": 10,
-                "median": 947.1499999985099,
-                "p95": 1101.6000000014901,
-                "min": 892.8999999985099,
-                "max": 1101.6000000014901,
+                "median": 982.3000000007451,
+                "p95": 1060.9000000022352,
+                "min": 905.6000000014901,
+                "max": 1060.9000000022352,
                 "phases": {
-                    "constructMs": 38.5,
-                    "connectMs": 183.64999999850988,
-                    "settleMs": 3.5,
-                    "layoutAndFramesMs": 715.4499999992549
+                    "constructMs": 37,
+                    "connectMs": 183,
+                    "settleMs": 9.199999999254942,
+                    "layoutAndFramesMs": 753.1500000003725
                 },
                 "counts": {
-                    "fixtureRoots": 21905,
-                    "customElements": 21905,
-                    "domElements": 131430
+                    "fixtureRoots": 22296,
+                    "customElements": 22296,
+                    "domElements": 133776
                 }
             },
             "failing": {
-                "count": 22048,
+                "count": 22507,
                 "samples": 10,
-                "median": 1053.3499999996275,
-                "p95": 1113.300000000745,
-                "min": 898.9000000022352,
-                "max": 1113.300000000745,
+                "median": 1065.1500000003725,
+                "p95": 1258,
+                "min": 912.6000000014901,
+                "max": 1258,
                 "phases": {
-                    "constructMs": 36.850000001490116,
-                    "connectMs": 175.55000000074506,
-                    "settleMs": 15.200000001117587,
-                    "layoutAndFramesMs": 825.4499999992549
+                    "constructMs": 37.5,
+                    "connectMs": 189.75,
+                    "settleMs": 3.350000001490116,
+                    "layoutAndFramesMs": 833.7499999981374
                 },
                 "counts": {
-                    "fixtureRoots": 22048,
-                    "customElements": 22048,
-                    "domElements": 132288
+                    "fixtureRoots": 22507,
+                    "customElements": 22507,
+                    "domElements": 135042
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/card/lattice.json"
         },
         {
@@ -1275,47 +1275,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 18139,
-            "failingCountUpperBound": 18321,
+            "passingCountLowerBound": 18087,
+            "failingCountUpperBound": 18138,
             "passing": {
-                "count": 18139,
+                "count": 18087,
                 "samples": 10,
-                "median": 993.5,
-                "p95": 1030,
-                "min": 954.6999999992549,
-                "max": 1030,
+                "median": 966.5999999996275,
+                "p95": 1043.7999999970198,
+                "min": 929.0999999977648,
+                "max": 1043.7999999970198,
                 "phases": {
-                    "constructMs": 15.5,
-                    "connectMs": 297.69999999925494,
-                    "settleMs": 9.350000001490116,
-                    "layoutAndFramesMs": 670.0999999977648
+                    "constructMs": 15.600000001490116,
+                    "connectMs": 308.15000000037253,
+                    "settleMs": 2.700000001117587,
+                    "layoutAndFramesMs": 631.1000000014901
                 },
                 "counts": {
-                    "fixtureRoots": 18139,
-                    "customElements": 18139,
-                    "domElements": 90695
+                    "fixtureRoots": 18087,
+                    "customElements": 18087,
+                    "domElements": 90435
                 }
             },
             "failing": {
-                "count": 18321,
+                "count": 18138,
                 "samples": 10,
-                "median": 1018.4000000003725,
-                "p95": 1066.699999999255,
-                "min": 964,
-                "max": 1066.699999999255,
+                "median": 1009.8499999996275,
+                "p95": 1048.699999999255,
+                "min": 928.2000000029802,
+                "max": 1048.699999999255,
                 "phases": {
-                    "constructMs": 15.699999999254942,
-                    "connectMs": 302.59999999962747,
-                    "settleMs": 9.599999999627471,
-                    "layoutAndFramesMs": 688.1000000014901
+                    "constructMs": 15.5,
+                    "connectMs": 306.25,
+                    "settleMs": 2.600000001490116,
+                    "layoutAndFramesMs": 682.5999999996275
                 },
                 "counts": {
-                    "fixtureRoots": 18321,
-                    "customElements": 18321,
-                    "domElements": 91605
+                    "fixtureRoots": 18138,
+                    "customElements": 18138,
+                    "domElements": 90690
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/checkbox/lattice.json"
         },
         {
@@ -1569,44 +1569,44 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 540,
-            "failingCountUpperBound": 542,
+            "passingCountLowerBound": 546,
+            "failingCountUpperBound": 547,
             "passing": {
-                "count": 540,
-                "samples": 10,
-                "median": 985.2499999962747,
-                "p95": 1069.3999999985099,
-                "min": 868.8999999985099,
-                "max": 1069.3999999985099,
+                "count": 546,
+                "samples": 9,
+                "median": 988.0999999977648,
+                "p95": 1166.1000000014901,
+                "min": 858.7999999970198,
+                "max": 1166.1000000014901,
                 "phases": {
-                    "constructMs": 4.300000000745058,
-                    "connectMs": 808.25,
-                    "settleMs": 7.649999998509884,
-                    "layoutAndFramesMs": 156.94999999925494
+                    "constructMs": 4.100000001490116,
+                    "connectMs": 834.3000000007451,
+                    "settleMs": 7.099999997764826,
+                    "layoutAndFramesMs": 146.59999999776483
                 },
                 "counts": {
-                    "fixtureRoots": 540,
-                    "customElements": 2160,
-                    "domElements": 65340
+                    "fixtureRoots": 546,
+                    "customElements": 2184,
+                    "domElements": 67704
                 }
             },
             "failing": {
-                "count": 542,
-                "samples": 10,
-                "median": 1009.5999999977648,
-                "p95": 1122.1000000014901,
-                "min": 835.1000000014901,
-                "max": 1122.1000000014901,
+                "count": 547,
+                "samples": 9,
+                "median": 1007.0999999977648,
+                "p95": 1092.3999999985099,
+                "min": 964.8000000007451,
+                "max": 1092.3999999985099,
                 "phases": {
-                    "constructMs": 4.24999999627471,
-                    "connectMs": 824.75,
-                    "settleMs": 7.399999998509884,
-                    "layoutAndFramesMs": 152.5
+                    "constructMs": 4.300000000745058,
+                    "connectMs": 836.5,
+                    "settleMs": 7.299999997019768,
+                    "layoutAndFramesMs": 159.80000000074506
                 },
                 "counts": {
-                    "fixtureRoots": 542,
-                    "customElements": 2168,
-                    "domElements": 65582
+                    "fixtureRoots": 547,
+                    "customElements": 2188,
+                    "domElements": 67828
                 }
             },
             "historyUsed": false,
@@ -1618,44 +1618,44 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 567,
-            "failingCountUpperBound": 570,
+            "passingCountLowerBound": 637,
+            "failingCountUpperBound": 641,
             "passing": {
-                "count": 567,
+                "count": 637,
                 "samples": 10,
-                "median": 998.0499999998137,
-                "p95": 1081.5,
-                "min": 902.1000000014901,
-                "max": 1081.5,
+                "median": 982.6500000003725,
+                "p95": 1073.199999999255,
+                "min": 890,
+                "max": 1073.199999999255,
                 "phases": {
-                    "constructMs": 2.700000001117587,
-                    "connectMs": 703.0999999996275,
-                    "settleMs": 39.15000000037253,
-                    "layoutAndFramesMs": 239.90000000037253
+                    "constructMs": 2.849999999627471,
+                    "connectMs": 701.4000000003725,
+                    "settleMs": 41.30000000074506,
+                    "layoutAndFramesMs": 240.60000000149012
                 },
                 "counts": {
-                    "fixtureRoots": 567,
-                    "customElements": 10206,
-                    "domElements": 50463
+                    "fixtureRoots": 637,
+                    "customElements": 11466,
+                    "domElements": 56693
                 }
             },
             "failing": {
-                "count": 570,
-                "samples": 8,
-                "median": 1033.2999999998137,
-                "p95": 1050.5,
-                "min": 924,
-                "max": 1050.5,
+                "count": 641,
+                "samples": 9,
+                "median": 1006.1999999992549,
+                "p95": 1107.800000000745,
+                "min": 977.9000000022352,
+                "max": 1107.800000000745,
                 "phases": {
-                    "constructMs": 2.6499999994412065,
-                    "connectMs": 755.0999999996275,
-                    "settleMs": 39.14999999944121,
-                    "layoutAndFramesMs": 232.90000000037253
+                    "constructMs": 3.199999999254942,
+                    "connectMs": 696.8000000007451,
+                    "settleMs": 41.69999999925494,
+                    "layoutAndFramesMs": 257.5
                 },
                 "counts": {
-                    "fixtureRoots": 570,
-                    "customElements": 10260,
-                    "domElements": 50730
+                    "fixtureRoots": 641,
+                    "customElements": 11538,
+                    "domElements": 57049
                 }
             },
             "historyUsed": false,
@@ -1667,44 +1667,44 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 418,
-            "failingCountUpperBound": 423,
+            "passingCountLowerBound": 433,
+            "failingCountUpperBound": 438,
             "passing": {
-                "count": 418,
-                "samples": 8,
-                "median": 896.3000000007451,
-                "p95": 1031,
-                "min": 850.5999999996275,
-                "max": 1031,
+                "count": 433,
+                "samples": 9,
+                "median": 957.1999999992549,
+                "p95": 1082.3999999985099,
+                "min": 844,
+                "max": 1082.3999999985099,
                 "phases": {
-                    "constructMs": 3.699999999254942,
-                    "connectMs": 589.2000000001863,
-                    "settleMs": 36.10000000055879,
-                    "layoutAndFramesMs": 264.1000000005588
+                    "constructMs": 3.5,
+                    "connectMs": 638.1999999992549,
+                    "settleMs": 37.80000000074506,
+                    "layoutAndFramesMs": 265.3999999985099
                 },
                 "counts": {
-                    "fixtureRoots": 418,
-                    "customElements": 9614,
-                    "domElements": 70224
+                    "fixtureRoots": 433,
+                    "customElements": 9959,
+                    "domElements": 73610
                 }
             },
             "failing": {
-                "count": 423,
+                "count": 438,
                 "samples": 10,
-                "median": 1002.7999999988824,
-                "p95": 1099.300000000745,
-                "min": 938.8000000007451,
-                "max": 1099.300000000745,
+                "median": 1003.1499999985099,
+                "p95": 1076.2999999970198,
+                "min": 844.5,
+                "max": 1076.2999999970198,
                 "phases": {
-                    "constructMs": 3.7500000009313226,
-                    "connectMs": 673.7499999990687,
-                    "settleMs": 41.14999999944121,
-                    "layoutAndFramesMs": 280.04999999981374
+                    "constructMs": 3.299999998882413,
+                    "connectMs": 658.6999999992549,
+                    "settleMs": 37.90000000037253,
+                    "layoutAndFramesMs": 265.5499999988824
                 },
                 "counts": {
-                    "fixtureRoots": 423,
-                    "customElements": 9729,
-                    "domElements": 71064
+                    "fixtureRoots": 438,
+                    "customElements": 10074,
+                    "domElements": 74460
                 }
             },
             "historyUsed": false,
@@ -1716,47 +1716,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 10011,
-            "failingCountUpperBound": 10112,
+            "passingCountLowerBound": 9534,
+            "failingCountUpperBound": 9604,
             "passing": {
-                "count": 10011,
-                "samples": 10,
-                "median": 992.7000000011176,
-                "p95": 1063.9000000022352,
-                "min": 907.8999999985099,
-                "max": 1063.9000000022352,
+                "count": 9534,
+                "samples": 6,
+                "median": 954.2499999981374,
+                "p95": 991,
+                "min": 857.6000000014901,
+                "max": 991,
                 "phases": {
-                    "constructMs": 10.950000001117587,
-                    "connectMs": 227.49999999813735,
-                    "settleMs": 71.60000000149012,
-                    "layoutAndFramesMs": 681.1500000003725
+                    "constructMs": 10.100000001490116,
+                    "connectMs": 246.0499999988824,
+                    "settleMs": 71.75,
+                    "layoutAndFramesMs": 617.6499999985099
                 },
                 "counts": {
-                    "fixtureRoots": 10011,
-                    "customElements": 20022,
-                    "domElements": 90099
+                    "fixtureRoots": 9534,
+                    "customElements": 19068,
+                    "domElements": 85806
                 }
             },
             "failing": {
-                "count": 10112,
+                "count": 9604,
                 "samples": 10,
-                "median": 1000.3999999985099,
-                "p95": 1090.300000000745,
-                "min": 918.5,
-                "max": 1090.300000000745,
+                "median": 1007.8500000014901,
+                "p95": 1112.5999999977648,
+                "min": 897.8000000007451,
+                "max": 1112.5999999977648,
                 "phases": {
-                    "constructMs": 11.049999998882413,
-                    "connectMs": 229.09999999962747,
-                    "settleMs": 73.75,
-                    "layoutAndFramesMs": 684.8500000014901
+                    "constructMs": 10.499999998137355,
+                    "connectMs": 251.2999999988824,
+                    "settleMs": 68.75,
+                    "layoutAndFramesMs": 675.5000000018626
                 },
                 "counts": {
-                    "fixtureRoots": 10112,
-                    "customElements": 20224,
-                    "domElements": 91008
+                    "fixtureRoots": 9604,
+                    "customElements": 19208,
+                    "domElements": 86436
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/details/lattice.json"
         },
         {
@@ -2010,47 +2010,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 18844,
-            "failingCountUpperBound": 18963,
+            "passingCountLowerBound": 20262,
+            "failingCountUpperBound": 20321,
             "passing": {
-                "count": 18844,
-                "samples": 10,
-                "median": 962.9999999981374,
-                "p95": 1165,
-                "min": 918.8000000007451,
-                "max": 1165,
+                "count": 20262,
+                "samples": 8,
+                "median": 966.9000000003725,
+                "p95": 1139.5,
+                "min": 957.7000000029802,
+                "max": 1139.5,
                 "phases": {
-                    "constructMs": 22.549999998882413,
-                    "connectMs": 793.6999999992549,
-                    "settleMs": 100.05000000074506,
-                    "layoutAndFramesMs": 54.04999999888241
+                    "constructMs": 23.25,
+                    "connectMs": 809.9000000003725,
+                    "settleMs": 94.94999999925494,
+                    "layoutAndFramesMs": 46
                 },
                 "counts": {
-                    "fixtureRoots": 18844,
-                    "customElements": 75376,
-                    "domElements": 320348
+                    "fixtureRoots": 20262,
+                    "customElements": 81048,
+                    "domElements": 344454
                 }
             },
             "failing": {
-                "count": 18963,
+                "count": 20321,
                 "samples": 7,
-                "median": 1043.4000000022352,
-                "p95": 1185.8999999985099,
-                "min": 986.3999999985099,
-                "max": 1185.8999999985099,
+                "median": 1026.300000000745,
+                "p95": 1081,
+                "min": 966.8999999985099,
+                "max": 1081,
                 "phases": {
-                    "constructMs": 23.5,
-                    "connectMs": 833.3999999985099,
-                    "settleMs": 107.39999999850988,
-                    "layoutAndFramesMs": 57
+                    "constructMs": 23.199999999254942,
+                    "connectMs": 869.7999999970198,
+                    "settleMs": 85.60000000149012,
+                    "layoutAndFramesMs": 48.30000000074506
                 },
                 "counts": {
-                    "fixtureRoots": 18963,
-                    "customElements": 75852,
-                    "domElements": 322371
+                    "fixtureRoots": 20321,
+                    "customElements": 81284,
+                    "domElements": 345457
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/dialog/lattice.json"
         },
         {
@@ -2231,15 +2231,15 @@
             "passing": {
                 "count": 50000,
                 "samples": 6,
-                "median": 337.90000000037253,
-                "p95": 357.0999999977648,
-                "min": 313.9000000022352,
-                "max": 357.0999999977648,
+                "median": 345.94999999925494,
+                "p95": 365.9000000022352,
+                "min": 303.5,
+                "max": 365.9000000022352,
                 "phases": {
-                    "constructMs": 23.75,
-                    "connectMs": 159.5,
-                    "settleMs": 13.500000001862645,
-                    "layoutAndFramesMs": 129.94999999925494
+                    "constructMs": 23,
+                    "connectMs": 184.19999999925494,
+                    "settleMs": 10.950000001117587,
+                    "layoutAndFramesMs": 122.19999999925494
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -2248,7 +2248,7 @@
                 }
             },
             "failing": null,
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/divider/lattice.json"
         },
         {
@@ -2417,47 +2417,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 17049,
-            "failingCountUpperBound": 17165,
+            "passingCountLowerBound": 18453,
+            "failingCountUpperBound": 18560,
             "passing": {
-                "count": 17049,
+                "count": 18453,
                 "samples": 8,
-                "median": 970.5,
-                "p95": 1135.2000000029802,
-                "min": 940.2999999970198,
-                "max": 1135.2000000029802,
+                "median": 942.4000000003725,
+                "p95": 1091,
+                "min": 901.3000000007451,
+                "max": 1091,
                 "phases": {
-                    "constructMs": 31.149999998509884,
-                    "connectMs": 755.0499999988824,
-                    "settleMs": 89.75,
-                    "layoutAndFramesMs": 82.30000000074506
+                    "constructMs": 30.650000002235174,
+                    "connectMs": 761.9500000011176,
+                    "settleMs": 79.05000000074506,
+                    "layoutAndFramesMs": 63.5
                 },
                 "counts": {
-                    "fixtureRoots": 17049,
-                    "customElements": 68196,
-                    "domElements": 323931
+                    "fixtureRoots": 18453,
+                    "customElements": 73812,
+                    "domElements": 350607
                 }
             },
             "failing": {
-                "count": 17165,
-                "samples": 9,
-                "median": 1060.0999999977648,
-                "p95": 1150.5,
-                "min": 927.5999999977648,
-                "max": 1150.5,
+                "count": 18560,
+                "samples": 10,
+                "median": 1030.25,
+                "p95": 1122.300000000745,
+                "min": 927.1999999992549,
+                "max": 1122.300000000745,
                 "phases": {
-                    "constructMs": 31.100000001490116,
-                    "connectMs": 785.0999999977648,
-                    "settleMs": 99.30000000074506,
-                    "layoutAndFramesMs": 83.10000000149012
+                    "constructMs": 32.04999999888241,
+                    "connectMs": 829.8500000014901,
+                    "settleMs": 81.94999999925494,
+                    "layoutAndFramesMs": 64.09999999962747
                 },
                 "counts": {
-                    "fixtureRoots": 17165,
-                    "customElements": 68660,
-                    "domElements": 326135
+                    "fixtureRoots": 18560,
+                    "customElements": 74240,
+                    "domElements": 352640
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/drawer/lattice.json"
         },
         {
@@ -2613,47 +2613,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 6827,
-            "failingCountUpperBound": 6891,
+            "passingCountLowerBound": 10222,
+            "failingCountUpperBound": 10293,
             "passing": {
-                "count": 6827,
-                "samples": 9,
-                "median": 982.1000000014901,
-                "p95": 1022,
-                "min": 888.5,
-                "max": 1022,
+                "count": 10222,
+                "samples": 10,
+                "median": 983.75,
+                "p95": 1038.300000000745,
+                "min": 926.6000000014901,
+                "max": 1038.300000000745,
                 "phases": {
-                    "constructMs": 15.699999999254942,
-                    "connectMs": 617.1000000014901,
-                    "settleMs": 1,
-                    "layoutAndFramesMs": 345.6000000014901
+                    "constructMs": 23.649999998509884,
+                    "connectMs": 549.75,
+                    "settleMs": 1.5,
+                    "layoutAndFramesMs": 405.75
                 },
                 "counts": {
-                    "fixtureRoots": 6827,
-                    "customElements": 47789,
-                    "domElements": 102405
+                    "fixtureRoots": 10222,
+                    "customElements": 61332,
+                    "domElements": 132886
                 }
             },
             "failing": {
-                "count": 6891,
+                "count": 10293,
                 "samples": 10,
-                "median": 1003.5499999988824,
-                "p95": 1128.0999999977648,
-                "min": 914.4000000022352,
-                "max": 1128.0999999977648,
+                "median": 1033.0499999988824,
+                "p95": 1097.2999999970198,
+                "min": 934.5,
+                "max": 1097.2999999970198,
                 "phases": {
-                    "constructMs": 16.5,
-                    "connectMs": 650.4499999992549,
-                    "settleMs": 1.150000000372529,
-                    "layoutAndFramesMs": 331.30000000074506
+                    "constructMs": 23.90000000037253,
+                    "connectMs": 554.3499999996275,
+                    "settleMs": 1.5,
+                    "layoutAndFramesMs": 455.34999999962747
                 },
                 "counts": {
-                    "fixtureRoots": 6891,
-                    "customElements": 48237,
-                    "domElements": 103365
+                    "fixtureRoots": 10293,
+                    "customElements": 61758,
+                    "domElements": 133809
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/dropdown/lattice.json"
         },
         {
@@ -2819,47 +2819,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 42556,
-            "failingCountUpperBound": 42800,
+            "passingCountLowerBound": 47536,
+            "failingCountUpperBound": 47737,
             "passing": {
-                "count": 42556,
-                "samples": 9,
-                "median": 942.5,
-                "p95": 1103.7000000029802,
-                "min": 888.8000000007451,
-                "max": 1103.7000000029802,
+                "count": 47536,
+                "samples": 10,
+                "median": 974.6499999985099,
+                "p95": 1160.699999999255,
+                "min": 947.1999999992549,
+                "max": 1160.699999999255,
                 "phases": {
-                    "constructMs": 39.5,
-                    "connectMs": 186.60000000149012,
-                    "settleMs": 185.59999999776483,
-                    "layoutAndFramesMs": 510.5
+                    "constructMs": 50.34999999962747,
+                    "connectMs": 212.65000000037253,
+                    "settleMs": 187.65000000037253,
+                    "layoutAndFramesMs": 518.5
                 },
                 "counts": {
-                    "fixtureRoots": 42556,
-                    "customElements": 42556,
-                    "domElements": 127668
+                    "fixtureRoots": 47536,
+                    "customElements": 47536,
+                    "domElements": 142608
                 }
             },
             "failing": {
-                "count": 42800,
+                "count": 47737,
                 "samples": 10,
-                "median": 1013.3499999996275,
-                "p95": 1157.1000000014901,
-                "min": 887,
-                "max": 1157.1000000014901,
+                "median": 1006.25,
+                "p95": 1210.300000000745,
+                "min": 962.3000000007451,
+                "max": 1210.300000000745,
                 "phases": {
-                    "constructMs": 46.25,
-                    "connectMs": 191.50000000186265,
-                    "settleMs": 189.5499999988824,
-                    "layoutAndFramesMs": 594.9999999981374
+                    "constructMs": 51.899999998509884,
+                    "connectMs": 218.55000000074506,
+                    "settleMs": 192.34999999962747,
+                    "layoutAndFramesMs": 536.0999999996275
                 },
                 "counts": {
-                    "fixtureRoots": 42800,
-                    "customElements": 42800,
-                    "domElements": 128400
+                    "fixtureRoots": 47737,
+                    "customElements": 47737,
+                    "domElements": 143211
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/icon/lattice.json"
         },
         {
@@ -3113,47 +3113,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 13541,
-            "failingCountUpperBound": 13602,
+            "passingCountLowerBound": 12162,
+            "failingCountUpperBound": 12230,
             "passing": {
-                "count": 13541,
+                "count": 12162,
                 "samples": 10,
-                "median": 981.5,
-                "p95": 1093.8999999985099,
-                "min": 916.1000000014901,
-                "max": 1093.8999999985099,
+                "median": 983.7999999988824,
+                "p95": 1092.3999999985099,
+                "min": 909.0999999977648,
+                "max": 1092.3999999985099,
                 "phases": {
-                    "constructMs": 20.899999998509884,
-                    "connectMs": 297.4500000011176,
-                    "settleMs": 2,
-                    "layoutAndFramesMs": 656.5999999996275
+                    "constructMs": 18.049999998882413,
+                    "connectMs": 297.8499999977648,
+                    "settleMs": 1.7000000029802322,
+                    "layoutAndFramesMs": 661.6499999985099
                 },
                 "counts": {
-                    "fixtureRoots": 13541,
-                    "customElements": 13541,
-                    "domElements": 81246
+                    "fixtureRoots": 12162,
+                    "customElements": 12162,
+                    "domElements": 72972
                 }
             },
             "failing": {
-                "count": 13602,
+                "count": 12230,
                 "samples": 10,
-                "median": 1048.5499999988824,
-                "p95": 1100.199999999255,
-                "min": 924.6999999992549,
-                "max": 1100.199999999255,
+                "median": 1008.5000000018626,
+                "p95": 1089.300000000745,
+                "min": 909.6000000014901,
+                "max": 1089.300000000745,
                 "phases": {
-                    "constructMs": 21.199999999254942,
-                    "connectMs": 291.25,
-                    "settleMs": 2.050000000745058,
-                    "layoutAndFramesMs": 739.3499999996275
+                    "constructMs": 18.40000000037253,
+                    "connectMs": 303.75,
+                    "settleMs": 1.800000000745058,
+                    "layoutAndFramesMs": 681.25
                 },
                 "counts": {
-                    "fixtureRoots": 13602,
-                    "customElements": 13602,
-                    "domElements": 81612
+                    "fixtureRoots": 12230,
+                    "customElements": 12230,
+                    "domElements": 73380
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/input/lattice.json"
         },
         {
@@ -3407,47 +3407,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 22482,
-            "failingCountUpperBound": 22574,
+            "passingCountLowerBound": 23054,
+            "failingCountUpperBound": 23199,
             "passing": {
-                "count": 22482,
-                "samples": 10,
-                "median": 984.9500000011176,
-                "p95": 1081.300000000745,
-                "min": 877.1999999992549,
-                "max": 1081.300000000745,
+                "count": 23054,
+                "samples": 9,
+                "median": 929.6999999992549,
+                "p95": 1063.2999999970198,
+                "min": 853,
+                "max": 1063.2999999970198,
                 "phases": {
-                    "constructMs": 26.399999998509884,
-                    "connectMs": 254.60000000149012,
-                    "settleMs": 3.449999999254942,
-                    "layoutAndFramesMs": 698.6000000014901
+                    "constructMs": 26.400000002235174,
+                    "connectMs": 247.80000000074506,
+                    "settleMs": 3.399999998509884,
+                    "layoutAndFramesMs": 644.1000000014901
                 },
                 "counts": {
-                    "fixtureRoots": 22482,
-                    "customElements": 22482,
-                    "domElements": 89928
+                    "fixtureRoots": 23054,
+                    "customElements": 23054,
+                    "domElements": 92216
                 }
             },
             "failing": {
-                "count": 22574,
+                "count": 23199,
                 "samples": 10,
-                "median": 1021.2000000011176,
-                "p95": 1102.7000000029802,
-                "min": 914.8999999985099,
-                "max": 1102.7000000029802,
+                "median": 1022.9000000003725,
+                "p95": 1050.7000000029802,
+                "min": 859.2000000029802,
+                "max": 1050.7000000029802,
                 "phases": {
-                    "constructMs": 27.449999999254942,
-                    "connectMs": 260.75000000186265,
+                    "constructMs": 26.600000001490116,
+                    "connectMs": 251.34999999962747,
                     "settleMs": 3.399999998509884,
-                    "layoutAndFramesMs": 722.6499999985099
+                    "layoutAndFramesMs": 738.6499999985099
                 },
                 "counts": {
-                    "fixtureRoots": 22574,
-                    "customElements": 22574,
-                    "domElements": 90296
+                    "fixtureRoots": 23199,
+                    "customElements": 23199,
+                    "domElements": 92796
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/menu-item/lattice.json"
         },
         {
@@ -3652,47 +3652,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 10156,
-            "failingCountUpperBound": 10248,
+            "passingCountLowerBound": 10458,
+            "failingCountUpperBound": 10528,
             "passing": {
-                "count": 10156,
+                "count": 10458,
                 "samples": 10,
-                "median": 982.4499999992549,
-                "p95": 1085.8999999985099,
-                "min": 934.7999999970198,
-                "max": 1085.8999999985099,
+                "median": 982.0999999996275,
+                "p95": 1053.2000000029802,
+                "min": 934.6999999992549,
+                "max": 1053.2000000029802,
                 "phases": {
-                    "constructMs": 16.699999999254942,
-                    "connectMs": 356.90000000037253,
-                    "settleMs": 1.5,
-                    "layoutAndFramesMs": 606.6999999992549
+                    "constructMs": 16.950000001117587,
+                    "connectMs": 377.4500000011176,
+                    "settleMs": 1.6000000014901161,
+                    "layoutAndFramesMs": 586.3499999996275
                 },
                 "counts": {
-                    "fixtureRoots": 10156,
-                    "customElements": 40624,
-                    "domElements": 71092
+                    "fixtureRoots": 10458,
+                    "customElements": 41832,
+                    "domElements": 73206
                 }
             },
             "failing": {
-                "count": 10248,
+                "count": 10528,
                 "samples": 10,
-                "median": 1012.9000000003725,
-                "p95": 1112.9000000022352,
-                "min": 940,
-                "max": 1112.9000000022352,
+                "median": 1004.4000000003725,
+                "p95": 1058.699999999255,
+                "min": 941.7999999970198,
+                "max": 1058.699999999255,
                 "phases": {
-                    "constructMs": 16.549999998882413,
-                    "connectMs": 361.25,
-                    "settleMs": 1.599999999627471,
-                    "layoutAndFramesMs": 621.8500000014901
+                    "constructMs": 17.599999997764826,
+                    "connectMs": 386.7999999988824,
+                    "settleMs": 1.549999998882413,
+                    "layoutAndFramesMs": 598.3000000007451
                 },
                 "counts": {
-                    "fixtureRoots": 10248,
-                    "customElements": 40992,
-                    "domElements": 71736
+                    "fixtureRoots": 10528,
+                    "customElements": 42112,
+                    "domElements": 73696
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/menu/lattice.json"
         },
         {
@@ -3858,47 +3858,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 6232,
-            "failingCountUpperBound": 6283,
+            "passingCountLowerBound": 8273,
+            "failingCountUpperBound": 8318,
             "passing": {
-                "count": 6232,
-                "samples": 9,
-                "median": 991.5999999977648,
-                "p95": 1084.699999999255,
-                "min": 921.6000000014901,
-                "max": 1084.699999999255,
+                "count": 8273,
+                "samples": 10,
+                "median": 950.5999999996275,
+                "p95": 1069.199999999255,
+                "min": 821.3999999985099,
+                "max": 1069.199999999255,
                 "phases": {
-                    "constructMs": 10.900000002235174,
-                    "connectMs": 661.8999999985099,
-                    "settleMs": 1,
-                    "layoutAndFramesMs": 287.0999999977648
+                    "constructMs": 13.899999998509884,
+                    "connectMs": 523.6000000014901,
+                    "settleMs": 1.299999998882413,
+                    "layoutAndFramesMs": 404.3500000014901
                 },
                 "counts": {
-                    "fixtureRoots": 6232,
-                    "customElements": 31160,
-                    "domElements": 93480
+                    "fixtureRoots": 8273,
+                    "customElements": 33092,
+                    "domElements": 99276
                 }
             },
             "failing": {
-                "count": 6283,
-                "samples": 10,
-                "median": 1009.9499999992549,
-                "p95": 1104.4000000022352,
-                "min": 918,
-                "max": 1104.4000000022352,
+                "count": 8318,
+                "samples": 9,
+                "median": 1029.5999999977648,
+                "p95": 1091.5,
+                "min": 873.1999999992549,
+                "max": 1091.5,
                 "phases": {
-                    "constructMs": 10.749999998137355,
-                    "connectMs": 657.8499999996275,
-                    "settleMs": 0.900000000372529,
-                    "layoutAndFramesMs": 322.75
+                    "constructMs": 13.300000000745058,
+                    "connectMs": 506.1000000014901,
+                    "settleMs": 1.300000000745058,
+                    "layoutAndFramesMs": 380
                 },
                 "counts": {
-                    "fixtureRoots": 6283,
-                    "customElements": 31415,
-                    "domElements": 94245
+                    "fixtureRoots": 8318,
+                    "customElements": 33272,
+                    "domElements": 99816
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/multi-select/lattice.json"
         },
         {
@@ -4103,47 +4103,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 7298,
-            "failingCountUpperBound": 7336,
+            "passingCountLowerBound": 9884,
+            "failingCountUpperBound": 9980,
             "passing": {
-                "count": 7298,
+                "count": 9884,
                 "samples": 9,
-                "median": 963.1000000014901,
-                "p95": 1098.3999999985099,
-                "min": 932.7000000029802,
-                "max": 1098.3999999985099,
+                "median": 955.3000000007451,
+                "p95": 1034.0999999977648,
+                "min": 920.1000000014901,
+                "max": 1034.0999999977648,
                 "phases": {
-                    "constructMs": 263,
-                    "connectMs": 399.80000000074506,
-                    "settleMs": 1.199999999254942,
-                    "layoutAndFramesMs": 296.8999999985099
+                    "constructMs": 156.19999999925494,
+                    "connectMs": 438.19999999925494,
+                    "settleMs": 1.5,
+                    "layoutAndFramesMs": 341.80000000074506
                 },
                 "counts": {
-                    "fixtureRoots": 7298,
-                    "customElements": 51086,
-                    "domElements": 109470
+                    "fixtureRoots": 9884,
+                    "customElements": 59304,
+                    "domElements": 128492
                 }
             },
             "failing": {
-                "count": 7336,
-                "samples": 8,
-                "median": 1024.2499999981374,
-                "p95": 1136.800000000745,
-                "min": 939.3999999985099,
-                "max": 1136.800000000745,
+                "count": 9980,
+                "samples": 10,
+                "median": 1013.5,
+                "p95": 1049.6000000014901,
+                "min": 907.3000000007451,
+                "max": 1049.6000000014901,
                 "phases": {
-                    "constructMs": 270.75,
-                    "connectMs": 415.94999999925494,
-                    "settleMs": 1.1000000014901161,
-                    "layoutAndFramesMs": 342.05000000074506
+                    "constructMs": 158.25,
+                    "connectMs": 443.49999999813735,
+                    "settleMs": 1.550000000745058,
+                    "layoutAndFramesMs": 420.99999999813735
                 },
                 "counts": {
-                    "fixtureRoots": 7336,
-                    "customElements": 51352,
-                    "domElements": 110040
+                    "fixtureRoots": 9980,
+                    "customElements": 59880,
+                    "domElements": 129740
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/nested-menu-provisioned/lattice.json"
         },
         {
@@ -4152,47 +4152,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 3069,
-            "failingCountUpperBound": 3098,
+            "passingCountLowerBound": 4343,
+            "failingCountUpperBound": 4372,
             "passing": {
-                "count": 3069,
-                "samples": 9,
-                "median": 978.8999999985099,
-                "p95": 1037.7000000029802,
-                "min": 893.5999999977648,
-                "max": 1037.7000000029802,
+                "count": 4343,
+                "samples": 10,
+                "median": 998.0499999988824,
+                "p95": 1066.199999999255,
+                "min": 930.3999999985099,
+                "max": 1066.199999999255,
                 "phases": {
-                    "constructMs": 23.199999999254942,
+                    "constructMs": 31.300000000745058,
                     "connectMs": 790.1999999992549,
-                    "settleMs": 0.3999999985098839,
-                    "layoutAndFramesMs": 156.70000000298023
+                    "settleMs": 0.7000000011175871,
+                    "layoutAndFramesMs": 162.34999999776483
                 },
                 "counts": {
-                    "fixtureRoots": 3069,
-                    "customElements": 58311,
-                    "domElements": 119691
+                    "fixtureRoots": 4343,
+                    "customElements": 78174,
+                    "domElements": 160691
                 }
             },
             "failing": {
-                "count": 3098,
-                "samples": 6,
-                "median": 1040.2500000018626,
-                "p95": 1100,
-                "min": 1006.6999999992549,
-                "max": 1100,
+                "count": 4372,
+                "samples": 10,
+                "median": 1021.0500000007451,
+                "p95": 1127,
+                "min": 967.8000000007451,
+                "max": 1127,
                 "phases": {
-                    "constructMs": 25.100000001490116,
-                    "connectMs": 856.25,
-                    "settleMs": 0.4500000011175871,
-                    "layoutAndFramesMs": 142.65000000037253
+                    "constructMs": 32.500000001862645,
+                    "connectMs": 793,
+                    "settleMs": 0.75,
+                    "layoutAndFramesMs": 170.15000000037253
                 },
                 "counts": {
-                    "fixtureRoots": 3098,
-                    "customElements": 58862,
-                    "domElements": 120822
+                    "fixtureRoots": 4372,
+                    "customElements": 78696,
+                    "domElements": 161764
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/nested-menu/lattice.json"
         },
         {
@@ -4250,47 +4250,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 24640,
-            "failingCountUpperBound": 24744,
+            "passingCountLowerBound": 25987,
+            "failingCountUpperBound": 26153,
             "passing": {
-                "count": 24640,
-                "samples": 9,
-                "median": 949.1000000014901,
-                "p95": 1062.300000000745,
-                "min": 876,
-                "max": 1062.300000000745,
+                "count": 25987,
+                "samples": 10,
+                "median": 995.4000000003725,
+                "p95": 1089.699999999255,
+                "min": 899.8000000007451,
+                "max": 1089.699999999255,
                 "phases": {
-                    "constructMs": 27.5,
-                    "connectMs": 208.10000000149012,
-                    "settleMs": 20.300000000745058,
-                    "layoutAndFramesMs": 690.5
+                    "constructMs": 28.65000000037253,
+                    "connectMs": 213.60000000149012,
+                    "settleMs": 9.5,
+                    "layoutAndFramesMs": 744.9499999992549
                 },
                 "counts": {
-                    "fixtureRoots": 24640,
-                    "customElements": 24640,
-                    "domElements": 98560
+                    "fixtureRoots": 25987,
+                    "customElements": 25987,
+                    "domElements": 103948
                 }
             },
             "failing": {
-                "count": 24744,
+                "count": 26153,
                 "samples": 10,
-                "median": 1013,
-                "p95": 1063,
-                "min": 905.5,
-                "max": 1063,
+                "median": 1011.0999999996275,
+                "p95": 1121.5,
+                "min": 915.3000000007451,
+                "max": 1121.5,
                 "phases": {
-                    "constructMs": 27.75,
-                    "connectMs": 208.00000000186265,
-                    "settleMs": 3.599999999627471,
-                    "layoutAndFramesMs": 773.0999999996275
+                    "constructMs": 29.950000001117587,
+                    "connectMs": 219.89999999850988,
+                    "settleMs": 9.849999999627471,
+                    "layoutAndFramesMs": 755.2000000011176
                 },
                 "counts": {
-                    "fixtureRoots": 24744,
-                    "customElements": 24744,
-                    "domElements": 98976
+                    "fixtureRoots": 26153,
+                    "customElements": 26153,
+                    "domElements": 104612
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/option/lattice.json"
         },
         {
@@ -4544,47 +4544,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 23998,
-            "failingCountUpperBound": 24131,
+            "passingCountLowerBound": 25516,
+            "failingCountUpperBound": 25651,
             "passing": {
-                "count": 23998,
-                "samples": 10,
-                "median": 995.4000000003725,
-                "p95": 1169.7999999970198,
-                "min": 962.6999999992549,
-                "max": 1169.7999999970198,
+                "count": 25516,
+                "samples": 7,
+                "median": 936.6000000014901,
+                "p95": 1002.1999999992549,
+                "min": 935.1000000014901,
+                "max": 1002.1999999992549,
                 "phases": {
-                    "constructMs": 30.90000000037253,
-                    "connectMs": 489.9500000011176,
-                    "settleMs": 3.700000001117587,
-                    "layoutAndFramesMs": 464.69999999925494
+                    "constructMs": 31,
+                    "connectMs": 414.4000000022352,
+                    "settleMs": 16.300000000745058,
+                    "layoutAndFramesMs": 476.3999999985099
                 },
                 "counts": {
-                    "fixtureRoots": 23998,
-                    "customElements": 47996,
-                    "domElements": 191984
+                    "fixtureRoots": 25516,
+                    "customElements": 51032,
+                    "domElements": 204128
                 }
             },
             "failing": {
-                "count": 24131,
-                "samples": 8,
-                "median": 1032.800000000745,
-                "p95": 1078.199999999255,
-                "min": 957.3999999985099,
-                "max": 1078.199999999255,
+                "count": 25651,
+                "samples": 10,
+                "median": 1002.5500000007451,
+                "p95": 1046.6000000014901,
+                "min": 940.6000000014901,
+                "max": 1046.6000000014901,
                 "phases": {
-                    "constructMs": 30.5,
-                    "connectMs": 500.2999999988824,
-                    "settleMs": 3.900000000372529,
-                    "layoutAndFramesMs": 467.40000000037253
+                    "constructMs": 31.200000001117587,
+                    "connectMs": 426.9499999973923,
+                    "settleMs": 3.750000001862645,
+                    "layoutAndFramesMs": 541.4999999981374
                 },
                 "counts": {
-                    "fixtureRoots": 24131,
-                    "customElements": 48262,
-                    "domElements": 193048
+                    "fixtureRoots": 25651,
+                    "customElements": 51302,
+                    "domElements": 205208
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/popup/lattice.json"
         },
         {
@@ -4754,16 +4754,16 @@
             "failingCountUpperBound": null,
             "passing": {
                 "count": 50000,
-                "samples": 9,
-                "median": 941.5,
-                "p95": 1099.7000000029802,
-                "min": 910.1999999992549,
-                "max": 1099.7000000029802,
+                "samples": 10,
+                "median": 983.0500000007451,
+                "p95": 1152.5,
+                "min": 874.9000000022352,
+                "max": 1152.5,
                 "phases": {
-                    "constructMs": 24.399999998509884,
-                    "connectMs": 342.3999999985099,
-                    "settleMs": 16.5,
-                    "layoutAndFramesMs": 559.5
+                    "constructMs": 26.400000002235174,
+                    "connectMs": 343.7000000011176,
+                    "settleMs": 7.899999998509884,
+                    "layoutAndFramesMs": 596.3999999985099
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -4772,7 +4772,7 @@
                 }
             },
             "failing": null,
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/progress-bar/lattice.json"
         },
         {
@@ -4977,47 +4977,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 25683,
-            "failingCountUpperBound": 25940,
+            "passingCountLowerBound": 25652,
+            "failingCountUpperBound": 25713,
             "passing": {
-                "count": 25683,
-                "samples": 9,
-                "median": 989.6999999992549,
-                "p95": 1077.699999999255,
-                "min": 901.3999999985099,
-                "max": 1077.699999999255,
+                "count": 25652,
+                "samples": 10,
+                "median": 953.6500000003725,
+                "p95": 1067.800000000745,
+                "min": 906.6999999992549,
+                "max": 1067.800000000745,
                 "phases": {
-                    "constructMs": 14.100000001490116,
-                    "connectMs": 201.39999999850988,
-                    "settleMs": 14.199999999254942,
-                    "layoutAndFramesMs": 756.3000000007451
+                    "constructMs": 13.5,
+                    "connectMs": 217.69999999925494,
+                    "settleMs": 15.050000000745058,
+                    "layoutAndFramesMs": 706.6500000022352
                 },
                 "counts": {
-                    "fixtureRoots": 25683,
-                    "customElements": 25683,
-                    "domElements": 77049
+                    "fixtureRoots": 25652,
+                    "customElements": 25652,
+                    "domElements": 102608
                 }
             },
             "failing": {
-                "count": 25940,
+                "count": 25713,
                 "samples": 10,
-                "median": 1021.9500000011176,
-                "p95": 1054.3999999985099,
-                "min": 902.1999999992549,
-                "max": 1054.3999999985099,
+                "median": 1036.9000000003725,
+                "p95": 1076.6000000014901,
+                "min": 918.6000000014901,
+                "max": 1076.6000000014901,
                 "phases": {
-                    "constructMs": 13.599999999627471,
-                    "connectMs": 202.44999999925494,
-                    "settleMs": 3.849999999627471,
-                    "layoutAndFramesMs": 801.8500000014901
+                    "constructMs": 14.149999998509884,
+                    "connectMs": 222.94999999925494,
+                    "settleMs": 4.499999998137355,
+                    "layoutAndFramesMs": 796.0499999988824
                 },
                 "counts": {
-                    "fixtureRoots": 25940,
-                    "customElements": 25940,
-                    "domElements": 77820
+                    "fixtureRoots": 25713,
+                    "customElements": 25713,
+                    "domElements": 102852
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/radio-button/lattice.json"
         },
         {
@@ -5124,47 +5124,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 7619,
-            "failingCountUpperBound": 7674,
+            "passingCountLowerBound": 7455,
+            "failingCountUpperBound": 7530,
             "passing": {
-                "count": 7619,
-                "samples": 9,
-                "median": 967,
-                "p95": 1119.800000000745,
-                "min": 895.2000000029802,
-                "max": 1119.800000000745,
+                "count": 7455,
+                "samples": 8,
+                "median": 937.4500000011176,
+                "p95": 1054.1000000014901,
+                "min": 839.1000000014901,
+                "max": 1054.1000000014901,
                 "phases": {
-                    "constructMs": 11.800000000745058,
-                    "connectMs": 384.19999999925494,
-                    "settleMs": 1.0999999977648258,
-                    "layoutAndFramesMs": 536.8999999985099
+                    "constructMs": 11.950000001117587,
+                    "connectMs": 348.2000000011176,
+                    "settleMs": 1.199999999254942,
+                    "layoutAndFramesMs": 550.5000000018626
                 },
                 "counts": {
-                    "fixtureRoots": 7619,
-                    "customElements": 30476,
-                    "domElements": 91428
+                    "fixtureRoots": 7455,
+                    "customElements": 29820,
+                    "domElements": 111825
                 }
             },
             "failing": {
-                "count": 7674,
+                "count": 7530,
                 "samples": 10,
-                "median": 1014.8499999977648,
-                "p95": 1152.199999999255,
-                "min": 900.5,
-                "max": 1152.199999999255,
+                "median": 1026.1499999985099,
+                "p95": 1108.5,
+                "min": 850.3000000007451,
+                "max": 1108.5,
                 "phases": {
-                    "constructMs": 11.950000001117587,
-                    "connectMs": 392.75000000186265,
-                    "settleMs": 1.150000000372529,
-                    "layoutAndFramesMs": 597.6499999985099
+                    "constructMs": 11.800000000745058,
+                    "connectMs": 347.5499999988824,
+                    "settleMs": 15.149999998509884,
+                    "layoutAndFramesMs": 651.1499999985099
                 },
                 "counts": {
-                    "fixtureRoots": 7674,
-                    "customElements": 30696,
-                    "domElements": 92088
+                    "fixtureRoots": 7530,
+                    "customElements": 30120,
+                    "domElements": 112950
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/radio-group/lattice.json"
         },
         {
@@ -5369,47 +5369,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 37082,
-            "failingCountUpperBound": 37280,
+            "passingCountLowerBound": 34916,
+            "failingCountUpperBound": 35018,
             "passing": {
-                "count": 37082,
+                "count": 34916,
                 "samples": 10,
-                "median": 938.0000000018626,
-                "p95": 1101.800000000745,
-                "min": 914.2000000029802,
-                "max": 1101.800000000745,
+                "median": 989.3499999996275,
+                "p95": 1113.8999999985099,
+                "min": 873.8999999985099,
+                "max": 1113.8999999985099,
                 "phases": {
-                    "constructMs": 19.65000000037253,
-                    "connectMs": 286.15000000037253,
-                    "settleMs": 5.799999998882413,
-                    "layoutAndFramesMs": 626.4500000011176
+                    "constructMs": 18.34999999962747,
+                    "connectMs": 290.90000000037253,
+                    "settleMs": 5.249999998137355,
+                    "layoutAndFramesMs": 674.3499999996275
                 },
                 "counts": {
-                    "fixtureRoots": 37082,
-                    "customElements": 37082,
-                    "domElements": 111246
+                    "fixtureRoots": 34916,
+                    "customElements": 34916,
+                    "domElements": 139664
                 }
             },
             "failing": {
-                "count": 37280,
+                "count": 35018,
                 "samples": 10,
-                "median": 1050.800000000745,
-                "p95": 1113,
-                "min": 893.1000000014901,
-                "max": 1113,
+                "median": 1019.8499999996275,
+                "p95": 1120.0999999977648,
+                "min": 851.6999999992549,
+                "max": 1120.0999999977648,
                 "phases": {
-                    "constructMs": 19.250000001862645,
-                    "connectMs": 284.00000000186265,
-                    "settleMs": 5.549999998882413,
-                    "layoutAndFramesMs": 742.4499999992549
+                    "constructMs": 17.899999998509884,
+                    "connectMs": 288.75,
+                    "settleMs": 5.099999999627471,
+                    "layoutAndFramesMs": 703.4000000003725
                 },
                 "counts": {
-                    "fixtureRoots": 37280,
-                    "customElements": 37280,
-                    "domElements": 111840
+                    "fixtureRoots": 35018,
+                    "customElements": 35018,
+                    "domElements": 140072
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/radio/lattice.json"
         },
         {
@@ -5663,47 +5663,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 13861,
-            "failingCountUpperBound": 13997,
+            "passingCountLowerBound": 15050,
+            "failingCountUpperBound": 15201,
             "passing": {
-                "count": 13861,
-                "samples": 8,
-                "median": 930.3999999985099,
-                "p95": 1120.5,
-                "min": 891.3000000007451,
-                "max": 1120.5,
+                "count": 15050,
+                "samples": 9,
+                "median": 975.1000000014901,
+                "p95": 1250.5,
+                "min": 961.1999999992549,
+                "max": 1250.5,
                 "phases": {
-                    "constructMs": 12.349999997764826,
-                    "connectMs": 409.2000000011176,
-                    "settleMs": 2,
-                    "layoutAndFramesMs": 506.59999999962747
+                    "constructMs": 13.5,
+                    "connectMs": 448.29999999701977,
+                    "settleMs": 2.300000000745058,
+                    "layoutAndFramesMs": 515.1999999992549
                 },
                 "counts": {
-                    "fixtureRoots": 13861,
-                    "customElements": 13861,
-                    "domElements": 69305
+                    "fixtureRoots": 15050,
+                    "customElements": 15050,
+                    "domElements": 75250
                 }
             },
             "failing": {
-                "count": 13997,
-                "samples": 10,
-                "median": 1035.5999999977648,
-                "p95": 1189.1000000014901,
-                "min": 884.1000000014901,
-                "max": 1189.1000000014901,
+                "count": 15201,
+                "samples": 9,
+                "median": 1014.6999999992549,
+                "p95": 1270.699999999255,
+                "min": 971.5999999977648,
+                "max": 1270.699999999255,
                 "phases": {
-                    "constructMs": 12.550000000745058,
-                    "connectMs": 410.69999999925494,
-                    "settleMs": 2.049999998882413,
-                    "layoutAndFramesMs": 548.5999999996275
+                    "constructMs": 13.599999997764826,
+                    "connectMs": 452.6000000014901,
+                    "settleMs": 2.300000000745058,
+                    "layoutAndFramesMs": 544.5
                 },
                 "counts": {
-                    "fixtureRoots": 13997,
-                    "customElements": 13997,
-                    "domElements": 69985
+                    "fixtureRoots": 15201,
+                    "customElements": 15201,
+                    "domElements": 76005
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/range/lattice.json"
         },
         {
@@ -5957,44 +5957,44 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 26240,
-            "failingCountUpperBound": 26301,
+            "passingCountLowerBound": 27932,
+            "failingCountUpperBound": 28135,
             "passing": {
-                "count": 26240,
-                "samples": 7,
-                "median": 994.5,
-                "p95": 1007.7999999998137,
-                "min": 940.3999999994412,
-                "max": 1007.7999999998137,
+                "count": 27932,
+                "samples": 10,
+                "median": 973.6000000014901,
+                "p95": 1058.3999999985099,
+                "min": 918.5,
+                "max": 1058.3999999985099,
                 "phases": {
-                    "constructMs": 35.299999999813735,
-                    "connectMs": 571.7999999998137,
-                    "settleMs": 4,
-                    "layoutAndFramesMs": 364.90000000037253
+                    "constructMs": 32.75,
+                    "connectMs": 561.1999999992549,
+                    "settleMs": 4.5,
+                    "layoutAndFramesMs": 360.90000000037253
                 },
                 "counts": {
-                    "fixtureRoots": 26240,
-                    "customElements": 78720,
-                    "domElements": 78720
+                    "fixtureRoots": 27932,
+                    "customElements": 83796,
+                    "domElements": 83796
                 }
             },
             "failing": {
-                "count": 26301,
+                "count": 28135,
                 "samples": 10,
-                "median": 1045.700000000652,
-                "p95": 1085.3999999994412,
-                "min": 930.2999999998137,
-                "max": 1085.3999999994412,
+                "median": 1001.0500000007451,
+                "p95": 1059.699999999255,
+                "min": 924.6999999992549,
+                "max": 1059.699999999255,
                 "phases": {
-                    "constructMs": 35.4499999997206,
-                    "connectMs": 595.6499999999069,
-                    "settleMs": 4.1000000005587935,
-                    "layoutAndFramesMs": 373.79999999981374
+                    "constructMs": 34.649999998509884,
+                    "connectMs": 582.8000000007451,
+                    "settleMs": 7.150000000372529,
+                    "layoutAndFramesMs": 392.4500000011176
                 },
                 "counts": {
-                    "fixtureRoots": 26301,
-                    "customElements": 78903,
-                    "domElements": 78903
+                    "fixtureRoots": 28135,
+                    "customElements": 84405,
+                    "domElements": 84405
                 }
             },
             "historyUsed": false,
@@ -6006,47 +6006,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 6581,
-            "failingCountUpperBound": 6612,
+            "passingCountLowerBound": 9115,
+            "failingCountUpperBound": 9183,
             "passing": {
-                "count": 6581,
+                "count": 9115,
                 "samples": 10,
-                "median": 984.1500000003725,
-                "p95": 1089.6000000014901,
-                "min": 922.3000000007451,
-                "max": 1089.6000000014901,
+                "median": 988.6499999985099,
+                "p95": 1097.800000000745,
+                "min": 916.1999999992549,
+                "max": 1097.800000000745,
                 "phases": {
-                    "constructMs": 10.800000000745058,
-                    "connectMs": 674.3000000007451,
-                    "settleMs": 1,
-                    "layoutAndFramesMs": 300.59999999962747
+                    "constructMs": 15.100000001490116,
+                    "connectMs": 553.9499999992549,
+                    "settleMs": 1.450000001117587,
+                    "layoutAndFramesMs": 413.5499999988824
                 },
                 "counts": {
-                    "fixtureRoots": 6581,
-                    "customElements": 32905,
-                    "domElements": 98715
+                    "fixtureRoots": 9115,
+                    "customElements": 36460,
+                    "domElements": 109380
                 }
             },
             "failing": {
-                "count": 6612,
-                "samples": 8,
-                "median": 1018.2999999988824,
-                "p95": 1083.9000000022352,
-                "min": 927.7999999970198,
-                "max": 1083.9000000022352,
+                "count": 9183,
+                "samples": 10,
+                "median": 1020.6000000014901,
+                "p95": 1092.6000000014901,
+                "min": 935.6000000014901,
+                "max": 1092.6000000014901,
                 "phases": {
-                    "constructMs": 11,
-                    "connectMs": 688.5500000007451,
-                    "settleMs": 1,
-                    "layoutAndFramesMs": 304.0499999988824
+                    "constructMs": 14.450000001117587,
+                    "connectMs": 533.6999999992549,
+                    "settleMs": 1.3999999985098839,
+                    "layoutAndFramesMs": 457.0499999988824
                 },
                 "counts": {
-                    "fixtureRoots": 6612,
-                    "customElements": 33060,
-                    "domElements": 99180
+                    "fixtureRoots": 9183,
+                    "customElements": 36732,
+                    "domElements": 110196
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/select/lattice.json"
         },
         {
@@ -6300,44 +6300,44 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 14324,
-            "failingCountUpperBound": 14440,
+            "passingCountLowerBound": 16212,
+            "failingCountUpperBound": 16286,
             "passing": {
-                "count": 14324,
+                "count": 16212,
                 "samples": 10,
-                "median": 983.0499999998137,
-                "p95": 1244.2999999998137,
-                "min": 853.9000000003725,
-                "max": 1244.2999999998137,
+                "median": 991.9000000003725,
+                "p95": 1641.199999999255,
+                "min": 931.5999999977648,
+                "max": 1641.199999999255,
                 "phases": {
-                    "constructMs": 14.350000000093132,
-                    "connectMs": 422.20000000018626,
-                    "settleMs": 12.949999999720603,
-                    "layoutAndFramesMs": 519.6000000000931
+                    "constructMs": 16.050000000745058,
+                    "connectMs": 495.25,
+                    "settleMs": 2.350000001490116,
+                    "layoutAndFramesMs": 457.75
                 },
                 "counts": {
-                    "fixtureRoots": 14324,
-                    "customElements": 14324,
-                    "domElements": 28648
+                    "fixtureRoots": 16212,
+                    "customElements": 16212,
+                    "domElements": 32424
                 }
             },
             "failing": {
-                "count": 14440,
-                "samples": 10,
-                "median": 1013.5,
-                "p95": 1191.7000000001863,
-                "min": 877.2999999998137,
-                "max": 1191.7000000001863,
+                "count": 16286,
+                "samples": 9,
+                "median": 1049.0999999977648,
+                "p95": 1342.800000000745,
+                "min": 937.1999999992549,
+                "max": 1342.800000000745,
                 "phases": {
-                    "constructMs": 14.049999999813735,
-                    "connectMs": 405.14999999990687,
-                    "settleMs": 12.199999999720603,
-                    "layoutAndFramesMs": 579.7000000001863
+                    "constructMs": 15,
+                    "connectMs": 520.8000000007451,
+                    "settleMs": 2.2999999970197678,
+                    "layoutAndFramesMs": 467.6000000014901
                 },
                 "counts": {
-                    "fixtureRoots": 14440,
-                    "customElements": 14440,
-                    "domElements": 28880
+                    "fixtureRoots": 16286,
+                    "customElements": 16286,
+                    "domElements": 32572
                 }
             },
             "historyUsed": false,
@@ -6354,15 +6354,15 @@
             "passing": {
                 "count": 50000,
                 "samples": 6,
-                "median": 395.94999999925494,
-                "p95": 457.5,
-                "min": 386.79999999701977,
-                "max": 457.5,
+                "median": 319.09999999962747,
+                "p95": 347.19999999925494,
+                "min": 300.69999999925494,
+                "max": 347.19999999925494,
                 "phases": {
-                    "constructMs": 32.900000002235174,
-                    "connectMs": 197.29999999701977,
-                    "settleMs": 15.849999994039536,
-                    "layoutAndFramesMs": 155.89999999850988
+                    "constructMs": 27.34999999962747,
+                    "connectMs": 165.2999999988824,
+                    "settleMs": 12.400000000372529,
+                    "layoutAndFramesMs": 117.34999999962747
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -6380,44 +6380,44 @@
             "implementation": "shoelace",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 36584,
-            "failingCountUpperBound": 36722,
+            "passingCountLowerBound": 39811,
+            "failingCountUpperBound": 40033,
             "passing": {
-                "count": 36584,
+                "count": 39811,
                 "samples": 9,
-                "median": 888.7999999970198,
-                "p95": 1073.9000000059605,
-                "min": 842.0999999940395,
-                "max": 1073.9000000059605,
+                "median": 985.1000000014901,
+                "p95": 1723.199999999255,
+                "min": 881.3999999985099,
+                "max": 1723.199999999255,
                 "phases": {
-                    "constructMs": 17.299999997019768,
-                    "connectMs": 166.5,
-                    "settleMs": 207.70000000298023,
-                    "layoutAndFramesMs": 478.3999999985099
+                    "constructMs": 19,
+                    "connectMs": 185.10000000149012,
+                    "settleMs": 228.10000000149012,
+                    "layoutAndFramesMs": 526.3000000007451
                 },
                 "counts": {
-                    "fixtureRoots": 36584,
-                    "customElements": 36584,
-                    "domElements": 36584
+                    "fixtureRoots": 39811,
+                    "customElements": 39811,
+                    "domElements": 39811
                 }
             },
             "failing": {
-                "count": 36722,
-                "samples": 10,
-                "median": 1006.9499999992549,
-                "p95": 1343.8000000044703,
-                "min": 901.6999999955297,
-                "max": 1343.8000000044703,
+                "count": 40033,
+                "samples": 9,
+                "median": 1042,
+                "p95": 1110.7999999970198,
+                "min": 979.5,
+                "max": 1110.7999999970198,
                 "phases": {
-                    "constructMs": 18.75,
-                    "connectMs": 188.59999999776483,
-                    "settleMs": 230.04999999701977,
-                    "layoutAndFramesMs": 536.5999999977648
+                    "constructMs": 21.399999998509884,
+                    "connectMs": 206.60000000149012,
+                    "settleMs": 239.59999999776483,
+                    "layoutAndFramesMs": 555
                 },
                 "counts": {
-                    "fixtureRoots": 36722,
-                    "customElements": 36722,
-                    "domElements": 36722
+                    "fixtureRoots": 40033,
+                    "customElements": 40033,
+                    "domElements": 40033
                 }
             },
             "historyUsed": false,
@@ -6429,44 +6429,44 @@
             "implementation": "web-awesome",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 35369,
-            "failingCountUpperBound": 35532,
+            "passingCountLowerBound": 42127,
+            "failingCountUpperBound": 42309,
             "passing": {
-                "count": 35369,
+                "count": 42127,
                 "samples": 10,
-                "median": 997.1500000022352,
-                "p95": 1127,
-                "min": 892.7999999970198,
-                "max": 1127,
+                "median": 976.9000000003725,
+                "p95": 1248.1000000014901,
+                "min": 931,
+                "max": 1248.1000000014901,
                 "phases": {
-                    "constructMs": 18.199999999254942,
-                    "connectMs": 281.69999999552965,
-                    "settleMs": 239.30000000074506,
-                    "layoutAndFramesMs": 430.5999999977648
+                    "constructMs": 20.050000000745058,
+                    "connectMs": 296.5499999988824,
+                    "settleMs": 236.94999999925494,
+                    "layoutAndFramesMs": 429.44999999925494
                 },
                 "counts": {
-                    "fixtureRoots": 35369,
-                    "customElements": 35369,
-                    "domElements": 35369
+                    "fixtureRoots": 42127,
+                    "customElements": 42127,
+                    "domElements": 42127
                 }
             },
             "failing": {
-                "count": 35532,
-                "samples": 6,
-                "median": 1126.1000000014901,
-                "p95": 1428.2999999970198,
-                "min": 1027.1000000014901,
-                "max": 1428.2999999970198,
+                "count": 42309,
+                "samples": 10,
+                "median": 1040.6500000003725,
+                "p95": 1127.5,
+                "min": 951.6999999992549,
+                "max": 1127.5,
                 "phases": {
-                    "constructMs": 21.049999997019768,
-                    "connectMs": 327.3499999977648,
-                    "settleMs": 282.55000000074506,
-                    "layoutAndFramesMs": 473.44999999925494
+                    "constructMs": 20.34999999962747,
+                    "connectMs": 287.84999999962747,
+                    "settleMs": 232.7999999988824,
+                    "layoutAndFramesMs": 435.7999999988824
                 },
                 "counts": {
-                    "fixtureRoots": 35532,
-                    "customElements": 35532,
-                    "domElements": 35532
+                    "fixtureRoots": 42309,
+                    "customElements": 42309,
+                    "domElements": 42309
                 }
             },
             "historyUsed": false,
@@ -6478,47 +6478,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 14951,
-            "failingCountUpperBound": 15060,
+            "passingCountLowerBound": 16967,
+            "failingCountUpperBound": 17106,
             "passing": {
-                "count": 14951,
-                "samples": 8,
-                "median": 894.9000000003725,
-                "p95": 1124,
-                "min": 793.1999999992549,
-                "max": 1124,
+                "count": 16967,
+                "samples": 10,
+                "median": 959.5,
+                "p95": 1139.699999999255,
+                "min": 916.8999999985099,
+                "max": 1139.699999999255,
                 "phases": {
-                    "constructMs": 17.15000000037253,
-                    "connectMs": 226,
-                    "settleMs": 2.299999998882413,
-                    "layoutAndFramesMs": 649.7499999981374
+                    "constructMs": 19.84999999962747,
+                    "connectMs": 236.9500000011176,
+                    "settleMs": 2.699999999254942,
+                    "layoutAndFramesMs": 705
                 },
                 "counts": {
-                    "fixtureRoots": 14951,
-                    "customElements": 14951,
-                    "domElements": 59804
+                    "fixtureRoots": 16967,
+                    "customElements": 16967,
+                    "domElements": 67868
                 }
             },
             "failing": {
-                "count": 15060,
-                "samples": 8,
-                "median": 1060.25,
-                "p95": 1156.2999999970198,
-                "min": 904.5,
-                "max": 1156.2999999970198,
+                "count": 17106,
+                "samples": 9,
+                "median": 1032.5,
+                "p95": 1176.9000000022352,
+                "min": 930.5,
+                "max": 1176.9000000022352,
                 "phases": {
-                    "constructMs": 21.549999998882413,
-                    "connectMs": 248.15000000037253,
-                    "settleMs": 3.75,
-                    "layoutAndFramesMs": 776.6000000014901
+                    "constructMs": 21.100000001490116,
+                    "connectMs": 253.39999999850988,
+                    "settleMs": 2.800000000745058,
+                    "layoutAndFramesMs": 746.1000000014901
                 },
                 "counts": {
-                    "fixtureRoots": 15060,
-                    "customElements": 15060,
-                    "domElements": 60240
+                    "fixtureRoots": 17106,
+                    "customElements": 17106,
+                    "domElements": 68424
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/split-panel/lattice.json"
         },
         {
@@ -6625,47 +6625,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 14129,
-            "failingCountUpperBound": 14195,
+            "passingCountLowerBound": 15710,
+            "failingCountUpperBound": 15840,
             "passing": {
-                "count": 14129,
-                "samples": 7,
-                "median": 902.6999999992549,
-                "p95": 1068.8999999985099,
-                "min": 826.6999999992549,
-                "max": 1068.8999999985099,
+                "count": 15710,
+                "samples": 10,
+                "median": 955.0999999977648,
+                "p95": 1054,
+                "min": 921.1000000014901,
+                "max": 1054,
                 "phases": {
-                    "constructMs": 11.100000001490116,
-                    "connectMs": 197.40000000223517,
-                    "settleMs": 2.199999999254942,
-                    "layoutAndFramesMs": 678.5999999977648
+                    "constructMs": 12.650000000372529,
+                    "connectMs": 216.84999999962747,
+                    "settleMs": 2.349999999627471,
+                    "layoutAndFramesMs": 722.2999999988824
                 },
                 "counts": {
-                    "fixtureRoots": 14129,
-                    "customElements": 14129,
-                    "domElements": 70645
+                    "fixtureRoots": 15710,
+                    "customElements": 15710,
+                    "domElements": 78550
                 }
             },
             "failing": {
-                "count": 14195,
+                "count": 15840,
                 "samples": 10,
-                "median": 1001.3000000007451,
-                "p95": 1082.5999999977648,
-                "min": 886.8000000007451,
-                "max": 1082.5999999977648,
+                "median": 1014.9499999992549,
+                "p95": 1069.0999999977648,
+                "min": 943.5,
+                "max": 1069.0999999977648,
                 "phases": {
-                    "constructMs": 11.100000001490116,
-                    "connectMs": 204.49999999813735,
-                    "settleMs": 9.150000000372529,
-                    "layoutAndFramesMs": 769
+                    "constructMs": 12.350000001490116,
+                    "connectMs": 218.89999999850988,
+                    "settleMs": 2.300000000745058,
+                    "layoutAndFramesMs": 781.1500000003725
                 },
                 "counts": {
-                    "fixtureRoots": 14195,
-                    "customElements": 14195,
-                    "domElements": 70975
+                    "fixtureRoots": 15840,
+                    "customElements": 15840,
+                    "domElements": 79200
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/switch/lattice.json"
         },
         {
@@ -6924,15 +6924,15 @@
             "passing": {
                 "count": 50000,
                 "samples": 6,
-                "median": 277.15000000037253,
-                "p95": 294,
-                "min": 255.80000000074506,
-                "max": 294,
+                "median": 246.24999999813735,
+                "p95": 300.0999999977648,
+                "min": 232.89999999850988,
+                "max": 300.0999999977648,
                 "phases": {
-                    "constructMs": 31.40000000037253,
-                    "connectMs": 194.40000000037253,
-                    "settleMs": 13.199999999254942,
-                    "layoutAndFramesMs": 34.40000000037253
+                    "constructMs": 29.499999998137355,
+                    "connectMs": 178.00000000186265,
+                    "settleMs": 12.549999998882413,
+                    "layoutAndFramesMs": 31.199999999254942
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -6941,7 +6941,7 @@
                 }
             },
             "failing": null,
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/tab-panel/lattice.json"
         },
         {
@@ -7084,15 +7084,15 @@
             "passing": {
                 "count": 50000,
                 "samples": 6,
-                "median": 824.4000000003725,
-                "p95": 871.1000000014901,
-                "min": 660,
-                "max": 871.1000000014901,
+                "median": 741.3499999996275,
+                "p95": 878.1000000014901,
+                "min": 640.5,
+                "max": 878.1000000014901,
                 "phases": {
-                    "constructMs": 27.450000001117587,
-                    "connectMs": 247.05000000074506,
-                    "settleMs": 16.84999999962747,
-                    "layoutAndFramesMs": 514.2000000011176
+                    "constructMs": 28.5,
+                    "connectMs": 233.14999999850988,
+                    "settleMs": 7.950000001117587,
+                    "layoutAndFramesMs": 463.09999999962747
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -7101,7 +7101,7 @@
                 }
             },
             "failing": null,
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/tab/lattice.json"
         },
         {
@@ -7306,47 +7306,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 8445,
-            "failingCountUpperBound": 8493,
+            "passingCountLowerBound": 8797,
+            "failingCountUpperBound": 8825,
             "passing": {
-                "count": 8445,
-                "samples": 9,
-                "median": 972.8000000007451,
-                "p95": 1056.699999999255,
-                "min": 922.9000000022352,
-                "max": 1056.699999999255,
+                "count": 8797,
+                "samples": 10,
+                "median": 996.4499999992549,
+                "p95": 1052.199999999255,
+                "min": 930,
+                "max": 1052.199999999255,
                 "phases": {
-                    "constructMs": 21.400000002235174,
-                    "connectMs": 562.3000000007451,
-                    "settleMs": 1.300000000745058,
-                    "layoutAndFramesMs": 382.30000000074506
+                    "constructMs": 22.600000001490116,
+                    "connectMs": 544.6500000003725,
+                    "settleMs": 1.550000000745058,
+                    "layoutAndFramesMs": 411.5
                 },
                 "counts": {
-                    "fixtureRoots": 8445,
-                    "customElements": 50670,
-                    "domElements": 59115
+                    "fixtureRoots": 8797,
+                    "customElements": 52782,
+                    "domElements": 61579
                 }
             },
             "failing": {
-                "count": 8493,
+                "count": 8825,
                 "samples": 10,
-                "median": 1000.75,
-                "p95": 1054.800000000745,
-                "min": 933.5,
-                "max": 1054.800000000745,
+                "median": 1003.6999999992549,
+                "p95": 1067.3999999985099,
+                "min": 933.4000000022352,
+                "max": 1067.3999999985099,
                 "phases": {
-                    "constructMs": 21.549999998882413,
-                    "connectMs": 553.7000000011176,
+                    "constructMs": 23.099999997764826,
+                    "connectMs": 549.5500000007451,
                     "settleMs": 1.300000000745058,
-                    "layoutAndFramesMs": 415.6000000014901
+                    "layoutAndFramesMs": 415.0499999988824
                 },
                 "counts": {
-                    "fixtureRoots": 8493,
-                    "customElements": 50958,
-                    "domElements": 59451
+                    "fixtureRoots": 8825,
+                    "customElements": 52950,
+                    "domElements": 61775
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/tabs/lattice.json"
         },
         {
@@ -7600,47 +7600,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 15018,
-            "failingCountUpperBound": 15110,
+            "passingCountLowerBound": 16280,
+            "failingCountUpperBound": 16347,
             "passing": {
-                "count": 15018,
-                "samples": 9,
-                "median": 971.8000000007451,
-                "p95": 1158,
-                "min": 939.3999999985099,
-                "max": 1158,
+                "count": 16280,
+                "samples": 10,
+                "median": 983.8000000026077,
+                "p95": 1028.300000000745,
+                "min": 953.8000000007451,
+                "max": 1028.300000000745,
                 "phases": {
-                    "constructMs": 7.899999998509884,
-                    "connectMs": 315.6000000014901,
-                    "settleMs": 67.5,
-                    "layoutAndFramesMs": 589.6999999992549
+                    "constructMs": 8.099999997764826,
+                    "connectMs": 335.05000000074506,
+                    "settleMs": 59.09999999962747,
+                    "layoutAndFramesMs": 566.3000000007451
                 },
                 "counts": {
-                    "fixtureRoots": 15018,
-                    "customElements": 45054,
-                    "domElements": 120144
+                    "fixtureRoots": 16280,
+                    "customElements": 48840,
+                    "domElements": 130240
                 }
             },
             "failing": {
-                "count": 15110,
-                "samples": 10,
-                "median": 1016.4000000003725,
-                "p95": 1086.5,
-                "min": 947.1000000014901,
-                "max": 1086.5,
+                "count": 16347,
+                "samples": 7,
+                "median": 1025.800000000745,
+                "p95": 1070.300000000745,
+                "min": 962.3999999985099,
+                "max": 1070.300000000745,
                 "phases": {
-                    "constructMs": 7.799999998882413,
-                    "connectMs": 322.90000000037253,
-                    "settleMs": 65.20000000111759,
-                    "layoutAndFramesMs": 613.3999999985099
+                    "constructMs": 8.099999997764826,
+                    "connectMs": 337.9000000022352,
+                    "settleMs": 66.09999999776483,
+                    "layoutAndFramesMs": 615.0999999977648
                 },
                 "counts": {
-                    "fixtureRoots": 15110,
-                    "customElements": 45330,
-                    "domElements": 120880
+                    "fixtureRoots": 16347,
+                    "customElements": 49041,
+                    "domElements": 130776
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/tag/lattice.json"
         },
         {
@@ -7845,47 +7845,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 25648,
-            "failingCountUpperBound": 25741,
+            "passingCountLowerBound": 26314,
+            "failingCountUpperBound": 26406,
             "passing": {
-                "count": 25648,
-                "samples": 8,
-                "median": 974.6499999985099,
-                "p95": 1174,
-                "min": 922,
-                "max": 1174,
+                "count": 26314,
+                "samples": 10,
+                "median": 976.8500000014901,
+                "p95": 1069.699999999255,
+                "min": 925,
+                "max": 1069.699999999255,
                 "phases": {
-                    "constructMs": 13.349999997764826,
-                    "connectMs": 395.5,
-                    "settleMs": 13.650000000372529,
-                    "layoutAndFramesMs": 563.1999999992549
+                    "constructMs": 13.599999999627471,
+                    "connectMs": 367.5,
+                    "settleMs": 9.5,
+                    "layoutAndFramesMs": 586.1999999992549
                 },
                 "counts": {
-                    "fixtureRoots": 25648,
-                    "customElements": 25648,
-                    "domElements": 76944
+                    "fixtureRoots": 26314,
+                    "customElements": 26314,
+                    "domElements": 78942
                 }
             },
             "failing": {
-                "count": 25741,
+                "count": 26406,
                 "samples": 10,
-                "median": 1038.6499999985099,
-                "p95": 1117.1000000014901,
-                "min": 946.8999999985099,
-                "max": 1117.1000000014901,
+                "median": 1005.2000000011176,
+                "p95": 1077.6000000014901,
+                "min": 929.7000000029802,
+                "max": 1077.6000000014901,
                 "phases": {
-                    "constructMs": 13.200000001117587,
-                    "connectMs": 393.34999999962747,
-                    "settleMs": 8.900000000372529,
-                    "layoutAndFramesMs": 621.8499999996275
+                    "constructMs": 13.699999999254942,
+                    "connectMs": 370.40000000037253,
+                    "settleMs": 9.199999999254942,
+                    "layoutAndFramesMs": 605.7000000011176
                 },
                 "counts": {
-                    "fixtureRoots": 25741,
-                    "customElements": 25741,
-                    "domElements": 77223
+                    "fixtureRoots": 26406,
+                    "customElements": 26406,
+                    "domElements": 79218
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/textarea/lattice.json"
         },
         {
@@ -8139,47 +8139,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 21327,
-            "failingCountUpperBound": 21414,
+            "passingCountLowerBound": 20899,
+            "failingCountUpperBound": 20951,
             "passing": {
-                "count": 21327,
-                "samples": 9,
-                "median": 967.7999999970198,
-                "p95": 1148.199999999255,
-                "min": 893.5999999977648,
-                "max": 1148.199999999255,
+                "count": 20899,
+                "samples": 8,
+                "median": 938.0500000007451,
+                "p95": 1017.7999999970198,
+                "min": 854.5999999977648,
+                "max": 1017.7999999970198,
                 "phases": {
-                    "constructMs": 18.199999999254942,
-                    "connectMs": 490.9000000022352,
-                    "settleMs": 3.2000000029802322,
-                    "layoutAndFramesMs": 444.29999999701977
+                    "constructMs": 18.59999999962747,
+                    "connectMs": 441.90000000037253,
+                    "settleMs": 9,
+                    "layoutAndFramesMs": 470
                 },
                 "counts": {
-                    "fixtureRoots": 21327,
-                    "customElements": 42654,
-                    "domElements": 106635
+                    "fixtureRoots": 20899,
+                    "customElements": 41798,
+                    "domElements": 104495
                 }
             },
             "failing": {
-                "count": 21414,
+                "count": 20951,
                 "samples": 10,
-                "median": 1023.1500000003725,
-                "p95": 1157.9000000022352,
-                "min": 901.8000000007451,
-                "max": 1157.9000000022352,
+                "median": 1008.3000000007451,
+                "p95": 1061.5,
+                "min": 848.5,
+                "max": 1061.5,
                 "phases": {
-                    "constructMs": 18.199999999254942,
-                    "connectMs": 498.5,
-                    "settleMs": 3.199999999254942,
-                    "layoutAndFramesMs": 459.6499999985099
+                    "constructMs": 17.899999998509884,
+                    "connectMs": 447.25,
+                    "settleMs": 9.099999999627471,
+                    "layoutAndFramesMs": 466.80000000074506
                 },
                 "counts": {
-                    "fixtureRoots": 21414,
-                    "customElements": 42828,
-                    "domElements": 107070
+                    "fixtureRoots": 20951,
+                    "customElements": 41902,
+                    "domElements": 104755
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/tooltip/lattice.json"
         },
         {
@@ -8384,47 +8384,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 9632,
-            "failingCountUpperBound": 9727,
+            "passingCountLowerBound": 9378,
+            "failingCountUpperBound": 9455,
             "passing": {
-                "count": 9632,
+                "count": 9378,
                 "samples": 10,
-                "median": 989.8000000007451,
-                "p95": 1100,
-                "min": 947.4000000022352,
-                "max": 1100,
+                "median": 984.5,
+                "p95": 1063.699999999255,
+                "min": 934.8000000007451,
+                "max": 1063.699999999255,
                 "phases": {
-                    "constructMs": 11.099999999627471,
-                    "connectMs": 285.19999999925494,
-                    "settleMs": 56.25,
-                    "layoutAndFramesMs": 628.6999999973923
+                    "constructMs": 10.849999999627471,
+                    "connectMs": 300.1499999985099,
+                    "settleMs": 51.650000002235174,
+                    "layoutAndFramesMs": 618.3499999996275
                 },
                 "counts": {
-                    "fixtureRoots": 9632,
-                    "customElements": 38528,
-                    "domElements": 115584
+                    "fixtureRoots": 9378,
+                    "customElements": 37512,
+                    "domElements": 112536
                 }
             },
             "failing": {
-                "count": 9727,
-                "samples": 10,
-                "median": 1053.1500000003725,
-                "p95": 1117.9000000022352,
-                "min": 966.1999999992549,
-                "max": 1117.9000000022352,
+                "count": 9455,
+                "samples": 9,
+                "median": 1029.699999999255,
+                "p95": 1091.5,
+                "min": 938,
+                "max": 1091.5,
                 "phases": {
-                    "constructMs": 11.149999998509884,
-                    "connectMs": 289.1000000014901,
-                    "settleMs": 62.899999998509884,
-                    "layoutAndFramesMs": 700.5999999996275
+                    "constructMs": 10.800000000745058,
+                    "connectMs": 302.80000000074506,
+                    "settleMs": 51.599999997764826,
+                    "layoutAndFramesMs": 653.1000000014901
                 },
                 "counts": {
-                    "fixtureRoots": 9727,
-                    "customElements": 38908,
-                    "domElements": 116724
+                    "fixtureRoots": 9455,
+                    "customElements": 37820,
+                    "domElements": 113460
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/tree-item/lattice.json"
         },
         {
@@ -8580,47 +8580,47 @@
             "implementation": "lattice",
             "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 6773,
-            "failingCountUpperBound": 6841,
+            "passingCountLowerBound": 6710,
+            "failingCountUpperBound": 6753,
             "passing": {
-                "count": 6773,
+                "count": 6710,
                 "samples": 10,
-                "median": 989.4499999992549,
-                "p95": 1156.1000000014901,
-                "min": 949.8999999985099,
-                "max": 1156.1000000014901,
+                "median": 988.7999999988824,
+                "p95": 1089.2000000029802,
+                "min": 935.5,
+                "max": 1089.2000000029802,
                 "phases": {
-                    "constructMs": 12.600000001490116,
-                    "connectMs": 308.5499999988824,
-                    "settleMs": 40.899999998509884,
-                    "layoutAndFramesMs": 621.3499999996275
+                    "constructMs": 12.200000001117587,
+                    "connectMs": 313.34999999962747,
+                    "settleMs": 44.65000000037253,
+                    "layoutAndFramesMs": 623.8499999996275
                 },
                 "counts": {
-                    "fixtureRoots": 6773,
-                    "customElements": 40638,
-                    "domElements": 108368
+                    "fixtureRoots": 6710,
+                    "customElements": 40260,
+                    "domElements": 107360
                 }
             },
             "failing": {
-                "count": 6841,
+                "count": 6753,
                 "samples": 10,
-                "median": 1052.3499999996275,
-                "p95": 1154.6000000014901,
-                "min": 944.6000000014901,
-                "max": 1154.6000000014901,
+                "median": 1011.6999999992549,
+                "p95": 1092.6000000014901,
+                "min": 940,
+                "max": 1092.6000000014901,
                 "phases": {
-                    "constructMs": 12.349999999627471,
-                    "connectMs": 297,
-                    "settleMs": 52.000000001862645,
-                    "layoutAndFramesMs": 690.8999999985099
+                    "constructMs": 12.150000002235174,
+                    "connectMs": 318.34999999962747,
+                    "settleMs": 43.90000000037253,
+                    "layoutAndFramesMs": 635.5500000007451
                 },
                 "counts": {
-                    "fixtureRoots": 6841,
-                    "customElements": 41046,
-                    "domElements": 109456
+                    "fixtureRoots": 6753,
+                    "customElements": 40518,
+                    "domElements": 108048
                 }
             },
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/tree/lattice.json"
         },
         {
@@ -8781,15 +8781,15 @@
             "passing": {
                 "count": 50000,
                 "samples": 6,
-                "median": 315.09999999962747,
-                "p95": 349.3999999994412,
-                "min": 282.70000000018626,
-                "max": 349.3999999994412,
+                "median": 300.1000000014901,
+                "p95": 317.5999999977648,
+                "min": 257.19999999925494,
+                "max": 317.5999999977648,
                 "phases": {
-                    "constructMs": 64.60000000009313,
-                    "connectMs": 195.3000000002794,
-                    "settleMs": 13.400000000372529,
-                    "layoutAndFramesMs": 37.84999999962747
+                    "constructMs": 60.90000000037253,
+                    "connectMs": 193.84999999962747,
+                    "settleMs": 7.900000000372529,
+                    "layoutAndFramesMs": 34.84999999962747
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -8812,15 +8812,15 @@
             "passing": {
                 "count": 50000,
                 "samples": 6,
-                "median": 762.3499999996275,
-                "p95": 805.0999999977648,
-                "min": 636.3000000007451,
-                "max": 805.0999999977648,
+                "median": 786.4500000029802,
+                "p95": 889.8999999985099,
+                "min": 669.0999999977648,
+                "max": 889.8999999985099,
                 "phases": {
-                    "constructMs": 26.300000000745058,
-                    "connectMs": 143.59999999962747,
-                    "settleMs": 12.599999999627471,
-                    "layoutAndFramesMs": 579.3499999996275
+                    "constructMs": 28.34999999962747,
+                    "connectMs": 148.4500000011176,
+                    "settleMs": 13.849999999627471,
+                    "layoutAndFramesMs": 592.6000000014901
                 },
                 "counts": {
                     "fixtureRoots": 50000,
@@ -8829,7 +8829,7 @@
                 }
             },
             "failing": null,
-            "historyUsed": true,
+            "historyUsed": false,
             "resultFile": "benchmark-results/capacity/visually-hidden/lattice.json"
         },
         {
