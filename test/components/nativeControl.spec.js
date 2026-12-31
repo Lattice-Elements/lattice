@@ -14,16 +14,20 @@ describe('native controls of control-backed fields', () => {
         return container.firstElementChild;
     }
 
-    const fields = {
+    const validatingFields = {
         'ltc-input': ['<ltc-input required></ltc-input>', 'input'],
         'ltc-textarea': ['<ltc-textarea required></ltc-textarea>', 'textarea'],
         'ltc-checkbox': ['<ltc-checkbox required>Agree</ltc-checkbox>', 'input'],
         'ltc-radio': ['<ltc-radio value="a" required>A</ltc-radio>', 'input'],
         'ltc-range': ['<ltc-range></ltc-range>', 'input'],
+    };
+
+    const fields = {
+        ...validatingFields,
         'ltc-button': ['<ltc-button type="submit">Save</ltc-button>', 'button'],
     };
 
-    for (const [tag, [markup, controlTag]] of Object.entries(fields)) {
+    for (const [tag, [markup, controlTag]] of Object.entries(validatingFields)) {
         it(`exposes constraint validation and form on ${tag} and its control`, () => {
             const el = mount(markup);
             const { control } = el;

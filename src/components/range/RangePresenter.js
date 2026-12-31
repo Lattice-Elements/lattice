@@ -3,6 +3,7 @@ import { transferValue } from '../../core/controlState.js';
 import { uniqueId } from '../../core/shared.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
 import FormControl from '../../mixins/FormControl.js';
+import FormValidity from '../../mixins/FormValidity.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
     ControlDisabled, Label, LabelPosition, Name, RangeDefaultValue, RangeMax, RangeMin,
@@ -16,6 +17,7 @@ export default class RangePresenter extends ComponentPresenter.with(
     ControlDisabled,
     FieldLabel,
     FormControl,
+    FormValidity,
     HelpText,
     Label,
     LabelPosition,

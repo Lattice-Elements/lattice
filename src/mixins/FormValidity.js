@@ -1,38 +1,30 @@
 const FormValidity = {
     id: 'FormValidity',
-    getters: ['form', 'validity', 'validationMessage', 'willValidate'],
+    getters: ['validity', 'validationMessage', 'willValidate'],
     methods: ['checkValidity', 'reportValidity', 'setCustomValidity'],
 
-    get validityTarget() {
-        return this.control;
-    },
-
-    get form() {
-        return this.validityTarget.form;
-    },
-
     get validity() {
-        return this.validityTarget.validity;
+        return this.formAssociate.validity;
     },
 
     get validationMessage() {
-        return this.validityTarget.validationMessage;
+        return this.formAssociate.validationMessage;
     },
 
     get willValidate() {
-        return this.validityTarget.willValidate;
+        return this.formAssociate.willValidate;
     },
 
     checkValidity() {
-        return this.validityTarget.checkValidity();
+        return this.formAssociate.checkValidity();
     },
 
     reportValidity() {
-        return this.validityTarget.reportValidity();
+        return this.formAssociate.reportValidity();
     },
 
     setCustomValidity(message) {
-        this.validityTarget.setCustomValidity(message);
+        this.formAssociate.setCustomValidity(message);
     },
 };
 

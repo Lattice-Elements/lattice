@@ -1,6 +1,7 @@
 import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
+import FormAssociate from '../../mixins/FormAssociate.js';
 import FormValidity from '../../mixins/FormValidity.js';
 import HelpText from '../../mixins/HelpText.js';
 import IconSlots from '../../mixins/IconSlots.js';
@@ -23,6 +24,7 @@ const TAG_REMOVE_SELECTOR = '.ltc-tag > [data-slot="remove"]';
 export default class SelectPresenter extends PanelPresenter.with(
     Clearable,
     FieldLabel,
+    FormAssociate,
     FormValidity,
     HelpText,
     IconSlots,
@@ -95,7 +97,7 @@ export default class SelectPresenter extends PanelPresenter.with(
         return this.disabled || Boolean(this.state.formDisabled);
     }
 
-    get validityTarget() {
+    get formAssociate() {
         return this.state.form;
     }
 

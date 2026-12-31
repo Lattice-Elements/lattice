@@ -62,20 +62,9 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * button renders or adopts, read-only.
  * @prop {HTMLFormElement|null} form - The form the button belongs to. Set it, or the
  * `form` attribute, to a form's id to join a form elsewhere in the document.
- * @prop {ValidityState} validity - The button's validity states, read-only.
- * @prop {string} validationMessage - The message shown when the button is invalid,
- * read-only.
- * @prop {boolean} willValidate - Whether the button takes part in form validation,
- * read-only.
  * @method click(): void - Simulates a click on the button.
  * @method focus(options?: FocusOptions): void - Sets focus on the button.
  * @method blur(): void - Removes focus from the button.
- * @method checkValidity(): boolean - Returns whether the button satisfies its
- * constraints.
- * @method reportValidity(): boolean - Checks validity and shows the browser's message if
- * invalid.
- * @method setCustomValidity(message: string): void - Sets a custom validation message;
- * empty clears it.
  */
 class LatticeButton extends LatticeComponent.present(ButtonPresenter) {
     static defaultTagName = 'ltc-button';

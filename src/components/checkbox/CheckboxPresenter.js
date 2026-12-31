@@ -3,6 +3,7 @@ import { transferChecked } from '../../core/controlState.js';
 import { writeAttribute } from '../../core/shared.js';
 import ControlValue from '../../mixins/ControlValue.js';
 import FormControl from '../../mixins/FormControl.js';
+import FormValidity from '../../mixins/FormValidity.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
     Checked,
@@ -21,6 +22,7 @@ export default class CheckboxPresenter extends ComponentPresenter.with(
     ControlDisabled,
     DefaultChecked,
     FormControl,
+    FormValidity,
     HelpText,
     Indeterminate,
     Name,

@@ -4,6 +4,7 @@ import { uniqueId } from '../../core/shared.js';
 import Clearable from '../../mixins/Clearable.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
 import FormControl from '../../mixins/FormControl.js';
+import FormValidity from '../../mixins/FormValidity.js';
 import HelpText from '../../mixins/HelpText.js';
 import IconSlots from '../../mixins/IconSlots.js';
 import Localized from '../../mixins/Localized.js';
@@ -26,6 +27,7 @@ export default class InputPresenter extends ComponentPresenter.with(
     DefaultValue,
     FieldLabel,
     FormControl,
+    FormValidity,
     HelpText,
     IconSlots,
     InputVariant,

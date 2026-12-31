@@ -3,6 +3,7 @@ import { transferValue } from '../../core/controlState.js';
 import { uniqueId } from '../../core/shared.js';
 import FieldLabel from '../../mixins/FieldLabel.js';
 import FormControl from '../../mixins/FormControl.js';
+import FormValidity from '../../mixins/FormValidity.js';
 import HelpText from '../../mixins/HelpText.js';
 import {
     Autocomplete, Autofocus, ControlDisabled, DefaultValue, InputVariant, Label,
@@ -19,6 +20,7 @@ export default class TextareaPresenter extends ComponentPresenter.with(
     DefaultValue,
     FieldLabel,
     FormControl,
+    FormValidity,
     HelpText,
     InputVariant,
     Label,

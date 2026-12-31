@@ -54,6 +54,14 @@ describe('ltc-button', () => {
         expect(controlOf(button).getAttribute('aria-haspopup')).toBe('true');
         expect(controlOf(button).getAttribute('aria-expanded')).toBe('false');
     });
+    it('leaves validity to its native control', () => {
+        const button = mount('<ltc-button type="submit">Save</ltc-button>');
+
+        expect('validity' in button).toBeFalse();
+        expect('checkValidity' in button).toBeFalse();
+        expect(controlOf(button).validity.valid).toBeTrue();
+    });
+
     it('submits its name and value with the form', () => {
         const form = document.createElement('form');
         form.innerHTML = '<ltc-button type="submit" name="action" value="save">Save</ltc-button>';
@@ -158,7 +166,7 @@ describe('ltc-button', () => {
             expect(document.activeElement).toBe(link);
         });
 
-        it('reports itself valid and outside any form', () => {
+        it('stays outside any form', () => {
             const form = document.createElement('form');
             form.innerHTML = '<ltc-button href="/sets" type="submit">Sets</ltc-button>';
             document.body.append(form);
@@ -166,9 +174,6 @@ describe('ltc-button', () => {
             const button = form.querySelector('ltc-button');
 
             expect(button.form).toBeNull();
-            expect(button.willValidate).toBeFalse();
-            expect(button.checkValidity()).toBeTrue();
-            expect(button.validity.valid).toBeTrue();
         });
 
         it('chooses its control once, from href when it builds', () => {

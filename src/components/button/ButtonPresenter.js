@@ -68,7 +68,7 @@ export default class ButtonPresenter extends ComponentPresenter.with(
         return this.loading || this.disabled;
     }
 
-    get validityTarget() {
+    get formAssociate() {
         return this.state.button;
     }
 

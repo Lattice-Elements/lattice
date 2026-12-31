@@ -2,6 +2,7 @@ import ComponentPresenter from '../../core/ComponentPresenter.js';
 import { transferChecked } from '../../core/controlState.js';
 import { writeAttribute } from '../../core/shared.js';
 import FormControl from '../../mixins/FormControl.js';
+import FormValidity from '../../mixins/FormValidity.js';
 import {
     Checked,
     Disabled,
@@ -19,6 +20,7 @@ export default class RadioPresenter extends ComponentPresenter.with(
     Checked,
     Disabled,
     FormControl,
+    FormValidity,
     Name,
     Pill,
     Required,
