@@ -26,20 +26,18 @@ function lineOf(text, index) {
     return text.slice(0, index).split('\n').length;
 }
 
-function claimEdits(text, claim, facts) {
-    const edits = [];
-    for (const match of text.matchAll(claim.pattern)) {
-        claim.facts.forEach((fact, group) => {
-            const [start, end] = match.indices[group + 1];
-            const found = match[group + 1];
-            edits.push({ start, end, fact, found, expected: String(facts[fact]) });
-        });
-    }
-    return edits;
+function matchEdits(match, claim, facts) {
+    return claim.expected(match, facts).map(({ key, value }, group) => {
+        const [start, end] = match.indices[group + 1];
+        return { start, end, key, found: match[group + 1], expected: String(value) };
+    });
 }
 
-function countEdits(text, facts) {
-    return COUNT_CLAIMS.flatMap(claim => claimEdits(text, claim, facts));
+function claimMatches(text, claim, facts) {
+    const matches = [];
+    for (const match of text.matchAll(claim.pattern))
+        matches.push({ claim, match, edits: matchEdits(match, claim, facts) });
+    return matches;
 }
 
 function isClaimed(index, edits) {
@@ -66,7 +64,7 @@ function applyEdits(text, edits) {
 
 function describeStale(file, text, edit) {
     return `${file}:${lineOf(text, edit.start)}: says ${edit.found}, `
-        + `but ${edit.fact} is ${edit.expected}`;
+        + `but ${edit.key} is ${edit.expected}`;
 }
 
 function describeUnclaimed(file, text, match) {
@@ -77,16 +75,41 @@ function describeUnclaimed(file, text, match) {
 
 async function inspectFile(file, facts) {
     const text = await readFile(file, 'utf8');
-    const edits = countEdits(text, facts);
+    const matches = COUNT_CLAIMS.flatMap(claim => claimMatches(text, claim, facts));
+    const edits = matches.flatMap(entry => entry.edits);
     const stale = edits.filter(edit => edit.found !== edit.expected);
     return {
         file,
         text,
+        matches,
         stale,
         staleMessages: stale.map(edit => describeStale(file, text, edit)),
         unclaimedMessages: unclaimedCounts(text, edits)
             .map(match => describeUnclaimed(file, text, match))
     };
+}
+
+function foundKeys(reports, claim) {
+    const keys = new Set();
+    for (const entry of reports.flatMap(report => report.matches)) {
+        if (entry.claim !== claim) continue;
+        keys.add(claim.keyOf(entry.match));
+    }
+    return keys;
+}
+
+function coverageMessages(reports, claim, facts) {
+    const found = foundKeys(reports, claim);
+    const required = new Set(claim.requiredKeys(facts));
+    const missing = [...required].filter(key => !found.has(key));
+    const extra = [...found].filter(key => !required.has(key));
+    return [...missing.map(claim.describeMissing), ...extra.map(claim.describeExtra)];
+}
+
+function coverageProblems(reports, facts) {
+    return COUNT_CLAIMS
+        .filter(claim => claim.requiredKeys)
+        .flatMap(claim => coverageMessages(reports, claim, facts));
 }
 
 export async function checkCounts({ write = false } = {}) {
@@ -100,6 +123,9 @@ export async function checkCounts({ write = false } = {}) {
     return {
         facts,
         stale: reports.flatMap(report => report.staleMessages),
-        unclaimed: reports.flatMap(report => report.unclaimedMessages)
+        unclaimed: [
+            ...reports.flatMap(report => report.unclaimedMessages),
+            ...coverageProblems(reports, facts)
+        ]
     };
 }

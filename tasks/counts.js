@@ -17,10 +17,10 @@ async function main() {
     const { facts, stale, unclaimed } = await checkCounts({ write });
     printFacts(facts);
     const staleHeading = write
-        ? 'Updated stale counts:'
-        : 'Stale counts (run npm run fix:counts):';
+        ? 'Updated stale numbers:'
+        : 'Stale numbers (run npm run fix:counts):';
     printList(staleHeading, stale);
-    printList('Unrecognized counts:', unclaimed);
+    printList('Needs a manual edit:', unclaimed);
     const failed = unclaimed.length > 0 || (!write && stale.length > 0);
     if (failed) process.exitCode = 1;
 }

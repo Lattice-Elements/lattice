@@ -6,6 +6,7 @@ export async function checkWrittenCounts() {
     assert.deepEqual(
         [...stale, ...unclaimed],
         [],
-        'Written component counts disagree with the sources; run npm run fix:counts'
+        'Written counts and benchmark numbers disagree with the sources; '
+            + 'run npm run fix:counts'
     );
 }
