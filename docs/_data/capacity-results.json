@@ -1,13 +1,13 @@
 {
     "metadata": {
         "schemaVersion": 2,
-        "startedAt": "2026-12-31T03:13:45.048Z",
-        "completedAt": "2026-12-31T03:14:39.520Z",
+        "startedAt": "2026-12-31T05:19:36.527Z",
+        "completedAt": "2026-12-31T05:21:02.876Z",
         "nodeVersion": "v24.12.0",
         "platform": "linux",
         "arch": "x64",
         "config": {
-            "filter": "skeleton/web-awesome",
+            "filter": "badge/shoelace",
             "thresholdMs": 1000,
             "searchSamples": 3,
             "validationSamples": 10,
@@ -23,7 +23,7 @@
         "diagnosticStatistic": "nearest-rank p95",
         "unit": "fixture roots",
         "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
-        "hardwareConcurrency": 6,
+        "hardwareConcurrency": 12,
         "viewport": {
             "width": 1280,
             "height": 720
@@ -311,30 +311,48 @@
             "id": "components/badge/shoelace",
             "component": "badge",
             "implementation": "shoelace",
-            "status": "capped",
+            "status": "bounded",
             "thresholdMs": 1000,
-            "passingCountLowerBound": 50000,
-            "failingCountUpperBound": null,
+            "passingCountLowerBound": 30402,
+            "failingCountUpperBound": 30472,
             "passing": {
-                "count": 50000,
-                "samples": 6,
-                "median": 261.09999999962747,
-                "p95": 309.79999999981374,
-                "min": 234.29999999981374,
-                "max": 309.79999999981374,
+                "count": 30402,
+                "samples": 10,
+                "median": 995.8500000014901,
+                "p95": 1046.5,
+                "min": 960.1999999955297,
+                "max": 1046.5,
                 "phases": {
-                    "constructMs": 29.399999999906868,
-                    "connectMs": 14.850000000093132,
-                    "settleMs": 43.049999999813735,
-                    "layoutAndFramesMs": 171.10000000009313
+                    "constructMs": 14.949999999254942,
+                    "connectMs": 147.19999999925494,
+                    "settleMs": 249.75,
+                    "layoutAndFramesMs": 578.8499999977648
                 },
                 "counts": {
-                    "fixtureRoots": 50000,
-                    "customElements": 50000,
-                    "domElements": 50000
+                    "fixtureRoots": 30402,
+                    "customElements": 30402,
+                    "domElements": 30402
                 }
             },
-            "failing": null,
+            "failing": {
+                "count": 30472,
+                "samples": 10,
+                "median": 1006.1999999992549,
+                "p95": 1237,
+                "min": 945.6000000014901,
+                "max": 1237,
+                "phases": {
+                    "constructMs": 14.600000001490116,
+                    "connectMs": 147.30000000074506,
+                    "settleMs": 250.54999999701977,
+                    "layoutAndFramesMs": 594
+                },
+                "counts": {
+                    "fixtureRoots": 30472,
+                    "customElements": 30472,
+                    "domElements": 30472
+                }
+            },
             "historyUsed": true,
             "resultFile": "benchmark-results/capacity/badge/shoelace.json"
         },
