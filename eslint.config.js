@@ -10,7 +10,7 @@ const BROWSER_DRIVER_FILES = [
     'tasks/test.js',
     'tasks/test-package.js', 'tasks/test-templates.js', 'tasks/test-types.js',
     'tasks/templates/**/*.js',
-    'tasks/docs/test.js', 'tasks/docs/capacityChecks.js',
+    'tasks/docs/test.js', 'tasks/docs/capacityChecks.js', 'tasks/docs/layerChecks.js',
     'tasks/docs/review.js', 'tasks/docs/review/**/*.js'
 ];
 const ALL_FILES = [...SOURCE_FILES, ...NODE_FILES, ...TEST_FILES];

@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import { checkDocsAccessibility } from './accessibilityChecks.js';
 import { checkCapacityCharts, checkCapacityScenarioCoverage } from './capacityChecks.js';
 import { checkEventDocumentation } from './eventChecks.js';
+import { checkComponentStylesOutrankDocs } from './layerChecks.js';
 import { checkLlmsDocs } from './llmsChecks.js';
 import { checkProseInlineCode } from './proseChecks.js';
 import { startDocsServer } from './server.js';
@@ -306,6 +307,7 @@ try {
     await checkProseInlineCode(root);
     await checkAvailableCapacityCharts(ctx);
     await checkDocsAccessibility(ctx, root);
+    await checkComponentStylesOutrankDocs(ctx);
     await checkChrome(ctx);
     console.log(
         `Docs passed: ${pages.length} pages at root and /lattice/, local links `
