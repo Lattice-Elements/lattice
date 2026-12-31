@@ -2,7 +2,7 @@
   "name": "@lattice-elements/lattice",
   "description": "A component library built for performance and extensibility.",
   "version": "1.0.0",
-  "homepage": "https://lattice-elements.github.io/lattice",
+  "homepage": "https://lattice.js.org",
   "author": "mator",
   "license": "MIT",
   "customElements": "dist/custom-elements.json",
