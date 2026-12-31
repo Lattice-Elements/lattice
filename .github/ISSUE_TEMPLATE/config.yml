@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Usage Help
+    url: https://github.com/Lattice-Elements/lattice/discussions
+    about: Ask questions, share ideas, or get help using Lattice in GitHub Discussions.
+  - name: Documentation
+    url: https://lattice-elements.github.io/lattice
+    about: Browse component documentation, migration guides, and design tokens.
+  - name: Security Vulnerability
+    url: https://github.com/Lattice-Elements/lattice/security/advisories/new
+    about: Report a security vulnerability privately rather than opening a public issue.

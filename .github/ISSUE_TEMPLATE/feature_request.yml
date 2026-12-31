@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest a new feature, component, or enhancement for Lattice.
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before requesting a new feature or component, please read
+        [Scope & Non-Goals](https://lattice-elements.github.io/lattice/scope-and-non-goals)
+        and [Support & Policies](https://lattice-elements.github.io/lattice/policies).
+
+        Lattice prioritizes rendering performance, light-DOM native HTML controls,
+        and a single runtime dependency (`@floating-ui/dom`). Specialized widgets
+        or dependency-backed components generally belong outside core or as
+        custom presenters/mixins.
+
+        For open-ended questions or early brainstorming, start a topic in
+        [GitHub Discussions](https://github.com/Lattice-Elements/lattice/discussions).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What user or developer problem are you trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API, behavior, or component you have in mind, including how it fits light DOM and native controls.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Have you considered extending a presenter/mixin, styling in `@layer overrides`, or using a native HTML element?
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: I have read [Scope & Non-Goals](https://lattice-elements.github.io/lattice/scope-and-non-goals) and believe this fits within Lattice's core goals.
+          required: true

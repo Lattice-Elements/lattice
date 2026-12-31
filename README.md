@@ -176,7 +176,8 @@ ES2022, custom elements, CSS cascade layers, and native CSS nesting.
 
 ## Contributing
 
-See [`DEVELOPMENT.md`](DEVELOPMENT.md) for setup, tests, benchmarks, and the
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for pull request expectations and
+[`DEVELOPMENT.md`](DEVELOPMENT.md) for setup, tests, benchmarks, and the
 documentation site.
 
 ## License

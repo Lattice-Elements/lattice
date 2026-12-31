@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a bug in a Lattice component, theme, type definition, or docs page.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search existing issues first to avoid duplicates.
+        For usage questions, use [GitHub Discussions](https://github.com/Lattice-Elements/lattice/discussions).
+        For security vulnerabilities, use [Private Vulnerability Reporting](https://github.com/Lattice-Elements/lattice/security/advisories/new).
+
+  - type: input
+    id: version
+    attributes:
+      label: Lattice version
+      description: Which version of `@lattice-elements/lattice` are you using?
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: component
+    attributes:
+      label: Component or area
+      description: Affected element tag, theme stylesheet, SSR helper, types, or docs page.
+      placeholder: "ltc-select"
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      description: Browser name, version, and OS. Lattice supports Chrome 120+, Edge 120+, Firefox 125+, and Safari 17.2+.
+      placeholder: "Chrome 131 on macOS 15 / Firefox 133 on Linux"
+    validations:
+      required: true
+
+  - type: input
+    id: repro
+    attributes:
+      label: Minimal reproduction link
+      description: Link to a minimal StackBlitz, CodePen, JSFiddle, or repository that reproduces the bug. You can fork a [starter template](https://lattice-elements.github.io/lattice/starter-templates) on StackBlitz.
+      placeholder: "https://stackblitz.com/edit/..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Steps to reproduce and current behavior
+      description: Describe the steps to trigger the bug and what happens instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Console errors, screenshots, framework (React, Vue, Astro, etc.), or CSS reset (Tailwind, Bootstrap) if relevant.
