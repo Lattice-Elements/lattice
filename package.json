@@ -1,7 +1,7 @@
 {
   "name": "@lattice-elements/lattice",
   "description": "A component library built for performance and extensibility.",
-  "version": "1.0.0",
+  "version": "1.0.0-rc.1",
   "homepage": "https://lattice.js.org",
   "author": "mator",
   "license": "MIT",
