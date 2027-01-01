@@ -359,6 +359,20 @@ describe('ltc-icon', () => {
         expect(el.querySelector('[data-test="inline"]')).not.toBeNull();
     });
 
+    it('replaces inline content when a name is set', async () => {
+        const el = document.createElement('ltc-icon');
+        el.innerHTML = '<svg data-test="inline"></svg>';
+        document.body.append(el);
+        hosts.push(el);
+        await flush();
+        el.library = 'core';
+        el.name = 'check';
+        await flush();
+
+        expect(el.querySelector('[data-test="inline"]')).toBeNull();
+        expect(el.querySelector('svg path')).not.toBeNull();
+    });
+
     describe('sanitization', () => {
         let libraryCount = 0;
 

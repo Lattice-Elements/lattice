@@ -88,6 +88,7 @@
     > .ltc-icon {
         flex: none;
         align-self: center;
+        font-size: var(--ltc-button-icon-size, 1.25em);
     }
 
     > [data-slot="prefix"] {

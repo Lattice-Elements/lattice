@@ -1,0 +1,25 @@
+name: Inline SVG
+description: |-
+  Write an `<svg>` inside an icon that has no `name` or `src` to give your own SVG the
+  icon's sizing and alignment, such as in a button's prefix. Lattice doesn't sanitize
+  inline SVG, since it's your own markup. Setting `name` or `src` replaces it.
+source: |-
+  <div style="display: flex; align-items: center; gap: 1rem;">
+    <ltc-icon style="font-size: 2rem; color: var(--ltc-color-primary-600);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z" />
+        <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+      </svg>
+    </ltc-icon>
+    <ltc-button>
+      <ltc-icon data-slot="prefix">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z" />
+          <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+        </svg>
+      </ltc-icon>
+      Package
+    </ltc-button>
+  </div>
