@@ -57,6 +57,9 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  * expanded. Dropdowns set it on their trigger.
  * @prop {string|null} ariaHasPopup - The kind of popup the native button opens. Dropdowns
  * set it on their trigger.
+ * @prop {string|null} role - The native button's role. Menu bars set it on their items.
+ * @prop {number} tabIndex - The native button's tab index. Menu bars set it on their
+ * items to keep one tab stop.
  *
  * @prop {HTMLButtonElement|HTMLAnchorElement} control - The native button or link the
  * button renders or adopts, read-only.

@@ -21,7 +21,7 @@ const RovingFocus = {
     setCurrentItem(current) {
         if (!current) return;
         for (const item of this.rovingItems)
-            item.setAttribute('tabindex', item === current ? '0' : '-1');
+            item.tabIndex = item === current ? 0 : -1;
         this.state.currentItem = current;
     },
 

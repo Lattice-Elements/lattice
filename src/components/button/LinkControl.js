@@ -40,8 +40,14 @@ export default class LinkControl extends ButtonControl {
         const { inactive } = this.presenter;
         this.rememberAuthoredAddress();
         writeAttribute(this.element, 'href', inactive ? null : this.address);
-        writeAttribute(this.element, 'role', inactive ? 'link' : null);
+        this.updateRole(inactive);
         writeAttribute(this.element, 'aria-disabled', inactive ? 'true' : null);
+    }
+
+    updateRole(inactive) {
+        const role = this.element.getAttribute('role');
+        if (role !== null && role !== 'link') return;
+        writeAttribute(this.element, 'role', inactive ? 'link' : null);
     }
 
     handleClick(event) {

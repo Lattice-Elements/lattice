@@ -17,7 +17,9 @@ import {
     Href,
     Name,
     Pill,
+    Role,
     Size,
+    TabIndex,
     Variant,
 } from '../../mixins/properties.js';
 import ButtonSpinnerPart from './ButtonSpinnerPart.js';
@@ -46,8 +48,10 @@ export default class ButtonPresenter extends ComponentPresenter.with(
     Loading,
     Name,
     Pill,
+    Role,
     Size,
     Spinner,
+    TabIndex,
     ButtonType,
     Variant,
     ControlValue,

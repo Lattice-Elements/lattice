@@ -100,6 +100,36 @@ describe('ltc-button', () => {
         expect(submitted.get('action')).toBe('draft');
     });
 
+    it('forwards role and tabIndex to its native button without touching the host', () => {
+        const button = mount('<ltc-button>Save</ltc-button>');
+        const control = controlOf(button);
+
+        button.role = 'menuitem';
+        button.tabIndex = -1;
+
+        expect(control.getAttribute('role')).toBe('menuitem');
+        expect(control.getAttribute('tabindex')).toBe('-1');
+        expect(button.role).toBe('menuitem');
+        expect(button.tabIndex).toBe(-1);
+        expect(button.hasAttribute('role')).toBeFalse();
+        expect(button.hasAttribute('tabindex')).toBeFalse();
+    });
+
+    it('carries role and tabIndex set before it builds to an authored button', () => {
+        const button = document.createElement('ltc-button');
+        button.innerHTML = '<button>Save</button>';
+        button.role = 'menuitem';
+        button.tabIndex = -1;
+        const host = document.createElement('div');
+        host.append(button);
+        document.body.append(host);
+        hosts.push(host);
+
+        expect(controlOf(button).getAttribute('role')).toBe('menuitem');
+        expect(controlOf(button).tabIndex).toBe(-1);
+        expect(button.hasAttribute('role')).toBeFalse();
+    });
+
     describe('with href', () => {
         function linkOf(button) {
             return button.querySelector(':scope > a');
@@ -139,6 +169,17 @@ describe('ltc-button', () => {
             link.addEventListener('click', event => event.preventDefault());
             link.click();
             expect(clicks).toBe(1);
+        });
+
+        it('keeps a role it was given while toggling disabled', () => {
+            const button = mount('<ltc-button href="#docs">Docs</ltc-button>');
+            const link = linkOf(button);
+            button.role = 'menuitem';
+
+            button.disabled = true;
+            expect(link.getAttribute('role')).toBe('menuitem');
+            button.disabled = false;
+            expect(link.getAttribute('role')).toBe('menuitem');
         });
 
         it('carries a loading spinner and caret into the link', () => {

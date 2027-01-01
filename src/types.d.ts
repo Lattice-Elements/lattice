@@ -191,7 +191,7 @@ export interface LatticeJSXAttributes<Element extends HTMLElement = HTMLElement>
     key?: string | number | null;
     lang?: string;
     ref?: ((instance: Element | null) => void) | { current: Element | null } | null;
-    role?: string;
+    role?: string | null;
     slot?: string;
     style?: string | Record<string, string | number | undefined>;
     tabIndex?: number;
