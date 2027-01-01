@@ -12,11 +12,15 @@ function getStoredTheme() {
     }
 }
 
+function setButtonText(control, text) {
+    control.closest('ltc-button').text = text;
+}
+
 function updateThemeToggle(toggle, theme) {
     if (!toggle) return;
     const next = theme === 'dark' ? 'light' : 'dark';
     const label = next === 'light' ? 'Light theme' : 'Dark theme';
-    toggle.textContent = label;
+    setButtonText(toggle, label);
     toggle.setAttribute('aria-label', `Switch to ${next} theme`);
 }
 
@@ -66,7 +70,7 @@ function isSlashShortcut(event) {
 function setSidebarOpen(toggle, open) {
     document.body.classList.toggle('sidebar-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Close' : 'Menu';
+    setButtonText(toggle, open ? 'Close' : 'Menu');
 }
 
 function initSearch(input, menuToggle) {

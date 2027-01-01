@@ -4,10 +4,10 @@ import { copyText } from './clipboard.js';
 const COPY_FEEDBACK_MS = 1800;
 
 function showCopied(button) {
-    button.textContent = 'Copied';
+    button.text = 'Copied';
     window.clearTimeout(Number(button.dataset.copyTimer));
     const timer = window.setTimeout(() => {
-        button.textContent = 'Copy';
+        button.text = 'Copy';
     }, COPY_FEEDBACK_MS);
     button.dataset.copyTimer = String(timer);
 }
