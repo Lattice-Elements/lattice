@@ -1,5 +1,9 @@
 import ComponentPresenter from '../../core/ComponentPresenter.js';
-import { resolveLibrary } from '../../core/iconLibraryRegistry.js';
+import {
+    awaitLibrary,
+    hasLibrary,
+    resolveLibrary,
+} from '../../core/iconLibraryRegistry.js';
 import UrlIconLibrary from '../../core/UrlIconLibrary.js';
 import { IconName, Library, Src } from '../../mixins/properties.js';
 import { iconContent } from './iconTemplates.js';
@@ -20,8 +24,14 @@ export default class IconPresenter extends ComponentPresenter.with(
     }
 
     resolveSVG() {
-        if (this.name) return resolveLibrary(this.library).resolveIconSVG(this.name);
+        if (this.name) return this.resolveLibrarySVG();
         return urlIcons.resolveIconSVG(this.src);
+    }
+
+    resolveLibrarySVG() {
+        const { library } = this;
+        if (!hasLibrary(library)) awaitLibrary(library, this);
+        return resolveLibrary(library).resolveIconSVG(this.name);
     }
 
     async loadIcon() {

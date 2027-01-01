@@ -99,7 +99,7 @@ Common slot names across Lattice:
 
 ## 4. Configure Icon Libraries Before `register()`
 
-Always call `registerIconLibrary('default', ...)` **before** calling `register(...)`, because components like `ltc-select`, `ltc-dialog`, and `ltc-input` register `ltc-icon` as a dependency.
+Call `registerIconLibrary('default', ...)` **before** calling `register(...)`. Registering `ltc-icon` (directly, or as a dependency of components like `ltc-select`, `ltc-dialog`, and `ltc-input`) renders every icon already in the page immediately, so an icon whose library is missing emits `ltc-error` and stays empty until the library is registered, then loads.
 
 ```js
 import { registerIconLibrary, UrlIconLibrary } from '@lattice-elements/lattice';

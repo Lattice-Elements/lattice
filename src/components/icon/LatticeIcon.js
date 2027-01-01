@@ -16,7 +16,8 @@ import LatticeComponent from '../../core/LatticeComponent.js';
  * `name` is set. The SVG becomes part of the page, so only use URLs you trust.
  * @event ltc-load - Emitted when the icon's SVG loads and renders.
  * @event {{ error: Error }} ltc-error - Emitted when the icon can't load, such as when
- * its library or name doesn't exist.
+ * its library or name doesn't exist. An icon whose library is registered later loads
+ * then and emits `ltc-load`.
  */
 class LatticeIcon extends LatticeComponent.present(IconPresenter) {
     static defaultTagName = 'ltc-icon';

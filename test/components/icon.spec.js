@@ -146,6 +146,74 @@ describe('ltc-icon', () => {
         expect(el.innerHTML).not.toContain('undefined');
     });
 
+    describe('library registered after the icon renders', () => {
+        class LateLibrary extends IconLibrary {
+            resolveIconSVG(name) { return `<svg data-late="${name}"></svg>`; }
+        }
+
+        function mountWaiting(library) {
+            const el = document.createElement('ltc-icon');
+            const events = [];
+            el.addEventListener('ltc-error', () => events.push('error'));
+            el.addEventListener('ltc-load', () => events.push('load'));
+            el.setAttribute('library', library);
+            el.setAttribute('name', 'star');
+            document.body.append(el);
+            hosts.push(el);
+            return { el, events };
+        }
+
+        it('reports the missing library, then loads once it is registered', async () => {
+            const { el, events } = mountWaiting('late-basic');
+            await flush();
+            expect(events).toEqual(['error']);
+            expect(el.querySelector('svg')).toBeNull();
+            registerIconLibrary('late-basic', LateLibrary);
+            await flush();
+            expect(events).toEqual(['error', 'load']);
+            expect(el.querySelector('svg').dataset.late).toBe('star');
+        });
+
+        it('loads every icon waiting on the library', async () => {
+            const first = mountWaiting('late-many');
+            const second = mountWaiting('late-many');
+            await flush();
+            registerIconLibrary('late-many', LateLibrary);
+            await flush();
+            expect(first.el.querySelector('svg')).not.toBeNull();
+            expect(second.el.querySelector('svg')).not.toBeNull();
+        });
+
+        it('uses the name current when the library arrives', async () => {
+            const { el } = mountWaiting('late-renamed');
+            await flush();
+            el.name = 'moon';
+            await flush();
+            registerIconLibrary('late-renamed', LateLibrary);
+            await flush();
+            expect(el.querySelector('svg').dataset.late).toBe('moon');
+        });
+
+        it('leaves icons waiting on another library alone', async () => {
+            const { el, events } = mountWaiting('late-other');
+            await flush();
+            registerIconLibrary('late-unrelated', LateLibrary);
+            await flush();
+            expect(events).toEqual(['error']);
+            expect(el.querySelector('svg')).toBeNull();
+        });
+
+        it('stops waiting once loaded, so replacing the library does not reload', async () => {
+            const { events } = mountWaiting('late-once');
+            await flush();
+            registerIconLibrary('late-once', LateLibrary);
+            await flush();
+            registerIconLibrary('late-once', LateLibrary, true);
+            await flush();
+            expect(events).toEqual(['error', 'load']);
+        });
+    });
+
     it('emits ltc-error for an unknown icon without rendering undefined', async () => {
         const el = document.createElement('ltc-icon');
         const failed = new Promise(resolve => { el.addEventListener('ltc-error', resolve, { once: true }); });

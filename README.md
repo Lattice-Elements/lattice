@@ -117,8 +117,9 @@ See [Styling & Light DOM](https://lattice.js.org/styling-and-light-dom) for the 
 
 ## Icons
 
-Register a library to choose where `<ltc-icon>` loads its icons from. Do this before
-registering any components, since some of them register `<ltc-icon>` too:
+Register a library to choose where `<ltc-icon>` loads its icons from. Register it before
+calling `register(...)` so icons already in the page render right away. An icon whose
+library isn't registered yet emits `ltc-error`, then loads once the library is registered:
 
 ```js
 import {

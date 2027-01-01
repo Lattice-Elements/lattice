@@ -7,3 +7,7 @@ export function registerIconLibrary(
 ): void;
 
 export function resolveLibrary(libraryId: string): IconLibrary;
+
+export function hasLibrary(libraryId: string): boolean;
+
+export function awaitLibrary(libraryId: string, icon: { loadIcon(): Promise<void> }): void;
