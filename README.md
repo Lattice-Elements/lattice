@@ -1,5 +1,12 @@
 # Lattice
 
+[![CI](https://github.com/Lattice-Elements/lattice/actions/workflows/ci.yml/badge.svg)](https://github.com/Lattice-Elements/lattice/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@lattice-elements/lattice)](https://www.npmjs.com/package/@lattice-elements/lattice)
+[![types](https://img.shields.io/npm/types/@lattice-elements/lattice)](https://www.npmjs.com/package/@lattice-elements/lattice)
+[![license](https://img.shields.io/npm/l/@lattice-elements/lattice)](LICENSE)
+[![docs](https://img.shields.io/badge/docs-lattice.js.org-blue)](https://lattice.js.org)
+[![discord](https://img.shields.io/badge/Discord-Join%20the%20chat-5965f2.svg?style=flat&logo=discord&logoColor=white)](https://discord.gg/BG8Y2rGRum)
+
 **Light DOM for a faster web.**
 
 Lattice is an open source library of 38 browser-native custom elements. It builds on
@@ -22,7 +29,7 @@ performance and customization.
 
 ## Installation
 
-```sh
+```bash
 npm install @lattice-elements/lattice
 ```
 
