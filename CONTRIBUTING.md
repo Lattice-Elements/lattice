@@ -8,8 +8,8 @@ Thank you for your interest in contributing to Lattice.
   [GitHub Discussions](https://github.com/Lattice-Elements/lattice/discussions)
   rather than opening an issue.
 - **New components or core features:** Read
-  [Scope & Non-Goals](https://lattice-elements.github.io/lattice/scope-and-non-goals)
-  and [Support & Policies](https://lattice-elements.github.io/lattice/policies)
+  [Scope & Non-Goals](https://lattice.js.org/scope-and-non-goals)
+  and [Support & Policies](https://lattice.js.org/policies)
   first, and open an issue or discussion before starting large changes so we can
   align on API design and performance tradeoffs.
 - **Security vulnerabilities:** Report vulnerabilities privately through

@@ -106,8 +106,7 @@ directly inside `@layer overrides`:
 }
 ```
 
-See [`docs/_pages/styling-and-light-dom.html`](docs/_pages/styling-and-light-dom.html)
-for the full guide and Tailwind Preflight test results.
+See [Styling & Light DOM](https://lattice.js.org/styling-and-light-dom) for the full guide and Tailwind Preflight test results.
 
 ## Icons
 
@@ -150,13 +149,13 @@ cp -r path/to/lattice/skills/migrate-from-shoelace .agents/skills/
 ```
 
 Machine-readable documentation is also published with the docs site at
-[`llms.txt`](https://lattice-elements.github.io/lattice/llms.txt),
-[`llms-full.txt`](https://lattice-elements.github.io/lattice/llms-full.txt), and
+[`llms.txt`](https://lattice.js.org/llms.txt),
+[`llms-full.txt`](https://lattice.js.org/llms-full.txt), and
 `/<component>.md` for every component.
 
 ## Migrating from Shoelace
 
-See [`docs/_pages/migration-guide.html`](docs/_pages/migration-guide.html) for the
+See the [migration guide](https://lattice.js.org/migration-guide) for the
 full Shoelace 2.x / Web Awesome 3.x migration guide, including CSS `@layer`
 architecture, light-DOM behavioral gotchas, and verification checks.
 

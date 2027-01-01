@@ -7,8 +7,8 @@ body:
     attributes:
       value: |
         Before requesting a new feature or component, please read
-        [Scope & Non-Goals](https://lattice-elements.github.io/lattice/scope-and-non-goals)
-        and [Support & Policies](https://lattice-elements.github.io/lattice/policies).
+        [Scope & Non-Goals](https://lattice.js.org/scope-and-non-goals)
+        and [Support & Policies](https://lattice.js.org/policies).
 
         Lattice prioritizes rendering performance, light-DOM native HTML controls,
         and a single runtime dependency (`@floating-ui/dom`). Specialized widgets
@@ -45,5 +45,5 @@ body:
     attributes:
       label: Scope check
       options:
-        - label: I have read [Scope & Non-Goals](https://lattice-elements.github.io/lattice/scope-and-non-goals) and believe this fits within Lattice's core goals.
+        - label: I have read [Scope & Non-Goals](https://lattice.js.org/scope-and-non-goals) and believe this fits within Lattice's core goals.
           required: true

@@ -39,7 +39,7 @@ body:
     id: repro
     attributes:
       label: Minimal reproduction link
-      description: Link to a minimal StackBlitz, CodePen, JSFiddle, or repository that reproduces the bug. You can fork a [starter template](https://lattice-elements.github.io/lattice/starter-templates) on StackBlitz.
+      description: Link to a minimal StackBlitz, CodePen, JSFiddle, or repository that reproduces the bug. You can fork a [starter template](https://lattice.js.org/starter-templates) on StackBlitz.
       placeholder: "https://stackblitz.com/edit/..."
     validations:
       required: true

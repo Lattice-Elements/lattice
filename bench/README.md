@@ -85,7 +85,7 @@ Scenarios that throw, time out, or `requires` a custom element absent from the b
 
 ## Capacity benchmarks
 
-See [`docs/_pages/capacity-methodology.html`](../docs/_pages/capacity-methodology.html) for full details on what is measured, the four timed phases, search algorithm, caps, and exclusions.
+See the [capacity methodology](https://lattice.js.org/capacity-methodology) page for full details on what is measured, the four timed phases, search algorithm, caps, and exclusions.
 
 ```sh
 npm run bench:capacity

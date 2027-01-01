@@ -71,7 +71,7 @@ npm run bench:compare           # Compare working tree against HEAD (or --base <
 npm run bench:capacity          # Warm-runtime presentation capacity benchmarks
 ```
 
-See [`bench/README.md`](bench/README.md) for scenario authoring, CLI options, regression comparison, and publishing capacity results, and [`docs/_pages/capacity-methodology.html`](docs/_pages/capacity-methodology.html) for the capacity benchmark methodology.
+See [`bench/README.md`](bench/README.md) for scenario authoring, CLI options, regression comparison, and publishing capacity results, and the [capacity methodology](https://lattice.js.org/capacity-methodology) page for how the capacity benchmark works.
 
 ## CI
 

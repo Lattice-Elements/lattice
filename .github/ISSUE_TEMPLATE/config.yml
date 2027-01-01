@@ -4,7 +4,7 @@ contact_links:
     url: https://github.com/Lattice-Elements/lattice/discussions
     about: Ask questions, share ideas, or get help using Lattice in GitHub Discussions.
   - name: Documentation
-    url: https://lattice-elements.github.io/lattice
+    url: https://lattice.js.org
     about: Browse component documentation, migration guides, and design tokens.
   - name: Security Vulnerability
     url: https://github.com/Lattice-Elements/lattice/security/advisories/new
