@@ -1,0 +1,35 @@
+.ltc-menu-bar {
+    --ltc-menu-bar-item-height: 1.875rem;
+    --ltc-menu-bar-item-font-size: var(--ltc-font-size-small);
+    --ltc-menu-bar-item-spacing: var(--ltc-spacing-small);
+    --ltc-menu-bar-item-radius: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    &[role="menubar"] > .ltc-button,
+    > .ltc-dropdown > .ltc-button {
+        --ltc-button-background-color: transparent;
+        --ltc-button-radius: var(--ltc-menu-bar-item-radius);
+
+        > button,
+        > a {
+            border-width: 0;
+            line-height: var(--ltc-button-height);
+
+            > [data-slot="body"] > .ltc-badge {
+                position: static;
+                translate: none;
+                margin-inline-start: var(--ltc-spacing-x-small);
+            }
+        }
+    }
+
+    &[role="menubar"] > .ltc-button:not([size]),
+    > .ltc-dropdown > .ltc-button:not([size]) {
+        --ltc-button-height: var(--ltc-menu-bar-item-height);
+        --ltc-button-font-size: var(--ltc-menu-bar-item-font-size);
+        --ltc-button-spacing: var(--ltc-menu-bar-item-spacing);
+    }
+}

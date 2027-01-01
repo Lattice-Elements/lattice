@@ -71,6 +71,7 @@ import LatticeIcon from '../icon/LatticeIcon.js';
  */
 class LatticeButton extends LatticeComponent.present(ButtonPresenter) {
     static defaultTagName = 'ltc-button';
+    static isButton = true;
     static dependencies = [LatticeIcon];
 }
 

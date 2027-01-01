@@ -24,6 +24,7 @@ describe('component registration', () => {
             'ltc-icon',
             'ltc-input',
             'ltc-menu',
+            'ltc-menu-bar',
             'ltc-menu-item',
             'ltc-option',
             'ltc-popup',

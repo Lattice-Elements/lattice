@@ -3420,6 +3420,55 @@
             "resultFile": "benchmark-results/capacity/input/web-awesome.json"
         },
         {
+            "id": "components/menu-bar/lattice",
+            "component": "menu-bar",
+            "implementation": "lattice",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 4089,
+            "failingCountUpperBound": 4128,
+            "passing": {
+                "count": 4089,
+                "samples": 10,
+                "median": 983.4500000001863,
+                "p95": 1119.2999999998137,
+                "min": 880.1999999992549,
+                "max": 1119.2999999998137,
+                "phases": {
+                    "constructMs": 18.700000000186265,
+                    "connectMs": 583.5000000004657,
+                    "settleMs": 0.6499999994412065,
+                    "layoutAndFramesMs": 377.85000000009313
+                },
+                "counts": {
+                    "fixtureRoots": 4089,
+                    "customElements": 49068,
+                    "domElements": 98136
+                }
+            },
+            "failing": {
+                "count": 4128,
+                "samples": 8,
+                "median": 1074.4999999995343,
+                "p95": 1288.7999999998137,
+                "min": 984.5,
+                "max": 1288.7999999998137,
+                "phases": {
+                    "constructMs": 19.450000000186265,
+                    "connectMs": 645.9500000001863,
+                    "settleMs": 0.7000000001862645,
+                    "layoutAndFramesMs": 375.0499999993481
+                },
+                "counts": {
+                    "fixtureRoots": 4128,
+                    "customElements": 49536,
+                    "domElements": 99072
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/menu-bar/lattice.json"
+        },
+        {
             "id": "components/menu-item/lattice",
             "component": "menu-item",
             "implementation": "lattice",

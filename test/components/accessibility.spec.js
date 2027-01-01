@@ -74,6 +74,30 @@ describe('Component WAI-ARIA & axe-core accessibility', () => {
         await expectAccessible();
     });
 
+    it('ltc-menu-bar exposes menubar and menuitem roles and passes axe open and closed', async () => {
+        mount(`
+            <ltc-menu-bar label="Main">
+                <ltc-dropdown>
+                    <ltc-button data-slot="trigger">File</ltc-button>
+                    <ltc-menu>
+                        <ltc-menu-item>New</ltc-menu-item>
+                        <ltc-menu-item>Export
+                            <ltc-menu-item data-slot="submenu">PNG</ltc-menu-item>
+                        </ltc-menu-item>
+                    </ltc-menu>
+                </ltc-dropdown>
+                <ltc-button>Help</ltc-button>
+            </ltc-menu-bar>
+        `);
+        const bar = stage.querySelector('ltc-menu-bar');
+        expect(bar.getAttribute('role')).toBe('menubar');
+        expect(bar.querySelectorAll('button[role="menuitem"]').length).toBe(2);
+        await expectAccessible();
+
+        bar.querySelector('ltc-dropdown').show();
+        await expectAccessible();
+    });
+
     it('ltc-card passes axe', async () => {
         mount(`
             <ltc-card>

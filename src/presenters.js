@@ -26,6 +26,9 @@ export { default as IconPresenter } from './components/icon/IconPresenter.js';
 export { default as InputPresenter } from './components/input/InputPresenter.js';
 export { default as MenuPresenter } from './components/menu/MenuPresenter.js';
 export {
+    default as MenuBarPresenter
+} from './components/menu-bar/MenuBarPresenter.js';
+export {
     default as MenuItemPresenter
 } from './components/menu-item/MenuItemPresenter.js';
 export { default as OptionPresenter } from './components/option/OptionPresenter.js';

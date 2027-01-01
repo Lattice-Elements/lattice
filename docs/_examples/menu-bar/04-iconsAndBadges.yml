@@ -1,0 +1,32 @@
+name: Icons and Badges
+description: |-
+  Triggers and buttons are ordinary `ltc-button`s, so they take prefix icons and badges.
+  Name an icon-only button with `ltc-visually-hidden` text rather than an `aria-label` on
+  the host, which would leave a labelled element between the menu bar and its items.
+source: |-
+  <ltc-menu-bar label="Main">
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">
+        <ltc-icon data-slot="prefix" name="folder"></ltc-icon>
+        Project
+      </ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="new">New project</ltc-menu-item>
+        <ltc-menu-item value="open">Open…</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">
+        Changes
+        <ltc-badge pill color="primary">3</ltc-badge>
+      </ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="commit">Commit…</ltc-menu-item>
+        <ltc-menu-item value="discard">Discard all</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+    <ltc-button>
+      <ltc-icon data-slot="prefix" name="settings"></ltc-icon>
+      <ltc-visually-hidden>Settings</ltc-visually-hidden>
+    </ltc-button>
+  </ltc-menu-bar>

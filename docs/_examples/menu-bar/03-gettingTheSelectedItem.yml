@@ -1,0 +1,30 @@
+name: Getting the Selected Item
+description: |-
+  Menu items' `ltc-select` events bubble through the menu bar, so one listener on the bar
+  handles every menu. Buttons in the bar fire ordinary `click` events.
+source: |-
+  <ltc-menu-bar class="menu-bar-selection" label="Main">
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">File</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="new">New project</ltc-menu-item>
+        <ltc-menu-item value="save">Save</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">Edit</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="undo">Undo</ltc-menu-item>
+        <ltc-menu-item value="redo">Redo</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+  </ltc-menu-bar>
+  <p class="menu-bar-selection-output">Choose a menu item.</p>
+
+  <script>
+    const bar = document.querySelector('.menu-bar-selection');
+    const output = document.querySelector('.menu-bar-selection-output');
+    bar.addEventListener('ltc-select', event => {
+      output.textContent = `Selected ${event.detail.item.value}`;
+    });
+  </script>

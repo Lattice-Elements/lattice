@@ -1,0 +1,31 @@
+name: Basic
+description: |-
+  Put `ltc-dropdown` menus and `ltc-button` actions in a menu bar. Open a menu, then point
+  at another menu's trigger to switch to it, or use ArrowLeft and ArrowRight.
+source: |-
+  <ltc-menu-bar label="Main">
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">File</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="new">New project</ltc-menu-item>
+        <ltc-menu-item value="open">Open…</ltc-menu-item>
+        <ltc-divider></ltc-divider>
+        <ltc-menu-item value="save">Save</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">Edit</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="undo">Undo</ltc-menu-item>
+        <ltc-menu-item value="redo">Redo</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">View</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item type="checkbox" checked value="sidebar">Sidebar</ltc-menu-item>
+        <ltc-menu-item type="checkbox" value="status">Status bar</ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+    <ltc-button>Help</ltc-button>
+  </ltc-menu-bar>

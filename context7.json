@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Lattice",
-  "description": "Fast, light-DOM web component library of 38 browser-native custom elements with a Shoelace-compatible API.",
+  "description": "Fast, light-DOM web component library of 39 browser-native custom elements with a Shoelace-compatible API.",
   "excludeFolders": [
     "bench",
     "benchmark-results",

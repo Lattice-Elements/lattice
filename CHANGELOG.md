@@ -9,17 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - YYYY-MM-DD
 
-Initial public release of Lattice—a fast, light-DOM web component library of 38
+Initial public release of Lattice—a fast, light-DOM web component library of 39
 browser-native custom elements with a Shoelace-compatible API.
 
 ### Added
 
-- **38 light-DOM custom elements** across four categories:
+- **39 light-DOM custom elements** across four categories:
   - *Actions & Form Controls:* `ltc-button`, `ltc-button-group`, `ltc-checkbox`,
     `ltc-input`, `ltc-option`, `ltc-radio`, `ltc-radio-group`, `ltc-range`,
     `ltc-select`, `ltc-textarea`.
   - *Menus & Overlays:* `ltc-dialog`, `ltc-drawer`, `ltc-dropdown`, `ltc-menu`,
-    `ltc-menu-item`, `ltc-popup`, `ltc-tooltip`.
+    `ltc-menu-bar`, `ltc-menu-item`, `ltc-popup`, `ltc-tooltip`.
   - *Layout & Navigation:* `ltc-card`, `ltc-data-table`, `ltc-data-tree`,
     `ltc-data-treegrid`, `ltc-details`, `ltc-divider`, `ltc-router`,
     `ltc-split-panel`, `ltc-tab`, `ltc-tabs`, `ltc-tree`, `ltc-tree-item`,

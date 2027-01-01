@@ -137,7 +137,8 @@ async function main() {
                 'ltc-alert', 'ltc-badge', 'ltc-button', 'ltc-button-group',
                 'ltc-card', 'ltc-checkbox', 'ltc-details', 'ltc-divider',
                 'ltc-dropdown', 'ltc-icon', 'ltc-input', 'ltc-menu',
-                'ltc-menu-item', 'ltc-option', 'ltc-popup', 'ltc-shadow',
+                'ltc-menu-bar', 'ltc-menu-item', 'ltc-option', 'ltc-popup',
+                'ltc-shadow',
             ];
 
             const link = document.createElement('link');

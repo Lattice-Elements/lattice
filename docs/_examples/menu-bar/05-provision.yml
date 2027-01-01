@@ -1,0 +1,36 @@
+name: Menu Bars From Data
+description: |-
+  Call `provision()` to build the menu bar from data. Top-level items with `items` become
+  menus and the rest become buttons. A menu whose `items` is a function is rebuilt each
+  time it opens, so items such as Undo stay in step with application state.
+source: |-
+  <ltc-menu-bar class="menu-bar-provision" label="Main"></ltc-menu-bar>
+
+  <script>
+    const history = [];
+    const DIVIDER = { isDivider: true };
+    document.querySelector('.menu-bar-provision').provision({
+      items: [
+        { label: 'File', items: [
+          { label: 'New project', action: () => history.splice(0) },
+          DIVIDER,
+          { label: 'Export', items: [
+            { label: 'PNG images' },
+            { label: 'Print sheet' },
+          ] },
+        ] },
+        { label: 'Edit', items: () => [
+          { label: 'Add card', action: () => history.push('card') },
+          { label: `Undo (${history.length})`, disabled: !history.length,
+            action: () => history.pop() },
+        ] },
+        { label: 'Help' },
+      ],
+      render(element, item) {
+        element.textContent = item.label;
+        element.disabled = Boolean(item.disabled);
+        if (item.action) element.addEventListener('click', item.action);
+      },
+      isDivider: item => item.isDivider,
+    });
+  </script>

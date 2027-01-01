@@ -190,6 +190,26 @@ export const fixtures = {
             <ltc-menu-item type="checkbox" value="wrap" checked>Wrap text</ltc-menu-item>
         </ltc-menu>`
     },
+    'menu-bar': {
+        markup: `<ltc-menu-bar label="Main">
+            <ltc-dropdown>
+                <ltc-button data-slot="trigger">File</ltc-button>
+                <ltc-menu>
+                    <ltc-menu-item value="new">New</ltc-menu-item>
+                    <ltc-menu-item value="save">Save</ltc-menu-item>
+                </ltc-menu>
+            </ltc-dropdown>
+            <ltc-dropdown>
+                <ltc-button data-slot="trigger">Edit</ltc-button>
+                <ltc-menu>
+                    <ltc-menu-item value="undo">Undo</ltc-menu-item>
+                    <ltc-menu-item value="redo">Redo</ltc-menu-item>
+                </ltc-menu>
+            </ltc-dropdown>
+            <ltc-button>Help</ltc-button>
+        </ltc-menu-bar>`,
+        update: element => { element.label = 'Application'; }
+    },
     'menu-item': {
         markup: `<ltc-menu-item type="checkbox" value="notifications">
             <span data-slot="prefix">N</span>

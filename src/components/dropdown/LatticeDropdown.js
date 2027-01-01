@@ -44,6 +44,7 @@ import DropdownPresenter from './DropdownPresenter.js';
  */
 class LatticeDropdown extends LatticeComponent.present(DropdownPresenter) {
     static defaultTagName = 'ltc-dropdown';
+    static isDropdown = true;
     static dependencies = [LatticePopup];
 }
 

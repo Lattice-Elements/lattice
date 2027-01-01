@@ -1,0 +1,30 @@
+name: Submenus
+description: |-
+  Menu items with `data-slot="submenu"` children open submenus. Inside a menu, ArrowRight
+  opens a submenu or moves to the next menu, and ArrowLeft closes a submenu or moves to
+  the previous menu. Escape closes one level at a time.
+source: |-
+  <ltc-menu-bar label="Main">
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">File</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="new">New project</ltc-menu-item>
+        <ltc-menu-item>
+          Export
+          <ltc-menu-item data-slot="submenu" value="png">PNG images</ltc-menu-item>
+          <ltc-menu-item data-slot="submenu" value="pdf">Print sheet</ltc-menu-item>
+        </ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+    <ltc-dropdown>
+      <ltc-button data-slot="trigger">Edit</ltc-button>
+      <ltc-menu>
+        <ltc-menu-item value="undo">Undo</ltc-menu-item>
+        <ltc-menu-item>
+          Case style
+          <ltc-menu-item data-slot="submenu" type="radio" checked value="sentence">Sentence case</ltc-menu-item>
+          <ltc-menu-item data-slot="submenu" type="radio" value="title">Title Case</ltc-menu-item>
+        </ltc-menu-item>
+      </ltc-menu>
+    </ltc-dropdown>
+  </ltc-menu-bar>

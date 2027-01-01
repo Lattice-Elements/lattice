@@ -19,6 +19,7 @@ export { default as LatticeDropdown } from './components/dropdown/LatticeDropdow
 export { default as LatticeIcon } from './components/icon/LatticeIcon.js';
 export { default as LatticeInput } from './components/input/LatticeInput.js';
 export { default as LatticeMenu } from './components/menu/LatticeMenu.js';
+export { default as LatticeMenuBar } from './components/menu-bar/LatticeMenuBar.js';
 export { default as LatticeMenuItem } from './components/menu-item/LatticeMenuItem.js';
 export { default as LatticeOption } from './components/option/LatticeOption.js';
 export { default as LatticePopup } from './components/popup/LatticePopup.js';

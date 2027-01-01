@@ -1,6 +1,6 @@
 # Lattice Component Quick Reference
 
-All 38 custom elements exported from `@lattice-elements/lattice`.
+All 39 custom elements exported from `@lattice-elements/lattice`.
 
 ## Actions & Form Controls
 
@@ -25,6 +25,7 @@ All 38 custom elements exported from `@lattice-elements/lattice`.
 | Drawer | `ltc-drawer` | `LatticeDrawer` | `open`, `label`, `placement` (`end`/`start`/`top`/`bottom`), `contained`, `light-dismiss`, `no-header`; `data-drawer="close"` closes on click; slots: `body` (default), `label`, `header-actions`, `footer`; events: `ltc-show`, `ltc-after-show`, `ltc-hide`, `ltc-after-hide`, `ltc-request-close` |
 | Dropdown | `ltc-dropdown` | `LatticeDropdown` | `open`, `placement`, `distance`, `skidding`, `stay-open-on-select`, `disabled`; slots: `trigger`, `body` (default); events: `ltc-show`, `ltc-hide` |
 | Menu | `ltc-menu` | `LatticeMenu` | Contains `ltc-menu-item` and `ltc-divider`; method `.provision(...)`; event: `ltc-select` (`{ item }`) |
+| Menu Bar | `ltc-menu-bar` | `LatticeMenuBar` | `label`; contains `ltc-dropdown` menus (with an `ltc-button` trigger) and `ltc-button` actions; switches open menus on hover and with ArrowLeft/ArrowRight; method `.provision(...)`; bubbles `ltc-select` from its menus |
 | Menu Item | `ltc-menu-item` | `LatticeMenuItem` | `value`, `type` (`normal`/`checkbox`/`radio`), `checked`, `disabled`, `text`; slots: `body` (default), `prefix`, `suffix`, `submenu`; method `.provision(...)` |
 | Popup | `ltc-popup` | `LatticePopup` | `active`, `anchor`, `placement`, `distance`, `skidding`, `flip`, `shift`, `sync`, `arrow`; slots: `anchor`, `body` (default) |
 | Tooltip | `ltc-tooltip` | `LatticeTooltip` | `content`, `placement`, `open`, `disabled`, `trigger`; slots: `body` (default, target element), `content`; events: `ltc-show`, `ltc-hide` |
