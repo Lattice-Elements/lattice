@@ -93,6 +93,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
       - name: Publish prereleases under next, releases under latest
         run: |
           version="$(node -p "require('./package.json').version")"
