@@ -14,6 +14,13 @@ const KEY_ACTIONS = {
     'End': menu => menu.focusLastItem(),
     'ArrowRight': menu => menu.enterSubmenu(menu.currentItem),
     'ArrowLeft': menu => menu.leaveSubmenu(),
+    'Escape': menu => menu.leaveSubmenu(),
+};
+
+const KEY_CLAIMS = {
+    ArrowRight: menu => Boolean(menu.currentItem?.hasSubmenu),
+    ArrowLeft: menu => Boolean(menu.parentItem),
+    Escape: menu => Boolean(menu.parentItem),
 };
 
 function typeahead(menu, event) {
@@ -125,8 +132,13 @@ export default class MenuPresenter extends ComponentPresenter.with(RovingFocus) 
     }
 
     keyAction(event) {
+        if (!this.claimsKey(event.key)) return null;
         if (Object.hasOwn(KEY_ACTIONS, event.key)) return KEY_ACTIONS[event.key];
         return Typeahead.accepts(event) ? typeahead : null;
+    }
+
+    claimsKey(key) {
+        return !Object.hasOwn(KEY_CLAIMS, key) || KEY_CLAIMS[key](this);
     }
 
     handleFocusIn(event) {

@@ -269,6 +269,23 @@ describe('ltc-dropdown', () => {
             expect(document.activeElement).toBe(triggerButton(dropdown));
         });
 
+        it('leaves Escape in a submenu to the submenu', () => {
+            const dropdown = mount('open', `<ltc-menu>
+                <ltc-menu-item value="find">Find
+                    <ltc-menu-item data-slot="submenu" value="next">Find next</ltc-menu-item>
+                </ltc-menu-item>
+            </ltc-menu>`);
+            const find = items(dropdown)[0];
+            find.focus();
+            press(find, 'ArrowRight');
+
+            press(document.activeElement, 'Escape');
+
+            expect(find.submenuOpen).toBeFalse();
+            expect(dropdown.open).toBeTrue();
+            expect(document.activeElement).toBe(find);
+        });
+
         it('closes when focus moves outside the dropdown', () => {
             const dropdown = mount('open');
             items(dropdown)[0].focus();

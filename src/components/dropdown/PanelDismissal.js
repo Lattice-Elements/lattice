@@ -36,7 +36,7 @@ export default class PanelDismissal {
     }
 
     dismissOnEscape(event) {
-        if (event.key !== 'Escape') return;
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
         event.preventDefault();
         this.presenter.hide();
         this.presenter.focusTrigger();

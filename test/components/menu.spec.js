@@ -158,6 +158,28 @@ describe('ltc-menu', () => {
             expect(document.activeElement).toBe(find);
         });
 
+        it('closes a submenu with Escape and claims the key', () => {
+            const menu = mount(nestedMarkup());
+            const { find, next } = parts(menu);
+            press(find, 'ArrowRight');
+
+            const event = press(next, 'Escape');
+
+            expect(event.defaultPrevented).toBeTrue();
+            expect(isShown(find)).toBeFalse();
+            expect(document.activeElement).toBe(find);
+        });
+
+        it('leaves unclaimed ArrowRight, ArrowLeft, and Escape to its ancestors', () => {
+            const menu = mount(nestedMarkup());
+            const { replace } = parts(menu);
+            replace.focus();
+
+            expect(press(replace, 'ArrowRight').defaultPrevented).toBeFalse();
+            expect(press(replace, 'ArrowLeft').defaultPrevented).toBeFalse();
+            expect(press(replace, 'Escape').defaultPrevented).toBeFalse();
+        });
+
         it('opens with Enter instead of selecting', () => {
             const menu = mount(nestedMarkup());
             const { find, next } = parts(menu);
