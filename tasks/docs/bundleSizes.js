@@ -152,7 +152,7 @@ export async function renderBundleSizesHtml(componentDocs) {
 
     const componentRows = components.map(renderComponentRow);
     const componentTable = (
-        `<div class="table-scroll" tabindex="0">\n<table class="table-notes">\n`
+        `<div class="table-scroll" tabindex="0">\n<table class="bundle-sizes-table">\n`
         + `<thead><tr><th>Component</th><th>Component only (gzip)</th>`
         + `<th>Standalone (gzip)</th><th>Standalone (min)</th>`
         + `<th>Bundled dependencies</th></tr></thead>\n`

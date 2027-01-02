@@ -514,7 +514,7 @@ table.table-notes {
     }
 
     td.wrap code {
-        white-space: normal;
+        white-space: nowrap;
     }
 
     td:last-child {
@@ -1948,6 +1948,24 @@ main article:has(.capacity-dashboard) {
     .num {
         text-align: right;
         font-variant-numeric: tabular-nums;
+    }
+
+    td.num {
+        white-space: nowrap;
+    }
+
+    th {
+        vertical-align: bottom;
+    }
+
+    th.num {
+        text-align: center;
+    }
+}
+
+.bundle-sizes-table {
+    td:not(:last-child),
+    code {
         white-space: nowrap;
     }
 }
