@@ -5,7 +5,7 @@ import LatticeMenu from '../menu/LatticeMenu.js';
 import LatticePopup from '../popup/LatticePopup.js';
 
 /*
- * @name Menu item
+ * @name Menu Item
  * @tag ltc-menu-item
  * @description Menu items represent a single action or choice inside a menu.
  * @accessibility Exposes `menuitem`, `menuitemcheckbox`, or `menuitemradio` roles

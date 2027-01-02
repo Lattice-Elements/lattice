@@ -5,7 +5,7 @@ import LatticeMenu from '../menu/LatticeMenu.js';
 import MenuBarPresenter from './MenuBarPresenter.js';
 
 /*
- * @name Menu bar
+ * @name Menu Bar
  * @tag ltc-menu-bar
  * @description Menu bars hold a row of dropdown menus and buttons, like the menus at
  * the top of a desktop application. While one menu is open, pointing at another menu's

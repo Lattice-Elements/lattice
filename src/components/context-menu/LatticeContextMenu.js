@@ -4,7 +4,7 @@ import LatticePopup from '../popup/LatticePopup.js';
 import ContextMenuPresenter from './ContextMenuPresenter.js';
 
 /*
- * @name Context menu
+ * @name Context Menu
  * @tag ltc-context-menu
  * @description Context menus show an `ltc-menu` at the pointer when the user
  * right-clicks, or beside the focused element when they press Shift+F10 or the menu key.

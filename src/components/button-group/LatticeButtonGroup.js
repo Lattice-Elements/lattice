@@ -2,7 +2,7 @@ import LatticeComponent from '../../core/LatticeComponent.js';
 import ButtonGroupPresenter from './ButtonGroupPresenter.js';
 
 /*
- * @name Button group
+ * @name Button Group
  * @tag ltc-button-group
  * @description Button groups visually join related buttons.
  * @accessibility Sets `role="group"` on the host and forwards `label` to `aria-label`.
