@@ -27,6 +27,12 @@ const CHECKBOX_FORWARDED = ['name', 'value', 'checked', 'disabled', 'required'];
 const RADIO_FORWARDED = ['name', 'value', 'checked', 'disabled', 'required'];
 const RANGE_FORWARDED = ['name', 'value', 'min', 'max', 'step', 'disabled'];
 
+export const CARET_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" '
+    + 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    + 'stroke-linecap="round" stroke-linejoin="round">'
+    + '<polyline points="6 9 12 15 18 9"/>'
+    + '</svg>';
+
 export const CHEVRON_ATTRS = {
     class: 'ltc-chevron',
     library: 'core',
@@ -93,7 +99,8 @@ function renderButton(attrs, options) {
     const body = `<span data-slot="body">${bodyContent(options)}</span>`;
     const suffix = wrapSlot('span', 'suffix', slots.suffix);
     const caret = attrs.caret
-        ? '<span class="ltc-caret" aria-hidden="true">▾</span>'
+        ? `<ltc-icon class="ltc-caret" library="core" name="caret" aria-hidden="true">`
+            + `${CARET_SVG}</ltc-icon>`
         : '';
     const inner = `<${tag}${renderAttrs(controlAttrs)}>`
         + `${prefix}${body}${suffix}${caret}</${tag}>`;

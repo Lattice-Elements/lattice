@@ -157,7 +157,7 @@ describe('SSR DOM adoption (data-ssr)', () => {
                 <ltc-button class="ltc-button" color="primary" caret data-ssr>
                     <button type="submit">
                         <span data-slot="body">Save</span>
-                        <span class="ltc-caret" aria-hidden="true">▾</span>
+                        <ltc-icon class="ltc-caret" library="core" name="caret" aria-hidden="true"></ltc-icon>
                     </button>
                 </ltc-button>
             `);

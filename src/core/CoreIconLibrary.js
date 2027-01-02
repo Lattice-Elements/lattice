@@ -1,5 +1,6 @@
 import IconLibrary from './IconLibrary.js';
 import arrowUp from './icons/arrow-up.svg';
+import caret from './icons/caret.svg';
 import check from './icons/check.svg';
 import chevronRight from './icons/chevron-right.svg';
 import circle from './icons/circle.svg';
@@ -10,6 +11,7 @@ import spinner from './icons/spinner.svg';
 
 const icons = {
     'arrow-up': arrowUp,
+    caret,
     check,
     'chevron-right': chevronRight,
     circle,

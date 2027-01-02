@@ -456,6 +456,18 @@ describe('ltc-button', () => {
         style.remove();
     });
 
+    it('renders the caret as a core ltc-icon', async () => {
+        const button = mount('<ltc-button caret>Options</ltc-button>');
+        await new Promise(requestAnimationFrame);
+        const caret = controlOf(button).querySelector(':scope > .ltc-caret');
+
+        expect(caret?.tagName).toBe('LTC-ICON');
+        expect(caret.getAttribute('library')).toBe('core');
+        expect(caret.getAttribute('name')).toBe('caret');
+        expect(caret.getAttribute('aria-hidden')).toBe('true');
+        expect(caret.querySelector('svg')).not.toBeNull();
+    });
+
     it('shows a pointer cursor over an enabled native button', () => {
         const enabled = controlOf(mount('<ltc-button>Save</ltc-button>'));
         expect(getComputedStyle(enabled).cursor).toBe('pointer');

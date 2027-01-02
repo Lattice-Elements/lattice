@@ -9,9 +9,10 @@ export default class CaretPart extends Part {
     }
 
     static create(presenter) {
-        const caret = presenter.host.ownerDocument.createElement('span');
+        const caret = presenter.host.ownerDocument.createElement('ltc-icon');
         caret.className = 'ltc-caret';
-        caret.textContent = '▾';
+        caret.setAttribute('library', 'core');
+        caret.setAttribute('name', 'caret');
         caret.setAttribute('aria-hidden', 'true');
         return caret;
     }
