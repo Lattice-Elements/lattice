@@ -198,6 +198,10 @@
             display: contents;
         }
 
+        > .ltc-caret {
+            font-size: 0.9em;
+        }
+
         > .ltc-icon.ltc-loading-spinner {
             flex: none;
             position: absolute;

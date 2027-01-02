@@ -4,7 +4,8 @@
     &[size="small"] {
         --ltc-button-height: 1.875rem;
         --ltc-button-font-size: var(--ltc-font-size-x-small);
-        --ltc-button-gap: var(--ltc-spacing-x-small);
+        --ltc-button-gap: var(--ltc-spacing-2x-small);
+        --ltc-button-slot-spacing: var(--ltc-spacing-x-small);
         --ltc-button-spacing: var(--ltc-spacing-small);
         --ltc-button-radius: var(--ltc-border-radius-medium);
     }
@@ -12,7 +13,8 @@
     &[size="medium"], &:not([size]) {
         --ltc-button-height: 2.5rem;
         --ltc-button-font-size: var(--ltc-font-size-small);
-        --ltc-button-gap: var(--ltc-spacing-small);
+        --ltc-button-gap: var(--ltc-spacing-x-small);
+        --ltc-button-slot-spacing: var(--ltc-spacing-small);
         --ltc-button-spacing: var(--ltc-spacing-medium);
         --ltc-button-radius: var(--ltc-border-radius-medium);
     }
@@ -20,7 +22,8 @@
     &[size="large"] {
         --ltc-button-height: 3.125rem;
         --ltc-button-font-size: var(--ltc-font-size-medium);
-        --ltc-button-gap: var(--ltc-spacing-small);
+        --ltc-button-gap: var(--ltc-spacing-x-small);
+        --ltc-button-slot-spacing: var(--ltc-spacing-medium);
         --ltc-button-spacing: var(--ltc-spacing-large);
         --ltc-button-radius: var(--ltc-border-radius-medium);
     }
@@ -30,6 +33,7 @@
     --ltc-button-height: inherit;
     --ltc-button-font-size: inherit;
     --ltc-button-gap: inherit;
+    --ltc-button-slot-spacing: inherit;
     --ltc-button-spacing: inherit;
     --ltc-button-radius: inherit;
 }
@@ -92,11 +96,11 @@
     }
 
     > [data-slot="prefix"] {
-        margin-inline-start: calc(var(--ltc-button-gap) - var(--ltc-button-spacing));
+        margin-inline-start: calc(var(--ltc-button-slot-spacing) - var(--ltc-button-spacing));
     }
 
     > [data-slot="suffix"],
     > .ltc-caret {
-        margin-inline-end: calc(var(--ltc-button-gap) - var(--ltc-button-spacing));
+        margin-inline-end: calc(var(--ltc-button-slot-spacing) - var(--ltc-button-spacing));
     }
 }
