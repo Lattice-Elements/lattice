@@ -106,6 +106,22 @@ class TriggerStates extends StateStrategy {
     }
 }
 
+class ContextMenuStates extends StateStrategy {
+    static label = 'context menu target';
+    static selector = ':has(+ ltc-context-menu)';
+
+    async states() {
+        return [{
+            label: `${this.name} right-clicked`,
+            apply: () => this.control.click({ button: 'right' }),
+        }];
+    }
+
+    async reset() {
+        await this.control.page().mouse.click(1, 1);
+    }
+}
+
 class HoverStates extends StateStrategy {
     static label = 'hover target';
     static selector = 'ltc-tooltip:not([trigger]) > :first-child';
@@ -159,13 +175,16 @@ class SubmenuStates extends StateStrategy {
             for (let element = item; element; element = element.parentElement)
                 if (element.hasSubmenu) items.unshift(element);
             item.closest('ltc-dropdown, ltc-select')?.show();
+            const contextMenu = item.closest('ltc-context-menu');
+            const target = contextMenu?.previousElementSibling?.getBoundingClientRect();
+            if (target) contextMenu.showAt(target.x + 24, target.y + 24);
             for (const owner of items) owner.showSubmenu();
         });
     }
 
     async reset() {
         await this.control.evaluate(item => {
-            item.closest('ltc-dropdown, ltc-select')?.hide();
+            item.closest('ltc-dropdown, ltc-select, ltc-context-menu')?.hide();
             let outermost = item;
             for (let element = item; element; element = element.parentElement)
                 if (element.hasSubmenu) outermost = element;
@@ -217,6 +236,7 @@ export const stateStrategies = [
     RangeStates,
     ButtonStates,
     TriggerStates,
+    ContextMenuStates,
     SelectListStates,
     SubmenuStates,
     TabStates,

@@ -74,6 +74,22 @@ describe('Component WAI-ARIA & axe-core accessibility', () => {
         await expectAccessible();
     });
 
+    it('ltc-context-menu passes axe open and closed', async () => {
+        mount(`
+            <ltc-context-menu>
+                <ltc-menu>
+                    <ltc-menu-item>Rename</ltc-menu-item>
+                    <ltc-menu-item>Delete</ltc-menu-item>
+                </ltc-menu>
+            </ltc-context-menu>
+        `);
+        await expectAccessible();
+
+        stage.querySelector('ltc-context-menu').showAt(20, 20);
+        expect(stage.querySelector('ltc-menu').getAttribute('role')).toBe('menu');
+        await expectAccessible();
+    });
+
     it('ltc-menu-bar exposes menubar and menuitem roles and passes axe open and closed', async () => {
         mount(`
             <ltc-menu-bar label="Main">

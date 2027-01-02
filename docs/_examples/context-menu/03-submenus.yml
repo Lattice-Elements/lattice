@@ -1,0 +1,31 @@
+name: Submenus
+description: |-
+  Context menus take the same submenus as any `ltc-menu`. ArrowRight opens one, and
+  ArrowLeft or Escape closes it before Escape closes the whole menu.
+source: |-
+  <div class="context-menu-submenu-area" tabindex="0"
+    style="display: grid; place-items: center; height: 10rem; border: 1px dashed var(--ltc-color-neutral-400); border-radius: var(--ltc-border-radius-medium);">
+    Right-click here
+  </div>
+  <ltc-context-menu class="context-menu-submenus">
+    <ltc-menu>
+      <ltc-menu-item value="duplicate">Duplicate</ltc-menu-item>
+      <ltc-menu-item>
+        Export
+        <ltc-menu-item data-slot="submenu" value="png">PNG image</ltc-menu-item>
+        <ltc-menu-item data-slot="submenu" value="pdf">Print sheet</ltc-menu-item>
+      </ltc-menu-item>
+      <ltc-menu-item>
+        Move to
+        <ltc-menu-item data-slot="submenu" value="core">Core set</ltc-menu-item>
+        <ltc-menu-item data-slot="submenu" value="expansion">Expansion</ltc-menu-item>
+      </ltc-menu-item>
+    </ltc-menu>
+  </ltc-context-menu>
+
+  <script>
+    const contextMenu = document.querySelector('.context-menu-submenus');
+    document.querySelector('.context-menu-submenu-area').addEventListener('contextmenu', event => {
+      contextMenu.show(event);
+    });
+  </script>

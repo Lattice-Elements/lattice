@@ -1,0 +1,40 @@
+name: Menus for What Was Clicked
+description: |-
+  The listener decides what was clicked and fills the menu with the menu's `provision()`
+  before calling `show(event)`. Each row here gets its own items.
+source: |-
+  <ul class="context-menu-rows" style="list-style: none; margin: 0; padding: 0; max-width: 20rem;">
+    <li tabindex="0" data-name="Core set" data-locked style="padding: 0.5rem; border-bottom: 1px solid var(--ltc-color-neutral-200);">Core set</li>
+    <li tabindex="0" data-name="Expansion" style="padding: 0.5rem; border-bottom: 1px solid var(--ltc-color-neutral-200);">Expansion</li>
+    <li tabindex="0" data-name="Promos" style="padding: 0.5rem;">Promos</li>
+  </ul>
+  <ltc-context-menu class="context-menu-rows-menu">
+    <ltc-menu></ltc-menu>
+  </ltc-context-menu>
+  <p class="context-menu-rows-output">Right-click a row.</p>
+
+  <script>
+    const contextMenu = document.querySelector('.context-menu-rows-menu');
+    const output = document.querySelector('.context-menu-rows-output');
+    document.querySelector('.context-menu-rows').addEventListener('contextmenu', event => {
+      const row = event.target.closest('li');
+      if (!row) return;
+      const locked = row.hasAttribute('data-locked');
+      contextMenu.querySelector('ltc-menu').provision({
+        items: [
+          { label: `Open ${row.dataset.name}`, value: 'open' },
+          { label: 'Rename', value: 'rename', disabled: locked },
+          { label: 'Delete', value: 'delete', disabled: locked },
+        ],
+        render(element, item) {
+          element.textContent = item.label;
+          element.value = item.value;
+          element.disabled = Boolean(item.disabled);
+        },
+      });
+      contextMenu.show(event);
+    });
+    contextMenu.addEventListener('ltc-select', event => {
+      output.textContent = `Chose ${event.detail.item.value}`;
+    });
+  </script>

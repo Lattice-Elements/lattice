@@ -1582,6 +1582,55 @@
             "resultFile": "benchmark-results/capacity/checkbox/web-awesome.json"
         },
         {
+            "id": "components/context-menu/lattice",
+            "component": "context-menu",
+            "implementation": "lattice",
+            "status": "bounded",
+            "thresholdMs": 1000,
+            "passingCountLowerBound": 20425,
+            "failingCountUpperBound": 20619,
+            "passing": {
+                "count": 20425,
+                "samples": 10,
+                "median": 996.8499999996275,
+                "p95": 1095.699999999255,
+                "min": 941.7999999988824,
+                "max": 1095.699999999255,
+                "phases": {
+                    "constructMs": 40.34999999962747,
+                    "connectMs": 908.5500000007451,
+                    "settleMs": 3.2500000009313226,
+                    "layoutAndFramesMs": 43
+                },
+                "counts": {
+                    "fixtureRoots": 20425,
+                    "customElements": 102125,
+                    "domElements": 183825
+                }
+            },
+            "failing": {
+                "count": 20619,
+                "samples": 8,
+                "median": 1019.7000000001863,
+                "p95": 1079.300000000745,
+                "min": 885.5,
+                "max": 1079.300000000745,
+                "phases": {
+                    "constructMs": 45.299999999813735,
+                    "connectMs": 929.8499999996275,
+                    "settleMs": 3.300000000745058,
+                    "layoutAndFramesMs": 39.200000000186265
+                },
+                "counts": {
+                    "fixtureRoots": 20619,
+                    "customElements": 103095,
+                    "domElements": 185571
+                }
+            },
+            "historyUsed": false,
+            "resultFile": "benchmark-results/capacity/context-menu/lattice.json"
+        },
+        {
             "id": "components/data-table/lattice",
             "component": "data-table",
             "implementation": "lattice",

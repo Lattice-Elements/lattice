@@ -135,7 +135,8 @@ async function main() {
             await import('/dist/esm/all.js');
             const expected = [
                 'ltc-alert', 'ltc-badge', 'ltc-button', 'ltc-button-group',
-                'ltc-card', 'ltc-checkbox', 'ltc-details', 'ltc-divider',
+                'ltc-card', 'ltc-checkbox', 'ltc-context-menu', 'ltc-details',
+                'ltc-divider',
                 'ltc-dropdown', 'ltc-icon', 'ltc-input', 'ltc-menu',
                 'ltc-menu-bar', 'ltc-menu-item', 'ltc-option', 'ltc-popup',
                 'ltc-shadow',

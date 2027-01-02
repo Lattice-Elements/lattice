@@ -18,6 +18,7 @@ describe('component registration', () => {
             'ltc-button-group',
             'ltc-card',
             'ltc-checkbox',
+            'ltc-context-menu',
             'ltc-details',
             'ltc-divider',
             'ltc-dropdown',

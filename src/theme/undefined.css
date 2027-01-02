@@ -38,6 +38,12 @@
         display: inline-flex;
     }
 
+    ltc-menu-bar:not(:defined):not([data-ssr]):not([hidden]) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
     ltc-router:not(:defined):not([data-ssr]):not([hidden]) {
         /* stylelint-disable-next-line declaration-property-value-disallowed-list -- matches the upgraded router layout */
         display: grid;
@@ -436,6 +442,7 @@
         padding-block: 0.3em;
     }
 
+    ltc-context-menu:not(:defined):not([data-ssr]),
     ltc-dialog:not(:defined):not([data-ssr]),
     ltc-drawer:not(:defined):not([data-ssr]),
     ltc-option:not(:defined):not([data-ssr]),

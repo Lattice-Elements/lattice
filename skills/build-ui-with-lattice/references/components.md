@@ -1,6 +1,6 @@
 # Lattice Component Quick Reference
 
-All 39 custom elements exported from `@lattice-elements/lattice`.
+All 40 custom elements exported from `@lattice-elements/lattice`.
 
 ## Actions & Form Controls
 
@@ -21,6 +21,7 @@ All 39 custom elements exported from `@lattice-elements/lattice`.
 
 | Component | Tag | Class | Key Attributes / Slots / Events |
 | --- | --- | --- | --- |
+| Context Menu | `ltc-context-menu` | `LatticeContextMenu` | Wraps an `ltc-menu`; call `.show(event)` from a `contextmenu` listener (pointer position, or below the target from the keyboard) or `.showAt(x, y)`; `.hide()`, read-only `open`; events: `ltc-show`, `ltc-hide`, bubbles `ltc-select` |
 | Dialog | `ltc-dialog` | `LatticeDialog` | `open`, `label`, `light-dismiss`, `no-header`; `data-dialog="close"` closes on click; slots: `body` (default), `label`, `header-actions`, `footer`; events: `ltc-show`, `ltc-after-show`, `ltc-hide`, `ltc-after-hide`, `ltc-request-close` |
 | Drawer | `ltc-drawer` | `LatticeDrawer` | `open`, `label`, `placement` (`end`/`start`/`top`/`bottom`), `contained`, `light-dismiss`, `no-header`; `data-drawer="close"` closes on click; slots: `body` (default), `label`, `header-actions`, `footer`; events: `ltc-show`, `ltc-after-show`, `ltc-hide`, `ltc-after-hide`, `ltc-request-close` |
 | Dropdown | `ltc-dropdown` | `LatticeDropdown` | `open`, `placement`, `distance`, `skidding`, `stay-open-on-select`, `disabled`; slots: `trigger`, `body` (default); events: `ltc-show`, `ltc-hide` |

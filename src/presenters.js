@@ -7,6 +7,9 @@ export {
 export { default as CardPresenter } from './components/card/CardPresenter.js';
 export { default as CheckboxPresenter } from './components/checkbox/CheckboxPresenter.js';
 export {
+    default as ContextMenuPresenter
+} from './components/context-menu/ContextMenuPresenter.js';
+export {
     default as DataTablePresenter
 } from './components/data-table/DataTablePresenter.js';
 export {

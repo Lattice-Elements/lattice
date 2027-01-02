@@ -6,6 +6,9 @@ export {
 } from './components/button-group/LatticeButtonGroup.js';
 export { default as LatticeCard } from './components/card/LatticeCard.js';
 export { default as LatticeCheckbox } from './components/checkbox/LatticeCheckbox.js';
+export {
+    default as LatticeContextMenu
+} from './components/context-menu/LatticeContextMenu.js';
 export { default as LatticeDataTable } from './components/data-table/LatticeDataTable.js';
 export { default as LatticeDataTree } from './components/data-tree/LatticeDataTree.js';
 export {

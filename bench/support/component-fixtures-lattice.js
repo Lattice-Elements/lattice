@@ -114,6 +114,15 @@ export const fixtures = {
         </ltc-checkbox>`,
         update: element => { element.checked = true; }
     },
+    'context-menu': {
+        markup: `<ltc-context-menu>
+            <ltc-menu>
+                <ltc-menu-item value="rename">Rename</ltc-menu-item>
+                <ltc-menu-item value="duplicate">Duplicate</ltc-menu-item>
+                <ltc-menu-item value="delete">Delete</ltc-menu-item>
+            </ltc-menu>
+        </ltc-context-menu>`
+    },
     'data-table': {
         markup: '<ltc-data-table aria-label="Cards" style="height: 240px"></ltc-data-table>',
         beforeConnect: virtualizeDataTable,

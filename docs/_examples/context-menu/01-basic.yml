@@ -1,0 +1,26 @@
+name: Basic
+description: |-
+  Call `show(event)` from a `contextmenu` listener. Right-click the area to open the menu
+  at the pointer, or focus it and press Shift+F10 or the menu key to open it below the
+  area.
+source: |-
+  <div class="context-menu-area" tabindex="0"
+    style="display: grid; place-items: center; height: 10rem; border: 1px dashed var(--ltc-color-neutral-400); border-radius: var(--ltc-border-radius-medium);">
+    Right-click here
+  </div>
+  <ltc-context-menu class="context-menu-basic">
+    <ltc-menu>
+      <ltc-menu-item value="cut">Cut</ltc-menu-item>
+      <ltc-menu-item value="copy">Copy</ltc-menu-item>
+      <ltc-menu-item value="paste">Paste</ltc-menu-item>
+      <ltc-divider></ltc-divider>
+      <ltc-menu-item value="delete">Delete</ltc-menu-item>
+    </ltc-menu>
+  </ltc-context-menu>
+
+  <script>
+    const contextMenu = document.querySelector('.context-menu-basic');
+    document.querySelector('.context-menu-area').addEventListener('contextmenu', event => {
+      contextMenu.show(event);
+    });
+  </script>

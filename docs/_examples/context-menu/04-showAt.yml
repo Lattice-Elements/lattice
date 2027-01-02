@@ -1,0 +1,21 @@
+name: Opening at a Position
+description: |-
+  Call `showAt(x, y)` with viewport coordinates when your own code decides where the menu
+  goes, such as a custom event that carries the pointer position.
+source: |-
+  <ltc-button class="context-menu-show-at">Open at this button's corner</ltc-button>
+  <ltc-context-menu class="context-menu-positioned">
+    <ltc-menu>
+      <ltc-menu-item value="one">First action</ltc-menu-item>
+      <ltc-menu-item value="two">Second action</ltc-menu-item>
+    </ltc-menu>
+  </ltc-context-menu>
+
+  <script>
+    const contextMenu = document.querySelector('.context-menu-positioned');
+    const button = document.querySelector('.context-menu-show-at');
+    button.addEventListener('click', () => {
+      const rect = button.getBoundingClientRect();
+      contextMenu.showAt(rect.right, rect.bottom);
+    });
+  </script>
