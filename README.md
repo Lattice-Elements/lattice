@@ -150,7 +150,7 @@ Codex, Cursor, etc.):
 
 Copy either skill into your project's skills directory:
 
-```sh
+```bash
 mkdir -p .agents/skills
 cp -r path/to/lattice/skills/build-ui-with-lattice .agents/skills/
 cp -r path/to/lattice/skills/migrate-from-shoelace .agents/skills/
