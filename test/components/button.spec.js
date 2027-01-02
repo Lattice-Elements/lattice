@@ -386,6 +386,32 @@ describe('ltc-button', () => {
         style.remove();
     });
 
+    it('centers an icon placed in the default body slot', async () => {
+        const style = document.createElement('style');
+        style.textContent = `${geometryStyles}\n${typographyStyles}`;
+        document.head.append(style);
+        const button = controlOf(mount('<ltc-button aria-label="Check"><ltc-icon library="core" name="check"></ltc-icon></ltc-button>'));
+        await new Promise(requestAnimationFrame);
+        const box = button.getBoundingClientRect();
+        const glyph = button.querySelector('svg').getBoundingClientRect();
+        const offset = (glyph.top + glyph.bottom) / 2 - (box.top + box.bottom) / 2;
+
+        expect(Math.abs(offset)).toBeLessThan(0.5);
+        style.remove();
+    });
+
+    it('keeps icon-variant button icons at the inherited font size', async () => {
+        const style = document.createElement('style');
+        style.textContent = `${geometryStyles}\n${typographyStyles}`;
+        document.head.append(style);
+        const button = mount('<ltc-button variant="icon" style="font-size: 24px;"><ltc-icon library="core" name="check"></ltc-icon></ltc-button>');
+        await new Promise(requestAnimationFrame);
+        const icon = button.querySelector('ltc-icon');
+
+        expect(parseFloat(getComputedStyle(icon).fontSize)).toBeCloseTo(24, 1);
+        style.remove();
+    });
+
     it('puts button labels on the surrounding text baseline at every size', async () => {
         const style = document.createElement('style');
         style.textContent = `${geometryStyles}\n${typographyStyles}`;

@@ -140,6 +140,7 @@
 
         > [data-slot="body"] > .ltc-icon {
             display: inline-flex;
+            font-size: inherit;
             pointer-events: none;
         }
 

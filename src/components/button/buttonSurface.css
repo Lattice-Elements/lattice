@@ -85,7 +85,7 @@
     user-select: none;
     -webkit-user-select: none;
 
-    > .ltc-icon {
+    .ltc-icon {
         flex: none;
         align-self: center;
         font-size: var(--ltc-button-icon-size, 1.25em);
