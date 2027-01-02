@@ -412,6 +412,25 @@ describe('ltc-button', () => {
         style.remove();
     });
 
+    it('aligns icon-variant buttons with neighboring buttons in a row', async () => {
+        const style = document.createElement('style');
+        style.textContent = `${geometryStyles}\n${typographyStyles}`;
+        document.head.append(style);
+        const row = mount(`<ltc-button>Button</ltc-button>
+            <ltc-button variant="icon" aria-label="Record" style="font-size: 1.5rem;">
+                <ltc-icon library="core" name="record-circle"></ltc-icon>
+            </ltc-button>`).parentElement;
+        await new Promise(requestAnimationFrame);
+        const [regular, iconButton] = [...row.querySelectorAll('ltc-button')].map(controlOf);
+        const regularBox = regular.getBoundingClientRect();
+        const iconBox = iconButton.getBoundingClientRect();
+        const regularMid = (regularBox.top + regularBox.bottom) / 2;
+        const iconMid = (iconBox.top + iconBox.bottom) / 2;
+
+        expect(Math.abs(iconMid - regularMid)).toBeLessThan(1.5);
+        style.remove();
+    });
+
     it('puts button labels on the surrounding text baseline at every size', async () => {
         const style = document.createElement('style');
         style.textContent = `${geometryStyles}\n${typographyStyles}`;

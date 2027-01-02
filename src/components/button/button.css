@@ -125,6 +125,10 @@
         }
     }
 
+    &[variant="icon"] {
+        vertical-align: middle;
+    }
+
     &[variant="icon"] > button,
     &[variant="icon"] > a {
         display: flex;
