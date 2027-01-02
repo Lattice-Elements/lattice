@@ -28,6 +28,10 @@ jobs:
   test:
     name: Test (${{ matrix.browser }})
     runs-on: blacksmith-2vcpu-ubuntu-2404
+    container: &playwright
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      env:
+        HOME: /root
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -40,7 +44,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - name: Run unit tests with coverage
         if: matrix.browser == 'chromium'
         run: npm run test:coverage
@@ -62,6 +65,7 @@ jobs:
 
   docs:
     runs-on: blacksmith-2vcpu-ubuntu-2404
+    container: *playwright
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -70,12 +74,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: npm run build:docs
       - run: npm run test:docs
 
   templates:
     runs-on: blacksmith-2vcpu-ubuntu-2404
+    container: *playwright
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -84,6 +88,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:templates
